@@ -1,40 +1,14 @@
 import Image from 'next/image'
 import { ArrowRight, Calendar } from 'lucide-react'
+import translations, { type Language } from '@/lib/translations'
 
-const posts = [
-  {
-    id: 1,
-    title: "Naviguer l'esprit tranquille : l'importance de l'assurance voyage en Suisse",
-    excerpt:
-      "Découvrez pourquoi une assurance voyage est indispensable pour tout résident suisse qui part à l'étranger.",
-    image: '/images/blog-travel.jpg',
-    date: '15 Nov 2024',
-    category: 'Voyage',
-    href: '#',
-  },
-  {
-    id: 2,
-    title: 'Préserver votre avenir : votre partenaire de confiance en assurance',
-    excerpt:
-      "Comment choisir la bonne assurance-vie pour sécuriser l'avenir de votre famille en Suisse.",
-    image: '/images/blog-family.jpg',
-    date: '02 Oct 2024',
-    category: 'Famille',
-    href: '#',
-  },
-  {
-    id: 3,
-    title: "Gardien de votre paradis suisse : dévoiler l'essence de l'assurance de biens avec Colos",
-    excerpt:
-      "Tout ce que vous devez savoir sur la protection de votre domicile avec une assurance habitation adaptée.",
-    image: '/images/blog-home.jpg',
-    date: '18 Sep 2024',
-    category: 'Habitation',
-    href: '#',
-  },
-]
+interface BlogSectionProps {
+  lang: Language
+}
 
-export default function BlogSection() {
+export default function BlogSection({ lang }: BlogSectionProps) {
+  const locale = translations[lang].blog
+  const posts = locale.posts
   return (
     <section id="blog" className="py-20 bg-white" aria-labelledby="blog-heading">
       <div className="max-w-7xl mx-auto px-6">
@@ -43,14 +17,15 @@ export default function BlogSection() {
           {/* Pink dash */}
           <div className="w-8 h-1 bg-[#E91E8C] rounded-full mb-5" aria-hidden="true" />
           <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-3">
-            NOTRE BLOG
+            {locale.headerLabel}
           </span>
           <h2
             id="blog-heading"
             className="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] text-balance"
           >
-            Dernières nouvelles &amp;{' '}
-            <span className="text-[#E91E8C] italic">mises à jour</span>
+            {locale.headingPrefix}{' '}
+            <span className="text-[#E91E8C] italic">{locale.headingHighlight}</span>
+            {locale.headingSuffix ? ` ${locale.headingSuffix}` : ''}
           </h2>
         </div>
 
@@ -97,9 +72,9 @@ export default function BlogSection() {
               <a
                 href={post.href}
                 className="inline-flex items-center gap-1.5 text-[#E91E8C] text-xs font-bold uppercase tracking-wide hover:gap-3 transition-all duration-200"
-                aria-label={`Lire l'article: ${post.title}`}
+                aria-label={`${locale.readArticle}: ${post.title}`}
               >
-                Lire l&apos;article
+                {locale.readArticle}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </article>
@@ -112,7 +87,7 @@ export default function BlogSection() {
             href="#"
             className="inline-flex items-center gap-2 border-2 border-[#E91E8C] text-[#E91E8C] hover:bg-[#E91E8C] hover:text-white font-semibold px-8 py-3 rounded-md transition-all duration-200"
           >
-            Voir tous les articles
+            {locale.viewAll}
           </a>
         </div>
       </div>

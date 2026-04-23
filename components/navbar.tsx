@@ -3,6 +3,12 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import translations, { languages, type Language, type Translation } from '@/lib/translations'
+
+interface NavbarProps {
+  lang: Language
+  onLanguageChange: (lang: Language) => void
+}
 
 const logoRays = Array.from({ length: 12 }).map((_, i) => {
   const angle = (i * 30 * Math.PI) / 180
@@ -22,15 +28,17 @@ const logoRays = Array.from({ length: 12 }).map((_, i) => {
   }
 })
 
-const navLinks = [
-  { label: 'HOME', href: '#home' },
-  { label: 'À PROPOS DE NOUS', href: '#about' },
-  { label: 'PRESTATIONS DE SERVICE', href: '#services' },
-  { label: 'BLOG', href: '#blog' },
-  { label: 'CONTACT', href: '#contact' },
+const navLinks = (locale: Translation['navigation']) => [
+  { label: locale.home, href: '#home' },
+  { label: locale.about, href: '#about' },
+  { label: locale.services, href: '#services' },
+  { label: locale.blog, href: '#blog' },
+  { label: locale.contact, href: '#contact' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
+  const locale = translations[lang].navigation
+  const navItems = navLinks(locale)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -57,13 +65,13 @@ export default function Navbar() {
 
         {/* Desktop Nav Links */}
         <ul className="hidden lg:flex items-center gap-7" role="list">
-          {navLinks.map((link) => (
+          {navItems.map((link) => (
             <li key={link.label}>
               <a
                 href={link.href}
                 className={cn(
                   'text-xs font-semibold tracking-widest transition-colors duration-200',
-                  link.label === 'HOME'
+                  link.label === locale.home
                     ? 'text-[#E91E8C]'
                     : 'text-white/80 hover:text-white'
                 )}
@@ -76,15 +84,33 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="hidden lg:flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            {languages.map((code) => (
+              <button
+                key={code}
+                onClick={() => onLanguageChange(code)}
+                className={cn(
+                  'rounded-full px-3 py-1 text-xs font-semibold uppercase transition-all duration-200',
+                  code === lang
+                    ? 'bg-white text-[#3D006E]'
+                    : 'bg-white/10 text-white/80 hover:bg-white/20'
+                )}
+                aria-label={`Switch language to ${code}`}
+                type="button"
+              >
+                {code}
+              </button>
+            ))}
+          </div>
           <a
             href="#contact"
             className="bg-[#E91E8C] hover:bg-[#c41578] text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors duration-200"
           >
-            Inscrivez-vous maintenant
+            {locale.signup}
           </a>
-          <button className="flex items-center gap-1 text-white text-sm font-medium border border-white/30 rounded-md px-3 py-2 hover:bg-white/10 transition-colors">
-            FR <ChevronDown className="w-3.5 h-3.5" />
-          </button>
+          {/* <button className="flex items-center gap-1 text-white text-sm font-medium border border-white/30 rounded-md px-3 py-2 hover:bg-white/10 transition-colors">
+            {lang.toUpperCase()} <ChevronDown className="w-3.5 h-3.5" />
+          </button> */}
         </div>
 
         {/* Mobile Menu Button */}
@@ -102,7 +128,7 @@ export default function Navbar() {
       {isMenuOpen && (
         <div className="lg:hidden bg-[#3D006E]/98 backdrop-blur-md border-t border-white/10">
           <ul className="flex flex-col py-4 px-6 gap-4" role="list">
-            {navLinks.map((link) => (
+            {navItems.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}

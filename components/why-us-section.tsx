@@ -1,54 +1,12 @@
 import { Star, Quote } from 'lucide-react'
+import translations, { type Language } from '@/lib/translations'
 
-const reasons = [
-  {
-    number: '1',
-    title: 'Options de couverture complètes',
-    description:
-      "Nos offres d'assurance offrent un large éventail d'options de couverture pour répondre à vos besoins individuels.",
-  },
-  {
-    number: '2',
-    title: 'Tarifs compétitifs et réductions',
-    description:
-      "Nous comprenons l'importance de l'abordabilité sans compromettre la qualité. Nos tarifs compétitifs sont conçus pour vous offrir un bon rapport qualité-prix.",
-  },
-  {
-    number: '3',
-    title: 'Service client exceptionnel',
-    description:
-      "Nous croyons en l'établissement de relations durables avec nos clients et notre service client reflète notre engagement à être là pour vous à chaque étape du processus.",
-  },
-]
+interface WhyUsSectionProps {
+  lang: Language
+}
 
-const testimonials = [
-  {
-    name: 'Marie Dubois',
-    role: 'Cliente depuis 2019',
-    quote:
-      "COLOS m'a offert une tranquillité d'esprit absolue. Leur service client est exceptionnel et les tarifs sont vraiment compétitifs pour la Suisse.",
-    rating: 5,
-    initials: 'MD',
-  },
-  {
-    name: 'Thomas Müller',
-    role: 'Client depuis 2021',
-    quote:
-      "En tant qu'expatrié en Suisse, trouver la bonne assurance était complexe. COLOS a tout simplifié — je recommande vivement!",
-    rating: 5,
-    initials: 'TM',
-  },
-  {
-    name: 'Sofia Bernardi',
-    role: 'Cliente depuis 2020',
-    quote:
-      "L'assurance pour animaux de compagnie de COLOS est parfaite pour mon chat. Des remboursements rapides et un service toujours à l'écoute.",
-    rating: 5,
-    initials: 'SB',
-  },
-]
-
-export default function WhyUsSection() {
+export default function WhyUsSection({ lang }: WhyUsSectionProps) {
+  const locale = translations[lang].whyUs
   return (
     <>
       {/* Why Choose Us */}
@@ -61,36 +19,17 @@ export default function WhyUsSection() {
                 id="why-us-heading"
                 className="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] leading-tight text-balance"
               >
-                Pourquoi nous{' '}
-                <span className="text-[#E91E8C]">choisir&nbsp;?</span>
+                {locale.headingPrefix}{' '}
+                <span className="text-[#E91E8C]">{locale.headingHighlight}</span>
               </h2>
               <p className="font-sans text-gray-500 mt-4 leading-relaxed">
-                Notre engagement est de vous offrir la meilleure protection au meilleur prix,
-                avec un service humain et personnalisé.
+                {locale.description}
               </p>
-
-              {/* Metric badges */}
-              <div className="flex gap-6 mt-10">
-                {[
-                  { value: '98%', label: 'Satisfaction client' },
-                  { value: '24h', label: 'Temps de réponse' },
-                ].map((m) => (
-                  <div
-                    key={m.label}
-                    className="bg-[#f3f3f3] rounded-2xl px-6 py-4 text-center"
-                  >
-                    <div className="font-serif text-3xl font-bold text-[#3D006E]">
-                      {m.value}
-                    </div>
-                    <div className="text-xs text-gray-500 font-sans mt-1">{m.label}</div>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Right — Numbered reasons */}
             <div className="flex flex-col gap-8">
-              {reasons.map((reason) => (
+              {locale.reasons.map((reason) => (
                 <div
                   key={reason.number}
                   className="flex gap-5 group"
@@ -131,15 +70,15 @@ export default function WhyUsSection() {
               id="testimonials-heading"
               className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
             >
-              Témoignages
+              {locale.testimonialsHeading}
             </h2>
             <p className="font-sans text-gray-500 mt-3 max-w-xl">
-              Ce que nos clients disent de nous.
+              {locale.testimonialsDescription}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t) => (
+            {locale.testimonials.map((t) => (
               <article
                 key={t.name}
                 className="bg-white rounded-2xl p-7 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col gap-4"

@@ -1,6 +1,13 @@
 import { ArrowRight } from 'lucide-react'
+import translations, { type Language } from '@/lib/translations'
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  lang: Language
+}
+
+export default function HeroSection({ lang }: HeroSectionProps) {
+  const locale = translations[lang].hero
+
   return (
     <section
       id="home"
@@ -33,7 +40,7 @@ export default function HeroSection() {
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-8">
             <span className="w-2 h-2 rounded-full bg-[#E91E8C] animate-pulse" aria-hidden="true" />
             <span className="text-white/90 text-xs font-semibold tracking-widest uppercase">
-              Assurance en Suisse
+              {locale.badge}
             </span>
           </div>
 
@@ -42,17 +49,14 @@ export default function HeroSection() {
             id="hero-heading"
             className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight text-balance mb-6"
           >
-            Couverture colossale pour votre{' '}
-            <span className="text-[#E91E8C]">incroyable</span> 
-            parcours de vie
+            {locale.titlePrefix}{' '}
+            <span className="text-[#E91E8C]">{locale.titleHighlight}</span>{' '}
+            {locale.titleSuffix}
           </h1>
 
           {/* Description */}
           <p className="mx-auto font-sans text-white/75 text-base md:text-lg leading-relaxed mb-10 max-w-2xl">
-            Nous nous engageons à l&apos;excellence, vous offrant un bouclier solide contre les
-            incertitudes de la vie. En tant que partenaire de confiance, nous vous fournissons
-            l&apos;assurance et le soutien nécessaires pour naviguer en toute confiance tout au
-            long du parcours de la vie.
+            {locale.description}
           </p>
 
           {/* CTA */}
@@ -61,24 +65,20 @@ export default function HeroSection() {
               href="#services"
               className="inline-flex items-center gap-2 bg-[#E91E8C] hover:bg-[#c41578] text-white font-semibold px-7 py-3.5 rounded-md transition-all duration-200 shadow-lg shadow-[#E91E8C]/30 hover:shadow-[#E91E8C]/50 hover:translate-y-[-1px]"
             >
-              En savoir plus
+              {locale.primaryCta}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href="#contact"
               className="inline-flex items-center gap-2 text-white/90 hover:text-white font-semibold px-7 py-3.5 rounded-md border border-white/30 hover:bg-white/10 transition-all duration-200"
             >
-              Nous contacter
+              {locale.secondaryCta}
             </a>
           </div>
 
           {/* Stats row */}
           <div className="flex flex-wrap justify-center gap-10 mt-16 pt-8 border-t border-white/15">
-            {[
-              { value: '10k+', label: 'Clients satisfaits' },
-              { value: '7', label: 'Types de couverture' },
-              { value: '15+', label: "Années d'expérience" },
-            ].map((stat) => (
+            {locale.stats.map((stat) => (
               <div key={stat.label}>
                 <div className="font-serif text-3xl font-bold text-white">{stat.value}</div>
                 <div className="text-white/60 text-xs mt-1 leading-tight">{stat.label}</div>

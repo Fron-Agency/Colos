@@ -1,88 +1,50 @@
+import type { ComponentType } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import translations, { type Language } from '@/lib/translations'
 
-const services = [
-  {
-    id: 'sante',
-    title: 'Assurance santé',
-    description:
-      "Dès votre arrivée en Suisse, vous avez trois mois pour choisir une assurance santé.",
-    icon: HealthIcon,
-    href: '#',
-  },
-  {
-    id: 'vie',
-    title: 'Assurance-vie',
-    description:
-      "Découvrez comment le troisième pilier peut sécuriser votre retraite et vous offrir des avantages fiscaux significatifs.",
-    icon: LifeIcon,
-    href: '#',
-  },
-  {
-    id: 'juridique',
-    title: 'Assurance protection juridique',
-    description:
-      "Imaginez avoir un avocat à vos côtés chaque fois que vous en avez besoin, sans vous soucier des coûts.",
-    icon: LegalIcon,
-    href: '#',
-  },
-  {
-    id: 'habitation',
-    title: 'Assurance habitation',
-    description:
-      "Prenez soin de ce qui compte le plus pour vous avec notre assurance.",
-    icon: HomeIcon,
-    href: '#',
-  },
-  {
-    id: 'voyage',
-    title: 'Assurance voyage',
-    description:
-      "Partez l'esprit libre ! Même les vacances les plus attendues peuvent rencontrer des imprévus, comme des bagages volés ou des urgences médicales.",
-    icon: TravelIcon,
-    href: '#',
-  },
-  {
-    id: 'animaux',
-    title: 'Assurance pour animaux de compagnie',
-    description:
-      "Chaque animal apporte une joie unique dans nos vies, qu'il soit à plumes, à écailles ou à fourrure.",
-    icon: PetIcon,
-    href: '#',
-  },
-  {
-    id: 'voiture',
-    title: 'Assurance voiture',
-    description:
-      "Protégez ce qui compte avec une assurance qui vous couvre en cas d'accident, de vol, ou d'autres surprises.",
-    icon: CarIcon,
-    href: '#',
-  },
-]
+interface ServicesSectionProps {
+  lang: Language
+}
 
-export default function ServicesSection() {
+const serviceIconMap: Record<string, ComponentType<{ className?: string }>> = {
+  sante: HealthIcon,
+  vie: LifeIcon,
+  juridique: LegalIcon,
+  habitation: HomeIcon,
+  voyage: TravelIcon,
+  animaux: PetIcon,
+  voiture: CarIcon,
+}
+
+export default function ServicesSection({ lang }: ServicesSectionProps) {
+  const locale = translations[lang].services
+  const serviceItems = locale.items.map((item) => ({
+    ...item,
+    icon: serviceIconMap[item.id],
+  }))
   return (
     <section id="services" className="py-20 bg-[#f3f3f3]" aria-labelledby="services-heading">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-12">
           <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-2">
-            NOS PRESTATIONS
+            {locale.headerLabel}
           </span>
           <h2
             id="services-heading"
             className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
           >
-            meilleur
+            {locale.title}
           </h2>
           <p className="font-sans text-gray-500 mt-3 max-w-md mx-auto text-balance">
-            Des solutions d&apos;assurance complètes pour chaque étape de votre vie en Suisse.
+            {locale.description}
           </p>
         </div>
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map((service, i) => {
+          {serviceItems.map((service, i) => {
             const Icon = service.icon
             // Make the last row (cards 5, 6, 7) span fewer columns on lg
             const isLastThree = i >= 4
@@ -118,9 +80,9 @@ export default function ServicesSection() {
                 <a
                   href={service.href}
                   className="inline-flex items-center gap-1.5 text-[#E91E8C] text-xs font-bold hover:gap-2.5 transition-all duration-200 mt-auto uppercase tracking-wide"
-                  aria-label={`En savoir plus sur ${service.title}`}
+                  aria-label={`${locale.readMore} ${service.title}`}
                 >
-                  En savoir plus
+                  {locale.readMore}
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </article>
@@ -133,13 +95,13 @@ export default function ServicesSection() {
             aria-hidden="true"
           >
             <p className="font-serif text-white font-bold text-lg leading-tight mb-4">
-              Votre protection, notre priorité
+              {locale.contactCardTitle}
             </p>
             <a
               href="#contact"
               className="inline-flex items-center gap-2 bg-[#E91E8C] text-white text-xs font-bold px-4 py-2.5 rounded-md hover:bg-[#c41578] transition-colors"
             >
-              Contactez-nous
+              {locale.contactButton}
             </a>
           </div>
         </div>
