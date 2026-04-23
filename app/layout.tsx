@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "COLOS comble le fossé entre les clients et les compagnies d'assurance. Découvrez nos meilleures offres adaptées à vos besoins.",
   keywords: ['assurance', 'Suisse', 'COLOS', 'couverture', 'assurance santé', 'assurance vie'],
   icons: {
-    icon: '/icon.svg',
+    icon: '/placeholder.jpg',
   },
 }
 

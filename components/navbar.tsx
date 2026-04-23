@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import Image from 'next/image'
+import ColosLogo from '../public/images/colosLogo.png'
 import translations, { languages, type Language, type Translation } from '@/lib/translations'
 
 interface NavbarProps {
@@ -57,12 +59,14 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
           : 'bg-transparent'
       )}
     >
-      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#home" className="flex items-center gap-2 group" aria-label="COLOS - Accueil">
-          <ColosLogo />
-        </a>
-
+      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
+        <Image
+          src={ColosLogo}
+          alt="Colos Logo"
+          width={180}
+          height={40}
+          className="justify-content-center object-contain align-middle"
+        />
         {/* Desktop Nav Links */}
         <ul className="hidden lg:flex items-center gap-7" role="list">
           {navItems.map((link) => (
@@ -152,30 +156,5 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
         </div>
       )}
     </header>
-  )
-}
-
-function ColosLogo() {
-  return (
-    <div className="flex items-center gap-2">
-      {/* Sun/rays SVG icon */}
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="8" fill="white" />
-        {/* Rays */}
-        {logoRays.map((ray, i) => (
-          <line
-            key={i}
-            x1={ray.x1}
-            y1={ray.y1}
-            x2={ray.x2}
-            y2={ray.y2}
-            stroke="white"
-            strokeWidth={ray.strokeWidth}
-            strokeLinecap="round"
-          />
-        ))}
-      </svg>
-      <span className="text-white font-serif font-bold text-xl tracking-wide">COLOS</span>
-    </div>
   )
 }
