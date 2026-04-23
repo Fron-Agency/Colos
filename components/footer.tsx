@@ -2,6 +2,11 @@
 
 import { useState } from 'react'
 import { Send } from 'lucide-react'
+import translations, { type Language } from '@/lib/translations'
+
+interface FooterProps {
+  lang: Language
+}
 
 const logoRays = Array.from({ length: 12 }).map((_, i) => {
   const angle = (i * 30 * Math.PI) / 180
@@ -31,7 +36,8 @@ const serviceLinks = [
   { label: 'Assurance voiture', href: '#' },
 ]
 
-export default function Footer() {
+export default function Footer({ lang }: FooterProps) {
+  const locale = translations[lang]
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
 

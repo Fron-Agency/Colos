@@ -22,7 +22,7 @@ export default function LocalizedPage() {
       <ServicesSection lang={lang} />
       <WhyUsSection lang={lang} />
       <BlogSection lang={lang} />
-      {/* <Footer lang={lang} /> */}
+      <Footer lang={lang} />
     </main>
   )
 }
