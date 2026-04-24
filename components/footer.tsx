@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { Send } from 'lucide-react'
 import translations, { type Language } from '@/lib/translations'
+import Image from 'next/image'
+import ColosLogo from '../public/images/colosLogo.png'
 
 interface FooterProps {
   lang: Language
@@ -75,25 +77,14 @@ export default function Footer({ lang }: FooterProps) {
           {/* Company Info */}
           <div>
             {/* Logo */}
-            <div className="flex items-center gap-2 mb-6">
-              <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                <circle cx="20" cy="20" r="8" fill="white" />
-                {logoRays.map((ray, i) => (
-                  <line
-                    key={i}
-                    x1={ray.x1}
-                    y1={ray.y1}
-                    x2={ray.x2}
-                    y2={ray.y2}
-                    stroke="white"
-                    strokeWidth={ray.strokeWidth}
-                    strokeLinecap="round"
-                  />
-                ))}
-              </svg>
-              <span className="text-white font-serif font-bold text-xl tracking-wide">COLOS</span>
+            <div className='mb-5'>
+              <Image 
+                src={ColosLogo}
+                alt="COLOS Logo"
+                width={144}
+                height={144}
+              />
             </div>
-
             <div className="text-white/70 text-sm font-sans space-y-1 mb-5">
               <p className="font-semibold text-white">COLOS SA</p>
               <p>1902 Evionnaz</p>
@@ -182,7 +173,7 @@ export default function Footer({ lang }: FooterProps) {
         {/* Divider */}
         <div className="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-white/50 text-xs font-sans text-center sm:text-left">
-            &copy; 2024 Tous droits réservés par Trokit
+            &copy; 2024 Tous droits réservés par Fron Agency
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-white/50 hover:text-white text-xs font-sans transition-colors">
