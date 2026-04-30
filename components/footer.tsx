@@ -39,15 +39,42 @@ const serviceLinks = [
 ]
 
 export default function Footer({ lang }: FooterProps) {
-  const locale = translations[lang]
-  const [email, setEmail] = useState('')
+  const t = translations[lang].footer
+  const [form, setForm] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+  })
   const [subscribed, setSubscribed] = useState(false)
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (email) {
+  
+    if (!form.email || !form.firstName) return
+  
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      })
+  
+      if (!res.ok) {
+        throw new Error("Failed to submit form")
+      }
+  
       setSubscribed(true)
-      setEmail('')
+      setForm({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+      })
+    } catch (error) {
+      console.error(error)
     }
   }
 
@@ -114,7 +141,7 @@ export default function Footer({ lang }: FooterProps) {
           {/* Services Links */}
           <div>
             <h3 className="text-white font-sans font-bold text-sm tracking-wider uppercase mb-5">
-              Prestations de services
+            {t.serviceLinks.length ? t.serviceLinks[0].label : ""}
             </h3>
             <ul className="space-y-2.5" role="list">
               {serviceLinks.map((link) => (
@@ -133,37 +160,62 @@ export default function Footer({ lang }: FooterProps) {
           {/* Newsletter */}
           <div>
             <h3 className="text-white font-sans font-bold text-sm tracking-wider uppercase mb-2">
-              Abonnez-vous
+              {t.newsletterHeading}
             </h3>
             <p className="text-white/65 text-sm font-sans mb-5 leading-relaxed">
-              Abonnez-vous à notre newsletter pour des réductions et plus encore.
+              {t.newsletterDescription}
             </p>
 
             {subscribed ? (
               <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4 text-white font-sans text-sm text-center">
-                Merci ! Vous êtes abonné(e) avec succès.
+                {t.newsletterSuccess}
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} noValidate>
-                <label htmlFor="newsletter-email" className="sr-only">
-                  Votre adresse e-mail
-                </label>
+              <form onSubmit={handleSubscribe} className="space-y-3" noValidate>
+                {/* First Name */}
                 <input
-                  id="newsletter-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Abonnez-vous avec nous"
-                  className="w-full bg-white text-[#1a1a1a] placeholder:text-gray-400 rounded-lg px-4 py-3 text-sm font-sans mb-3 outline-none focus:ring-2 focus:ring-white/50"
+                  type="text"
+                  placeholder={t.firstNamePlaceholder}
+                  value={form.firstName}
+                  onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
                   required
-                  aria-label="Adresse e-mail pour la newsletter"
                 />
+
+                {/* Last Name */}
+                <input
+                  type="text"
+                  placeholder={t.lastNamePlaceholder}
+                  value={form.lastName}
+                  onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
+                />
+
+                {/* Email */}
+                <input
+                  type="email"
+                  placeholder={t.emailPlaceholder}
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
+                  required
+                />
+
+                {/* Phone */}
+                <input
+                  type="tel"
+                  placeholder={t.phonePlaceholder}
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
+                />
+
                 <button
                   type="submit"
-                  className="w-full bg-[#3D006E] hover:bg-[#2d0052] text-white font-bold text-sm py-3 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                  className="w-full bg-[#3D006E] hover:bg-[#2d0052] text-white font-bold text-sm py-3 rounded-lg flex items-center justify-center gap-2"
                 >
-                  S&apos;abonner
-                  <Send className="w-4 h-4" aria-hidden="true" />
+                  {t.subscribeButton}
+                  <Send className="w-4 h-4" />
                 </button>
               </form>
             )}
@@ -173,14 +225,14 @@ export default function Footer({ lang }: FooterProps) {
         {/* Divider */}
         <div className="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-white/50 text-xs font-sans text-center sm:text-left">
-            &copy; 2024 Tous droits réservés par Fron Agency
+            &copy; 2024 {t.copyright}
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-white/50 hover:text-white text-xs font-sans transition-colors">
-              Impressum
+              {t.legalLinks[0].label}
             </a>
             <a href="#" className="text-white/50 hover:text-white text-xs font-sans transition-colors">
-              Data Protection
+              {t.legalLinks[1].label}
             </a>
           </div>
         </div>

@@ -106,12 +106,12 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
               </button>
             ))}
           </div>
-          <a
+          {/* <a
             href="#contact"
             className="bg-[#E91E8C] hover:bg-[#c41578] text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors duration-200"
           >
             {locale.signup}
-          </a>
+          </a> */}
           {/* <button className="flex items-center gap-1 text-white text-sm font-medium border border-white/30 rounded-md px-3 py-2 hover:bg-white/10 transition-colors">
             {lang.toUpperCase()} <ChevronDown className="w-3.5 h-3.5" />
           </button> */}

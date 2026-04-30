@@ -61,7 +61,11 @@ export type Translation = {
     serviceLinks: Array<{ label: string; href: string }>
     newsletterHeading: string
     newsletterDescription: string
-    newsletterPlaceholder: string
+    newsletterSuccess: string
+    firstNamePlaceholder: string
+    lastNamePlaceholder: string
+    emailPlaceholder: string
+    phonePlaceholder: string
     subscribeButton: string
     copyright: string
     legalLinks: Array<{ label: string; href: string }>
@@ -277,7 +281,11 @@ const translations: Record<Language, Translation> = {
       ],
       newsletterHeading: 'Abonnez-vous',
       newsletterDescription: 'Abonnez-vous à notre newsletter pour des réductions et plus encore.',
-      newsletterPlaceholder: 'Abonnez-vous avec nous',
+      newsletterSuccess: 'Merci ! Vous êtes abonné(e) avec succès.',
+      firstNamePlaceholder: 'Prénom',
+      lastNamePlaceholder: 'Nom',
+      emailPlaceholder: 'Email',
+      phonePlaceholder: 'Téléphone',
       subscribeButton: 'S abonner',
       copyright: '© 2024 Tous droits réservés par Trokit',
       legalLinks: [
@@ -489,7 +497,11 @@ const translations: Record<Language, Translation> = {
       ],
       newsletterHeading: 'Subscribe',
       newsletterDescription: 'Subscribe to our newsletter for offers and updates.',
-      newsletterPlaceholder: 'Enter your email',
+      newsletterSuccess: 'Thank you! You are now subscribed.',
+      firstNamePlaceholder: 'First Name',
+      lastNamePlaceholder: 'Last Name',
+      emailPlaceholder: 'Email',
+      phonePlaceholder: 'Phone',
       subscribeButton: 'Subscribe',
       copyright: '© 2024 All rights reserved by Trokit',
       legalLinks: [
@@ -706,7 +718,11 @@ const translations: Record<Language, Translation> = {
       ],
       newsletterHeading: 'Abonnieren',
       newsletterDescription: 'Abonnieren Sie unseren Newsletter für Angebote und Neuigkeiten.',
-      newsletterPlaceholder: 'Geben Sie Ihre E-Mail ein',
+      newsletterSuccess: 'Vielen Dank! Sie sind nun abonniert.',
+      firstNamePlaceholder: 'Vorname',
+      lastNamePlaceholder: 'Nachname',
+      emailPlaceholder: 'E-Mail',
+      phonePlaceholder: 'Telefon',
       subscribeButton: 'Abonnieren',
       copyright: '© 2024 Alle Rechte vorbehalten von Trokit',
       legalLinks: [
