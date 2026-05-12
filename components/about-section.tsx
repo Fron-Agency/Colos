@@ -51,10 +51,10 @@ export default function AboutSection({ lang }: AboutSectionProps) {
             <span className="inline-block text-[#E91E8C] text-xs font-bold tracking-widest uppercase mb-4">
               {locale.eyebrow}
             </span>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#1a1a1a] leading-tight text-balance mb-6">
+            <p className="font-serif text-3xl md:text-4xl font-bold text-[#1a1a1a] leading-tight text-balance mb-6">
               {locale.titlePrefix}{' '}
               <span className="text-[#3D006E]">{locale.titleHighlight}</span>
-            </h2>
+            </p>
             {locale.paragraphs.map((paragraph, index) => (
               <p key={index} className="font-sans text-gray-600 text-base leading-relaxed mb-6">
                 {paragraph}
