@@ -63,8 +63,9 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
         <Image
           src={ColosLogo}
           alt="Colos Logo"
-          width={180}
-          height={40}
+          width={421}
+          height={196}
+          style={{ width: '180px', height: 'auto' }}
           className="justify-content-center object-contain align-middle"
         />
         {/* Desktop Nav Links */}

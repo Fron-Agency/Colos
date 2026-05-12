@@ -105,11 +105,12 @@ export default function Footer({ lang }: FooterProps) {
           <div>
             {/* Logo */}
             <div className='mb-5'>
-              <Image 
+              <Image
                 src={ColosLogo}
                 alt="COLOS Logo"
-                width={144}
-                height={144}
+                width={421}
+                height={196}
+                style={{ width: '144px', height: 'auto' }}
               />
             </div>
             <div className="text-white/70 text-sm font-sans space-y-1 mb-5">
