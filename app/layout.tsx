@@ -14,6 +14,8 @@ const playfair = Playfair_Display({
   weight: ['400', '600', '700', '800'],
 })
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
+
 export const metadata: Metadata = {
   title: 'COLOS SA — Couverture colossale pour votre vie',
   description:
@@ -22,6 +24,10 @@ export const metadata: Metadata = {
   icons: {
     icon: '/lo.svg',
   },
+  alternates: {
+    canonical: siteUrl,
+  },
+  metadataBase: new URL(siteUrl),
 }
 
 export const viewport = {

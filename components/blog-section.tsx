@@ -69,26 +69,24 @@ export default function BlogSection({ lang }: BlogSectionProps) {
               </p>
 
               {/* Read more */}
-              <a
-                href={post.href}
-                className="inline-flex items-center gap-1.5 text-[#E91E8C] text-xs font-bold uppercase tracking-wide hover:gap-3 transition-all duration-200"
+              <span
+                className="inline-flex items-center gap-1.5 text-[#E91E8C] text-xs font-bold uppercase tracking-wide"
                 aria-label={`${locale.readArticle}: ${post.title}`}
               >
                 {locale.readArticle}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+              </span>
             </article>
           ))}
         </div>
 
         {/* View all */}
         <div className="flex justify-center mt-12">
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 border-2 border-[#E91E8C] text-[#E91E8C] hover:bg-[#E91E8C] hover:text-white font-semibold px-8 py-3 rounded-md transition-all duration-200"
+          <span
+            className="inline-flex items-center gap-2 border-2 border-[#E91E8C] text-[#E91E8C] font-semibold px-8 py-3 rounded-md"
           >
             {locale.viewAll}
-          </a>
+          </span>
         </div>
       </div>
     </section>

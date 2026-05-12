@@ -29,13 +29,13 @@ const logoRays = Array.from({ length: 12 }).map((_, i) => {
 })
 
 const serviceLinks = [
-  { label: 'Assurance santé', href: '#' },
-  { label: 'Assurance-vie', href: '#' },
-  { label: 'Assurance protection juridique', href: '#' },
-  { label: 'Assurance habitation', href: '#' },
-  { label: 'Assurance voyage', href: '#' },
-  { label: 'Assurance pour animaux de compagnie', href: '#' },
-  { label: 'Assurance voiture', href: '#' },
+  { label: 'Assurance santé', href: '#services' },
+  { label: 'Assurance-vie', href: '#services' },
+  { label: 'Assurance protection juridique', href: '#services' },
+  { label: 'Assurance habitation', href: '#services' },
+  { label: 'Assurance voyage', href: '#services' },
+  { label: 'Assurance pour animaux de compagnie', href: '#services' },
+  { label: 'Assurance voiture', href: '#services' },
 ]
 
 export default function Footer({ lang }: FooterProps) {
@@ -228,12 +228,8 @@ export default function Footer({ lang }: FooterProps) {
             &copy; 2024 {t.copyright}
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-white/50 hover:text-white text-xs font-sans transition-colors">
-              {t.legalLinks[0].label}
-            </a>
-            <a href="#" className="text-white/50 hover:text-white text-xs font-sans transition-colors">
-              {t.legalLinks[1].label}
-            </a>
+            <span className="text-white/50 text-xs font-sans">{t.legalLinks[0].label}</span>
+            <span className="text-white/50 text-xs font-sans">{t.legalLinks[1].label}</span>
           </div>
         </div>
       </div>
