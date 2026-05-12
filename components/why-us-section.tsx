@@ -15,13 +15,13 @@ export default function WhyUsSection({ lang }: WhyUsSectionProps) {
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* Left — Heading */}
             <div>
-              <h2
+              <p
                 id="why-us-heading"
                 className="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] leading-tight text-balance"
               >
                 {locale.headingPrefix}{' '}
                 <span className="text-[#E91E8C]">{locale.headingHighlight}</span>
-              </h2>
+              </p>
               <p className="font-sans text-gray-500 mt-4 leading-relaxed">
                 {locale.description}
               </p>
@@ -66,12 +66,12 @@ export default function WhyUsSection({ lang }: WhyUsSectionProps) {
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-12">
-            <h2
+            <p
               id="testimonials-heading"
               className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
             >
               {locale.testimonialsHeading}
-            </h2>
+            </p>
             <p className="font-sans text-gray-500 mt-3 max-w-xl">
               {locale.testimonialsDescription}
             </p>

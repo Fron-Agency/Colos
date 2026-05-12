@@ -19,14 +19,14 @@ export default function BlogSection({ lang }: BlogSectionProps) {
           <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-3">
             {locale.headerLabel}
           </span>
-          <h2
+          <p
             id="blog-heading"
             className="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] text-balance"
           >
             {locale.headingPrefix}{' '}
             <span className="text-[#E91E8C] italic">{locale.headingHighlight}</span>
             {locale.headingSuffix ? ` ${locale.headingSuffix}` : ''}
-          </h2>
+          </p>
         </div>
 
         {/* Cards */}

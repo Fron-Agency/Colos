@@ -31,12 +31,12 @@ export default function ServicesSection({ lang }: ServicesSectionProps) {
           <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-2">
             {locale.headerLabel}
           </span>
-          <h2
+          <p
             id="services-heading"
             className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
           >
             {locale.title}
-          </h2>
+          </p>
           <p className="font-sans text-gray-500 mt-3 max-w-md mx-auto text-balance">
             {locale.description}
           </p>
