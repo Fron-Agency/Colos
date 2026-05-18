@@ -4,6 +4,9 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Politique de confidentialité — COLOS SA',
   description: 'Comment COLOS SA collecte, utilise et protège vos données personnelles.',
+  alternates: {
+    canonical: '/privacy',
+  },
 }
 
 export default function PrivacyPage() {

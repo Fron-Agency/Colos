@@ -27,9 +27,6 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
-  alternates: {
-    canonical: siteUrl,
-  },
   metadataBase: new URL(siteUrl),
 }
 

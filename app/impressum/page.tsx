@@ -4,6 +4,9 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Impressum — COLOS SA',
   description: 'Informations légales sur COLOS SA, courtier en assurances basé en Suisse.',
+  alternates: {
+    canonical: '/impressum',
+  },
 }
 
 export default function ImpressumPage() {
