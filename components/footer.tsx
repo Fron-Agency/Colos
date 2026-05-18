@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Send } from 'lucide-react'
 import translations, { type Language } from '@/lib/translations'
 import Image from 'next/image'
+import Link from 'next/link'
 import ColosLogo from '../public/images/colosLogo.png'
 
 interface FooterProps {
@@ -229,8 +230,8 @@ export default function Footer({ lang }: FooterProps) {
             &copy; 2024 {t.copyright}
           </p>
           <div className="flex gap-6">
-            <span className="text-white/50 text-xs font-sans">{t.legalLinks[0].label}</span>
-            <span className="text-white/50 text-xs font-sans">{t.legalLinks[1].label}</span>
+            <Link href={t.legalLinks[0].href} className="text-white/50 text-xs font-sans hover:text-white/80 transition-colors">{t.legalLinks[0].label}</Link>
+            <Link href={t.legalLinks[1].href} className="text-white/50 text-xs font-sans hover:text-white/80 transition-colors">{t.legalLinks[1].label}</Link>
           </div>
         </div>
       </div>
