@@ -120,8 +120,8 @@ export default function Footer({ lang }: FooterProps) {
             </div>
 
             <div className="text-white/70 text-sm font-sans space-y-1 mb-5">
-              <a href="tel:+41215526022" className="block hover:text-white transition-colors">
-                +41 21 552 60 22
+              <a href="tel:+41786053758" className="block hover:text-white transition-colors">
+                +41786053758
               </a>
               <a href="mailto:info@colos.ch" className="block hover:text-white transition-colors">
                 info@colos.ch
