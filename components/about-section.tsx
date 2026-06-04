@@ -24,7 +24,7 @@ export default function AboutSection({ asH1 } : { asH1: boolean}) {
 
             <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-[#3D006E]/10">
               <Image
-                src="/images/team-meeting.jpg"
+                src="/images/team-meeting.webp"
                 alt="Équipe COLOS en réunion dans un bureau moderne"
                 width={640}
                 height={480}
