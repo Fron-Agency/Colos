@@ -9,6 +9,7 @@ export type Translation = {
     blog: string
     contact: string
     signup: string
+    calculator: string
   }
   hero: {
     badge: string
@@ -72,6 +73,14 @@ export type Translation = {
     address: string
     phone: string
     email: string
+    fullName: string
+    referralSource: string
+    subject: string
+    message: string
+    emailInputLabel: string
+    phoneInputLabel: string
+    send: string
+    addressInfo: string
   }
 }
 
@@ -84,6 +93,7 @@ const translations: Record<Language, Translation> = {
       blog: 'BLOG',
       contact: 'CONTACT',
       signup: 'Inscrivez-vous maintenant',
+      calculator: 'Calculateur',
     },
     hero: {
       badge: 'Assurance en Suisse',
@@ -295,6 +305,14 @@ const translations: Record<Language, Translation> = {
       address: '1902 Evionnaz',
       phone: '+41786053758',
       email: 'info@colos.ch',
+      fullName: 'Nom complet',
+      referralSource: 'Source de parrainage',
+      subject: 'Sujet',
+      message: 'Message',
+      emailInputLabel: 'Votre adresse e-mail',
+      phoneInputLabel: 'Votre numéro de téléphone',
+      send: 'Envoyer',
+      addressInfo: "Adresse"
     },
   },
   en: {
@@ -305,6 +323,7 @@ const translations: Record<Language, Translation> = {
       blog: 'BLOG',
       contact: 'CONTACT',
       signup: 'Sign up now',
+      calculator: 'Calculator',
     },
     hero: {
       badge: 'Swiss coverage',
@@ -511,6 +530,14 @@ const translations: Record<Language, Translation> = {
       address: '1902 Evionnaz',
       phone: '+41786053758',
       email: 'info@colos.ch',
+      fullName: 'Full Name',
+      referralSource: 'Referral Source',
+      subject: 'Subject',
+      message: 'Message',
+      emailInputLabel: 'Your email address',
+      phoneInputLabel: 'Your phone number',
+      addressInfo: 'Address',
+      send: 'Send',
     },
   },
   de: {
@@ -521,6 +548,7 @@ const translations: Record<Language, Translation> = {
       blog: 'BLOG',
       contact: 'KONTAKT',
       signup: 'Jetzt anmelden',
+      calculator: 'Rechner',
     },
     hero: {
       badge: 'Schweizer Schutz',
@@ -732,6 +760,14 @@ const translations: Record<Language, Translation> = {
       address: '1902 Evionnaz',
       phone: '+41786053758',
       email: 'info@colos.ch',
+      fullName: 'Vollständiger Name',
+      referralSource: 'Quelle der Empfehlung',
+      subject: 'Betreff',
+      message: 'Nachricht',
+      emailInputLabel: 'Ihre E-Mail-Adresse',
+      phoneInputLabel: 'Ihre Telefonnummer',
+      send: 'Senden',
+      addressInfo: 'Adresse',
     },
   },
 }

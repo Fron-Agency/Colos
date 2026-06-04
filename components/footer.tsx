@@ -11,24 +11,6 @@ interface FooterProps {
   lang: Language
 }
 
-const logoRays = Array.from({ length: 12 }).map((_, i) => {
-  const angle = (i * 30 * Math.PI) / 180
-  const innerR = 10
-  const outerR = i % 3 === 0 ? 18 : 15
-  const x1 = Number((20 + innerR * Math.cos(angle)).toFixed(4))
-  const y1 = Number((20 + innerR * Math.sin(angle)).toFixed(4))
-  const x2 = Number((20 + outerR * Math.cos(angle)).toFixed(4))
-  const y2 = Number((20 + outerR * Math.sin(angle)).toFixed(4))
-
-  return {
-    x1,
-    y1,
-    x2,
-    y2,
-    strokeWidth: i % 3 === 0 ? 2.5 : 1.5,
-  }
-})
-
 const serviceLinks = [
   { label: 'Assurance santé', href: '#services' },
   { label: 'Assurance-vie', href: '#services' },

@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Calculator, CalculatorIcon, LucideCalculator } from 'lucide-react'
 import translations, { type Language } from '@/lib/translations'
 
 interface HeroSectionProps {
@@ -61,6 +61,13 @@ export default function HeroSection({ lang }: HeroSectionProps) {
 
           {/* CTA */}
           <div className="flex flex-wrap justify-center gap-4">
+            <a
+              href="/calculator"
+              className="inline-flex items-center gap-2 bg-[#E91E8C] hover:bg-[#c41578] text-white font-semibold px-7 py-3.5 rounded-md transition-all duration-200 shadow-lg shadow-[#E91E8C]/30 hover:shadow-[#E91E8C]/50 hover:translate-y-[-1px]"
+            >
+              Start Comparison
+              <Calculator className="w-5 h-5" aria-hidden="true" />
+            </a>
             <a
               href="#services"
               className="inline-flex items-center gap-2 bg-[#E91E8C] hover:bg-[#c41578] text-white font-semibold px-7 py-3.5 rounded-md transition-all duration-200 shadow-lg shadow-[#E91E8C]/30 hover:shadow-[#E91E8C]/50 hover:translate-y-[-1px]"

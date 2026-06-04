@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import ColosLogo from '../public/images/colosLogo.png'
 import translations, { languages, type Language, type Translation } from '@/lib/translations'
+import { usePathname } from 'next/navigation'
+import Link from 'next/link'
 
 interface NavbarProps {
   lang: Language
@@ -31,11 +33,12 @@ const logoRays = Array.from({ length: 12 }).map((_, i) => {
 })
 
 const navLinks = (locale: Translation['navigation']) => [
-  { label: locale.home, href: '#home' },
-  { label: locale.about, href: '#about' },
-  { label: locale.services, href: '#services' },
-  { label: locale.blog, href: '#blog' },
-  { label: locale.contact, href: '#contact' },
+  { label: locale.home, href: '/' },
+  { label: locale.calculator, href: '/calculator' },
+  { label: locale.about, href: '/about' },
+  { label: locale.services, href: '/services' },
+  { label: locale.blog, href: '/blog' },
+  { label: locale.contact, href: '/contact' },
 ]
 
 export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
@@ -43,6 +46,7 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
   const navItems = navLinks(locale)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
@@ -71,18 +75,18 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
         {/* Desktop Nav Links */}
         <ul className="hidden lg:flex items-center gap-7" role="list">
           {navItems.map((link) => (
-            <li key={link.label}>
-              <a
+            <li key={link.href}>
+              <Link
                 href={link.href}
                 className={cn(
                   'text-xs font-semibold tracking-widest transition-colors duration-200',
-                  link.label === locale.home
+                  pathname === link.href
                     ? 'text-[#E91E8C]'
                     : 'text-white/80 hover:text-white'
                 )}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -134,24 +138,29 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
         <div className="lg:hidden bg-[#3D006E]/98 backdrop-blur-md border-t border-white/10">
           <ul className="flex flex-col py-4 px-6 gap-4" role="list">
             {navItems.map((link) => (
-              <li key={link.label}>
-                <a
+              <li key={link.href}>
+                <Link
                   href={link.href}
-                  className="block text-sm font-semibold tracking-widest text-white/80 hover:text-white py-2 transition-colors"
+                  className={cn(
+                    'block text-sm font-semibold tracking-widest py-2 transition-colors',
+                    pathname === link.href
+                      ? 'text-[#E91E8C]'
+                      : 'text-white/80 hover:text-white'
+                  )}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li className="pt-2">
-              <a
+              <Link
                 href="#contact"
                 className="block w-full text-center bg-[#E91E8C] hover:bg-[#c41578] text-white text-sm font-semibold px-5 py-3 rounded-md transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Inscrivez-vous maintenant
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

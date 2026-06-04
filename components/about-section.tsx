@@ -1,6 +1,27 @@
 import Image from 'next/image'
+import type { Metadata } from "next";
 import { ArrowRight } from 'lucide-react'
 import translations, { type Language } from '@/lib/translations'
+
+export const metadata: Metadata = {
+  title: "About Us | COLOS",
+  description:
+    "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions for businesses.",
+  keywords: [
+    "COLOS",
+    "About COLOS",
+    "Company",
+    "Technology",
+    "Software Development",
+    "Digital Solutions",
+  ],
+  openGraph: {
+    title: "About Us | COLOS",
+    description:
+      "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions.",
+    type: "website",
+  },
+};
 
 interface AboutSectionProps {
   lang: Language
@@ -10,7 +31,7 @@ export default function AboutSection({ lang }: AboutSectionProps) {
   const locale = translations[lang].about
 
   return (
-    <section id="about" className="py-20 bg-background overflow-hidden" aria-label="À propos de COLOS">
+    <section id="about" className="py-20 bg-transparent overflow-hidden" aria-label="À propos de COLOS">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image */}
