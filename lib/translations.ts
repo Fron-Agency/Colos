@@ -502,7 +502,7 @@ const translations: Record<Language, Translation> = {
           title: 'Travel with peace of mind: why travel insurance is essential in Switzerland',
           excerpt:
             'Learn why travel insurance is a must for any Swiss resident heading abroad.',
-          image: '/images/blog-travel.jpg',
+          image: '/images/blog-travel.webp',
           date: '15 Nov 2024',
           category: 'Travel',
           href: '#contact',
@@ -512,7 +512,7 @@ const translations: Record<Language, Translation> = {
           title: 'Protect your future: your trusted life insurance partner',
           excerpt:
             'How to choose the right life insurance to safeguard your family’s future in Switzerland.',
-          image: '/images/blog-family.jpg',
+          image: '/images/blog-family.webp',
           date: '02 Oct 2024',
           category: 'Family',
           href: '#contact',
@@ -522,7 +522,7 @@ const translations: Record<Language, Translation> = {
           title: 'Protecting your Swiss home: why home insurance matters',
           excerpt:
             'Everything you need to know about protecting your home with the right insurance.',
-          image: '/images/blog-home.jpg',
+          image: '/images/blog-home.webp',
           date: '18 Sep 2024',
           category: 'Home',
           href: '#contact',

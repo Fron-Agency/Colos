@@ -75,7 +75,8 @@ export default function BlogSection({ showViewAllBtn = true, asH1 }: BlogSection
                   alt={post.title}
                   width={560}
                   height={320}
-                  className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 {/* Category badge */}
                 <span className="absolute top-4 left-4 bg-[#E91E8C] text-white text-xs font-bold px-3 py-1 rounded-full">
