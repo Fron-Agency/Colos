@@ -267,7 +267,7 @@ const translations: Record<Language, Translation> = {
           title: "Naviguer l'esprit tranquille : l'importance de l'assurance voyage en Suisse",
           excerpt:
             "Découvrez pourquoi une assurance voyage est indispensable pour tout résident suisse qui part à l'étranger.",
-          image: '/images/blog-travel.jpg',
+          image: '/images/blog-travel.webp',
           date: '15 Nov 2024',
           category: 'Voyage',
           href: '#contact',
@@ -277,7 +277,7 @@ const translations: Record<Language, Translation> = {
           title: 'Préserver votre avenir : votre partenaire de confiance en assurance',
           excerpt:
             "Comment choisir la bonne assurance-vie pour sécuriser l'avenir de votre famille en Suisse.",
-          image: '/images/blog-family.jpg',
+          image: '/images/blog-family.webp',
           date: '02 Oct 2024',
           category: 'Famille',
           href: '#contact',
@@ -287,7 +287,7 @@ const translations: Record<Language, Translation> = {
           title: "Gardien de votre paradis suisse : dévoiler l'essence de l'assurance de biens avec Colos",
           excerpt:
             "Tout ce que vous devez savoir sur la protection de votre domicile avec une assurance habitation adaptée.",
-          image: '/images/blog-home.jpg',
+          image: '/images/blog-home.webp',
           date: '18 Sep 2024',
           category: 'Habitation',
           href: '#contact',
@@ -742,7 +742,7 @@ const translations: Record<Language, Translation> = {
           title: 'Mit ruhigem Gewissen reisen: Warum Reiseversicherung in der Schweiz wichtig ist',
           excerpt:
             'Erfahren Sie, warum Reiseversicherung für jeden Schweizer, der ins Ausland fährt, unverzichtbar ist.',
-          image: '/images/blog-travel.jpg',
+          image: '/images/blog-travel.webp',
           date: '15 Nov 2024',
           category: 'Reise',
           href: '#contact',
@@ -752,7 +752,7 @@ const translations: Record<Language, Translation> = {
           title: 'Sichern Sie Ihre Zukunft: Ihr vertrauenswürdiger Lebensversicherungspartner',
           excerpt:
             'Wie Sie die richtige Lebensversicherung wählen, um die Zukunft Ihrer Familie in der Schweiz abzusichern.',
-          image: '/images/blog-family.jpg',
+          image: '/images/blog-family.webp',
           date: '02 Oct 2024',
           category: 'Familie',
           href: '#contact',
@@ -762,7 +762,7 @@ const translations: Record<Language, Translation> = {
           title: 'Ihr Schweizer Zuhause schützen: Warum Hausratversicherung wichtig ist',
           excerpt:
             'Alles, was Sie über den Schutz Ihres Zuhauses mit der richtigen Versicherung wissen müssen.',
-          image: '/images/blog-home.jpg',
+          image: '/images/blog-home.webp',
           date: '18 Sep 2024',
           category: 'Wohnen',
           href: '#contact',
