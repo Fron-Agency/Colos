@@ -19,7 +19,7 @@ export default function Services() {
       }}
     >
         <div className="py-24">
-          <ServicesSection />
+          <ServicesSection asH1={true}/>
         </div>
         <Footer />
     </main>

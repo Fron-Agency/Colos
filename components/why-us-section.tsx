@@ -3,9 +3,10 @@ import translations, { type Language } from '@/lib/translations'
 
 interface WhyUsSectionProps {
   lang: Language
+  asH1: boolean
 }
 
-export default function WhyUsSection({ lang }: WhyUsSectionProps) {
+export default function WhyUsSection({ lang, asH1 }: WhyUsSectionProps) {
   const locale = translations[lang].whyUs
   return (
     <>
@@ -43,14 +44,25 @@ export default function WhyUsSection({ lang }: WhyUsSectionProps) {
                   </div>
 
                   {/* Content */}
-                  <div className="pt-1">
-                    <h3 className="font-sans font-bold text-[#1a1a1a] mb-2">
-                      {reason.title}
-                    </h3>
-                    <p className="font-sans text-gray-500 text-sm leading-relaxed">
-                      {reason.description}
-                    </p>
-                  </div>
+                  { asH1 ? (
+                    <div className="pt-1">
+                      <h1 className="font-sans font-bold text-[#1a1a1a] mb-2">
+                        {reason.title}
+                      </h1>
+                      <h2 className="font-sans text-gray-500 text-sm leading-relaxed">
+                        {reason.description}
+                      </h2>
+                    </div>
+                  ) : (
+                    <div className="pt-1">
+                      <h4 className="font-sans font-bold text-[#1a1a1a] mb-2">
+                        {reason.title}
+                      </h4>
+                      <p className="font-sans text-gray-500 text-sm leading-relaxed">
+                        {reason.description}
+                      </p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

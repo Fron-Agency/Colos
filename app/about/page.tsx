@@ -20,6 +20,9 @@ export const metadata: Metadata = {
       "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions.",
     type: "website",
   },
+  alternates: {
+    canonical: '/about'
+  }
 };
 
 export default function About() {
@@ -32,7 +35,7 @@ export default function About() {
       }}
     >
         <div className="py-24">
-          <AboutSection />
+          <AboutSection asH1={true} />
         </div>
         <Footer />
     </main>

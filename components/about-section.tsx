@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import translations from '@/lib/translations'
 import { useLanguage } from './app-shell'
 
-export default function AboutSection() {
+export default function AboutSection({ asH1 } : { asH1: boolean}) {
   const { lang } = useLanguage()
 
   const locale = translations[lang].about
@@ -49,13 +49,28 @@ export default function AboutSection() {
 
           {/* Content */}
           <div className="lg:pl-6">
-            <h1 className="inline-block text-[#E91E8C] text-xs font-bold tracking-widest uppercase mb-4">
-              {locale.eyebrow}
-            </h1>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#1a1a1a] leading-tight text-balance mb-6">
-              {locale.titlePrefix}{' '}
-              <span className="text-[#3D006E]">{locale.titleHighlight}</span>
-            </h2>
+            {asH1 ? (
+              <>
+              <h1 className="inline-block text-[#E91E8C] text-xs font-bold tracking-widest uppercase mb-4">
+                {locale.eyebrow}
+              </h1>
+              <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#1a1a1a] leading-tight text-balance mb-6">
+                {locale.titlePrefix}{' '}
+                <span className="text-[#3D006E]">{locale.titleHighlight}</span>
+              </h2>
+              </>
+            ) : (
+              <>
+              <h2 className="inline-block text-[#E91E8C] text-xs font-bold tracking-widest uppercase mb-4">
+                {locale.eyebrow}
+              </h2>
+              <p className="font-serif text-3xl md:text-4xl font-bold text-[#1a1a1a] leading-tight text-balance mb-6">
+                {locale.titlePrefix}{' '}
+                <span className="text-[#3D006E]">{locale.titleHighlight}</span>
+              </p>
+              </>
+            )}
+
             {locale.paragraphs.map((paragraph, index) => (
               <p key={index} className="font-sans text-gray-600 text-base leading-relaxed mb-6">
                 {paragraph}

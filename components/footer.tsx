@@ -124,9 +124,9 @@ export default function Footer({ lang }: FooterProps) {
 
           {/* Services Links */}
           <div>
-            <h3 className="text-white font-sans font-bold text-sm tracking-wider uppercase mb-5">
+            <h2 className="text-white font-sans font-bold text-sm tracking-wider uppercase mb-5">
             {t.serviceLinks.length ? t.serviceLinks[0].label : ""}
-            </h3>
+            </h2>
             <ul className="space-y-2.5" role="list">
               {serviceLinks.map((link) => (
                 <li key={link.label}>

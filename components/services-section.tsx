@@ -17,7 +17,7 @@ const serviceIconMap: Record<string, ComponentType<{ className?: string }>> = {
   voiture: CarIcon,
 }
 
-export default function ServicesSection() {
+export default function ServicesSection({ asH1 } : { asH1: boolean }) {
   const { lang } = useLanguage()
   const locale = translations[lang].services
   const serviceItems = locale.items.map((item) => ({
@@ -28,23 +28,43 @@ export default function ServicesSection() {
     <section id="services" className="py-20 bg-[#f3f3f3]" aria-labelledby="services-heading">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-12">
-          <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-2">
-            {locale.headerLabel}
-          </span>
-          <h1
-            id="services-heading"
-            className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
-          >
-            {locale.title}
-          </h1>
-          <h2 className="font-sans text-lg text-gray-500 mt-4 max-w-md mx-auto text-balance">
-            {locale.subtitle}
-          </h2>
-          <p className="font-sans text-gray-500 mt-3 max-w-md mx-auto text-balance">
-            {locale.description}
-          </p>
-        </div>
+        { asH1 ? (
+          <div className="text-center mb-12">
+            <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-2">
+              {locale.headerLabel}
+            </span>
+            <h1
+              id="services-heading"
+              className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
+            >
+              {locale.title}
+            </h1>
+            <h2 className="font-sans text-lg text-gray-500 mt-4 max-w-md mx-auto text-balance">
+              {locale.subtitle}
+            </h2>
+            <h3 className="font-sans text-gray-500 mt-3 max-w-md mx-auto text-balance">
+              {locale.description}
+            </h3>
+          </div>
+        ) : (
+          <div className="text-center mb-12">
+            <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-2">
+              {locale.headerLabel}
+            </span>
+            <h3
+              id="services-heading"
+              className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
+            >
+              {locale.title}
+            </h3>
+            <p className="font-sans text-lg text-gray-500 mt-4 max-w-md mx-auto text-balance">
+              {locale.subtitle}
+            </p>
+            <p className="font-sans text-gray-500 mt-3 max-w-md mx-auto text-balance">
+              {locale.description}
+            </p>
+          </div>
+        )}
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -71,9 +91,9 @@ export default function ServicesSection() {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-sans font-bold text-[#1a1a1a] text-sm leading-tight">
+                <p className="font-sans font-bold text-[#1a1a1a] text-sm leading-tight">
                   {service.title}
-                </h3>
+                </p>
 
                 {/* Description */}
                 <p className="font-sans text-gray-500 text-xs leading-relaxed flex-1">

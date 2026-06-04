@@ -18,7 +18,7 @@ export default function Blog() {
       }}
     >
         <div className="py-24">
-          <BlogSection showViewAllBtn={false}/>
+          <BlogSection showViewAllBtn={false} asH1={true} />
         </div>
         <Footer />
     </main>

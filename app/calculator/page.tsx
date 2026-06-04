@@ -18,6 +18,9 @@ export const metadata: Metadata = {
       "Estimate costs and discover tailored solutions with the COLOS calculator.",
     type: "website",
   },
+  alternates: {
+    canonical: '/calculator',
+  },
 };
 
 export default function CalculatorPage() {
