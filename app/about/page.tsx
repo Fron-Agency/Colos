@@ -1,12 +1,28 @@
-"use client"
-
-import { useLanguage } from "@/components/app-shell"
+import type { Metadata } from "next";
 import AboutSection from "@/components/about-section"
 import Footer from "@/components/footer"
 
-export default function About() {
-  const { lang } = useLanguage()
+export const metadata: Metadata = {
+  title: "About Us | COLOS",
+  description:
+    "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions for businesses.",
+  keywords: [
+    "COLOS",
+    "About COLOS",
+    "Company",
+    "Technology",
+    "Software Development",
+    "Digital Solutions",
+  ],
+  openGraph: {
+    title: "About Us | COLOS",
+    description:
+      "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions.",
+    type: "website",
+  },
+};
 
+export default function About() {
   return (
     <main
       className="min-h-screen"
@@ -16,9 +32,9 @@ export default function About() {
       }}
     >
         <div className="py-24">
-          <AboutSection lang={lang} />
+          <AboutSection />
         </div>
-        <Footer lang={lang} />
+        <Footer />
     </main>
   )
 }

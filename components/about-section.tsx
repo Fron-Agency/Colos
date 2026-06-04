@@ -1,33 +1,13 @@
+"use client"
+
 import Image from 'next/image'
-import type { Metadata } from "next";
 import { ArrowRight } from 'lucide-react'
-import translations, { type Language } from '@/lib/translations'
+import translations from '@/lib/translations'
+import { useLanguage } from './app-shell'
 
-export const metadata: Metadata = {
-  title: "About Us | COLOS",
-  description:
-    "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions for businesses.",
-  keywords: [
-    "COLOS",
-    "About COLOS",
-    "Company",
-    "Technology",
-    "Software Development",
-    "Digital Solutions",
-  ],
-  openGraph: {
-    title: "About Us | COLOS",
-    description:
-      "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions.",
-    type: "website",
-  },
-};
+export default function AboutSection() {
+  const { lang } = useLanguage()
 
-interface AboutSectionProps {
-  lang: Language
-}
-
-export default function AboutSection({ lang }: AboutSectionProps) {
   const locale = translations[lang].about
 
   return (
@@ -69,13 +49,13 @@ export default function AboutSection({ lang }: AboutSectionProps) {
 
           {/* Content */}
           <div className="lg:pl-6">
-            <span className="inline-block text-[#E91E8C] text-xs font-bold tracking-widest uppercase mb-4">
+            <h1 className="inline-block text-[#E91E8C] text-xs font-bold tracking-widest uppercase mb-4">
               {locale.eyebrow}
-            </span>
-            <p className="font-serif text-3xl md:text-4xl font-bold text-[#1a1a1a] leading-tight text-balance mb-6">
+            </h1>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#1a1a1a] leading-tight text-balance mb-6">
               {locale.titlePrefix}{' '}
               <span className="text-[#3D006E]">{locale.titleHighlight}</span>
-            </p>
+            </h2>
             {locale.paragraphs.map((paragraph, index) => (
               <p key={index} className="font-sans text-gray-600 text-base leading-relaxed mb-6">
                 {paragraph}

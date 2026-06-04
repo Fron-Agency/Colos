@@ -1,14 +1,17 @@
+"use client"
+
 import Image from 'next/image'
 import { ArrowRight, Calendar } from 'lucide-react'
-import translations, { type Language } from '@/lib/translations'
+import translations from '@/lib/translations'
 import Link from 'next/link'
+import { useLanguage } from './app-shell'
 
 interface BlogSectionProps {
-  lang: Language
   showViewAllBtn?: boolean
 }
 
-export default function BlogSection({ lang, showViewAllBtn = true }: BlogSectionProps) {
+export default function BlogSection({ showViewAllBtn = true }: BlogSectionProps) {
+  const { lang } = useLanguage()
   const locale = translations[lang].blog
   const posts = locale.posts
   return (
@@ -21,14 +24,17 @@ export default function BlogSection({ lang, showViewAllBtn = true }: BlogSection
           <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-3">
             {locale.headerLabel}
           </span>
-          <p
+          <h1
             id="blog-heading"
             className="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] text-balance"
           >
             {locale.headingPrefix}{' '}
             <span className="text-[#E91E8C] italic">{locale.headingHighlight}</span>
             {locale.headingSuffix ? ` ${locale.headingSuffix}` : ''}
-          </p>
+          </h1>
+          <h2 className="font-sans text-lg text-gray-500 mt-4 max-w-2xl">
+            {locale.subtitle}
+          </h2>
         </div>
 
         {/* Cards */}

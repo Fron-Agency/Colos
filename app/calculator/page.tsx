@@ -1,42 +1,25 @@
-import translations, { type Language } from '@/lib/translations'
+import CalculatorClient from "@/components/calculator-section";
+import type { Metadata } from "next";
 
-export default function CalculatorPage({ lang }: { lang: Language }) {
-  return (
-    <section
-      id="calculator"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden text-center"
-      aria-labelledby="calculator-heading"
-    >
-      {/* Gradient background — deep purple left to light right */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          background:
-            'linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)',
-        }}
-        aria-hidden="true"
-      />
+export const metadata: Metadata = {
+  title: "Calculator | COLOS",
+  description:
+    "Estimate costs and discover tailored solutions with the COLOS calculator.",
+  keywords: [
+    "COLOS",
+    "Calculator",
+    "Cost Estimator",
+    "Business Solutions",
+    "Digital Services",
+  ],
+  openGraph: {
+    title: "Calculator | COLOS",
+    description:
+      "Estimate costs and discover tailored solutions with the COLOS calculator.",
+    type: "website",
+  },
+};
 
-      {/* Subtle noise texture overlay */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16 w-full">
-        <div className="max-w-3xl mx-auto">
-          <h1
-            id="calculator-heading"
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight text-balance mb-6"
-          >
-            Test
-          </h1>
-        </div>
-      </div>
-    </section>
-  )
+export default function CalculatorPage() {
+  return <CalculatorClient />;
 }

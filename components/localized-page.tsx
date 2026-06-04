@@ -14,10 +14,10 @@ export default function LocalizedPage() {
   return (
     <main>
       <HeroSection lang={lang} />
-      <AboutSection lang={lang} />
-      <ServicesSection lang={lang} />
+      <AboutSection />
+      <ServicesSection />
       <WhyUsSection lang={lang} />
-      <BlogSection lang={lang} showViewAllBtn={true}/>
+      <BlogSection showViewAllBtn={true}/>
       <Footer lang={lang} />
     </main>
   )

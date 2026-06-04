@@ -54,6 +54,10 @@ export default function HeroSection({ lang }: HeroSectionProps) {
             {locale.titleSuffix}
           </h1>
 
+          <h2 className="mx-auto font-sans text-xl md:text-2xl text-white/80 leading-relaxed mb-6 max-w-2xl">
+            {locale.subtitle}
+          </h2>
+
           {/* Description */}
           <p className="mx-auto font-sans text-white/75 text-base md:text-lg leading-relaxed mb-10 max-w-2xl">
             {locale.description}

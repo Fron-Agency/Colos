@@ -8,7 +8,7 @@ import Link from 'next/link'
 import ColosLogo from '../public/images/colosLogo.png'
 
 interface FooterProps {
-  lang: Language
+  lang?: Language
 }
 
 const serviceLinks = [
@@ -22,7 +22,7 @@ const serviceLinks = [
 ]
 
 export default function Footer({ lang }: FooterProps) {
-  const t = translations[lang].footer
+  const t = translations[lang ?? "en"].footer
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',

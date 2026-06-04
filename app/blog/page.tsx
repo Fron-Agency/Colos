@@ -1,12 +1,14 @@
-"use client"
-
-import { useLanguage } from "@/components/app-shell"
+import type { Metadata } from 'next'
 import Footer from "@/components/footer"
 import BlogSection from "@/components/blog-section"
 
-export default function Blog() {
-  const { lang } = useLanguage()
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/blog',
+  },
+}
 
+export default function Blog() {
   return (
     <main
       className="min-h-screen"
@@ -16,9 +18,9 @@ export default function Blog() {
       }}
     >
         <div className="py-24">
-          <BlogSection lang={lang} showViewAllBtn={false}/>
+          <BlogSection showViewAllBtn={false}/>
         </div>
-        <Footer lang={lang} />
+        <Footer />
     </main>
   )
 }

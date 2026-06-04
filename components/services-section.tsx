@@ -1,12 +1,11 @@
+"use client"
+
 import type { ComponentType } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import translations, { type Language } from '@/lib/translations'
+import translations from '@/lib/translations'
 import Link from 'next/link'
-
-interface ServicesSectionProps {
-  lang: Language
-}
+import { useLanguage } from './app-shell'
 
 const serviceIconMap: Record<string, ComponentType<{ className?: string }>> = {
   sante: HealthIcon,
@@ -18,7 +17,8 @@ const serviceIconMap: Record<string, ComponentType<{ className?: string }>> = {
   voiture: CarIcon,
 }
 
-export default function ServicesSection({ lang }: ServicesSectionProps) {
+export default function ServicesSection() {
+  const { lang } = useLanguage()
   const locale = translations[lang].services
   const serviceItems = locale.items.map((item) => ({
     ...item,
@@ -32,12 +32,15 @@ export default function ServicesSection({ lang }: ServicesSectionProps) {
           <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-2">
             {locale.headerLabel}
           </span>
-          <p
+          <h1
             id="services-heading"
             className="font-serif text-4xl md:text-5xl font-bold text-[#E91E8C] italic"
           >
             {locale.title}
-          </p>
+          </h1>
+          <h2 className="font-sans text-lg text-gray-500 mt-4 max-w-md mx-auto text-balance">
+            {locale.subtitle}
+          </h2>
           <p className="font-sans text-gray-500 mt-3 max-w-md mx-auto text-balance">
             {locale.description}
           </p>

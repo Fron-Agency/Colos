@@ -1,11 +1,14 @@
-"use client"
-
-import { useLanguage } from "@/components/app-shell"
+import type { Metadata } from 'next'
 import Footer from "@/components/footer"
 import ServicesSection from "@/components/services-section"
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/services',
+  },
+}
+
 export default function Services() {
-  const { lang } = useLanguage()
 
   return (
     <main
@@ -16,9 +19,9 @@ export default function Services() {
       }}
     >
         <div className="py-24">
-          <ServicesSection lang={lang} />
+          <ServicesSection />
         </div>
-        <Footer lang={lang} />
+        <Footer />
     </main>
   )
 }

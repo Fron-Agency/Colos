@@ -4,13 +4,13 @@ import translations, { Language } from "@/lib/translations"
 import { Mail, Phone, MapPin, Send, ChevronDown, CheckCircle } from "lucide-react"
 import { useState } from "react"
 import { useToast } from "@/hooks/use-toast"
+import { useLanguage } from "./app-shell"
 
-interface ContactSectionProps {
-  lang?: Language
-}
-
-export default function ContactSection({ lang = 'en' }: ContactSectionProps) {
+export default function ContactSection() {
+    const { lang } = useLanguage()
     const t = translations[lang].footer
+    const contact = translations[lang].contact
+
     const { toast } = useToast()
     const [form, setForm] = useState({
         firstName: '',
@@ -76,7 +76,9 @@ export default function ContactSection({ lang = 'en' }: ContactSectionProps) {
             Let's build something{" "}
             <span className="text-[#E91E8C] italic">great together</span>
           </h1>
-
+          <h2 className="text-white/80 text-lg leading-relaxed max-w-3xl mx-auto mb-6">
+            {contact.subtitle}
+          </h2>
           <p className="text-white/80 text-lg leading-none">
             Whether you have a project in mind, need expert advice, or want to learn more about our services, we'd love to hear from you.
           </p>

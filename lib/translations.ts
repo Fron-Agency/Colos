@@ -16,6 +16,7 @@ export type Translation = {
     titlePrefix: string
     titleHighlight: string
     titleSuffix: string
+    subtitle: string
     description: string
     primaryCta: string
     secondaryCta: string
@@ -33,6 +34,7 @@ export type Translation = {
   services: {
     headerLabel: string
     title: string
+    subtitle: string
     description: string
     readMore: string
     contactCardTitle: string
@@ -54,9 +56,13 @@ export type Translation = {
     headingPrefix: string
     headingHighlight: string
     headingSuffix: string
+    subtitle: string
     posts: Array<{ id: number; title: string; excerpt: string; image: string; date: string; category: string; href: string }>
     viewAll: string
     readArticle: string
+  }
+  contact: {
+    subtitle: string
   }
   footer: {
     serviceLinks: Array<{ label: string; href: string }>
@@ -81,6 +87,10 @@ export type Translation = {
     phoneInputLabel: string
     send: string
     addressInfo: string
+  },
+  calculator: {
+    heading: string
+    subtitle: string
   }
 }
 
@@ -100,6 +110,7 @@ const translations: Record<Language, Translation> = {
       titlePrefix: 'Couverture colossale pour votre',
       titleHighlight: 'incroyable',
       titleSuffix: 'parcours de vie',
+      subtitle: "Des solutions d'assurance suisses personnalisées pour vous protéger au quotidien.",
       description:
         "Nous nous engageons à l'excellence, vous offrant un bouclier solide contre les incertitudes de la vie. En tant que partenaire de confiance, nous vous fournissons l'assurance et le soutien nécessaires pour naviguer en toute confiance tout au long du parcours de la vie.",
       primaryCta: 'En savoir plus',
@@ -109,6 +120,10 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Types de couverture' },
         { value: '15+', label: "Années d'expérience" },
       ],
+    },
+    calculator: {
+      heading: 'Calculateur d’assurance simplifié',
+      subtitle: 'Comparez facilement les offres et trouvez une couverture adaptée à votre situation.',
     },
     about: {
       eyebrow: 'DÉCOUVREZ VOS MEILLEURES OFFRES',
@@ -125,6 +140,7 @@ const translations: Record<Language, Translation> = {
     services: {
       headerLabel: 'NOS PRESTATIONS',
       title: 'meilleur',
+      subtitle: 'Découvrez des solutions d’assurance conçues pour la vie en Suisse.',
       description: "Des solutions d'assurance complètes pour chaque étape de votre vie en Suisse.",
       readMore: 'En savoir plus',
       contactCardTitle: 'Votre protection, notre priorité',
@@ -244,6 +260,7 @@ const translations: Record<Language, Translation> = {
       headingPrefix: 'Dernières nouvelles &',
       headingHighlight: 'mises à jour',
       headingSuffix: '',
+      subtitle: 'Conseils utiles, actualités et idées pour votre assurance en Suisse.',
       posts: [
         {
           id: 1,
@@ -278,6 +295,9 @@ const translations: Record<Language, Translation> = {
       ],
       viewAll: 'Voir tous les articles',
       readArticle: 'Lire l article',
+    },
+    contact: {
+      subtitle: 'Contactez notre équipe experte pour une assistance rapide et personnalisée.',
     },
     footer: {
       serviceLinks: [
@@ -330,6 +350,7 @@ const translations: Record<Language, Translation> = {
       titlePrefix: 'Gigantic coverage for your',
       titleHighlight: 'incredible',
       titleSuffix: 'life journey',
+      subtitle: 'Personalized Swiss insurance solutions that protect what matters most.',
       description:
         'We are committed to excellence, providing a strong shield against life’s uncertainties. As your trusted partner, we offer the protection and support you need to move forward with confidence.',
       primaryCta: 'Learn more',
@@ -339,6 +360,10 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Coverage types' },
         { value: '15+', label: 'Years of experience' },
       ],
+    },
+    calculator: {
+      heading: 'Easy insurance calculator',
+      subtitle: 'Compare quotes and discover the coverage that fits your life.',
     },
     about: {
       eyebrow: 'DISCOVER YOUR BEST PLANS',
@@ -355,6 +380,7 @@ const translations: Record<Language, Translation> = {
     services: {
       headerLabel: 'OUR SERVICES',
       title: 'best',
+      subtitle: 'Explore tailored insurance solutions for life in Switzerland.',
       description: 'Complete insurance solutions for every stage of your life in Switzerland.',
       readMore: 'Learn more',
       contactCardTitle: 'Your protection is our priority',
@@ -469,6 +495,7 @@ const translations: Record<Language, Translation> = {
       headingPrefix: 'Latest news &',
       headingHighlight: 'updates',
       headingSuffix: '',
+      subtitle: 'Helpful insurance tips, news, and Swiss living insights.',
       posts: [
         {
           id: 1,
@@ -503,6 +530,9 @@ const translations: Record<Language, Translation> = {
       ],
       viewAll: 'View all posts',
       readArticle: 'Read article',
+    },
+    contact: {
+      subtitle: 'Reach our expert team for fast, personalized support.',
     },
     footer: {
       serviceLinks: [
@@ -555,6 +585,7 @@ const translations: Record<Language, Translation> = {
       titlePrefix: 'Gigantischer Schutz für Ihre',
       titleHighlight: 'unglaubliche',
       titleSuffix: 'Lebensreise',
+      subtitle: 'Personalisierte Schweizer Versicherungen für das, was Ihnen wirklich wichtig ist.',
       description:
         'Wir setzen auf Exzellenz und bieten einen starken Schutzschild gegen die Unsicherheiten des Lebens. Als Ihr vertrauenswürdiger Partner bieten wir den Schutz und die Unterstützung, die Sie brauchen, um mit Zuversicht voranzukommen.',
       primaryCta: 'Mehr erfahren',
@@ -564,6 +595,10 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Deckungsarten' },
         { value: '15+', label: 'Jahre Erfahrung' },
       ],
+    },
+    calculator: {
+      heading: 'Einfacher Versicherungsrechner',
+      subtitle: 'Vergleichen Sie Angebote und finden Sie den passenden Schutz.',
     },
     about: {
       eyebrow: 'ENTDECKEN SIE IHRE BESTEN ANGEBOTE',
@@ -580,6 +615,7 @@ const translations: Record<Language, Translation> = {
     services: {
       headerLabel: 'UNSERE DIENSTLEISTUNGEN',
       title: 'beste',
+      subtitle: 'Entdecken Sie maßgeschneiderte Versicherungslösungen für das Leben in der Schweiz.',
       description: 'Vollständige Versicherungslösungen für jede Phase Ihres Lebens in der Schweiz.',
       readMore: 'Mehr erfahren',
       contactCardTitle: 'Ihr Schutz ist unsere Priorität',
@@ -699,6 +735,7 @@ const translations: Record<Language, Translation> = {
       headingPrefix: 'Neuigkeiten &',
       headingHighlight: 'Updates',
       headingSuffix: '',
+      subtitle: 'Nützliche Versicherungstipps, Nachrichten und Einblicke in das Leben in der Schweiz.',
       posts: [
         {
           id: 1,
@@ -733,6 +770,9 @@ const translations: Record<Language, Translation> = {
       ],
       viewAll: 'Alle Beiträge anzeigen',
       readArticle: 'Artikel lesen',
+    },
+    contact: {
+      subtitle: 'Kontaktieren Sie unser Expertenteam für schnelle und persönliche Unterstützung.',
     },
     footer: {
       serviceLinks: [
