@@ -1,12 +1,14 @@
 import Image from 'next/image'
 import { ArrowRight, Calendar } from 'lucide-react'
 import translations, { type Language } from '@/lib/translations'
+import Link from 'next/link'
 
 interface BlogSectionProps {
   lang: Language
+  showViewAllBtn?: boolean
 }
 
-export default function BlogSection({ lang }: BlogSectionProps) {
+export default function BlogSection({ lang, showViewAllBtn = true }: BlogSectionProps) {
   const locale = translations[lang].blog
   const posts = locale.posts
   return (
@@ -30,7 +32,7 @@ export default function BlogSection({ lang }: BlogSectionProps) {
         </div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <Link href="/blog" className="grid md:grid-cols-3 gap-8">
           {posts.map((post) => (
             <article
               key={post.id}
@@ -78,16 +80,19 @@ export default function BlogSection({ lang }: BlogSectionProps) {
               </span>
             </article>
           ))}
-        </div>
+        </Link>
 
         {/* View all */}
-        <div className="flex justify-center mt-12">
-          <span
-            className="inline-flex items-center gap-2 border-2 border-[#E91E8C] text-[#E91E8C] font-semibold px-8 py-3 rounded-md"
-          >
-            {locale.viewAll}
-          </span>
-        </div>
+        {showViewAllBtn && (
+          <Link href="/blog" className="flex justify-center mt-12">
+            <span
+              className="inline-flex items-center gap-2 border-2 hover:bg-[#E91E8C] hover:text-white hover:border-none border-[#E91E8C] text-[#E91E8C] font-semibold px-8 py-3 rounded-md"
+            >
+              {locale.viewAll}
+            </span>
+          </Link>
+        )}
+
       </div>
     </section>
   )

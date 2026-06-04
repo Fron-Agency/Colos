@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import translations, { type Language } from '@/lib/translations'
+import Link from 'next/link'
 
 interface ServicesSectionProps {
   lang: Language
@@ -77,14 +78,14 @@ export default function ServicesSection({ lang }: ServicesSectionProps) {
                 </p>
 
                 {/* Link */}
-                <a
-                  href={service.href}
+                <Link
+                  href="/services"
                   className="inline-flex items-center gap-1.5 text-[#E91E8C] text-xs font-bold hover:gap-2.5 transition-all duration-200 mt-auto uppercase tracking-wide"
                   aria-label={`${locale.readMore} ${service.title}`}
                 >
                   {locale.readMore}
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                </Link>
               </article>
             )
           })}
@@ -98,7 +99,7 @@ export default function ServicesSection({ lang }: ServicesSectionProps) {
               {locale.contactCardTitle}
             </p>
             <a
-              href="#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 bg-[#E91E8C] text-white text-xs font-bold px-4 py-2.5 rounded-md hover:bg-[#c41578] transition-colors"
             >
               {locale.contactButton}

@@ -16,7 +16,7 @@ export default function Blog() {
       }}
     >
         <div className="py-24">
-          <BlogSection lang={lang} />
+          <BlogSection lang={lang} showViewAllBtn={false}/>
         </div>
         <Footer lang={lang} />
     </main>

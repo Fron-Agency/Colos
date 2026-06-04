@@ -76,7 +76,7 @@ export default function HeroSection({ lang }: HeroSectionProps) {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
-              href="#contact"
+              href="/contact"
               className="inline-flex items-center gap-2 text-white/90 hover:text-white font-semibold px-7 py-3.5 rounded-md border border-white/30 hover:bg-white/10 transition-all duration-200"
             >
               {locale.secondaryCta}

@@ -17,7 +17,7 @@ export default function LocalizedPage() {
       <AboutSection lang={lang} />
       <ServicesSection lang={lang} />
       <WhyUsSection lang={lang} />
-      <BlogSection lang={lang} />
+      <BlogSection lang={lang} showViewAllBtn={true}/>
       <Footer lang={lang} />
     </main>
   )

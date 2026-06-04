@@ -14,24 +14,6 @@ interface NavbarProps {
   onLanguageChange: (lang: Language) => void
 }
 
-const logoRays = Array.from({ length: 12 }).map((_, i) => {
-  const angle = (i * 30 * Math.PI) / 180
-  const innerR = 10
-  const outerR = i % 3 === 0 ? 18 : 15
-  const x1 = Number((20 + innerR * Math.cos(angle)).toFixed(4))
-  const y1 = Number((20 + innerR * Math.sin(angle)).toFixed(4))
-  const x2 = Number((20 + outerR * Math.cos(angle)).toFixed(4))
-  const y2 = Number((20 + outerR * Math.sin(angle)).toFixed(4))
-
-  return {
-    x1,
-    y1,
-    x2,
-    y2,
-    strokeWidth: i % 3 === 0 ? 2.5 : 1.5,
-  }
-})
-
 const navLinks = (locale: Translation['navigation']) => [
   { label: locale.home, href: '/' },
   { label: locale.calculator, href: '/calculator' },
@@ -64,14 +46,17 @@ export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
       )}
     >
       <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
-        <Image
-          src={ColosLogo}
-          alt="Colos Logo"
-          width={421}
-          height={196}
-          style={{ width: '180px', height: 'auto' }}
-          className="justify-content-center object-contain align-middle"
-        />
+        <Link href="/">
+          <Image
+            src={ColosLogo}
+            alt="Colos Logo"
+            width={421}
+            height={196}
+            style={{ width: '180px', height: 'auto' }}
+            className="justify-content-center object-contain align-middle"
+          />
+        </Link>
+
         {/* Desktop Nav Links */}
         <ul className="hidden lg:flex items-center gap-7" role="list">
           {navItems.map((link) => (
