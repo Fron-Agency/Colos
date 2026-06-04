@@ -2,7 +2,7 @@ import CalculatorClient from "@/components/calculator-section";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Calculator | COLOS",
+  title: "Colos Calculator",
   description:
     "Estimate costs and discover tailored solutions with the COLOS calculator.",
   keywords: [

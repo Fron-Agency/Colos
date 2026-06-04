@@ -3,6 +3,8 @@ import ContactSection from "@/components/contact-section"
 import Footer from "@/components/footer"
 
 export const metadata: Metadata = {
+  title: 'COLOS SA Contact',
+  description: "In colos you can contact us, and we come back to you as soon as possible",
   alternates: {
     canonical: '/contact',
   },

@@ -3,6 +3,8 @@ import Footer from "@/components/footer"
 import BlogSection from "@/components/blog-section"
 
 export const metadata: Metadata = {
+  title: 'COLOS Blog',
+  description: 'In blog page of COLOS SA you can check out newest blogs',
   alternates: {
     canonical: '/blog',
   },

@@ -17,7 +17,7 @@ const playfair = Playfair_Display({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
 export const metadata: Metadata = {
-  title: 'COLOS SA — Couverture colossale pour votre vie',
+  title: 'COLOS SA insurance',
   description:
     "COLOS comble le fossé entre les clients et les compagnies d'assurance. Découvrez nos meilleures offres adaptées à vos besoins.",
   keywords: ['assurance', 'Suisse', 'COLOS', 'couverture', 'assurance santé', 'assurance vie'],

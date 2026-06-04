@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Impressum — COLOS SA',
+  title: 'Colos Impressum',
   description: 'Informations légales sur COLOS SA, courtier en assurances basé en Suisse.',
   alternates: {
     canonical: '/impressum',

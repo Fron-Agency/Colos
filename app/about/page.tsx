@@ -3,7 +3,7 @@ import AboutSection from "@/components/about-section"
 import Footer from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "About Us | COLOS",
+  title: "Colos About",
   description:
     "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions for businesses.",
   keywords: [

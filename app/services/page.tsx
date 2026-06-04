@@ -3,6 +3,8 @@ import Footer from "@/components/footer"
 import ServicesSection from "@/components/services-section"
 
 export const metadata: Metadata = {
+  title: 'COLOS Services',
+  description: 'You can check out COLOS Services',
   alternates: {
     canonical: '/services',
   },
