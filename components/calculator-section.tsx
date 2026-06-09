@@ -21,6 +21,8 @@ export default function CalculatorClient() {
   const [showInsurerDropdown, setShowInsurerDropdown] = useState(false)
   const [franchise, setFranchise] = useState("300")
   const [model, setModel] = useState("standard")
+  const [telephone, setTelephone] = useState("")
+  const [email, setEmail] = useState("")
 
   const ageGroups = [
     "0-18 years old",
@@ -125,10 +127,10 @@ export default function CalculatorClient() {
 
         </div>
 
-        <div className="grid lg:grid-cols-[320px_1fr] gap-32">
+        <div className="grid lg:grid-cols-[380px_1fr] gap-32 p-4 rounded-4xl max-h-screen">
 
           {/* LEFT SIDE */}
-          <div className="">
+          <div>
 
             <h2 className="text-lg text-white mb-8">
               Insurance Details
@@ -145,7 +147,7 @@ export default function CalculatorClient() {
                   value={postcode}
                   onChange={handlePostcodeChange}
                   placeholder="Enter postcode"
-                  className="w-full h-10 rounded-xl px-4 text-white border"
+                  className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
                 />
 
                 {showDropdown && results.length > 0 && (
@@ -187,7 +189,7 @@ export default function CalculatorClient() {
               <select
                 value={ageGroup}
                 onChange={(e) => setAgeGroup(e.target.value)}
-                className="w-full h-10 border border-slate-300 rounded-xl px-4 text-white"
+                className="w-full h-10 border border-slate-600 px-4 bg-white text-slate-800"
               >
                 <option className="text-black" value="">Select age group</option>
 
@@ -211,7 +213,7 @@ export default function CalculatorClient() {
                 Franchise
               </label>
 
-              <select className="w-full h-10 border border-slate-300 rounded-xl px-4 text-white">
+              <select className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white">
                 <option className="text-black">CHF 300</option>
                 <option className="text-black">CHF 500</option>
                 <option className="text-black">CHF 1000</option>
@@ -230,7 +232,7 @@ export default function CalculatorClient() {
               <select
                 value={insurer}
                 onChange={(e) => setInsurer(e.target.value)}
-                className="w-full h-10 border border-slate-300 rounded-xl px-4 text-white"
+                className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white"
               >
                 <option className="text-black" value="">
                   Select insurer
@@ -247,26 +249,52 @@ export default function CalculatorClient() {
                 ))}
               </select>
             </div>
+
+            <div className="mb-6 mt-6">
+              <label className="block text-sm font-medium text-white mb-2">
+                Telephone
+              </label>
+
+              <input
+                value={telephone}
+                onChange={(e) => setTelephone(e.target.value)}
+                placeholder="Enter telephone"
+                className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
+              />
+            </div>
+
+            <div className="mb-6 mt-6">
+              <label className="block text-sm font-medium text-white mb-2">
+                Email
+              </label>
+
+              <input
+                value={email}
+                onChange={(e) => setTelephone(e.target.value)}
+                placeholder="Enter email"
+                className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
+              />
+            </div>
           </div>
 
           {/* RIGHT SIDE */}
-          <div className="bg-white rounded-3xl p-8 shadow-2xl">
+          <div className="text-white">
 
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold text-slate-900">
+              <h2 className="text-lg">
                 Best Premiums
               </h2>
 
-              <span className="text-sm text-slate-500">
+              <h3 className="text-sm">
                 Basic Insurance
-              </span>
+              </h3>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-2">
 
-              <div className="flex items-center justify-between border rounded-xl p-5">
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
                 <div>
-                  <p className="font-semibold">
+                  <p className="font-semibold text-slate-800">
                     Assura
                   </p>
 
@@ -275,76 +303,127 @@ export default function CalculatorClient() {
                   </p>
                 </div>
 
-                <div className="text-2xl font-bold">
+                <div className="text-2xl font-semibold text-slate-800">
                   CHF 95.70
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border rounded-xl p-5">
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
                 <div>
-                  <p className="font-semibold">
+                  <p className="font-semibold text-slate-800">
                     CSS
                   </p>
 
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-slate-600">
                     Monthly premium
                   </p>
                 </div>
 
-                <div className="text-2xl font-bold">
+                <div className="text-2xl font-semibold text-slate-800">
                   CHF 99.20
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border rounded-xl p-5">
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
                 <div>
-                  <p className="font-semibold">
+                    <p className="font-semibold text-slate-800">
                     Helsana
                   </p>
 
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-slate-600">
                     Monthly premium
                   </p>
                 </div>
 
-                <div className="text-2xl font-bold">
+                <div className="text-2xl font-semibold text-slate-800">
                   CHF 103.40
                 </div>
               </div>
 
-            </div>
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
+                <div>
+                    <p className="font-semibold text-slate-800">
+                    Helsana
+                  </p>
 
-            <div className="mt-10 pt-8 border-t">
-              <h3 className="text-xl font-bold mb-6">
-                Get a Better Offer
-              </h3>
+                  <p className="text-sm text-slate-600">
+                    Monthly premium
+                  </p>
+                </div>
 
-              <div className="grid md:grid-cols-2 gap-4">
-
-                <input
-                  placeholder="First Name"
-                  className="h-12 border rounded-xl px-4"
-                />
-
-                <input
-                  placeholder="Last Name"
-                  className="h-12 border rounded-xl px-4"
-                />
-
-                <input
-                  placeholder="Email"
-                  className="h-12 border rounded-xl px-4"
-                />
-
-                <input
-                  placeholder="Phone"
-                  className="h-12 border rounded-xl px-4"
-                />
+                <div className="text-2xl font-semibold text-slate-800">
+                  CHF 103.40
+                </div>
               </div>
 
-              <button className="mt-6 w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold">
-                Get My Offer
-              </button>
+
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
+                <div>
+                    <p className="font-semibold text-slate-800">
+                    Helsana
+                  </p>
+
+                  <p className="text-sm text-slate-600">
+                    Monthly premium
+                  </p>
+                </div>
+
+                <div className="text-2xl font-semibold text-slate-800">
+                  CHF 103.40
+                </div>
+              </div>
+
+
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
+                <div>
+                    <p className="font-semibold text-slate-800">
+                    Helsana
+                  </p>
+
+                  <p className="text-sm text-slate-600">
+                    Monthly premium
+                  </p>
+                </div>
+
+                <div className="text-2xl font-semibold text-slate-800">
+                  CHF 103.40
+                </div>
+              </div>
+
+
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
+                <div>
+                    <p className="font-semibold text-slate-800">
+                    Helsana
+                  </p>
+
+                  <p className="text-sm text-slate-600">
+                    Monthly premium
+                  </p>
+                </div>
+
+                <div className="text-2xl font-semibold text-slate-800">
+                  CHF 103.40
+                </div>
+              </div>
+
+
+              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
+                <div>
+                    <p className="font-semibold text-slate-800">
+                    Helsana
+                  </p>
+
+                  <p className="text-sm text-slate-600">
+                    Monthly premium
+                  </p>
+                </div>
+
+                <div className="text-2xl font-semibold text-slate-800">
+                  CHF 103.40
+                </div>
+              </div>
+
             </div>
 
           </div>
