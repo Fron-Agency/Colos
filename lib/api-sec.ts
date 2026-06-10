@@ -7,6 +7,7 @@ export function validateOrigin(request: NextRequest): boolean {
   // Allow requests from your domain
   const allowedOrigins = [
     "https://colos.ch"
+    // "http://localhost:3000"
   ];
 
   // Check origin header

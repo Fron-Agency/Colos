@@ -228,7 +228,7 @@ export default function CalculatorClient() {
 
         </div>
 
-        <div className="grid lg:grid-cols-[380px_1fr] gap-32 p-4 rounded-4xl max-h-screen">
+        <div className="grid lg:grid-cols-[380px_1fr] gap-32 p-4 rounded-4xl">
 
           {/* LEFT SIDE */}
           <div>
@@ -389,7 +389,12 @@ export default function CalculatorClient() {
           {/* RIGHT SIDE */}
           <div className="text-white">
             <div className="right-panel">
-              {!showResults ? (
+              {(showResults || isLoading) ? (
+                <PremiumResults
+                  results={apiPremiums}
+                  isLoading={isLoading}
+                />
+              ) : (
                 <div className="results-placeholder">
                   <h3>Insurance comparison</h3>
                   <h3 className="mt-8 flex flex-col">
@@ -399,8 +404,6 @@ export default function CalculatorClient() {
                     </span>
                   </h3>
                 </div>
-              ) : (
-                <PremiumResults results={apiPremiums} isLoading={isLoading} />
               )}
             </div>
 
