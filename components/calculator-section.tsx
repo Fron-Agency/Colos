@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 export default function CalculatorClient() {
   const { lang } = useLanguage();
   const locale = translations[lang].calculator;
-  const [step, setStep] = useState(1);
   const [locationsData, setLocationsData] = useState<any>(null)
   const [postcode, setPostcode] = useState("")
   const [town, setTown] = useState("")
@@ -15,12 +14,8 @@ export default function CalculatorClient() {
   const [results, setResults] = useState<any[]>([])
   const [showDropdown, setShowDropdown] = useState(false)
   const [ageGroup, setAgeGroup] = useState("")
-  const [showAgeDropdown, setShowAgeDropdown] = useState(false)
   const [insurers, setInsurers] = useState<{ id: string; name: string }[]>([])
   const [insurer, setInsurer] = useState("")
-  const [showInsurerDropdown, setShowInsurerDropdown] = useState(false)
-  const [franchise, setFranchise] = useState("300")
-  const [model, setModel] = useState("standard")
   const [telephone, setTelephone] = useState("")
   const [email, setEmail] = useState("")
 
@@ -191,19 +186,11 @@ export default function CalculatorClient() {
                 onChange={(e) => setAgeGroup(e.target.value)}
                 className="w-full h-10 border border-slate-600 px-4 bg-white text-slate-800"
               >
-                <option className="text-black" value="">Select age group</option>
-
-                <option className="text-black" value="0-18">
-                  0-18 years old
-                </option>
-
-                <option className="text-black" value="19-25">
-                  19-25 years old
-                </option>
-
-                <option className="text-black" value="26+">
-                  26+ years old
-                </option>
+                {ageGroups.map(k => (
+                  <option key={k} className="text-black" value={k}>
+                      {k}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -214,12 +201,12 @@ export default function CalculatorClient() {
               </label>
 
               <select className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white">
-                <option className="text-black">CHF 300</option>
-                <option className="text-black">CHF 500</option>
-                <option className="text-black">CHF 1000</option>
-                <option className="text-black">CHF 1500</option>
-                <option className="text-black">CHF 2000</option>
-                <option className="text-black">CHF 2500</option>
+                {franchises.map(k => (
+                  <option key={k} value={k} className="text-black">
+                    {k}
+                  </option>
+                ))}
+
               </select>
             </div>
 
