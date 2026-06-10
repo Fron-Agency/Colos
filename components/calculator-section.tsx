@@ -2,48 +2,410 @@
 
 import translations from "@/lib/translations";
 import { useLanguage } from "@/components/app-shell";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { PremiumResults } from "./premium-results";
+import { Phone } from "lucide-react";
+
+type PremiumApiResult = {
+  [model: string]: {
+    insurer: string;
+    model: string;
+    monthly_premium: string;
+    monthly_rebate: string;
+    monthly_total: string;
+    yearly_premium: string;
+    yearly_rebate: string;
+    yearly_total: string;
+    error?: string;
+    status?: number;
+  };
+};
+
+type ContactData = {
+  name: string;
+  surname: string;
+  email: string; // Optional
+  phone: string;
+  yearOfBirth: string;
+  householdSize: string;
+};
 
 export default function CalculatorClient() {
   const { lang } = useLanguage();
   const locale = translations[lang].calculator;
+  const [locationsData, setLocationsData] = useState<any>(null)
+  const [postcode, setPostcode] = useState("")
+  const [town, setTown] = useState("")
+  const [locationId, setLocationId] = useState("")
+  const [results, setResults] = useState<any[]>([])
+  const [showDropdown, setShowDropdown] = useState(false)
+  const [ageGroup, setAgeGroup] = useState("")
+  const [insurers, setInsurers] = useState<
+    Array<{ value: string; name: string }>
+  >([]);
+  const [franchise, setFranchise] = useState<number>(500);
+  const [insurer, setInsurer] = useState("")
+  const [telephone, setTelephone] = useState("")
+  const [email, setEmail] = useState("")
+  const [insurersLoading, setInsurersLoading] = useState(true);
+  const [insurersError, setInsurersError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [apiPremiums, setApiPremiums] = useState<PremiumApiResult | null>(null);
+  const [selectedTariff, setSelectedTariff] = useState<string>("STANDARD");
+  const [contactData, setContactData] = useState<ContactData>({
+    name: "",
+    surname: "",
+    email: "",
+    phone: "",
+    yearOfBirth: "",
+    householdSize: "",
+  });
+  const [showResults, setShowResults] = useState(false);
+  const [validationError, setValidationError] = useState("");
+  const [yearOfBirth, setYearOfBirth] = useState("");
+  const router = useRouter()
+  const FRANCHISES = [300, 500, 1000, 1500, 2000, 2500];
+
+  const handlePostcodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+
+    setPostcode(value)
+
+    if (!locationsData || value.length < 2) {
+      setResults([])
+      return
+    }
+
+    const matches: any[] = []
+
+    Object.keys(locationsData.index).forEach((key) => {
+      if (key.startsWith(value) && /^\d+$/.test(key)) {
+        locationsData.index[key].forEach((id: string) => {
+          matches.push({
+            id,
+            postcode: key,
+            name: locationsData.names[id]
+          })
+        })
+      }
+    })
+
+    setResults(matches.slice(0, 10))
+    setShowDropdown(true)
+  }
+
+  useEffect(() => {
+    fetch("/locations.json")
+      .then((r) => r.json())
+      .then(setLocationsData)
+  }, [])
+
+  const fetchInsurersForLocation = async (locationId: string) => {
+    setInsurersLoading(true);
+    setInsurersError(null);
+    try {
+      const response = await fetch("/api/get-insurers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ location_id: locationId }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch insurers");
+      }
+
+      const data = await response.json();
+      setInsurers(data.insurers);
+    } catch (err: unknown) {
+      setInsurersError(
+        err instanceof Error ? err.message : "Error fetching insurers"
+      );
+    } finally {
+      setInsurersLoading(false);
+    }
+  };
+
+  const fetchPremiums = async (franchiseOverride?: number) => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      if (!locationId) {
+        throw new Error("Location Id Required");
+      }
+
+      const params = new URLSearchParams({
+        location_id: locationId, // Use location_id instead of postcode
+        insurer: insurer,
+        yob: String(yearOfBirth), // Send calculated year as 'yob' parameter
+        franchise: String(franchise),
+      });
+      const response = await fetch(`/api/premiums-new?${params.toString()}`);
+      if (!response.ok) {
+        throw new Error("Fetch failed1");
+      }
+      const { results } = await response.json();
+      setApiPremiums(results); // { BASE: {...}, HAM: {...}, ... }
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Error Unknown");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!franchise) return;
+
+    fetchPremiums();
+  }, [franchise]);
+
+  const handleShowResults = async () => {
+    setValidationError("");
+
+    // Required fields
+    if (!telephone) {
+      setValidationError("Telephone required");
+      return;
+    }
+    if (!locationId) {
+      setValidationError("Bitte Ort auswählen");
+      return;
+    }
+
+    if (!insurer) {
+      setValidationError("Bitte Krankenkasse auswählen");
+      return;
+    }
+
+    try {
+      await fetch("/api/lead-contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          phone: telephone,
+          email,
+        }),
+      });
+
+      await fetchPremiums();
+      setShowResults(true);
+
+      document
+      .getElementById("results-section")
+      ?.scrollIntoView({ behavior: "smooth" })
+    } catch {
+      setValidationError("Berechnung konnte nicht geladen werden");
+    }
+  };
 
   return (
-<section
+    <section
       id="calculator"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden text-center"
-      aria-labelledby="calculator-heading"
+      className="relative min-h-screen overflow-hidden"
     >
-      {/* Gradient background — deep purple left to light right */}
+      {/* Background */}
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)',
+            "linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)",
         }}
-        aria-hidden="true"
       />
 
-      {/* Subtle noise texture overlay */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16 w-full">
-        <div className="max-w-3xl mx-auto">
-          <h1
-            id="calculator-heading"
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight text-balance mb-6"
-          >
+      <div className="relative max-w-5xl mx-auto px-4 py-30">
+        {/* Header */}
+        <div className="text-start mb-2">
+          <h1 className="text-2xl font-bold text-white mb-4">
             {locale.heading}
           </h1>
-          <h2 className="font-sans text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto">
-            {locale.subtitle}
-          </h2>
+
+        </div>
+
+        <div className="grid lg:grid-cols-[380px_1fr] gap-32 p-4 rounded-4xl max-h-screen">
+
+          {/* LEFT SIDE */}
+          <div>
+
+            <h2 className="text-lg text-white mb-8">
+              Insurance Details
+            </h2>
+
+            {/* LOCATION */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-white mb-2">
+                Location
+              </label>
+
+              <div className="relative">
+                <input
+                  value={postcode}
+                  onChange={handlePostcodeChange}
+                  placeholder="Enter postcode"
+                  className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
+                />
+
+                {showDropdown && results.length > 0 && (
+                  <div className="absolute top-full mt-2 left-0 right-0 bg-white rounded-xl shadow-xl border max-h-64 overflow-y-auto z-50">
+                    {results.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="w-full text-left px-4 py-3 hover:bg-slate-50"
+                        onClick={async () => {
+                          setPostcode(item.postcode)
+                          setTown(item.name)
+                          setLocationId(item.id)
+                          setShowDropdown(false)
+
+                          await fetchInsurersForLocation(item.id)
+                        }}
+                      >
+                        {item.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {town && (
+                <p className="mt-2 text-sm text-white">
+                  {town.replace(/^\d+\s*/, "")}
+                </p>
+              )}
+            </div>
+
+            {/* AGE */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-white mb-2">
+                Year of birth
+              </label>
+
+              <input
+                type="text"
+                min="1900"
+                max={new Date().getFullYear()}
+                placeholder="Enter your birth year"
+                value={yearOfBirth}
+                onChange={(e) => setYearOfBirth(e.target.value)}
+                className="w-full h-10 border border-slate-600 px-4 bg-white text-slate-800"
+              />
+            </div>
+
+            {/* FRANCHISE */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-white mb-2">
+                Franchise
+              </label>
+
+              <select 
+                value={franchise}
+                onChange={(e) => setFranchise(Number(e.target.value))}
+                className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white">
+                {FRANCHISES.map(k => (
+                  <option key={k} value={k} className="text-black">
+                    {"CHF " + k}
+                  </option>
+                ))}
+
+              </select>
+            </div>
+
+            {/* INSURER */}
+            <div>
+              <label className="block text-sm font-medium text-white mb-2">
+                Current Insurer
+              </label>
+
+              <select
+                value={insurer}
+                onChange={(e) => setInsurer(e.target.value)}
+                className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white"
+              >
+                <option className="text-black" value="">
+                  Select insurer
+                </option>
+
+                {insurers.map((item) => (
+                  <option
+                    className="text-black"
+                    key={item.value}
+                    value={item.name}
+                  >
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mb-6 mt-6">
+              <label className="block text-sm font-medium text-white mb-2">
+                Telephone
+              </label>
+
+              <input
+                value={telephone}
+                onChange={(e) => setTelephone(e.target.value)}
+                placeholder="Enter telephone"
+                className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
+              />
+            </div>
+
+            <div className="mb-6 mt-6">
+              <label className="block text-sm font-medium text-white mb-2">
+                Email
+              </label>
+
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter email"
+                className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
+              />
+            </div>
+            <button type="button" onClick={handleShowResults} disabled={isLoading} className="container">
+              <div className="button type--C">
+                <div className="button__line"></div>
+                <div className="button__line"></div>
+                <span className="button__text">CALCULATE</span>
+                <div className="button__drow1"></div>
+                <div className="button__drow2"></div>
+              </div>
+            </button>
+
+            {validationError && (
+              <p className="text-red-500 mt-2">
+                {validationError}
+              </p>
+            )}
+          </div>
+
+          {/* RIGHT SIDE */}
+          <div className="text-white">
+            <div className="right-panel">
+              {!showResults ? (
+                <div className="results-placeholder">
+                  <h3>Insurance comparison</h3>
+                  <h3 className="mt-8 flex flex-col">
+                    Please enter your phone number and click on
+                    <span>
+                      "Calculate premiums" to display the results.
+                    </span>
+                  </h3>
+                </div>
+              ) : (
+                <PremiumResults results={apiPremiums} isLoading={isLoading} />
+              )}
+            </div>
+
+          </div>
+
         </div>
       </div>
     </section>

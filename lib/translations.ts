@@ -103,7 +103,7 @@ const translations: Record<Language, Translation> = {
       blog: 'BLOG',
       contact: 'CONTACT',
       signup: 'Inscrivez-vous maintenant',
-      calculator: 'Calculateur',
+      calculator: 'CALCULATEUR',
     },
     hero: {
       badge: 'Assurance en Suisse',
@@ -343,7 +343,7 @@ const translations: Record<Language, Translation> = {
       blog: 'BLOG',
       contact: 'CONTACT',
       signup: 'Sign up now',
-      calculator: 'Calculator',
+      calculator: 'CALCULATOR',
     },
     hero: {
       badge: 'Swiss coverage',
@@ -578,7 +578,7 @@ const translations: Record<Language, Translation> = {
       blog: 'BLOG',
       contact: 'KONTAKT',
       signup: 'Jetzt anmelden',
-      calculator: 'Rechner',
+      calculator: 'RECHNER',
     },
     hero: {
       badge: 'Schweizer Schutz',
