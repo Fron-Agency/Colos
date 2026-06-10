@@ -3,6 +3,33 @@
 import translations from "@/lib/translations";
 import { useLanguage } from "@/components/app-shell";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { PremiumResults } from "./premium-results";
+import { Phone } from "lucide-react";
+
+type PremiumApiResult = {
+  [model: string]: {
+    insurer: string;
+    model: string;
+    monthly_premium: string;
+    monthly_rebate: string;
+    monthly_total: string;
+    yearly_premium: string;
+    yearly_rebate: string;
+    yearly_total: string;
+    error?: string;
+    status?: number;
+  };
+};
+
+type ContactData = {
+  name: string;
+  surname: string;
+  email: string; // Optional
+  phone: string;
+  yearOfBirth: string;
+  householdSize: string;
+};
 
 export default function CalculatorClient() {
   const { lang } = useLanguage();
@@ -14,38 +41,32 @@ export default function CalculatorClient() {
   const [results, setResults] = useState<any[]>([])
   const [showDropdown, setShowDropdown] = useState(false)
   const [ageGroup, setAgeGroup] = useState("")
-  const [insurers, setInsurers] = useState<{ id: string; name: string }[]>([])
+  const [insurers, setInsurers] = useState<
+    Array<{ value: string; name: string }>
+  >([]);
+  const [franchise, setFranchise] = useState<number>(500);
   const [insurer, setInsurer] = useState("")
   const [telephone, setTelephone] = useState("")
   const [email, setEmail] = useState("")
-
-  const ageGroups = [
-    "0-18 years old",
-    "19-25 years old",
-    "25+"
-  ]
-
-  const franchises = [
-    "300",
-    "500",
-    "1000",
-    "1500",
-    "2000",
-    "2500",
-  ]
-
-  const models = [
-    "Standard",
-    "Hausarzt",
-    "Telmed",
-    "HMO",
-  ]
-
-  useEffect(() => {
-    fetch("/locations.json")
-      .then((r) => r.json())
-      .then(setLocationsData)
-  }, [])
+  const [insurersLoading, setInsurersLoading] = useState(true);
+  const [insurersError, setInsurersError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [apiPremiums, setApiPremiums] = useState<PremiumApiResult | null>(null);
+  const [selectedTariff, setSelectedTariff] = useState<string>("STANDARD");
+  const [contactData, setContactData] = useState<ContactData>({
+    name: "",
+    surname: "",
+    email: "",
+    phone: "",
+    yearOfBirth: "",
+    householdSize: "",
+  });
+  const [showResults, setShowResults] = useState(false);
+  const [validationError, setValidationError] = useState("");
+  const [yearOfBirth, setYearOfBirth] = useState("");
+  const router = useRouter()
+  const FRANCHISES = [300, 500, 1000, 1500, 2000, 2500];
 
   const handlePostcodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
@@ -75,29 +96,114 @@ export default function CalculatorClient() {
     setShowDropdown(true)
   }
 
-  const fetchInsurers = async (id: string) => {
+  useEffect(() => {
+    fetch("/locations.json")
+      .then((r) => r.json())
+      .then(setLocationsData)
+  }, [])
+
+  const fetchInsurersForLocation = async (locationId: string) => {
+    setInsurersLoading(true);
+    setInsurersError(null);
     try {
-      const response = await fetch(`/api/insurers?location=${id}`)
+      const response = await fetch("/api/get-insurers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ location_id: locationId }),
+      });
 
-      const html = await response.text()
+      if (!response.ok) {
+        throw new Error("Failed to fetch insurers");
+      }
 
-      const parser = new DOMParser()
-      const doc = parser.parseFromString(html, "text/html")
-
-      const options = Array.from(doc.querySelectorAll("option"))
-
-      const insurerList = options
-        .slice(1) // remove "Krankenkasse wählen"
-        .map((option) => ({
-          id: option.getAttribute("value") || "",
-          name: option.textContent?.trim() || "",
-        }))
-
-      setInsurers(insurerList)
-    } catch (error) {
-      console.error(error)
+      const data = await response.json();
+      setInsurers(data.insurers);
+    } catch (err: unknown) {
+      setInsurersError(
+        err instanceof Error ? err.message : "Error fetching insurers"
+      );
+    } finally {
+      setInsurersLoading(false);
     }
-  }
+  };
+
+  const fetchPremiums = async (franchiseOverride?: number) => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      if (!locationId) {
+        throw new Error("Location Id Required");
+      }
+
+      const params = new URLSearchParams({
+        location_id: locationId, // Use location_id instead of postcode
+        insurer: insurer,
+        yob: String(yearOfBirth), // Send calculated year as 'yob' parameter
+        franchise: String(franchise),
+      });
+      const response = await fetch(`/api/premiums-new?${params.toString()}`);
+      if (!response.ok) {
+        throw new Error("Fetch failed1");
+      }
+      const { results } = await response.json();
+      setApiPremiums(results); // { BASE: {...}, HAM: {...}, ... }
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Error Unknown");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!franchise) return;
+
+    fetchPremiums();
+  }, [franchise]);
+
+  const handleShowResults = async () => {
+    setValidationError("");
+
+    // Required fields
+    if (!telephone) {
+      setValidationError("Telephone required");
+      return;
+    }
+    if (!locationId) {
+      setValidationError("Bitte Ort auswählen");
+      return;
+    }
+
+    if (!insurer) {
+      setValidationError("Bitte Krankenkasse auswählen");
+      return;
+    }
+
+    try {
+      await fetch("/api/lead-contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          phone: telephone,
+          email,
+        }),
+      });
+
+      await fetchPremiums();
+      setShowResults(true);
+
+      document
+      .getElementById("results-section")
+      ?.scrollIntoView({ behavior: "smooth" })
+    } catch {
+      setValidationError("Berechnung konnte nicht geladen werden");
+    }
+  };
 
   return (
     <section
@@ -158,7 +264,7 @@ export default function CalculatorClient() {
                           setLocationId(item.id)
                           setShowDropdown(false)
 
-                          await fetchInsurers(item.id)
+                          await fetchInsurersForLocation(item.id)
                         }}
                       >
                         {item.name}
@@ -178,20 +284,18 @@ export default function CalculatorClient() {
             {/* AGE */}
             <div className="mb-6">
               <label className="block text-sm font-medium text-white mb-2">
-                Age Group
+                Year of birth
               </label>
 
-              <select
-                value={ageGroup}
-                onChange={(e) => setAgeGroup(e.target.value)}
+              <input
+                type="text"
+                min="1900"
+                max={new Date().getFullYear()}
+                placeholder="Enter your birth year"
+                value={yearOfBirth}
+                onChange={(e) => setYearOfBirth(e.target.value)}
                 className="w-full h-10 border border-slate-600 px-4 bg-white text-slate-800"
-              >
-                {ageGroups.map(k => (
-                  <option key={k} className="text-black" value={k}>
-                      {k}
-                  </option>
-                ))}
-              </select>
+              />
             </div>
 
             {/* FRANCHISE */}
@@ -200,10 +304,13 @@ export default function CalculatorClient() {
                 Franchise
               </label>
 
-              <select className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white">
-                {franchises.map(k => (
+              <select 
+                value={franchise}
+                onChange={(e) => setFranchise(Number(e.target.value))}
+                className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white">
+                {FRANCHISES.map(k => (
                   <option key={k} value={k} className="text-black">
-                    {k}
+                    {"CHF " + k}
                   </option>
                 ))}
 
@@ -228,7 +335,7 @@ export default function CalculatorClient() {
                 {insurers.map((item) => (
                   <option
                     className="text-black"
-                    key={item.id}
+                    key={item.value}
                     value={item.name}
                   >
                     {item.name}
@@ -257,160 +364,44 @@ export default function CalculatorClient() {
 
               <input
                 value={email}
-                onChange={(e) => setTelephone(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter email"
                 className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
               />
             </div>
+            <button type="button" onClick={handleShowResults} disabled={isLoading} className="container">
+              <div className="button type--C">
+                <div className="button__line"></div>
+                <div className="button__line"></div>
+                <span className="button__text">CALCULATE</span>
+                <div className="button__drow1"></div>
+                <div className="button__drow2"></div>
+              </div>
+            </button>
+
+            {validationError && (
+              <p className="text-red-500 mt-2">
+                {validationError}
+              </p>
+            )}
           </div>
 
           {/* RIGHT SIDE */}
           <div className="text-white">
-
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-lg">
-                Best Premiums
-              </h2>
-
-              <h3 className="text-sm">
-                Basic Insurance
-              </h3>
-            </div>
-
-            <div className="space-y-2">
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                  <p className="font-semibold text-slate-800">
-                    Assura
-                  </p>
-
-                  <p className="text-sm text-slate-500">
-                    Monthly premium
-                  </p>
+            <div className="right-panel">
+              {!showResults ? (
+                <div className="results-placeholder">
+                  <h3>Insurance comparison</h3>
+                  <h3 className="mt-8 flex flex-col">
+                    Please enter your phone number and click on
+                    <span>
+                      "Calculate premiums" to display the results.
+                    </span>
+                  </h3>
                 </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 95.70
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                  <p className="font-semibold text-slate-800">
-                    CSS
-                  </p>
-
-                  <p className="text-sm text-slate-600">
-                    Monthly premium
-                  </p>
-                </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 99.20
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                    <p className="font-semibold text-slate-800">
-                    Helsana
-                  </p>
-
-                  <p className="text-sm text-slate-600">
-                    Monthly premium
-                  </p>
-                </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 103.40
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                    <p className="font-semibold text-slate-800">
-                    Helsana
-                  </p>
-
-                  <p className="text-sm text-slate-600">
-                    Monthly premium
-                  </p>
-                </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 103.40
-                </div>
-              </div>
-
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                    <p className="font-semibold text-slate-800">
-                    Helsana
-                  </p>
-
-                  <p className="text-sm text-slate-600">
-                    Monthly premium
-                  </p>
-                </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 103.40
-                </div>
-              </div>
-
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                    <p className="font-semibold text-slate-800">
-                    Helsana
-                  </p>
-
-                  <p className="text-sm text-slate-600">
-                    Monthly premium
-                  </p>
-                </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 103.40
-                </div>
-              </div>
-
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                    <p className="font-semibold text-slate-800">
-                    Helsana
-                  </p>
-
-                  <p className="text-sm text-slate-600">
-                    Monthly premium
-                  </p>
-                </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 103.40
-                </div>
-              </div>
-
-
-              <div className="flex items-center justify-between border-slate-600 bg-white p-4">
-                <div>
-                    <p className="font-semibold text-slate-800">
-                    Helsana
-                  </p>
-
-                  <p className="text-sm text-slate-600">
-                    Monthly premium
-                  </p>
-                </div>
-
-                <div className="text-2xl font-semibold text-slate-800">
-                  CHF 103.40
-                </div>
-              </div>
-
+              ) : (
+                <PremiumResults results={apiPremiums} isLoading={isLoading} />
+              )}
             </div>
 
           </div>
