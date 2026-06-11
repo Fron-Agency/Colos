@@ -21,6 +21,7 @@ export type Translation = {
     primaryCta: string
     secondaryCta: string
     stats: Array<{ value: string; label: string }>
+    startComparision: string
   }
   about: {
     eyebrow: string
@@ -91,6 +92,21 @@ export type Translation = {
   calculator: {
     heading: string
     subtitle: string
+    details: string
+    location: string
+    enterPostcode: string
+    yob: string
+    enterYob: string
+    franchise: string
+    currentInsurer: string
+    selectInsurer: string
+    telephone: string
+    enterTelephone: string
+    email: string
+    enterEmail: string
+    insuranceComparison: string
+    detail1: string
+    detail2: string
   }
 }
 
@@ -120,10 +136,26 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Types de couverture' },
         { value: '15+', label: "Années d'expérience" },
       ],
+      startComparision: "Commencer la comparaison"
     },
     calculator: {
       heading: 'Calculateur d’assurance simplifié',
       subtitle: 'Comparez facilement les offres et trouvez une couverture adaptée à votre situation.',
+      details: "Détails",
+      location: "Localisation",
+      enterPostcode: "Entrez le code postal",
+      yob: "Année de naissance",
+      enterYob: "Entrez l'année de naissance",
+      franchise: "Franchise",
+      currentInsurer: "Assureur actuel",
+      selectInsurer: "Sélectionnez un assureur",
+      telephone: "Téléphone",
+      enterTelephone: "Entrez le numéro de téléphone",
+      email: "E-mail",
+      enterEmail: "Entrez l'adresse e-mail",
+      insuranceComparison: "Comparaison des assurances",
+      detail1: "Veuillez saisir votre numéro de téléphone et cliquer sur",
+      detail2: "\"Calculer les primes\" pour afficher les résultats."
     },
     about: {
       eyebrow: 'DÉCOUVREZ VOS MEILLEURES OFFRES',
@@ -360,10 +392,26 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Coverage types' },
         { value: '15+', label: 'Years of experience' },
       ],
+      startComparision: "Start Comparison"
     },
     calculator: {
       heading: 'Easy insurance calculator',
       subtitle: 'Compare quotes and discover the coverage that fits your life.',
+      details: 'Details',
+      location: 'Location',
+      enterPostcode: 'Enter Postcode',
+      yob: 'Year of Birth',
+      enterYob: 'Enter year of birth',
+      franchise: 'Franchise',
+      currentInsurer: 'Current Insurer',
+      selectInsurer: 'Select Insurer',
+      telephone: 'Telephone',
+      enterTelephone: 'Enter Telephone',
+      email: 'Email',
+      enterEmail: 'Enter Email',
+      insuranceComparison: 'Insurance Comparison',
+      detail1: 'Please enter your phone number and click on',
+      detail2: 'Calculate premiums" to display the results.'
     },
     about: {
       eyebrow: 'DISCOVER YOUR BEST PLANS',
@@ -595,10 +643,26 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Deckungsarten' },
         { value: '15+', label: 'Jahre Erfahrung' },
       ],
+      startComparision: "Vergleich starten"
     },
     calculator: {
       heading: 'Einfacher Versicherungsrechner',
       subtitle: 'Vergleichen Sie Angebote und finden Sie den passenden Schutz.',
+      details: "Details",
+      location: "Standort",
+      enterPostcode: "Postleitzahl eingeben",
+      yob: "Geburtsjahr",
+      enterYob: "Geburtsjahr eingeben",
+      franchise: "Franchise",
+      currentInsurer: "Aktueller Versicherer",
+      selectInsurer: "Versicherer auswählen",
+      telephone: "Telefon",
+      enterTelephone: "Telefonnummer eingeben",
+      email: "E-Mail",
+      enterEmail: "E-Mail-Adresse eingeben",
+      insuranceComparison: "Versicherungsvergleich",
+      detail1: "Bitte geben Sie Ihre Telefonnummer ein und klicken Sie auf",
+      detail2: "\"Prämien berechnen\", um die Ergebnisse anzuzeigen."
     },
     about: {
       eyebrow: 'ENTDECKEN SIE IHRE BESTEN ANGEBOTE',

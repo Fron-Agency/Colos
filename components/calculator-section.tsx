@@ -234,20 +234,20 @@ export default function CalculatorClient() {
           <div>
 
             <h2 className="text-lg text-white mb-8">
-              Insurance Details
+              {locale.details}
             </h2>
 
             {/* LOCATION */}
             <div className="mb-6">
               <label className="block text-sm font-medium text-white mb-2">
-                Location
+                {locale.location}
               </label>
 
               <div className="relative">
                 <input
                   value={postcode}
                   onChange={handlePostcodeChange}
-                  placeholder="Enter postcode"
+                  placeholder={locale.enterPostcode}
                   className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
                 />
 
@@ -284,14 +284,14 @@ export default function CalculatorClient() {
             {/* AGE */}
             <div className="mb-6">
               <label className="block text-sm font-medium text-white mb-2">
-                Year of birth
+                {locale.yob}
               </label>
 
               <input
                 type="text"
                 min="1900"
                 max={new Date().getFullYear()}
-                placeholder="Enter your birth year"
+                placeholder={locale.enterYob}
                 value={yearOfBirth}
                 onChange={(e) => setYearOfBirth(e.target.value)}
                 className="w-full h-10 border border-slate-600 px-4 bg-white text-slate-800"
@@ -301,7 +301,7 @@ export default function CalculatorClient() {
             {/* FRANCHISE */}
             <div className="mb-6">
               <label className="block text-sm font-medium text-white mb-2">
-                Franchise
+                {locale.franchise}
               </label>
 
               <select 
@@ -320,7 +320,7 @@ export default function CalculatorClient() {
             {/* INSURER */}
             <div>
               <label className="block text-sm font-medium text-white mb-2">
-                Current Insurer
+                {locale.currentInsurer}
               </label>
 
               <select
@@ -329,7 +329,7 @@ export default function CalculatorClient() {
                 className="w-full h-10 border border-slate-600 px-4 text-slate-800 bg-white"
               >
                 <option className="text-black" value="">
-                  Select insurer
+                  {locale.selectInsurer}
                 </option>
 
                 {insurers.map((item) => (
@@ -346,26 +346,26 @@ export default function CalculatorClient() {
 
             <div className="mb-6 mt-6">
               <label className="block text-sm font-medium text-white mb-2">
-                Telephone
+                {locale.telephone}
               </label>
 
               <input
                 value={telephone}
                 onChange={(e) => setTelephone(e.target.value)}
-                placeholder="Enter telephone"
+                placeholder={locale.enterTelephone}
                 className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
               />
             </div>
 
             <div className="mb-6 mt-6">
               <label className="block text-sm font-medium text-white mb-2">
-                Email
+                {locale.email}
               </label>
 
               <input
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter email"
+                placeholder={locale.enterEmail}
                 className="w-full h-10 border-slate-600 px-4 bg-white text-slate-800 border"
               />
             </div>
@@ -393,22 +393,28 @@ export default function CalculatorClient() {
                 <PremiumResults
                   results={apiPremiums}
                   isLoading={isLoading}
+                  preFillPhone={telephone}
+                  preFillEmail={email}
+                  postCode={postcode}
+                  town={town}
+                  locationId={locationId}
+                  currentInsurer={insurer}
+                  yearOfBirth={yearOfBirth}
+                  franchise={franchise}
                 />
               ) : (
                 <div className="results-placeholder">
-                  <h3>Insurance comparison</h3>
+                  <h3>{locale.insuranceComparison}</h3>
                   <h3 className="mt-8 flex flex-col">
-                    Please enter your phone number and click on
+                    {locale.detail1}
                     <span>
-                      "Calculate premiums" to display the results.
+                      {locale.detail2}
                     </span>
                   </h3>
                 </div>
               )}
             </div>
-
           </div>
-
         </div>
       </div>
     </section>

@@ -69,7 +69,7 @@ export default function HeroSection({ lang }: HeroSectionProps) {
               href="/calculator"
               className="inline-flex items-center gap-2 bg-[#E91E8C] hover:bg-[#c41578] text-white font-semibold px-7 py-3.5 rounded-md transition-all duration-200 shadow-lg shadow-[#E91E8C]/30 hover:shadow-[#E91E8C]/50 hover:translate-y-[-1px]"
             >
-              Start Comparison
+              {locale.startComparision}
               <Calculator className="w-5 h-5" aria-hidden="true" />
             </a>
             <a
