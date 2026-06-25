@@ -2,10 +2,15 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Colos Impressum',
-  description: 'Informations légales sur COLOS SA, courtier en assurances basé en Suisse.',
+  title: 'Mentions Légales — COLOS SA, Courtier Assurance FINMA',
+  description:
+    "Mentions légales de COLOS SA (CHE-298.621.528), courtier en assurances enregistré FINMA (F01459929), domicilié à Evionnaz, Suisse. Informations réglementaires complètes.",
   alternates: {
     canonical: '/impressum',
+  },
+  robots: {
+    index: true,
+    follow: false,
   },
 }
 

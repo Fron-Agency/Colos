@@ -3,26 +3,32 @@ import AboutSection from "@/components/about-section"
 import Footer from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "Colos About",
+  title: "À Propos de COLOS SA — Courtier FINMA Agréé en Suisse",
   description:
-    "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions for businesses.",
+    "COLOS SA est un courtier en assurances indépendant, enregistré auprès de la FINMA. Plus de 15 ans d'expérience, plus de 10 000 clients satisfaits en Suisse. Découvrez notre équipe.",
   keywords: [
-    "COLOS",
-    "About COLOS",
-    "Company",
-    "Technology",
-    "Software Development",
-    "Digital Solutions",
+    "COLOS SA",
+    "courtier assurance Suisse",
+    "FINMA agréé",
+    "assurance indépendant",
+    "équipe COLOS",
+    "expert assurance Suisse",
   ],
   openGraph: {
-    title: "About Us | COLOS",
+    title: "À Propos de COLOS SA — Courtier FINMA Agréé",
     description:
-      "Learn more about COLOS, our expertise, values, and commitment to delivering innovative solutions.",
+      "Courtier en assurances indépendant, enregistré FINMA. Plus de 15 ans d'expérience pour trouver la meilleure couverture à vos côtés.",
     type: "website",
+    url: '/about',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "À Propos de COLOS SA — Courtier FINMA Agréé",
+    description: "Courtier en assurances indépendant, enregistré FINMA. Plus de 15 ans d'expérience.",
   },
   alternates: {
-    canonical: '/about'
-  }
+    canonical: '/about',
+  },
 };
 
 export default function About() {

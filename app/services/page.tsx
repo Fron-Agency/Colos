@@ -3,8 +3,31 @@ import Footer from "@/components/footer"
 import ServicesSection from "@/components/services-section"
 
 export const metadata: Metadata = {
-  title: 'COLOS Services',
-  description: 'You can check out COLOS Services',
+  title: 'Nos Assurances en Suisse — Santé, Vie, Voiture, Habitation | COLOS SA',
+  description:
+    "Découvrez toutes nos assurances : santé, vie, voiture, habitation, voyage, juridique et animaux. Solutions personnalisées pour les résidents suisses. Devis gratuit, réponse en 24h.",
+  keywords: [
+    'assurance santé Suisse',
+    'assurance vie Suisse',
+    'assurance voiture Suisse',
+    'assurance habitation Suisse',
+    'assurance voyage Suisse',
+    'protection juridique',
+    'assurance animaux Suisse',
+    'courtier assurance',
+  ],
+  openGraph: {
+    title: 'Nos Assurances en Suisse — COLOS SA',
+    description:
+      "Santé, vie, voiture, habitation, voyage et plus. Comparez et souscrivez au meilleur prix.",
+    type: 'website',
+    url: '/services',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nos Assurances en Suisse — COLOS SA',
+    description: "Santé, vie, voiture, habitation, voyage et plus. Comparez et souscrivez au meilleur prix.",
+  },
   alternates: {
     canonical: '/services',
   },

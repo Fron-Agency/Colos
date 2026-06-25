@@ -17,12 +17,23 @@ const serviceIconMap: Record<string, ComponentType<{ className?: string }>> = {
   voiture: CarIcon,
 }
 
+const serviceSlugMap: Record<string, string> = {
+  sante: '/services/assurance-sante',
+  vie: '/services/assurance-vie',
+  juridique: '/services/assurance-protection-juridique',
+  habitation: '/services/assurance-habitation',
+  voyage: '/services/assurance-voyage',
+  animaux: '/services/assurance-animaux',
+  voiture: '/services/assurance-voiture',
+}
+
 export default function ServicesSection({ asH1 } : { asH1: boolean }) {
   const { lang } = useLanguage()
   const locale = translations[lang].services
   const serviceItems = locale.items.map((item) => ({
     ...item,
     icon: serviceIconMap[item.id],
+    slug: serviceSlugMap[item.id] ?? '/services',
   }))
   return (
     <section id="services" className="py-20 bg-[#f3f3f3]" aria-labelledby="services-heading">
@@ -76,11 +87,9 @@ export default function ServicesSection({ asH1 } : { asH1: boolean }) {
               <article
                 key={service.id}
                 className={cn(
-                  'group bg-[#ebebeb] hover:bg-white rounded-2xl p-6 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-[#3D006E]/10 hover:-translate-y-1 cursor-pointer',
-                  // Center the last 3 cards in the 4-col grid
+                  'group bg-[#ebebeb] hover:bg-white rounded-2xl p-6 flex flex-col gap-4 transition-all duration-300 hover:shadow-xl hover:shadow-[#3D006E]/10 hover:-translate-y-1',
                   isLastThree && 'lg:col-span-1'
                 )}
-                aria-label={service.title}
               >
                 {/* Icon */}
                 <div
@@ -102,7 +111,7 @@ export default function ServicesSection({ asH1 } : { asH1: boolean }) {
 
                 {/* Link */}
                 <Link
-                  href="/services"
+                  href={service.slug}
                   className="inline-flex items-center gap-1.5 text-[#E91E8C] text-xs font-bold hover:gap-2.5 transition-all duration-200 mt-auto uppercase tracking-wide"
                   aria-label={`${locale.readMore} ${service.title}`}
                 >

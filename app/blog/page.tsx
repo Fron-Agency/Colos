@@ -3,8 +3,29 @@ import Footer from "@/components/footer"
 import BlogSection from "@/components/blog-section"
 
 export const metadata: Metadata = {
-  title: 'COLOS Blog',
-  description: 'In blog page of COLOS SA you can check out newest blogs',
+  title: 'Blog Assurance Suisse — Conseils, Actualités & Guides | COLOS SA',
+  description:
+    "Conseils d'experts sur l'assurance santé, vie, habitation et voyage en Suisse. Guides pratiques, actualités et astuces pour faire les meilleurs choix d'assurance.",
+  keywords: [
+    'blog assurance Suisse',
+    'conseils assurance',
+    'guide assurance santé',
+    'actualités assurance',
+    'assurance vie conseils',
+    'COLOS blog',
+  ],
+  openGraph: {
+    title: 'Blog Assurance Suisse — Conseils & Guides | COLOS SA',
+    description:
+      "Conseils d'experts et guides pratiques sur toutes vos assurances en Suisse.",
+    type: 'website',
+    url: '/blog',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Blog Assurance Suisse — Conseils & Guides | COLOS SA',
+    description: "Conseils d'experts et guides pratiques sur toutes vos assurances en Suisse.",
+  },
   alternates: {
     canonical: '/blog',
   },

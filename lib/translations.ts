@@ -1,4 +1,4 @@
-export const languages = ['fr', 'en', 'de'] as const
+﻿export const languages = ['fr', 'en', 'de'] as const
 export type Language = typeof languages[number]
 
 export type Translation = {
@@ -139,7 +139,7 @@ const translations: Record<Language, Translation> = {
       startComparision: "Commencer la comparaison"
     },
     calculator: {
-      heading: 'Calculateur d’assurance simplifié',
+      heading: "Calculateur d’assurance simplifié",
       subtitle: 'Comparez facilement les offres et trouvez une couverture adaptée à votre situation.',
       details: "Détails",
       location: "Localisation",
@@ -172,7 +172,7 @@ const translations: Record<Language, Translation> = {
     services: {
       headerLabel: 'NOS PRESTATIONS',
       title: 'meilleur',
-      subtitle: 'Découvrez des solutions d’assurance conçues pour la vie en Suisse.',
+      subtitle: "Découvrez des solutions d'assurance conçues pour la vie en Suisse.",
       description: "Des solutions d'assurance complètes pour chaque étape de votre vie en Suisse.",
       readMore: 'En savoir plus',
       contactCardTitle: 'Votre protection, notre priorité',
@@ -182,48 +182,48 @@ const translations: Record<Language, Translation> = {
           id: 'sante',
           title: 'Assurance santé',
           description: "Dès votre arrivée en Suisse, vous avez trois mois pour choisir une assurance santé.",
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'vie',
           title: 'Assurance-vie',
           description:
             "Découvrez comment le troisième pilier peut sécuriser votre retraite et vous offrir des avantages fiscaux significatifs.",
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'juridique',
           title: 'Assurance protection juridique',
           description:
             "Imaginez avoir un avocat à vos côtés chaque fois que vous en avez besoin, sans vous soucier des coûts.",
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'habitation',
           title: 'Assurance habitation',
           description: "Prenez soin de ce qui compte le plus pour vous avec notre assurance.",
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'voyage',
           title: 'Assurance voyage',
           description:
             "Partez l'esprit libre ! Même les vacances les plus attendues peuvent rencontrer des imprévus, comme des bagages volés ou des urgences médicales.",
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'animaux',
           title: 'Assurance pour animaux de compagnie',
           description:
             "Chaque animal apporte une joie unique dans nos vies, qu'il soit à plumes, à écailles ou à fourrure.",
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'voiture',
           title: 'Assurance voiture',
           description:
             "Protégez ce qui compte avec une assurance qui vous couvre en cas d'accident, de vol, ou d'autres surprises.",
-          href: '#contact',
+          href: '/contact',
         },
       ],
     },
@@ -302,7 +302,7 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-travel.webp',
           date: '15 Nov 2024',
           category: 'Voyage',
-          href: '#contact',
+          href: '/services/assurance-voyage',
         },
         {
           id: 2,
@@ -312,7 +312,7 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-family.webp',
           date: '02 Oct 2024',
           category: 'Famille',
-          href: '#contact',
+          href: '/services/assurance-vie',
         },
         {
           id: 3,
@@ -322,7 +322,7 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-home.webp',
           date: '18 Sep 2024',
           category: 'Habitation',
-          href: '#contact',
+          href: '/services/assurance-habitation',
         },
       ],
       viewAll: 'Voir tous les articles',
@@ -333,13 +333,13 @@ const translations: Record<Language, Translation> = {
     },
     footer: {
       serviceLinks: [
-        { label: 'Assurance santé', href: '#services' },
-        { label: 'Assurance-vie', href: '#services' },
-        { label: 'Assurance protection juridique', href: '#services' },
-        { label: 'Assurance habitation', href: '#services' },
-        { label: 'Assurance voyage', href: '#services' },
-        { label: 'Assurance pour animaux de compagnie', href: '#services' },
-        { label: 'Assurance voiture', href: '#services' },
+        { label: 'Assurance santé', href: '/services/assurance-sante' },
+        { label: 'Assurance-vie', href: '/services/assurance-vie' },
+        { label: 'Assurance protection juridique', href: '/services/assurance-protection-juridique' },
+        { label: 'Assurance habitation', href: '/services/assurance-habitation' },
+        { label: 'Assurance voyage', href: '/services/assurance-voyage' },
+        { label: 'Assurance pour animaux de compagnie', href: '/services/assurance-animaux' },
+        { label: 'Assurance voiture', href: '/services/assurance-voiture' },
       ],
       newsletterHeading: 'Abonnez-vous',
       newsletterDescription: 'Abonnez-vous à notre newsletter pour des réductions et plus encore.',
@@ -384,7 +384,7 @@ const translations: Record<Language, Translation> = {
       titleSuffix: 'life journey',
       subtitle: 'Personalized Swiss insurance solutions that protect what matters most.',
       description:
-        'We are committed to excellence, providing a strong shield against life’s uncertainties. As your trusted partner, we offer the protection and support you need to move forward with confidence.',
+        "We are committed to excellence, providing a strong shield against life's uncertainties. As your trusted partner, we offer the protection and support you need to move forward with confidence.",
       primaryCta: 'Learn more',
       secondaryCta: 'Contact us',
       stats: [
@@ -438,43 +438,43 @@ const translations: Record<Language, Translation> = {
           id: 'sante',
           title: 'Health insurance',
           description: 'When you arrive in Switzerland, you have three months to choose health insurance.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'vie',
           title: 'Life insurance',
           description: 'Discover how the third pillar can secure your retirement and provide valuable tax benefits.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'juridique',
           title: 'Legal protection insurance',
           description: 'Imagine having an attorney by your side whenever you need one, without worrying about the costs.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'habitation',
           title: 'Home insurance',
           description: 'Protect what matters most with our tailored home coverage.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'voyage',
           title: 'Travel insurance',
           description: 'Travel with peace of mind. Even the most anticipated trips can face unexpected issues like lost luggage or medical emergencies.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'animaux',
           title: 'Pet insurance',
           description: 'Every pet brings joy to our lives, whether feathered, scaled, or furry.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'voiture',
           title: 'Car insurance',
           description: 'Protect what matters with coverage for accidents, theft, and other surprises.',
-          href: '#contact',
+          href: '/contact',
         },
       ],
     },
@@ -553,17 +553,17 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-travel.webp',
           date: '15 Nov 2024',
           category: 'Travel',
-          href: '#contact',
+          href: '/services/assurance-voyage',
         },
         {
           id: 2,
           title: 'Protect your future: your trusted life insurance partner',
           excerpt:
-            'How to choose the right life insurance to safeguard your family’s future in Switzerland.',
+            "How to choose the right life insurance to safeguard your family's future in Switzerland.",
           image: '/images/blog-family.webp',
           date: '02 Oct 2024',
           category: 'Family',
-          href: '#contact',
+          href: '/services/assurance-vie',
         },
         {
           id: 3,
@@ -573,7 +573,7 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-home.webp',
           date: '18 Sep 2024',
           category: 'Home',
-          href: '#contact',
+          href: '/services/assurance-habitation',
         },
       ],
       viewAll: 'View all posts',
@@ -584,13 +584,13 @@ const translations: Record<Language, Translation> = {
     },
     footer: {
       serviceLinks: [
-        { label: 'Health insurance', href: '#services' },
-        { label: 'Life insurance', href: '#services' },
-        { label: 'Legal protection insurance', href: '#services' },
-        { label: 'Home insurance', href: '#services' },
-        { label: 'Travel insurance', href: '#services' },
-        { label: 'Pet insurance', href: '#services' },
-        { label: 'Car insurance', href: '#services' },
+        { label: 'Health insurance', href: '/services/assurance-sante' },
+        { label: 'Life insurance', href: '/services/assurance-vie' },
+        { label: 'Legal protection insurance', href: '/services/assurance-protection-juridique' },
+        { label: 'Home insurance', href: '/services/assurance-habitation' },
+        { label: 'Travel insurance', href: '/services/assurance-voyage' },
+        { label: 'Pet insurance', href: '/services/assurance-animaux' },
+        { label: 'Car insurance', href: '/services/assurance-voiture' },
       ],
       newsletterHeading: 'Subscribe',
       newsletterDescription: 'Subscribe to our newsletter for offers and updates.',
@@ -689,48 +689,48 @@ const translations: Record<Language, Translation> = {
           id: 'sante',
           title: 'Krankenversicherung',
           description: 'Wenn Sie in die Schweiz kommen, haben Sie drei Monate Zeit, eine Krankenversicherung zu wählen.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'vie',
           title: 'Lebensversicherung',
           description:
             'Entdecken Sie, wie die dritte Säule Ihre Altersvorsorge sichern und steuerliche Vorteile bieten kann.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'juridique',
           title: 'Rechtsschutzversicherung',
           description:
             'Stellen Sie sich vor, Sie hätten jederzeit einen Anwalt an Ihrer Seite, ohne sich um die Kosten sorgen zu müssen.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'habitation',
           title: 'Hausratversicherung',
           description: 'Schützen Sie, was Ihnen am wichtigsten ist, mit unserer maßgeschneiderten Hausratabsicherung.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'voyage',
           title: 'Reiseversicherung',
           description:
             'Reisen Sie beruhigt. Selbst die am meisten erwarteten Reisen können unerwartete Probleme wie verlorenes Gepäck oder medizinische Notfälle erleben.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'animaux',
           title: 'Haustierversicherung',
           description:
             'Jedes Tier bringt Freude in unser Leben, egal ob gefiedert, beschuppt oder pelzig.',
-          href: '#contact',
+          href: '/contact',
         },
         {
           id: 'voiture',
           title: 'Auto-Versicherung',
           description:
             'Schützen Sie, was wichtig ist, mit einer Versicherung für Unfälle, Diebstahl und andere Überraschungen.',
-          href: '#contact',
+          href: '/contact',
         },
       ],
     },
@@ -809,7 +809,7 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-travel.webp',
           date: '15 Nov 2024',
           category: 'Reise',
-          href: '#contact',
+          href: '/services/assurance-voyage',
         },
         {
           id: 2,
@@ -819,7 +819,7 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-family.webp',
           date: '02 Oct 2024',
           category: 'Familie',
-          href: '#contact',
+          href: '/services/assurance-vie',
         },
         {
           id: 3,
@@ -829,7 +829,7 @@ const translations: Record<Language, Translation> = {
           image: '/images/blog-home.webp',
           date: '18 Sep 2024',
           category: 'Wohnen',
-          href: '#contact',
+          href: '/services/assurance-habitation',
         },
       ],
       viewAll: 'Alle Beiträge anzeigen',
@@ -840,13 +840,13 @@ const translations: Record<Language, Translation> = {
     },
     footer: {
       serviceLinks: [
-        { label: 'Krankenversicherung', href: '#services' },
-        { label: 'Lebensversicherung', href: '#services' },
-        { label: 'Rechtsschutzversicherung', href: '#services' },
-        { label: 'Hausratversicherung', href: '#services' },
-        { label: 'Reiseversicherung', href: '#services' },
-        { label: 'Haustierversicherung', href: '#services' },
-        { label: 'Auto-Versicherung', href: '#services' },
+        { label: 'Krankenversicherung', href: '/services/assurance-sante' },
+        { label: 'Lebensversicherung', href: '/services/assurance-vie' },
+        { label: 'Rechtsschutzversicherung', href: '/services/assurance-protection-juridique' },
+        { label: 'Hausratversicherung', href: '/services/assurance-habitation' },
+        { label: 'Reiseversicherung', href: '/services/assurance-voyage' },
+        { label: 'Haustierversicherung', href: '/services/assurance-animaux' },
+        { label: 'Auto-Versicherung', href: '/services/assurance-voiture' },
       ],
       newsletterHeading: 'Abonnieren',
       newsletterDescription: 'Abonnieren Sie unseren Newsletter für Angebote und Neuigkeiten.',

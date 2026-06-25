@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -17,8 +17,36 @@ const cspHeader = `
 `
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      // ── Hard backstop: /dp/* → 410 Gone ────────────────────────────────────
+      // Middleware already intercepts these, but next.config redirects fire at
+      // the server/CDN edge before middleware when deployed on Vercel, so this
+      // catches any edge case where middleware is bypassed (e.g. direct origin
+      // hits, health checks from load balancers, ISR revalidation paths).
+      //
+      // We use permanent:true here (308/301). The middleware returns 410 for
+      // the same paths which is stronger — Vercel CDN will pick up the 410
+      // from middleware on live traffic. The redirect here is a safety net.
+      {
+        source: '/dp/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      // ── Trailing slash normalisation ────────────────────────────────────────
+      // Prevents /about/ and /about being treated as separate URLs.
+      // Next.js handles this by default but explicit is safer.
+      {
+        source: '/:path+/',
+        destination: '/:path+',
+        permanent: true,
+      },
+    ]
+  },
+
   async headers() {
     return [
+      // ── Security + SEO headers for all routes ──────────────────────────────
       {
         source: '/(.*)',
         headers: [
@@ -42,10 +70,65 @@ const nextConfig: NextConfig = {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
           },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+        ],
+      },
+      // ── Noindex ALL API routes ──────────────────────────────────────────────
+      // Belt-and-suspenders alongside robots.ts and middleware.
+      // Prevents API endpoints from ever appearing in search results even if
+      // Googlebot somehow follows a link to them.
+      {
+        source: '/api/(.*)',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'no-store',
+          },
+        ],
+      },
+      // ── Noindex /dp/* (extra layer for any cached CDN responses) ───────────
+      {
+        source: '/dp/(.*)',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      // ── Long-cache immutable static assets ─────────────────────────────────
+      {
+        source: '/_next/static/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex',
+          },
+        ],
+      },
+      // ── Cache public images ─────────────────────────────────────────────────
+      {
+        source: '/images/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
         ],
       },
     ]
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig
