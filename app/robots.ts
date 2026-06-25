@@ -2,71 +2,54 @@ import type { MetadataRoute } from 'next'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
+// NOTE on query parameters (?o=, ?fbclid=, ?gclid=, etc.):
+// robots.txt Disallow does NOT reliably block query-parameter variants —
+// Google ignores wildcard patterns in the path for parameter-only differences.
+// Parameter URL blocking is handled in middleware.ts (301 redirect to clean URL)
+// and via Google Search Console → Settings → URL Parameters.
+// Do NOT add *?param=* patterns here — they cause robots.txt parse errors.
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // ── Main rule: crawl content pages, block everything else ───────────────
+      // ── Default: allow all content, block infrastructure ───────────────────
       {
         userAgent: '*',
-        allow: [
-          '/',
-          '/about',
-          '/services',
-          '/services/',
-          '/calculator',
-          '/blog',
-          '/contact',
-          '/impressum',
-          '/privacy',
-          '/sitemap.xml',
-        ],
+        allow: '/',
         disallow: [
-          // API routes — never crawl
-          '/api/',
-          // Next.js build artifacts — should never appear as pages
-          '/_next/',
-          // /dp/* routes — 14,700 GSC 404s from affiliate/coupon scrapers
-          // These URLs don't exist in this app and never will.
-          '/dp/',
-          // Query parameter URL variants — 842k Crawled Not Indexed
-          // robots.txt disallow with query params is respected by Googlebot
-          // when the parameter appears alone or with other noise params.
-          '*?o=*',
-          '*?_g=*',
-          '*?fbclid=*',
-          '*?gclid=*',
-          '*?msclkid=*',
-          '*?ttclid=*',
-          '*?twclid=*',
-          '*?utm_source=*',
-          '*?utm_medium=*',
-          '*?utm_campaign=*',
-          '*?utm_content=*',
-          '*?utm_term=*',
-          '*?utm_id=*',
-          '*?ref=*',
-          '*?mc_cid=*',
-          '*?mc_eid=*',
+          '/api/',      // API routes — functional only, never index
+          '/_next/',    // Next.js build artifacts
+          '/dp/',       // Non-existent /dp/* routes (14,700 GSC 404s from scrapers)
         ],
       },
-      // ── Block all crawlers from API routes explicitly ───────────────────────
+      // ── Googlebot — same rules, explicit for clarity ────────────────────────
       {
         userAgent: 'Googlebot',
-        disallow: ['/api/', '/_next/', '/dp/'],
+        allow: '/',
+        disallow: [
+          '/api/',
+          '/_next/',
+          '/dp/',
+        ],
       },
-      // ── Block known bad bots that generate /dp/* traffic ───────────────────
-      // These user agents are commonly associated with affiliate scrapers and
-      // coupon aggregators that generate the /dp/cash-discount/* URL pattern.
+      // ── Block aggressive SEO crawlers that don't respect crawl-delay ────────
       {
         userAgent: 'AhrefsBot',
-        disallow: ['/'],
+        disallow: '/',
       },
       {
         userAgent: 'SemrushBot',
-        disallow: ['/dp/', '/api/'],
+        disallow: ['/api/', '/dp/'],
+      },
+      {
+        userAgent: 'MJ12bot',
+        disallow: '/',
+      },
+      {
+        userAgent: 'DotBot',
+        disallow: '/',
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
   }
 }
