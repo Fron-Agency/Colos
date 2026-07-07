@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   description:
     'COLOS vous accompagne dans le choix de votre assurance maladie en Suisse avec un conseil personnalisé et une rencontre humaine. Prenez rendez-vous aujourd\'hui.',
   keywords: ['assurance maladie suisse', 'courtier assurance', 'conseil assurance', 'COLOS', 'Krankenkasse Beratung'],
+  icons: {
+    icon: [
+      { url: '/lo.svg', type: 'image/svg+xml' },
+    ],
+  },
   authors: [{ name: 'COLOS SA' }],
   openGraph: {
     title: 'COLOS — Votre Courtier en Assurances Suisse',
