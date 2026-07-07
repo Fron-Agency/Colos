@@ -198,13 +198,13 @@ export default function ContactSection() {
                             }
                             className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#E91E8C]"
                         >
-                            <option value="">Select an option</option>
-                            <option value="Facebook">Facebook</option>
-                            <option value="Instagram">Instagram</option>
-                            <option value="Website">Website</option>
-                            <option value="Friend">Friend</option>
-                            <option value="Company">Company</option>
-                            <option value="Other">Other</option>
+                            <option value="">{t.referralOptions.select}</option>
+                            <option value="Facebook">{t.referralOptions.facebook}</option>
+                            <option value="Instagram">{t.referralOptions.instagram}</option>
+                            <option value="Website">{t.referralOptions.website}</option>
+                            <option value="Friend">{t.referralOptions.friend}</option>
+                            <option value="Company">{t.referralOptions.company}</option>
+                            <option value="Other">{t.referralOptions.other}</option>
                         </select>
                         <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
 

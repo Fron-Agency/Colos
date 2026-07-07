@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { TrendingDown, Calendar, Wallet, ArrowRight } from 'lucide-react'
+import translations from '@/lib/translations'
+import { useLanguage } from './app-shell'
 
 const monthlyPremiums: Record<number, { best: number; average: number; worst: number }> = {
   300: { best: 298, average: 387, worst: 478 },
@@ -13,6 +15,8 @@ const monthlyPremiums: Record<number, { best: number; average: number; worst: nu
 }
 
 export function SavingsCalculator() {
+  const { lang } = useLanguage()
+  const t = translations[lang].savingsCalculator
   const [deductible, setDeductible] = useState(300)
   const [age, setAge] = useState(32)
 
@@ -24,9 +28,9 @@ export function SavingsCalculator() {
   const yearlySaving = (avg - best) * 12
 
   const bars = [
-    { label: 'Best offer', amount: best, color: 'bg-primary', pct: (best / worst) * 100 },
-    { label: 'Market avg.', amount: avg, color: 'bg-blue-300', pct: (avg / worst) * 100 },
-    { label: 'Most expensive', amount: worst, color: 'bg-muted', pct: 100 },
+    { label: t.bestOffer, amount: best, color: 'bg-primary', pct: (best / worst) * 100 },
+    { label: t.marketAvg, amount: avg, color: 'bg-blue-300', pct: (avg / worst) * 100 },
+    { label: t.mostExpensive, amount: worst, color: 'bg-muted', pct: 100 },
   ]
 
   return (
@@ -35,14 +39,14 @@ export function SavingsCalculator() {
         {/* Section header */}
         <div className="text-center mb-12 lg:mb-16">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-4">
-            Savings calculator
+            {t.eyebrow}
           </p>
           <h2 className="font-serif text-4xl lg:text-5xl text-foreground text-balance">
-            See how much you could{' '}
-            <span className="italic text-primary">save today</span>
+            {t.headingPrefix}{' '}
+            <span className="italic text-primary">{t.headingHighlight}</span>
           </h2>
           <p className="text-lg text-muted-foreground mt-4 max-w-lg mx-auto leading-relaxed">
-            Adjust your profile below and instantly see estimated savings based on real Swiss premium data.
+            {t.subtitle}
           </p>
         </div>
 
@@ -54,7 +58,7 @@ export function SavingsCalculator() {
               {/* Age slider */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <label className="text-sm font-semibold text-foreground">Your age</label>
+                  <label className="text-sm font-semibold text-foreground">{t.ageLabel}</label>
                   <span className="text-2xl font-bold text-primary font-serif">{age}</span>
                 </div>
                 <input
@@ -77,7 +81,7 @@ export function SavingsCalculator() {
               {/* Deductible selector */}
               <div>
                 <label className="text-sm font-semibold text-foreground mb-3 block">
-                  Annual deductible (CHF)
+                  {t.deductibleLabel}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[300, 500, 1000, 1500, 2000, 2500].map((d) => (
@@ -90,7 +94,7 @@ export function SavingsCalculator() {
                           : 'bg-background text-muted-foreground border-border hover:border-primary/50 hover:text-foreground'
                       }`}
                     >
-                      {d >= 1000 ? `${d / 1000}K` : d}
+                      {d}
                     </button>
                   ))}
                 </div>
@@ -104,7 +108,7 @@ export function SavingsCalculator() {
               {/* Bar chart */}
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-5">
-                  Monthly premium comparison
+                  {t.comparisonLabel}
                 </p>
                 <div className="flex flex-col gap-4">
                   {bars.map((bar) => (
@@ -131,7 +135,7 @@ export function SavingsCalculator() {
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <TrendingDown className="w-5 h-5 text-primary" />
                     <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                      Potential yearly savings
+                      {t.yearlySavings}
                     </p>
                   </div>
                   <p className="text-5xl font-bold text-foreground font-serif">
@@ -139,7 +143,7 @@ export function SavingsCalculator() {
                     <span className="text-primary">{yearlySaving.toLocaleString()}</span>
                   </p>
                   <p className="text-sm text-muted-foreground mt-2">
-                    vs. market average
+                    {t.vsMarketAverage}
                   </p>
                 </div>
 
@@ -148,20 +152,20 @@ export function SavingsCalculator() {
                   <div className="bg-muted rounded-2xl p-4 text-center">
                     <Wallet className="w-5 h-5 text-muted-foreground mx-auto mb-1.5" />
                     <p className="text-2xl font-bold text-foreground">CHF {best}</p>
-                    <p className="text-xs text-muted-foreground mt-1">Best monthly</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t.bestMonthly}</p>
                   </div>
                   <div className="bg-muted rounded-2xl p-4 text-center">
                     <Calendar className="w-5 h-5 text-muted-foreground mx-auto mb-1.5" />
                     <p className="text-2xl font-bold text-foreground">CHF {best * 12}</p>
-                    <p className="text-xs text-muted-foreground mt-1">Best yearly</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t.bestYearly}</p>
                   </div>
                 </div>
 
                 <a
-                  href="#compare"
+                  href="/calculator"
                   className="flex items-center justify-center gap-2 bg-primary text-primary-foreground font-semibold py-4 rounded-2xl hover:bg-primary/90 transition-all hover:shadow-lg"
                 >
-                  Claim these savings
+                  {t.claimSavings}
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -170,7 +174,7 @@ export function SavingsCalculator() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground mt-4">
-          * Estimates based on 2025 premium data. Actual premiums vary by canton and insurer.
+          {t.disclaimer}
         </p>
       </div>
     </section>

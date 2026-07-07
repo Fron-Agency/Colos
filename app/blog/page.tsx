@@ -1,4 +1,5 @@
 import { BlogSection } from '@/components/blog-section'
+import { BlogHero } from '@/components/blog-hero'
 import { Footer } from '@/components/footer'
 import type { Metadata } from 'next'
 
@@ -40,14 +41,7 @@ export default function Blog() {
           "linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)",
       }}
     >
-        <div className="max-w-4xl mx-auto px-6 pt-36 pb-8 text-center">
-          <h1 className="font-serif text-4xl md:text-5xl text-white font-medium mb-4 text-balance">
-            Le <span className="italic brand-gradient-text">Blog</span> Assurance Suisse
-          </h1>
-          <p className="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
-            Conseils d&apos;experts, guides pratiques et actualités sur l&apos;assurance santé, vie, habitation et voyage en Suisse.
-          </p>
-        </div>
+        <BlogHero />
         <div className="py-24">
           <BlogSection />
         </div>

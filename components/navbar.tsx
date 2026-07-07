@@ -12,7 +12,6 @@ interface NavbarProps {
 const navLinks = (locale: Translation['navigation']) => [
   { label: locale.home, href: '/' },
   { label: locale.calculator, href: '/calculator' },
-  { label: locale.about, href: '/about' },
   { label: locale.services, href: '/services' },
   { label: locale.blog, href: '/blog' },
   { label: locale.contact, href: '/contact' },

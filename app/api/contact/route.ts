@@ -7,17 +7,13 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: NextRequest) {
-  // Block requests that don't come from the COLOS domain.
-  // External bots POSTing to this endpoint are a primary source of the 262
-  // GSC 5xx errors — the Resend SDK throws when called with bad payloads from
-  // unauthenticated origins.
   if (!validateOrigin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
   }
 
   try {
     const body = await req.json()
-    const { firstName, lastName, email, phone, referralSource, subject, message } = body
+    const { firstName, lastName, email, phone, referralSource, message } = body
 
     // Minimal field validation — prevents Resend from throwing on empty payloads
     if (!email || typeof email !== 'string' || !email.includes('@')) {
@@ -34,7 +30,6 @@ export async function POST(req: NextRequest) {
         <p><strong>Email:</strong> ${email}</p>
         ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
         ${referralSource ? `<p><strong>Referral Source:</strong> ${referralSource}</p>` : ''}
-        ${subject ? `<p><strong>Subject:</strong> ${subject}</p>` : ''}
         ${message ? `<p><strong>Message:</strong></p><p>${String(message).replace(/\n/g, '<br />')}</p>` : ''}
       `,
     })

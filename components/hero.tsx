@@ -14,7 +14,7 @@ export function Hero({ lang } : HeroSectionProps) {
   const locale = translations[lang].hero
   
   const stats = [
-    { value: '15+', label: `${locale.stats[2].label}` },
+    { value: '3+', label: `${locale.stats[2].label}` },
     { value: '10k+', label: `${locale.stats[0].label}` },
     { value: '100%', label: `${locale.stats[1].label}` },
   ]
@@ -39,7 +39,7 @@ export function Hero({ lang } : HeroSectionProps) {
       </div>
 
       {/* Content */}
-      <div className="relative flex-1 flex flex-col justify-end max-w-7xl mx-auto w-full px-6 lg:px-10 pt-36 pb-20 lg:pb-28">
+      <div className="relative flex-1 flex flex-col justify-end max-w-7xl mx-auto w-full px-6 lg:px-10 pt-36 pb-20 lg:pb-42">
         <div className="max-w-3xl">
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 mb-6">

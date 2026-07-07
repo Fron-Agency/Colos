@@ -61,9 +61,14 @@ export type Translation = {
     headingHighlight: string
     headingSuffix: string
     subtitle: string
-    posts: Array<{ id: number; title: string; excerpt: string; image: string; date: string; category: string; href: string }>
+    heroTitlePrefix: string
+    heroTitleHighlight: string
+    heroTitleSuffix: string
+    heroSubtitle: string
+    posts: Array<{ id: number; title: string; excerpt: string; image: string; date: string; category: string; readTime: string; href: string }>
     viewAll: string
     readArticle: string
+    readTimeSuffix: string
   }
   contact: {
     subtitle: string
@@ -85,6 +90,15 @@ export type Translation = {
     email: string
     fullName: string
     referralSource: string
+    referralOptions: {
+      select: string
+      facebook: string
+      instagram: string
+      website: string
+      friend: string
+      company: string
+      other: string
+    }
     subject: string
     message: string
     emailInputLabel: string
@@ -152,6 +166,7 @@ export type Translation = {
     emailLabel: string
     officeLabel: string
     officeValue: string
+    officeSalesValue: string
     formLabel: string
     fullNameLabel: string
     fullNamePlaceholder: string
@@ -166,11 +181,79 @@ export type Translation = {
     sentTitle: string
     sentDescription: string
     linkCategories: { services: string; company: string; legal: string }
-    serviceLinks: string[]
-    companyLinks: string[]
-    legalLinks: string[]
+    serviceLinks: Array<{ label: string; href: string }>
+    companyLinks: Array<{ label: string; href: string }>
+    legalLinks: Array<{ label: string; href: string }>
     brandDescription: string
     copyright: string
+    finmaLabel: string
+    finma: string
+    referralSource: string
+    referralOptions: {
+      select: string
+      facebook: string
+      instagram: string
+      website: string
+      friend: string
+      company: string
+      other: string
+    }
+  }
+  privacyPage: {
+    backLabel: string
+    title: string
+    lastUpdated: string
+    sections: Array<{ heading: string; body: string[] }>
+  }
+  impressumPage: {
+    backLabel: string
+    title: string
+    subtitle: string
+    siteOwnerHeading: string
+    hqLabel: string
+    salesOfficeLabel: string
+    countryLabel: string
+    contactHeading: string
+    phoneLabel: string
+    emailLabel: string
+    legalIdHeading: string
+    legalFormLabel: string
+    legalForm: string
+    uidLabel: string
+    finmaRegistryLabel: string
+    supervisoryHeading: string
+    supervisoryBody: string
+    supervisoryAddress: string
+    liabilityHeading: string
+    liabilityBody: string
+    ipHeading: string
+    ipBody: string
+    lawHeading: string
+    lawBody: string
+  }
+  servicesPage: {
+    heroTitlePrefix: string
+    heroTitleHighlight: string
+    heroTitleSuffix: string
+    heroSubtitle: string
+  }
+  savingsCalculator: {
+    eyebrow: string
+    headingPrefix: string
+    headingHighlight: string
+    subtitle: string
+    ageLabel: string
+    deductibleLabel: string
+    comparisonLabel: string
+    bestOffer: string
+    marketAvg: string
+    mostExpensive: string
+    yearlySavings: string
+    vsMarketAverage: string
+    bestMonthly: string
+    bestYearly: string
+    claimSavings: string
+    disclaimer: string
   }
 }
 
@@ -189,9 +272,9 @@ const translations: Record<Language, Translation> = {
     hero: {
       broker: 'Courtier en assurances — Suisse',
       badge: 'Assurance en Suisse',
-      titlePrefix: 'Couverture colossale pour votre',
-      titleHighlight: 'incroyable',
-      titleSuffix: 'parcours de vie',
+      titlePrefix: "L'assurance,",
+      titleHighlight: 'expliquée',
+      titleSuffix: 'humainement.',
       subtitle: "Des solutions d'assurance suisses personnalisées pour vous protéger au quotidien.",
       description:
         "Nous nous engageons à l'excellence, vous offrant un bouclier solide contre les incertitudes de la vie. En tant que partenaire de confiance, nous vous fournissons l'assurance et le soutien nécessaires pour naviguer en toute confiance tout au long du parcours de la vie.",
@@ -410,7 +493,8 @@ const translations: Record<Language, Translation> = {
       phoneLabel: 'Téléphone',
       emailLabel: 'Email',
       officeLabel: 'Bureau',
-      officeValue: '1902 Evionnaz',
+      officeValue: 'Siège - Evionnaz',
+      officeSalesValue: 'Bureau de vente - Rue de Lausanne 75 1020 Renens',
       formLabel: 'Formulaire de contact',
       fullNameLabel: 'Nom complet',
       fullNamePlaceholder: 'Marie Dupont',
@@ -425,12 +509,36 @@ const translations: Record<Language, Translation> = {
       sentTitle: 'Message reçu',
       sentDescription: 'Un conseiller vous contactera dans les 24 heures.',
       linkCategories: { services: 'Services', company: 'Entreprise', legal: 'Légal' },
-      serviceLinks: ['Assurance maladie', 'Assurance vie', 'Assurance habitation', 'Assurance voiture', 'Assurance voyage'],
-      companyLinks: ['À propos', 'Notre équipe', 'Blog', 'Carrières', 'Presse'],
-      legalLinks: ['Politique de confidentialité', "Conditions d'utilisation", 'Mentions légales', 'Disclosure FINMA'],
+      serviceLinks: [
+        { label: 'Assurance maladie', href: '/services/assurance-sante' },
+        { label: 'Assurance vie', href: '/services/assurance-vie' },
+        { label: 'Assurance habitation', href: '/services/assurance-habitation' },
+        { label: 'Assurance voiture', href: '/services/assurance-voiture' },
+        { label: 'Assurance voyage', href: '/services/assurance-voyage' },
+      ],
+      companyLinks: [
+        { label: 'À propos', href: '/about' },
+        { label: 'Blog', href: '/blog' },
+      ],
+      legalLinks: [
+        { label: 'Politique de confidentialité', href: '/privacy' },
+        { label: 'Mentions légales', href: '/impressum' },
+      ],
       brandDescription:
-        'Courtier en assurances indépendant, certifié FINMA. Au service des particuliers, familles et entreprises en Suisse depuis 2009.',
-      copyright: '© 2025 COLOS SA. Tous droits réservés. Inscription FINMA n° F00000000.',
+        'Courtier en assurances indépendant, certifié FINMA. Au service des particuliers, familles et entreprises en Suisse depuis 2023.',
+      copyright: '© 2025 COLOS SA. Tous droits réservés.',
+      finma: "Numéro d'enregistrement FINMA : F01459929.",
+      finmaLabel: "Numéro d'enregistrement FINMA",
+      referralSource: "Source de parrainage",
+      referralOptions: {
+        select: 'Sélectionnez une option',
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        website: 'Site web',
+        friend: 'Ami(e)',
+        company: 'Entreprise',
+        other: 'Autre',
+      },
     },
     about: {
       eyebrow: 'DÉCOUVREZ VOS MEILLEURES OFFRES',
@@ -568,40 +676,49 @@ const translations: Record<Language, Translation> = {
       headingHighlight: 'mises à jour',
       headingSuffix: '',
       subtitle: 'Conseils utiles, actualités et idées pour votre assurance en Suisse.',
+      heroTitlePrefix: 'Le',
+      heroTitleHighlight: 'Blog',
+      heroTitleSuffix: 'Assurance Suisse',
+      heroSubtitle:
+        "Conseils d'experts, guides pratiques et actualités sur l'assurance santé, vie, habitation et voyage en Suisse.",
       posts: [
         {
           id: 1,
-          title: "Naviguer l'esprit tranquille : l'importance de l'assurance voyage en Suisse",
+          title: "Comment changer d'assurance maladie suisse avant l'échéance de novembre",
           excerpt:
-            "Découvrez pourquoi une assurance voyage est indispensable pour tout résident suisse qui part à l'étranger.",
-          image: '/images/blog-travel.webp',
-          date: '15 Nov 2024',
-          category: 'Voyage',
-          href: '/services/assurance-voyage',
+            "Chaque année, les résidents suisses peuvent économiser des centaines de francs en changeant d'assureur avant le 30 novembre. Voici votre guide complet.",
+          image: '/images/blog-family.webp',
+          date: '12 Nov 2025',
+          category: 'Assurance maladie',
+          readTime: '5 min',
+          href: '/services/assurance-maladie',
         },
         {
           id: 2,
-          title: 'Préserver votre avenir : votre partenaire de confiance en assurance',
+          title: 'La franchise expliquée : quelle franchise choisir ?',
           excerpt:
-            "Comment choisir la bonne assurance-vie pour sécuriser l'avenir de votre famille en Suisse.",
-          image: '/images/blog-family.webp',
-          date: '02 Oct 2024',
-          category: 'Famille',
-          href: '/services/assurance-vie',
+            'Le choix de la franchise peut considérablement changer votre prime mensuelle. Nous décryptons les calculs pour chaque situation de vie.',
+          image: '/images/blog-home.webp',
+          date: '28 Oct 2025',
+          category: 'Guide',
+          readTime: '7 min',
+          href: '/services/assurance-maladie',
         },
         {
           id: 3,
-          title: "Gardien de votre paradis suisse : dévoiler l'essence de l'assurance de biens avec Colos",
+          title: "L'assurance maladie en Suisse pour les expatriés : tout ce qu'il faut savoir",
           excerpt:
-            "Tout ce que vous devez savoir sur la protection de votre domicile avec une assurance habitation adaptée.",
-          image: '/images/blog-home.webp',
-          date: '18 Sep 2024',
-          category: 'Habitation',
-          href: '/services/assurance-habitation',
+            'Nouvellement arrivé en Suisse ? Vous avez 3 mois pour choisir un assureur maladie. Nous expliquons les règles, les coûts et les meilleures options pour les expatriés.',
+          image: '/images/blog-travel.webp',
+          date: '15 Oct 2025',
+          category: 'Expatriés',
+          readTime: '9 min',
+          href: '/services/assurance-maladie',
         },
       ],
       viewAll: 'Voir tous les articles',
-      readArticle: 'Lire l article',
+      readArticle: "Lire l'article",
+      readTimeSuffix: 'de lecture',
     },
     contact: {
       subtitle: 'Contactez notre équipe experte pour une assistance rapide et personnalisée.',
@@ -634,12 +751,148 @@ const translations: Record<Language, Translation> = {
       email: 'info@colos.ch',
       fullName: 'Nom complet',
       referralSource: 'Source de parrainage',
+      referralOptions: {
+        select: 'Sélectionnez une option',
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        website: 'Site web',
+        friend: 'Ami(e)',
+        company: 'Entreprise',
+        other: 'Autre',
+      },
       subject: 'Sujet',
       message: 'Message',
       emailInputLabel: 'Votre adresse e-mail',
       phoneInputLabel: 'Votre numéro de téléphone',
       send: 'Envoyer',
-      addressInfo: "Adresse"
+      addressInfo: "Adresse",
+    },
+    privacyPage: {
+      backLabel: '← Retour',
+      title: 'Politique de confidentialité',
+      lastUpdated: 'Dernière mise à jour : juillet 2026',
+      sections: [
+        {
+          heading: '1. Responsable du traitement',
+          body: [
+            'Le responsable du traitement des données personnelles collectées via ce site est :',
+            'COLOS SA\n1902 Evionnaz, Suisse\ninfo@colos.ch',
+          ],
+        },
+        {
+          heading: '2. Données collectées',
+          body: [
+            'Nous collectons les données suivantes lorsque vous remplissez notre formulaire de contact ou de newsletter : prénom et nom, adresse e-mail, numéro de téléphone (facultatif).',
+            "Nous collectons également des données de navigation anonymisées (pages visitées, durée de visite) à des fins statistiques.",
+          ],
+        },
+        {
+          heading: '3. Finalités du traitement',
+          body: [
+            'Vos données sont utilisées pour répondre à vos demandes de contact ou de renseignements, vous envoyer notre newsletter (avec votre consentement), et améliorer nos services et l\'expérience utilisateur.',
+          ],
+        },
+        {
+          heading: '4. Base légale',
+          body: [
+            'Le traitement repose sur votre consentement explicite (art. 6 nLPD), donné lors de la soumission du formulaire. Vous pouvez retirer ce consentement à tout moment en nous contactant.',
+          ],
+        },
+        {
+          heading: '5. Conservation des données',
+          body: [
+            'Vos données sont conservées aussi longtemps que nécessaire aux finalités décrites ci-dessus, et au maximum 3 ans après votre dernier contact avec nous, sauf obligation légale contraire.',
+          ],
+        },
+        {
+          heading: '6. Partage des données',
+          body: [
+            "Nous ne vendons pas vos données personnelles. Elles peuvent être transmises à des prestataires techniques (hébergeur, service d'envoi d'e-mails) dans le strict cadre de l'exécution de nos services, sous contrat de confidentialité. Aucun transfert n'est effectué hors de Suisse ou de l'Espace économique européen sans garanties appropriées.",
+          ],
+        },
+        {
+          heading: '7. Vos droits',
+          body: [
+            'Conformément à la loi fédérale sur la protection des données (nLPD), vous disposez des droits suivants : droit d\'accès à vos données, droit de rectification en cas d\'inexactitude, droit à l\'effacement de vos données, droit à la portabilité de vos données, droit d\'opposition au traitement.',
+            'Pour exercer ces droits, contactez-nous à info@colos.ch.',
+          ],
+        },
+        {
+          heading: '8. Cookies',
+          body: [
+            "Ce site peut utiliser des cookies techniques nécessaires à son bon fonctionnement. Aucun cookie publicitaire ou de traçage tiers n'est utilisé sans votre consentement préalable.",
+          ],
+        },
+        {
+          heading: '9. Sécurité',
+          body: [
+            'Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte ou divulgation.',
+          ],
+        },
+        {
+          heading: '10. Modifications',
+          body: [
+            'Nous nous réservons le droit de modifier cette politique à tout moment. La version en vigueur est celle publiée sur cette page, avec la date de mise à jour indiquée en haut.',
+          ],
+        },
+      ],
+    },
+    impressumPage: {
+      backLabel: '← Retour',
+      title: 'Impressum',
+      subtitle: 'Mentions légales',
+      siteOwnerHeading: 'Responsable du site',
+      hqLabel: 'Siège : 1902 Evionnaz',
+      salesOfficeLabel: 'Bureau de vente : Rue de Lausanne 75, 1020 Renens',
+      countryLabel: 'Suisse',
+      contactHeading: 'Contact',
+      phoneLabel: 'Téléphone',
+      emailLabel: 'Email',
+      legalIdHeading: 'Identification légale',
+      legalFormLabel: 'Forme juridique',
+      legalForm: 'Société Anonyme (SA)',
+      uidLabel: 'Numéro UID',
+      finmaRegistryLabel: 'Registre FINMA',
+      supervisoryHeading: 'Autorité de surveillance',
+      supervisoryBody:
+        "COLOS SA est enregistrée auprès de la FINMA (Autorité fédérale de surveillance des marchés financiers) en tant qu'intermédiaire d'assurance.",
+      supervisoryAddress: 'FINMA, Laupenstrasse 27, 3003 Berne',
+      liabilityHeading: 'Limitation de responsabilité',
+      liabilityBody:
+        "Les informations publiées sur ce site sont fournies à titre purement informatif. COLOS SA s'efforce d'en assurer l'exactitude mais ne peut garantir l'absence d'erreurs ou d'omissions. COLOS SA décline toute responsabilité pour les dommages directs ou indirects résultant de l'utilisation de ce site.",
+      ipHeading: 'Propriété intellectuelle',
+      ipBody:
+        "Tous les contenus de ce site (textes, images, logos, graphiques) sont la propriété de COLOS SA ou sont utilisés avec l'autorisation de leurs titulaires. Toute reproduction, même partielle, est interdite sans accord écrit préalable.",
+      lawHeading: 'Droit applicable',
+      lawBody:
+        'Ce site est soumis au droit suisse. En cas de litige, les tribunaux du canton du Valais sont compétents.',
+    },
+    servicesPage: {
+      heroTitlePrefix: 'Nos',
+      heroTitleHighlight: 'Assurances',
+      heroTitleSuffix: 'en Suisse',
+      heroSubtitle:
+        'Santé, vie, voiture, habitation, voyage, protection juridique et animaux. Solutions personnalisées, devis gratuit, réponse en 24h.',
+    },
+    savingsCalculator: {
+      eyebrow: 'Calculateur d’économies',
+      headingPrefix: 'Découvrez combien vous pourriez',
+      headingHighlight: "économiser aujourd'hui",
+      subtitle:
+        'Ajustez votre profil ci-dessous et découvrez instantanément les économies estimées, basées sur de vraies données de primes suisses.',
+      ageLabel: 'Votre âge',
+      deductibleLabel: 'Franchise annuelle (CHF)',
+      comparisonLabel: 'Comparaison des primes mensuelles',
+      bestOffer: 'Meilleure offre',
+      marketAvg: 'Moyenne du marché',
+      mostExpensive: 'Le plus cher',
+      yearlySavings: 'Économies annuelles potentielles',
+      vsMarketAverage: 'vs. moyenne du marché',
+      bestMonthly: 'Meilleur tarif mensuel',
+      bestYearly: 'Meilleur tarif annuel',
+      claimSavings: 'Profiter de ces économies',
+      disclaimer:
+        '* Estimations basées sur les données de primes 2025. Les primes réelles varient selon le canton et l’assureur.',
     },
   },
   en: {
@@ -656,9 +909,9 @@ const translations: Record<Language, Translation> = {
     hero: {
       broker: 'Insurance Broker — Switzerland',
       badge: 'Swiss coverage',
-      titlePrefix: 'Gigantic coverage for your',
-      titleHighlight: 'incredible',
-      titleSuffix: 'life journey',
+      titlePrefix: 'The insurance,',
+      titleHighlight: 'explained',
+      titleSuffix: 'in a human way.',
       subtitle: 'Personalized Swiss insurance solutions that protect what matters most.',
       description:
         "We are committed to excellence, providing a strong shield against life's uncertainties. As your trusted partner, we offer the protection and support you need to move forward with confidence.",
@@ -877,7 +1130,8 @@ const translations: Record<Language, Translation> = {
       phoneLabel: 'Phone',
       emailLabel: 'Email',
       officeLabel: 'Office',
-      officeValue: '1902 Evionnaz',
+      officeValue: 'Headquarters - Evionnaz',
+      officeSalesValue: 'Sales office - 75 Lausanne Street, 1020 Renens',
       formLabel: 'Contact form',
       fullNameLabel: 'Full name',
       fullNamePlaceholder: 'Marie Dupont',
@@ -892,12 +1146,36 @@ const translations: Record<Language, Translation> = {
       sentTitle: 'Message received',
       sentDescription: 'An advisor will contact you within 24 hours.',
       linkCategories: { services: 'Services', company: 'Company', legal: 'Legal' },
-      serviceLinks: ['Health insurance', 'Life insurance', 'Home insurance', 'Car insurance', 'Travel insurance'],
-      companyLinks: ['About us', 'Our team', 'Blog', 'Careers', 'Press'],
-      legalLinks: ['Privacy policy', 'Terms of use', 'Legal notice', 'FINMA disclosure'],
+      serviceLinks: [
+        { label: 'Health insurance', href: '/services/assurance-sante' },
+        { label: 'Life insurance', href: '/services/assurance-vie' },
+        { label: 'Home insurance', href: '/services/assurance-habitation' },
+        { label: 'Car insurance', href: '/services/assurance-voiture' },
+        { label: 'Travel insurance', href: '/services/assurance-voyage' },
+      ],
+      companyLinks: [
+        { label: 'About us', href: '/about' },
+        { label: 'Blog', href: '/blog' },
+      ],
+      legalLinks: [
+        { label: 'Privacy policy', href: '/privacy' },
+        { label: 'Legal notice', href: '/impressum' },
+      ],
       brandDescription:
-        'Independent, FINMA-certified insurance broker. Serving individuals, families, and businesses in Switzerland since 2009.',
-      copyright: '© 2025 COLOS SA. All rights reserved. FINMA registration no. F00000000.',
+        'Independent, FINMA-certified insurance broker. Serving individuals, families, and businesses in Switzerland since 2023.',
+      copyright: '© 2025 COLOS SA. All rights reserved.',
+      finma: "FINMA registration number: F01459929.",
+      finmaLabel: 'FINMA registration number',
+      referralSource: 'Referral Source',
+      referralOptions: {
+        select: 'Select an option',
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        website: 'Website',
+        friend: 'Friend',
+        company: 'Company',
+        other: 'Other',
+      },
     },
     about: {
       eyebrow: 'DISCOVER YOUR BEST PLANS',
@@ -1030,40 +1308,49 @@ const translations: Record<Language, Translation> = {
       headingHighlight: 'updates',
       headingSuffix: '',
       subtitle: 'Helpful insurance tips, news, and Swiss living insights.',
+      heroTitlePrefix: 'The',
+      heroTitleHighlight: 'Blog',
+      heroTitleSuffix: 'Swiss Insurance',
+      heroSubtitle:
+        'Expert advice, practical guides, and news on health, life, home, and travel insurance in Switzerland.',
       posts: [
         {
           id: 1,
-          title: 'Travel with peace of mind: why travel insurance is essential in Switzerland',
+          title: 'How to Switch Your Swiss Health Insurance Before the November Deadline',
           excerpt:
-            'Learn why travel insurance is a must for any Swiss resident heading abroad.',
-          image: '/images/blog-travel.webp',
-          date: '15 Nov 2024',
-          category: 'Travel',
-          href: '/services/assurance-voyage',
+            'Every year, Swiss residents can save hundreds of francs by switching health insurer before 30 November. Here is your complete guide.',
+          image: '/images/blog-family.webp',
+          date: 'Nov 12, 2025',
+          category: 'Health Insurance',
+          readTime: '5 min',
+          href: '/services/assurance-maladie',
         },
         {
           id: 2,
-          title: 'Protect your future: your trusted life insurance partner',
+          title: 'Deductibles Explained: Which Franchise Is Right for You?',
           excerpt:
-            "How to choose the right life insurance to safeguard your family's future in Switzerland.",
-          image: '/images/blog-family.webp',
-          date: '02 Oct 2024',
-          category: 'Family',
-          href: '/services/assurance-vie',
+            'Choosing the right deductible can dramatically change your monthly premium. We break down the maths for every life situation.',
+          image: '/images/blog-home.webp',
+          date: 'Oct 28, 2025',
+          category: 'Guide',
+          readTime: '7 min',
+          href: '/services/assurance-maladie',
         },
         {
           id: 3,
-          title: 'Protecting your Swiss home: why home insurance matters',
+          title: 'Switzerland Health Insurance for Expats: Everything You Need to Know',
           excerpt:
-            'Everything you need to know about protecting your home with the right insurance.',
-          image: '/images/blog-home.webp',
-          date: '18 Sep 2024',
-          category: 'Home',
-          href: '/services/assurance-habitation',
+            'Newly arrived in Switzerland? You have 3 months to pick a health insurer. We explain the rules, costs and the best options for expatriates.',
+          image: '/images/blog-travel.webp',
+          date: 'Oct 15, 2025',
+          category: 'Expats',
+          readTime: '9 min',
+          href: '/services/assurance-maladie',
         },
       ],
-      viewAll: 'View all posts',
+      viewAll: 'Read all articles',
       readArticle: 'Read article',
+      readTimeSuffix: 'read',
     },
     contact: {
       subtitle: 'Reach our expert team for fast, personalized support.',
@@ -1076,7 +1363,6 @@ const translations: Record<Language, Translation> = {
         { label: 'Home insurance', href: '/services/assurance-habitation' },
         { label: 'Travel insurance', href: '/services/assurance-voyage' },
         { label: 'Pet insurance', href: '/services/assurance-animaux' },
-        { label: 'Car insurance', href: '/services/assurance-voiture' },
       ],
       newsletterHeading: 'Subscribe',
       newsletterDescription: 'Subscribe to our newsletter for offers and updates.',
@@ -1096,12 +1382,148 @@ const translations: Record<Language, Translation> = {
       email: 'info@colos.ch',
       fullName: 'Full Name',
       referralSource: 'Referral Source',
+      referralOptions: {
+        select: 'Select an option',
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        website: 'Website',
+        friend: 'Friend',
+        company: 'Company',
+        other: 'Other',
+      },
       subject: 'Subject',
       message: 'Message',
       emailInputLabel: 'Your email address',
       phoneInputLabel: 'Your phone number',
       addressInfo: 'Address',
       send: 'Send',
+    },
+    privacyPage: {
+      backLabel: '← Back',
+      title: 'Privacy Policy',
+      lastUpdated: 'Last updated: July 2026',
+      sections: [
+        {
+          heading: '1. Data Controller',
+          body: [
+            'The controller responsible for processing personal data collected via this site is:',
+            'COLOS SA\n1902 Evionnaz, Switzerland\ninfo@colos.ch',
+          ],
+        },
+        {
+          heading: '2. Data We Collect',
+          body: [
+            'We collect the following data when you fill in our contact or newsletter form: first and last name, email address, phone number (optional).',
+            'We also collect anonymised browsing data (pages visited, time spent) for statistical purposes.',
+          ],
+        },
+        {
+          heading: '3. Purposes of Processing',
+          body: [
+            'Your data is used to respond to your contact requests or enquiries, to send you our newsletter (with your consent), and to improve our services and user experience.',
+          ],
+        },
+        {
+          heading: '4. Legal Basis',
+          body: [
+            'Processing is based on your explicit consent (art. 6 nFADP), given when submitting the form. You may withdraw this consent at any time by contacting us.',
+          ],
+        },
+        {
+          heading: '5. Data Retention',
+          body: [
+            'Your data is retained for as long as necessary for the purposes described above, and for a maximum of 3 years after your last contact with us, unless otherwise required by law.',
+          ],
+        },
+        {
+          heading: '6. Data Sharing',
+          body: [
+            'We do not sell your personal data. It may be shared with technical service providers (hosting, email delivery) strictly for the performance of our services, under confidentiality agreements. No data is transferred outside Switzerland or the European Economic Area without appropriate safeguards.',
+          ],
+        },
+        {
+          heading: '7. Your Rights',
+          body: [
+            'Under the Swiss Federal Act on Data Protection (nFADP), you have the following rights: right of access to your data, right to rectification of inaccuracies, right to erasure of your data, right to data portability, right to object to processing.',
+            'To exercise these rights, contact us at info@colos.ch.',
+          ],
+        },
+        {
+          heading: '8. Cookies',
+          body: [
+            'This site may use technical cookies necessary for its proper functioning. No advertising or third-party tracking cookies are used without your prior consent.',
+          ],
+        },
+        {
+          heading: '9. Security',
+          body: [
+            'We implement appropriate technical and organisational measures to protect your data against unauthorised access, loss, or disclosure.',
+          ],
+        },
+        {
+          heading: '10. Changes',
+          body: [
+            'We reserve the right to modify this policy at any time. The version in force is the one published on this page, with the update date shown above.',
+          ],
+        },
+      ],
+    },
+    impressumPage: {
+      backLabel: '← Back',
+      title: 'Impressum',
+      subtitle: 'Legal Notice',
+      siteOwnerHeading: 'Site Owner',
+      hqLabel: 'Headquarters: 1902 Evionnaz',
+      salesOfficeLabel: 'Sales office: Rue de Lausanne 75, 1020 Renens',
+      countryLabel: 'Switzerland',
+      contactHeading: 'Contact',
+      phoneLabel: 'Phone',
+      emailLabel: 'Email',
+      legalIdHeading: 'Legal Identification',
+      legalFormLabel: 'Legal form',
+      legalForm: 'Corporation (SA)',
+      uidLabel: 'UID number',
+      finmaRegistryLabel: 'FINMA registry',
+      supervisoryHeading: 'Supervisory Authority',
+      supervisoryBody:
+        'COLOS SA is registered with FINMA (Swiss Financial Market Supervisory Authority) as an insurance intermediary.',
+      supervisoryAddress: 'FINMA, Laupenstrasse 27, 3003 Bern',
+      liabilityHeading: 'Limitation of Liability',
+      liabilityBody:
+        'The information published on this site is provided for informational purposes only. COLOS SA strives to ensure its accuracy but cannot guarantee the absence of errors or omissions. COLOS SA accepts no liability for any direct or indirect damages resulting from the use of this site.',
+      ipHeading: 'Intellectual Property',
+      ipBody:
+        'All content on this site (text, images, logos, graphics) is the property of COLOS SA or is used with the authorisation of its rights holders. Any reproduction, even partial, is prohibited without prior written consent.',
+      lawHeading: 'Applicable Law',
+      lawBody:
+        'This site is governed by Swiss law. In the event of a dispute, the courts of the canton of Valais have jurisdiction.',
+    },
+    servicesPage: {
+      heroTitlePrefix: 'Our',
+      heroTitleHighlight: 'Insurance',
+      heroTitleSuffix: 'in Switzerland',
+      heroSubtitle:
+        'Health, life, car, home, travel, legal protection, and pet insurance. Tailored solutions, free quote, response within 24h.',
+    },
+    savingsCalculator: {
+      eyebrow: 'Savings calculator',
+      headingPrefix: 'See how much you could',
+      headingHighlight: 'save today',
+      subtitle:
+        'Adjust your profile below and instantly see estimated savings based on real Swiss premium data.',
+      ageLabel: 'Your age',
+      deductibleLabel: 'Annual deductible (CHF)',
+      comparisonLabel: 'Monthly premium comparison',
+      bestOffer: 'Best offer',
+      marketAvg: 'Market avg.',
+      mostExpensive: 'Most expensive',
+      yearlySavings: 'Potential yearly savings',
+      vsMarketAverage: 'vs. market average',
+      bestMonthly: 'Best monthly',
+      bestYearly: 'Best yearly',
+      claimSavings: 'Claim these savings',
+      disclaimer:
+        '* Estimates based on 2025 premium data. Actual premiums vary by canton and insurer.',
     },
   },
   de: {
@@ -1118,9 +1540,9 @@ const translations: Record<Language, Translation> = {
     hero: {
       broker: 'broker für Versicherungen — Schweiz',
       badge: 'Schweizer Schutz',
-      titlePrefix: 'Gigantischer Schutz für Ihre',
-      titleHighlight: 'unglaubliche',
-      titleSuffix: 'Lebensreise',
+      titlePrefix: 'Die Versicherung,',
+      titleHighlight: 'erklärt',
+      titleSuffix: 'menschlich.',
       subtitle: 'Personalisierte Schweizer Versicherungen für das, was Ihnen wirklich wichtig ist.',
       description:
         'Wir setzen auf Exzellenz und bieten einen starken Schutzschild gegen die Unsicherheiten des Lebens. Als Ihr vertrauenswürdiger Partner bieten wir den Schutz und die Unterstützung, die Sie brauchen, um mit Zuversicht voranzukommen.',
@@ -1339,7 +1761,8 @@ const translations: Record<Language, Translation> = {
       phoneLabel: 'Telefon',
       emailLabel: 'E-Mail',
       officeLabel: 'Büro',
-      officeValue: '1902 Evionnaz',
+      officeValue: 'Sitz - Evionnaz',
+      officeSalesValue: 'Verkaufsbüro - Rue de Lausanne 75, 1020 Renens',
       formLabel: 'Kontaktformular',
       fullNameLabel: 'Vollständiger Name',
       fullNamePlaceholder: 'Marie Dupont',
@@ -1354,12 +1777,36 @@ const translations: Record<Language, Translation> = {
       sentTitle: 'Nachricht erhalten',
       sentDescription: 'Ein Berater wird Sie innerhalb von 24 Stunden kontaktieren.',
       linkCategories: { services: 'Dienstleistungen', company: 'Unternehmen', legal: 'Rechtliches' },
-      serviceLinks: ['Krankenversicherung', 'Lebensversicherung', 'Hausratversicherung', 'Autoversicherung', 'Reiseversicherung'],
-      companyLinks: ['Über uns', 'Unser Team', 'Blog', 'Karriere', 'Presse'],
-      legalLinks: ['Datenschutzrichtlinie', 'Nutzungsbedingungen', 'Impressum', 'FINMA-Offenlegung'],
+      serviceLinks: [
+        { label: 'Krankenversicherung', href: '/services/assurance-sante' },
+        { label: 'Lebensversicherung', href: '/services/assurance-vie' },
+        { label: 'Hausratversicherung', href: '/services/assurance-habitation' },
+        { label: 'Autoversicherung', href: '/services/assurance-voiture' },
+        { label: 'Reiseversicherung', href: '/services/assurance-voyage' },
+      ],
+      companyLinks: [
+        { label: 'Über uns', href: '/about' },
+        { label: 'Blog', href: '/blog' },
+      ],
+      legalLinks: [
+        { label: 'Datenschutzrichtlinie', href: '/privacy' },
+        { label: 'Impressum', href: '/impressum' },
+      ],
       brandDescription:
-        'Unabhängiger, FINMA-zertifizierter Versicherungsmakler. Seit 2009 im Dienst von Privatpersonen, Familien und Unternehmen in der Schweiz.',
-      copyright: '© 2025 COLOS SA. Alle Rechte vorbehalten. FINMA-Registrierung Nr. F00000000.',
+        'Unabhängiger, FINMA-zertifizierter Versicherungsmakler. Seit 2023 im Dienst von Privatpersonen, Familien und Unternehmen in der Schweiz.',
+      copyright: '© 2025 COLOS SA. Alle Rechte vorbehalten.',
+      finma: "FINMA-Registrierungsnummer: F01459929.",
+      finmaLabel: "FINMA-Registrierungsnummer",
+      referralSource: "Quelle der Empfehlung",
+      referralOptions: {
+        select: 'Wählen Sie eine Option',
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        website: 'Webseite',
+        friend: 'Freund/in',
+        company: 'Unternehmen',
+        other: 'Andere',
+      },
     },
     about: {
       eyebrow: 'ENTDECKEN SIE IHRE BESTEN ANGEBOTE',
@@ -1497,40 +1944,49 @@ const translations: Record<Language, Translation> = {
       headingHighlight: 'Updates',
       headingSuffix: '',
       subtitle: 'Nützliche Versicherungstipps, Nachrichten und Einblicke in das Leben in der Schweiz.',
+      heroTitlePrefix: 'Der',
+      heroTitleHighlight: 'Blog',
+      heroTitleSuffix: 'Versicherung Schweiz',
+      heroSubtitle:
+        'Expertenrat, praktische Leitfäden und Neuigkeiten zu Kranken-, Lebens-, Hausrat- und Reiseversicherungen in der Schweiz.',
       posts: [
         {
           id: 1,
-          title: 'Mit ruhigem Gewissen reisen: Warum Reiseversicherung in der Schweiz wichtig ist',
+          title: 'So wechseln Sie Ihre Schweizer Krankenversicherung vor der Novemberfrist',
           excerpt:
-            'Erfahren Sie, warum Reiseversicherung für jeden Schweizer, der ins Ausland fährt, unverzichtbar ist.',
-          image: '/images/blog-travel.webp',
-          date: '15 Nov 2024',
-          category: 'Reise',
-          href: '/services/assurance-voyage',
+            'Jedes Jahr können Schweizer Einwohner Hunderte von Franken sparen, indem sie vor dem 30. November die Krankenkasse wechseln. Hier ist Ihr vollständiger Leitfaden.',
+          image: '/images/blog-family.webp',
+          date: '12. Nov 2025',
+          category: 'Krankenversicherung',
+          readTime: '5 Min',
+          href: '/services/assurance-maladie',
         },
         {
           id: 2,
-          title: 'Sichern Sie Ihre Zukunft: Ihr vertrauenswürdiger Lebensversicherungspartner',
+          title: 'Franchise erklärt: Welche Franchise passt zu Ihnen?',
           excerpt:
-            'Wie Sie die richtige Lebensversicherung wählen, um die Zukunft Ihrer Familie in der Schweiz abzusichern.',
-          image: '/images/blog-family.webp',
-          date: '02 Oct 2024',
-          category: 'Familie',
-          href: '/services/assurance-vie',
+            'Die Wahl der richtigen Franchise kann Ihre monatliche Prämie erheblich verändern. Wir erklären die Berechnung für jede Lebenssituation.',
+          image: '/images/blog-home.webp',
+          date: '28. Okt 2025',
+          category: 'Ratgeber',
+          readTime: '7 Min',
+          href: '/services/assurance-maladie',
         },
         {
           id: 3,
-          title: 'Ihr Schweizer Zuhause schützen: Warum Hausratversicherung wichtig ist',
+          title: 'Krankenversicherung in der Schweiz für Expats: Alles, was Sie wissen müssen',
           excerpt:
-            'Alles, was Sie über den Schutz Ihres Zuhauses mit der richtigen Versicherung wissen müssen.',
-          image: '/images/blog-home.webp',
-          date: '18 Sep 2024',
-          category: 'Wohnen',
-          href: '/services/assurance-habitation',
+            'Neu in der Schweiz? Sie haben 3 Monate Zeit, um eine Krankenkasse zu wählen. Wir erklären die Regeln, Kosten und besten Optionen für Expats.',
+          image: '/images/blog-travel.webp',
+          date: '15. Okt 2025',
+          category: 'Expats',
+          readTime: '9 Min',
+          href: '/services/assurance-maladie',
         },
       ],
       viewAll: 'Alle Beiträge anzeigen',
       readArticle: 'Artikel lesen',
+      readTimeSuffix: 'Lesezeit',
     },
     contact: {
       subtitle: 'Kontaktieren Sie unser Expertenteam für schnelle und persönliche Unterstützung.',
@@ -1543,7 +1999,6 @@ const translations: Record<Language, Translation> = {
         { label: 'Hausratversicherung', href: '/services/assurance-habitation' },
         { label: 'Reiseversicherung', href: '/services/assurance-voyage' },
         { label: 'Haustierversicherung', href: '/services/assurance-animaux' },
-        { label: 'Auto-Versicherung', href: '/services/assurance-voiture' },
       ],
       newsletterHeading: 'Abonnieren',
       newsletterDescription: 'Abonnieren Sie unseren Newsletter für Angebote und Neuigkeiten.',
@@ -1563,12 +2018,148 @@ const translations: Record<Language, Translation> = {
       email: 'info@colos.ch',
       fullName: 'Vollständiger Name',
       referralSource: 'Quelle der Empfehlung',
+      referralOptions: {
+        select: 'Wählen Sie eine Option',
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        website: 'Webseite',
+        friend: 'Freund/in',
+        company: 'Unternehmen',
+        other: 'Andere',
+      },
       subject: 'Betreff',
       message: 'Nachricht',
       emailInputLabel: 'Ihre E-Mail-Adresse',
       phoneInputLabel: 'Ihre Telefonnummer',
       send: 'Senden',
       addressInfo: 'Adresse',
+    },
+    privacyPage: {
+      backLabel: '← Zurück',
+      title: 'Datenschutzrichtlinie',
+      lastUpdated: 'Letzte Aktualisierung: Juli 2026',
+      sections: [
+        {
+          heading: '1. Verantwortlicher für die Datenverarbeitung',
+          body: [
+            'Der Verantwortliche für die Verarbeitung der über diese Website erhobenen personenbezogenen Daten ist:',
+            'COLOS SA\n1902 Evionnaz, Schweiz\ninfo@colos.ch',
+          ],
+        },
+        {
+          heading: '2. Erhobene Daten',
+          body: [
+            'Wir erheben folgende Daten, wenn Sie unser Kontakt- oder Newsletter-Formular ausfüllen: Vor- und Nachname, E-Mail-Adresse, Telefonnummer (optional).',
+            'Wir erheben zudem anonymisierte Navigationsdaten (besuchte Seiten, Verweildauer) zu statistischen Zwecken.',
+          ],
+        },
+        {
+          heading: '3. Zwecke der Verarbeitung',
+          body: [
+            'Ihre Daten werden verwendet, um auf Ihre Kontakt- oder Informationsanfragen zu antworten, Ihnen unseren Newsletter zuzusenden (mit Ihrer Einwilligung) und unsere Dienstleistungen sowie die Nutzererfahrung zu verbessern.',
+          ],
+        },
+        {
+          heading: '4. Rechtsgrundlage',
+          body: [
+            'Die Verarbeitung beruht auf Ihrer ausdrücklichen Einwilligung (Art. 6 revDSG), die bei Absenden des Formulars erteilt wird. Sie können diese Einwilligung jederzeit widerrufen, indem Sie uns kontaktieren.',
+          ],
+        },
+        {
+          heading: '5. Aufbewahrung der Daten',
+          body: [
+            'Ihre Daten werden so lange aufbewahrt, wie es für die oben genannten Zwecke erforderlich ist, höchstens jedoch 3 Jahre nach Ihrem letzten Kontakt mit uns, sofern keine gesetzliche Verpflichtung entgegensteht.',
+          ],
+        },
+        {
+          heading: '6. Weitergabe von Daten',
+          body: [
+            'Wir verkaufen Ihre personenbezogenen Daten nicht. Sie können im strikten Rahmen der Erbringung unserer Dienstleistungen an technische Dienstleister (Hosting, E-Mail-Versand) weitergegeben werden, die einer Vertraulichkeitsvereinbarung unterliegen. Ohne angemessene Garantien erfolgt keine Übermittlung ausserhalb der Schweiz oder des Europäischen Wirtschaftsraums.',
+          ],
+        },
+        {
+          heading: '7. Ihre Rechte',
+          body: [
+            'Gemäss dem revidierten Bundesgesetz über den Datenschutz (revDSG) haben Sie folgende Rechte: Recht auf Zugang zu Ihren Daten, Recht auf Berichtigung bei Unrichtigkeit, Recht auf Löschung Ihrer Daten, Recht auf Datenübertragbarkeit, Widerspruchsrecht gegen die Verarbeitung.',
+            'Um diese Rechte auszuüben, kontaktieren Sie uns unter info@colos.ch.',
+          ],
+        },
+        {
+          heading: '8. Cookies',
+          body: [
+            'Diese Website kann technische Cookies verwenden, die für ihr ordnungsgemässes Funktionieren notwendig sind. Ohne Ihre vorherige Einwilligung werden keine Werbe- oder Tracking-Cookies Dritter verwendet.',
+          ],
+        },
+        {
+          heading: '9. Sicherheit',
+          body: [
+            'Wir setzen angemessene technische und organisatorische Massnahmen um, um Ihre Daten vor unbefugtem Zugriff, Verlust oder Offenlegung zu schützen.',
+          ],
+        },
+        {
+          heading: '10. Änderungen',
+          body: [
+            'Wir behalten uns das Recht vor, diese Richtlinie jederzeit zu ändern. Massgeblich ist die auf dieser Seite veröffentlichte Version mit dem oben angegebenen Aktualisierungsdatum.',
+          ],
+        },
+      ],
+    },
+    impressumPage: {
+      backLabel: '← Zurück',
+      title: 'Impressum',
+      subtitle: 'Rechtliche Hinweise',
+      siteOwnerHeading: 'Verantwortlich für die Website',
+      hqLabel: 'Sitz: 1902 Evionnaz',
+      salesOfficeLabel: 'Verkaufsbüro: Rue de Lausanne 75, 1020 Renens',
+      countryLabel: 'Schweiz',
+      contactHeading: 'Kontakt',
+      phoneLabel: 'Telefon',
+      emailLabel: 'E-Mail',
+      legalIdHeading: 'Rechtliche Angaben',
+      legalFormLabel: 'Rechtsform',
+      legalForm: 'Aktiengesellschaft (AG)',
+      uidLabel: 'UID-Nummer',
+      finmaRegistryLabel: 'FINMA-Register',
+      supervisoryHeading: 'Aufsichtsbehörde',
+      supervisoryBody:
+        'COLOS SA ist bei der FINMA (Eidgenössische Finanzmarktaufsicht) als Versicherungsvermittler registriert.',
+      supervisoryAddress: 'FINMA, Laupenstrasse 27, 3003 Bern',
+      liabilityHeading: 'Haftungsbeschränkung',
+      liabilityBody:
+        'Die auf dieser Website veröffentlichten Informationen dienen ausschliesslich zu Informationszwecken. COLOS SA bemüht sich um deren Richtigkeit, kann jedoch das Fehlen von Fehlern oder Auslassungen nicht garantieren. COLOS SA übernimmt keine Haftung für direkte oder indirekte Schäden, die aus der Nutzung dieser Website entstehen.',
+      ipHeading: 'Geistiges Eigentum',
+      ipBody:
+        'Sämtliche Inhalte dieser Website (Texte, Bilder, Logos, Grafiken) sind Eigentum der COLOS SA oder werden mit Erlaubnis ihrer Rechteinhaber verwendet. Jede Vervielfältigung, auch auszugsweise, ist ohne vorherige schriftliche Zustimmung untersagt.',
+      lawHeading: 'Anwendbares Recht',
+      lawBody:
+        'Diese Website unterliegt schweizerischem Recht. Bei Streitigkeiten sind die Gerichte des Kantons Wallis zuständig.',
+    },
+    servicesPage: {
+      heroTitlePrefix: 'Unsere',
+      heroTitleHighlight: 'Versicherungen',
+      heroTitleSuffix: 'in der Schweiz',
+      heroSubtitle:
+        'Kranken-, Lebens-, Auto-, Hausrat-, Reise-, Rechtsschutz- und Tierversicherung. Massgeschneiderte Lösungen, kostenlose Offerte, Antwort innerhalb von 24 Std.',
+    },
+    savingsCalculator: {
+      eyebrow: 'Sparrechner',
+      headingPrefix: 'Erfahren Sie, wie viel Sie',
+      headingHighlight: 'heute sparen könnten',
+      subtitle:
+        'Passen Sie Ihr Profil unten an und sehen Sie sofort die geschätzten Einsparungen basierend auf echten Schweizer Prämiendaten.',
+      ageLabel: 'Ihr Alter',
+      deductibleLabel: 'Jährliche Franchise (CHF)',
+      comparisonLabel: 'Vergleich der monatlichen Prämien',
+      bestOffer: 'Bestes Angebot',
+      marketAvg: 'Marktdurchschnitt',
+      mostExpensive: 'Am teuersten',
+      yearlySavings: 'Mögliche jährliche Einsparungen',
+      vsMarketAverage: 'vs. Marktdurchschnitt',
+      bestMonthly: 'Bester Monatstarif',
+      bestYearly: 'Bester Jahrestarif',
+      claimSavings: 'Diese Einsparungen sichern',
+      disclaimer:
+        '* Schätzungen basierend auf Prämiendaten 2025. Die tatsächlichen Prämien variieren je nach Kanton und Versicherer.',
     },
   },
 }
