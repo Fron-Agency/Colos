@@ -33,9 +33,9 @@ export function WhyCOLOS({ lang }: { lang: Language }) {
             <p className="text-[11px] font-semibold tracking-[0.2em] text-accent uppercase mb-4">
               {locale.eyebrow}
             </p>
-            <h2 className="font-serif text-4xl lg:text-5xl text-foreground leading-[1.1] text-balance mb-6">
+            <h3 className="font-serif text-4xl lg:text-5xl text-foreground leading-[1.1] text-balance mb-6">
               {locale.title}
-            </h2>
+            </h3>
             <p className="text-muted-foreground leading-relaxed max-w-sm">
               {locale.description}
             </p>

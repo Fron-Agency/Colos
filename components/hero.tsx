@@ -1,9 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowRight, Award, MapPin, Clock } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import translations, { Language } from '@/lib/translations'
-import { SavingsCalculator } from './savings-calculator'
 
 
 interface HeroSectionProps {

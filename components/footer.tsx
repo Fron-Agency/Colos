@@ -78,9 +78,9 @@ export function Footer() {
             {/* Left: appointment pitch */}
             <div>
               <span className="rule-brand mb-6" aria-hidden="true" />
-              <h2 className="font-serif text-4xl lg:text-5xl text-white leading-[1.1] text-balance mb-6">
+              <h1 className="font-serif text-4xl lg:text-5xl text-white leading-[1.1] text-balance mb-6">
                 {locale.heading}
-              </h2>
+              </h1>
               <p className="text-white/55 leading-relaxed max-w-md mb-10">
                 {locale.description}
               </p>
