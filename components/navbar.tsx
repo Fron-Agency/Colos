@@ -1,13 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X, ChevronDown } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import Image from 'next/image'
-import ColosLogo from '../public/images/colosLogo.png'
-import translations, { languages, type Language, type Translation } from '@/lib/translations'
-import { usePathname } from 'next/navigation'
-import Link from 'next/link'
+import { Menu, X, Phone } from 'lucide-react'
+import translations, { Language, languages, Translation } from '@/lib/translations'
 
 interface NavbarProps {
   lang: Language
@@ -23,133 +18,154 @@ const navLinks = (locale: Translation['navigation']) => [
   { label: locale.contact, href: '/contact' },
 ]
 
-export default function Navbar({ lang, onLanguageChange }: NavbarProps) {
+export function Navbar({ lang, onLanguageChange } : NavbarProps) {
   const locale = translations[lang].navigation
   const navItems = navLinks(locale)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 60)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  const headerClasses = scrolled
+    ? 'bg-[#FDFAF5]/95 text-slate-800 border-b border-slate-200/80 shadow-[0_10px_35px_rgba(15,23,42,0.08)] backdrop-blur-md'
+    : 'bg-slate-950/35 text-white border-b border-white/20 shadow-[0_10px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl'
+
+  const linkClasses = scrolled
+    ? 'text-slate-700 hover:text-slate-950'
+    : 'text-white/85 hover:text-white'
+
+  const selectClasses = scrolled
+    ? 'border-slate-200 bg-white/80 text-slate-700 hover:border-slate-300'
+    : 'border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20'
 
   return (
     <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        isScrolled
-          ? 'bg-[#3D006E]/95 backdrop-blur-md shadow-lg'
-          : 'bg-transparent'
-      )}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${headerClasses}`}
     >
-      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
-        <Link href="/">
-          <Image
-            src={ColosLogo}
-            alt="Colos Logo"
-            width={421}
-            height={196}
-            style={{ width: '180px', height: 'auto' }}
-            className="justify-content-center object-contain align-middle"
+      <nav
+        className="w-full px-6 md:px-12 xl:px-20 h-[80px] flex items-center justify-between gap-8"
+        role="navigation"
+        aria-label="Navigation principale"
+      >
+        {/* Logo */}
+        <a href="/" className="flex items-center shrink-0" aria-label="COLOS — Accueil">
+          <img
+            src="/colosLogo.png"
+            alt="COLOS"
+            width={140}
+            height={60}
+            className="h-16 w-auto object-contain"
           />
-        </Link>
+        </a>
 
-        {/* Desktop Nav Links */}
-        <ul className="hidden lg:flex items-center gap-7" role="list">
-          {navItems.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={cn(
-                  'text-xs font-semibold tracking-widest transition-colors duration-200',
-                  pathname === link.href
-                    ? 'text-[#E91E8C]'
-                    : 'text-white/80 hover:text-white'
-                )}
+        {/* Desktop links */}
+        <ul className="hidden lg:flex items-center gap-12 flex-1 justify-center" role="list">
+          {navItems.map(({ label, href }) => (
+            <li key={href} className="shrink-0">
+              <a
+                href={href}
+                className={`nav-link whitespace-nowrap text-xs tracking-[0.12rem] font-medium uppercase transition-colors ${linkClasses}`}
               >
-                {link.label}
-              </Link>
+                {label}
+              </a>
             </li>
           ))}
         </ul>
 
-        {/* Right side */}
-        <div className="hidden lg:flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            {languages.map((code) => (
-              <button
-                key={code}
-                onClick={() => onLanguageChange(code)}
-                className={cn(
-                  'rounded-full px-3 py-1 text-xs font-semibold uppercase transition-all duration-200',
-                  code === lang
-                    ? 'bg-white text-[#3D006E]'
-                    : 'bg-white/10 text-white/80 hover:bg-white/20'
-                )}
-                aria-label={`Switch language to ${code}`}
-                type="button"
-              >
-                {code}
-              </button>
-            ))}
-          </div>
-          {/* <a
-            href="#contact"
-            className="bg-[#E91E8C] hover:bg-[#c41578] text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors duration-200"
+        {/* Right */}
+        <div className="hidden lg:flex items-center gap-6 shrink-0">
+          <select
+            id="language-select-desktop"
+            value={lang}
+            onChange={(e) => onLanguageChange(e.target.value as Language)}
+            className={`w-[72px] rounded-full border px-3 py-2 text-[11px] font-semibold tracking-[0.12em] outline-none transition-colors ${selectClasses}`}
           >
-            {locale.signup}
-          </a> */}
-          {/* <button className="flex items-center gap-1 text-white text-sm font-medium border border-white/30 rounded-md px-3 py-2 hover:bg-white/10 transition-colors">
-            {lang.toUpperCase()} <ChevronDown className="w-3.5 h-3.5" />
-          </button> */}
+            {languages.map((l) => (
+              <option key={l} value={l} className="text-slate-700 bg-white">
+                {l}
+              </option>
+            ))}
+          </select>
+
+          <a
+            href="tel:+41786053758"
+            className={`flex items-center gap-1.5 text-[13px] whitespace-nowrap transition-colors ${linkClasses}`}
+            aria-label="Nous appeler"
+          >
+            <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            +41786053758
+          </a>
+
+          <a
+            href="/calculator"
+            className={`whitespace-nowrap px-5 py-2.5 text-[13px] font-semibold tracking-[0.12em] rounded-full transition-all ${
+              scrolled
+                ? 'bg-[#3B0A66] text-white shadow-[0_10px_25px_rgba(59,10,102,0.25)] hover:opacity-90'
+                : 'bg-white/90 text-slate-900 shadow-[0_10px_25px_rgba(255,255,255,0.2)] hover:bg-white'
+            }`}
+          >
+            {locale.startComparison}
+          </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile toggle */}
         <button
-          className="lg:hidden text-white p-2"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-          aria-expanded={isMenuOpen}
+          className={`lg:hidden p-2 rounded-full transition-colors ${
+            scrolled ? 'text-slate-700 hover:bg-slate-100' : 'text-white hover:bg-white/10'
+          }`}
+          onClick={() => setOpen(!open)}
+          aria-label={open ? 'Fermer' : 'Menu'}
+          aria-expanded={open}
         >
-          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
 
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="lg:hidden bg-[#3D006E]/98 backdrop-blur-md border-t border-white/10">
-          <ul className="flex flex-col py-4 px-6 gap-4" role="list">
-            {navItems.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={cn(
-                    'block text-sm font-semibold tracking-widest py-2 transition-colors',
-                    pathname === link.href
-                      ? 'text-[#E91E8C]'
-                      : 'text-white/80 hover:text-white'
-                  )}
-                  onClick={() => setIsMenuOpen(false)}
+      {/* Mobile drawer */}
+      {open && (
+        <div className="lg:hidden absolute inset-x-0 top-full bg-white px-6 pt-4 pb-8 border-t border-slate-200 shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
+          <ul className="flex flex-col mb-6" role="list">
+            {navItems.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  className="flex py-3.5 text-sm border-b border-slate-200 text-slate-700 hover:text-slate-900 transition-colors"
                 >
-                  {link.label}
-                </Link>
+                  {label}
+                </a>
               </li>
             ))}
-            <li className="pt-2">
-              <Link
-                href="#contact"
-                className="block w-full text-center bg-[#E91E8C] hover:bg-[#c41578] text-white text-sm font-semibold px-5 py-3 rounded-md transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Inscrivez-vous maintenant
-              </Link>
-            </li>
           </ul>
+          <div className="mb-5">
+            <select
+              id="language-select-mobile"
+              value={lang}
+              onChange={(e) => onLanguageChange(e.target.value as Language)}
+              className="w-full rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none"
+            >
+              {languages.map((l) => (
+                <option key={l} value={l} className="text-slate-700 bg-white">
+                  {l}
+                </option>
+              ))}
+            </select>
+          </div>
+          <a
+            href="/calculator"
+            onClick={() => setOpen(false)}
+            className="block w-full text-center py-3.5 rounded-full bg-white text-slate-900 text-sm font-semibold shadow-[0_10px_25px_rgba(255,255,255,0.2)]"
+          >
+            {locale.startComparison}
+          </a>
         </div>
       )}
     </header>
   )
 }
+
+

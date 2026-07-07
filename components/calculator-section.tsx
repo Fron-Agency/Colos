@@ -5,7 +5,7 @@ import { useLanguage } from "@/components/app-shell";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PremiumResults } from "./premium-results";
-import { Phone } from "lucide-react";
+import Image from "next/image";
 
 type PremiumApiResult = {
   [model: string]: {
@@ -211,13 +211,19 @@ export default function CalculatorClient() {
       className="relative min-h-screen overflow-hidden"
     >
       {/* Background */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)",
-        }}
-      />
+      <div className="absolute inset-0">
+        <Image
+          src="/backgroundOfAlps.png"
+          alt="Panorama des Alpes suisses au coucher du soleil"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+        {/* Layered overlay: darker at bottom for text, lighter at top */}
+        <div className="absolute inset-0 bg-[#1C1B2E]/40" />
+        <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-[#1C1B2E]/80 to-transparent" />
+      </div>
 
       <div className="relative max-w-5xl mx-auto px-4 py-30">
         {/* Header */}

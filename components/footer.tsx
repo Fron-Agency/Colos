@@ -1,219 +1,227 @@
 'use client'
 
 import { useState } from 'react'
-import { Send } from 'lucide-react'
-import translations, { type Language } from '@/lib/translations'
-import Image from 'next/image'
-import Link from 'next/link'
-import ColosLogo from '../public/images/colosLogo.png'
+import { MapPin, Phone, Mail } from 'lucide-react'
+import translations, { Language, languages } from '@/lib/translations'
+import { useLanguage } from './app-shell'
 
-interface FooterProps {
-  lang?: Language
+const langLabels: Record<Language, string> = {
+  fr: 'Français',
+  en: 'English',
+  de: 'Deutsch',
 }
 
-const serviceLinks = [
-  { label: 'Assurance santé', href: '#services' },
-  { label: 'Assurance-vie', href: '#services' },
-  { label: 'Assurance protection juridique', href: '#services' },
-  { label: 'Assurance habitation', href: '#services' },
-  { label: 'Assurance voyage', href: '#services' },
-  { label: 'Assurance pour animaux de compagnie', href: '#services' },
-  { label: 'Assurance voiture', href: '#services' },
-]
+export function Footer() {
+  const { lang, setLang } = useLanguage()
+  const locale = translations[lang].footerSection
+  const footerLinks = {
+    [locale.linkCategories.services]: locale.serviceLinks,
+    [locale.linkCategories.company]: locale.companyLinks,
+    [locale.linkCategories.legal]: locale.legalLinks,
+  }
 
-export default function Footer({ lang }: FooterProps) {
-  const t = translations[lang ?? "en"].footer
-  const [form, setForm] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-  })
-  const [subscribed, setSubscribed] = useState(false)
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [message, setMessage] = useState('')
+  const [sent, setSent] = useState(false)
 
-  const handleSubscribe = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-  
-    if (!form.email || !form.firstName) return
-  
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(form),
-      })
-  
-      if (!res.ok) {
-        throw new Error("Failed to submit form")
-      }
-  
-      setSubscribed(true)
-      setForm({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-      })
-    } catch (error) {
-      console.error(error)
-    }
+    setSent(true)
+    setName(''); setEmail(''); setPhone(''); setMessage('')
   }
 
   return (
-    <footer
-      id="contact"
-      className="relative overflow-hidden"
-      aria-label="Pied de page COLOS"
-      style={{
-        background: 'linear-gradient(135deg, #3D006E 0%, #6B1A8A 40%, #C41578 75%, #E91E8C 100%)',
-      }}
-    >
-      {/* Decorative circles */}
-      <div
-        className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10"
-        style={{ background: 'radial-gradient(circle, white, transparent)' }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-0 left-1/3 w-64 h-64 rounded-full opacity-5"
-        style={{ background: 'radial-gradient(circle, white, transparent)' }}
-        aria-hidden="true"
-      />
+    <footer id="contact" className="bg-foreground text-white">
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-8">
-        <div className="grid lg:grid-cols-3 gap-12 mb-12">
-          {/* Company Info */}
-          <div>
-            {/* Logo */}
-            <div className='mb-5'>
-              <Image
-                src={ColosLogo}
-                alt="COLOS Logo"
-                width={421}
-                height={196}
-                style={{ width: '144px', height: 'auto' }}
-              />
-            </div>
-            <div className="text-white/70 text-sm font-sans space-y-1 mb-5">
-              <p className="font-semibold text-white">COLOS SA</p>
-              <p>1902 Evionnaz</p>
-            </div>
+      {/* Contact + CTA band */}
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
 
-            <div className="text-white/70 text-sm font-sans space-y-1 mb-5">
-              <a href="tel:+41786053758" className="block hover:text-white transition-colors">
-                +41786053758
-              </a>
-              <a href="mailto:info@colos.ch" className="block hover:text-white transition-colors">
-                info@colos.ch
-              </a>
-            </div>
+            {/* Left: appointment pitch */}
+            <div>
+              <span className="rule-brand mb-6" aria-hidden="true" />
+              <h2 className="font-serif text-4xl lg:text-5xl text-white leading-[1.1] text-balance mb-6">
+                {locale.heading}
+              </h2>
+              <p className="text-white/55 leading-relaxed max-w-md mb-10">
+                {locale.description}
+              </p>
 
-            <div className="text-white/60 text-xs font-sans space-y-1">
-              <div className="flex gap-3">
-                <span className="font-semibold text-white/70">UID:</span>
-                <span>CHE-298.621.528</span>
-              </div>
-              <div className="flex gap-3">
-                <span className="font-semibold text-white/70">Finma:</span>
-                <span>F01459929</span>
+              <div className="flex flex-col gap-5">
+                <a href="tel:+41786053758" className="flex items-center gap-3 text-white/60 hover:text-white transition-colors group">
+                  <div className="w-9 h-9 border border-white/10 flex items-center justify-center group-hover:border-[#C4356A] transition-colors">
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.phoneLabel}</p>
+                    <p className="text-sm">+41786053758</p>
+                  </div>
+                </a>
+                <a href="mailto:info@colos.ch" className="flex items-center gap-3 text-white/60 hover:text-white transition-colors group">
+                  <div className="w-9 h-9 border border-white/10 flex items-center justify-center group-hover:border-[#C4356A] transition-colors">
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.emailLabel}</p>
+                    <p className="text-sm">info@colos.ch</p>
+                  </div>
+                </a>
+                <div className="flex items-center gap-3 text-white/60">
+                  <div className="w-9 h-9 border border-white/10 flex items-center justify-center">
+                    <MapPin className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.officeLabel}</p>
+                    <p className="text-sm">{locale.officeValue}</p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Services Links */}
-          <div>
-            <h2 className="text-white font-sans font-bold text-sm tracking-wider uppercase mb-5">
-            {t.serviceLinks.length ? t.serviceLinks[0].label : ""}
-            </h2>
-            <ul className="space-y-2.5" role="list">
-              {serviceLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-white/65 hover:text-white text-sm font-sans transition-colors duration-200 hover:pl-1 inline-block"
+            {/* Right: contact form */}
+            <div>
+              {sent ? (
+                <div className="border border-white/10 p-10 text-center">
+                  <p className="font-serif text-2xl text-white mb-3">{locale.sentTitle}</p>
+                  <p className="text-white/50 text-sm">{locale.sentDescription}</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                  <p className="text-[10px] font-semibold tracking-widest text-white/30 uppercase mb-2">
+                    {locale.formLabel}
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-name" className="text-[11px] text-white/40 uppercase tracking-wider">
+                        {locale.fullNameLabel}
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder={locale.fullNamePlaceholder}
+                        className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-phone" className="text-[11px] text-white/40 uppercase tracking-wider">
+                        {locale.phoneFieldLabel}
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder={locale.phoneFieldPlaceholder}
+                        className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-email" className="text-[11px] text-white/40 uppercase tracking-wider">
+                      {locale.emailFieldLabel}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={locale.emailFieldPlaceholder}
+                        className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors"
+                      />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-message" className="text-[11px] text-white/40 uppercase tracking-wider">
+                      {locale.messageLabel}
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder={locale.messagePlaceholder}
+                      className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors resize-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="mt-2 w-full py-4 brand-gradient text-white text-sm font-bold tracking-wide hover:opacity-90 transition-opacity"
                   >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="text-white font-sans font-bold text-sm tracking-wider uppercase mb-2">
-              {t.newsletterHeading}
-            </h3>
-            <p className="text-white/65 text-sm font-sans mb-5 leading-relaxed">
-              {t.newsletterDescription}
-            </p>
-
-            {subscribed ? (
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4 text-white font-sans text-sm text-center">
-                {t.newsletterSuccess}
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="space-y-3" noValidate>
-                {/* First Name */}
-                <input
-                  type="text"
-                  placeholder={t.firstNamePlaceholder}
-                  value={form.firstName}
-                  onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
-                  required
-                />
-
-                {/* Last Name */}
-                <input
-                  type="text"
-                  placeholder={t.lastNamePlaceholder}
-                  value={form.lastName}
-                  onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
-                />
-
-                {/* Email */}
-                <input
-                  type="email"
-                  placeholder={t.emailPlaceholder}
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
-                  required
-                />
-
-                {/* Phone */}
-                <input
-                  type="tel"
-                  placeholder={t.phonePlaceholder}
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full bg-white text-[#1a1a1a] rounded-lg px-4 py-3 text-sm"
-                />
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#3D006E] hover:bg-[#2d0052] text-white font-bold text-sm py-3 rounded-lg flex items-center justify-center gap-2"
-                >
-                  {t.subscribeButton}
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
-            )}
+                    {locale.submitButton}
+                  </button>
+                  <p className="text-[11px] text-white/25 text-center">
+                    {locale.responseGuarantee}
+                  </p>
+                </form>
+              )}
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Divider */}
-        <div className="border-t border-white/15 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-white/50 text-xs font-sans text-center sm:text-left">
-            &copy; 2024 {t.copyright}
+      {/* Bottom links */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+          {/* Brand */}
+          <div className="lg:col-span-2">
+            <div className="mb-4">
+              <img
+                src="/colosLogo.png"
+                alt="COLOS"
+                width={110}
+                height={40}
+                className="h-10 w-auto object-contain brightness-0 invert"
+              />
+            </div>
+            <p className="text-white/40 text-sm leading-relaxed max-w-xs">
+              {locale.brandDescription}
+            </p>
+          </div>
+
+          {/* Link columns */}
+          {Object.entries(footerLinks).map(([cat, links]) => (
+            <div key={cat}>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/25 mb-4">
+                {cat}
+              </p>
+              <ul className="flex flex-col gap-2.5">
+                {links.map((l) => (
+                  <li key={l}>
+                    <a href="#" className="text-sm text-white/45 hover:text-white transition-colors">
+                      {l}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <p className="text-[11px] text-white/25">
+            {locale.copyright}
           </p>
-          <div className="flex gap-6">
-            <Link href={t.legalLinks[0].href} className="text-white/50 text-xs font-sans hover:text-white/80 transition-colors">{t.legalLinks[0].label}</Link>
-            <Link href={t.legalLinks[1].href} className="text-white/50 text-xs font-sans hover:text-white/80 transition-colors">{t.legalLinks[1].label}</Link>
+          <div className="flex flex-wrap items-center gap-1">
+            {languages.map((l) => (
+              <button
+                key={l}
+                onClick={() => setLang(l)}
+                className={`px-3 py-1 text-[11px] font-medium transition-colors ${
+                  lang === l
+                    ? 'text-white border-b border-[#C4356A]'
+                    : 'text-white/30 hover:text-white/60'
+                }`}
+              >
+                {langLabels[l]}
+              </button>
+            ))}
           </div>
         </div>
       </div>

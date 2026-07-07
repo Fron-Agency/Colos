@@ -10,8 +10,10 @@ export type Translation = {
     contact: string
     signup: string
     calculator: string
+    startComparison: string
   }
   hero: {
+    broker: string
     badge: string
     titlePrefix: string
     titleHighlight: string
@@ -22,6 +24,7 @@ export type Translation = {
     secondaryCta: string
     stats: Array<{ value: string; label: string }>
     startComparision: string
+    scrollIndicator: string
   }
   about: {
     eyebrow: string
@@ -108,6 +111,67 @@ export type Translation = {
     detail1: string
     detail2: string
   }
+  howItWorks: {
+    eyebrow: string
+    title: string
+    description: string
+    cta: string
+    imageAlt: string
+    satisfactionLabel: string
+    steps: Array<{ number: string; title: string; description: string }>
+  }
+  insurerLogos: {
+    tagline: string
+    coverageTypes: Array<{ label: string; sub: string }>
+  }
+  whyColos: {
+    eyebrow: string
+    title: string
+    description: string
+    values: Array<{ number: string; title: string; body: string }>
+    metrics: Array<{ value: string; label: string }>
+  }
+  testimonialsSection: {
+    eyebrow: string
+    title: string
+    ratingSuffix: string
+    starsLabel: string
+    items: Array<{ name: string; location: string; since: string; initials: string; rating: number; text: string }>
+  }
+  faqSection: {
+    eyebrow: string
+    title: string
+    footerText: string
+    footerCta: string
+    items: Array<{ question: string; answer: string }>
+  }
+  footerSection: {
+    heading: string
+    description: string
+    phoneLabel: string
+    emailLabel: string
+    officeLabel: string
+    officeValue: string
+    formLabel: string
+    fullNameLabel: string
+    fullNamePlaceholder: string
+    phoneFieldLabel: string
+    phoneFieldPlaceholder: string
+    emailFieldLabel: string
+    emailFieldPlaceholder: string
+    messageLabel: string
+    messagePlaceholder: string
+    submitButton: string
+    responseGuarantee: string
+    sentTitle: string
+    sentDescription: string
+    linkCategories: { services: string; company: string; legal: string }
+    serviceLinks: string[]
+    companyLinks: string[]
+    legalLinks: string[]
+    brandDescription: string
+    copyright: string
+  }
 }
 
 const translations: Record<Language, Translation> = {
@@ -120,8 +184,10 @@ const translations: Record<Language, Translation> = {
       contact: 'CONTACT',
       signup: 'Inscrivez-vous maintenant',
       calculator: 'CALCULATEUR',
+      startComparison: 'Commencer la comparaison'
     },
     hero: {
+      broker: 'Courtier en assurances — Suisse',
       badge: 'Assurance en Suisse',
       titlePrefix: 'Couverture colossale pour votre',
       titleHighlight: 'incroyable',
@@ -136,7 +202,8 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Types de couverture' },
         { value: '15+', label: "Années d'expérience" },
       ],
-      startComparision: "Commencer la comparaison"
+      startComparision: "Commencer la comparaison",
+      scrollIndicator: "Défiler"
     },
     calculator: {
       heading: "Calculateur d’assurance simplifié",
@@ -156,6 +223,214 @@ const translations: Record<Language, Translation> = {
       insuranceComparison: "Comparaison des assurances",
       detail1: "Veuillez saisir votre numéro de téléphone et cliquer sur",
       detail2: "\"Calculer les primes\" pour afficher les résultats."
+    },
+    howItWorks: {
+      eyebrow: 'Notre approche',
+      title: "L'assurance, c'est une conversation, pas un formulaire",
+      description:
+        'Contrairement aux plateformes en ligne, COLOS mise sur le contact humain. Chaque situation est unique — votre conseiller prend le temps de vous écouter avant de vous conseiller.',
+      cta: 'Rencontrer un conseiller',
+      imageAlt: 'Entretien avec un conseiller COLOS dans un bureau moderne',
+      satisfactionLabel: 'Satisfaction client',
+      steps: [
+        {
+          number: '01',
+          title: 'Prise de rendez-vous',
+          description:
+            'Contactez-nous par téléphone, email ou via le formulaire. Nous vous proposons un créneau en moins de 24 heures.',
+        },
+        {
+          number: '02',
+          title: 'Entretien personnalisé',
+          description:
+            'Un conseiller certifié vous rencontre — en personne ou en visio — pour comprendre votre situation, vos besoins et votre budget.',
+        },
+        {
+          number: '03',
+          title: 'Analyse & recommandations',
+          description:
+            'Nous analysons toutes les offres du marché et vous présentons une sélection claire et honnête, sans jargon ni pression.',
+        },
+        {
+          number: '04',
+          title: 'Accompagnement complet',
+          description:
+            "Nous gérons les démarches administratives — résiliation, adhésion, suivi — jusqu'à ce que votre nouvelle couverture soit active.",
+        },
+      ],
+    },
+    insurerLogos: {
+      tagline: 'Nous comparons toutes les caisses maladie agréées en Suisse',
+      coverageTypes: [
+        { label: 'Assurance maladie de base', sub: 'LAMal / KVG' },
+        { label: 'Assurance complémentaire', sub: 'LCA / VVG' },
+        { label: 'Assurance vie', sub: '2e & 3e pilier' },
+        { label: 'Assurance habitation', sub: 'RC & ménage' },
+        { label: 'Assurance voiture', sub: 'RC & casco' },
+        { label: 'Assurance voyage', sub: 'Assistance' },
+      ],
+    },
+    whyColos: {
+      eyebrow: 'Pourquoi COLOS',
+      title: 'Ce qui nous distingue des autres',
+      description:
+        "Dans un marché saturé de comparateurs automatisés, nous avons fait le choix inverse : revenir à l'essentiel.",
+      values: [
+        {
+          number: '01',
+          title: 'Indépendance totale',
+          body: 'Nous ne sommes liés à aucun assureur. Nos recommandations sont fondées uniquement sur votre intérêt — jamais sur une commission préférentielle.',
+        },
+        {
+          number: '02',
+          title: 'Conseil humain, pas algorithmique',
+          body: "Un conseiller certifié analyse votre dossier. Aucun chatbot ne remplacera la nuance d'un vrai dialogue.",
+        },
+        {
+          number: '03',
+          title: 'Transparence absolue',
+          body: 'Nos honoraires sont réglementés par la FINMA. Vous savez exactement comment nous sommes rémunérés, avant de signer quoi que ce soit.',
+        },
+        {
+          number: '04',
+          title: 'Suivi sur le long terme',
+          body: 'Votre conseiller vous contacte chaque année avant la période de résiliation. Nous ne disparaissons pas après la signature.',
+        },
+      ],
+      metrics: [
+        { value: '10 000+', label: 'Clients accompagnés' },
+        { value: '15 ans', label: "D'expérience en Suisse" },
+        { value: 'CHF 820', label: 'Économies moyennes / an' },
+        { value: '98 %', label: 'Taux de satisfaction' },
+      ],
+    },
+    testimonialsSection: {
+      eyebrow: 'Témoignages',
+      title: 'Ce que disent nos clients',
+      ratingSuffix: 'sur 5 · 2 400+ avis',
+      starsLabel: 'étoiles sur 5',
+      items: [
+        {
+          name: 'Marie-Claire Dubois',
+          location: 'Genève',
+          since: 'Cliente depuis 2021',
+          initials: 'MD',
+          rating: 5,
+          text: 'Sophie a pris le temps de comprendre notre situation familiale avant de faire quoi que ce soit. Elle nous a économisé CHF 1,080 par an — et surtout, elle nous a expliqué ce que nous signions vraiment.',
+        },
+        {
+          name: 'Thomas Müller',
+          location: 'Zürich',
+          since: 'Client depuis 2020',
+          initials: 'TM',
+          rating: 5,
+          text: "J'avais essayé un comparateur en ligne, mais je n'y comprenais rien. Marc m'a reçu en 48 heures, tout était clair en une heure. Un service d'un autre niveau.",
+        },
+        {
+          name: 'Fatima Al-Rashid',
+          location: 'Lausanne',
+          since: 'Cliente depuis 2022',
+          initials: 'FA',
+          rating: 5,
+          text: "Nouvelle en Suisse, le système m'était totalement étranger. Lena a tout expliqué avec une patience remarquable. Aujourd'hui je recommande COLOS à chaque expat que je rencontre.",
+        },
+        {
+          name: 'Jean-François Perret',
+          location: 'Fribourg',
+          since: 'Client depuis 2019',
+          initials: 'JP',
+          rating: 5,
+          text: "Cinq ans de fidélité et à chaque renouvellement, mon conseiller me contacte avant même que j'y pense. C'est ça, un vrai service de courtage.",
+        },
+        {
+          name: 'Claudia Bernasconi',
+          location: 'Lugano',
+          since: 'Cliente depuis 2023',
+          initials: 'CB',
+          rating: 5,
+          text: "La consultation s'est faite en visio, ce qui était très pratique. En moins de deux heures, tout était réglé — résiliation de l'ancien, adhésion au nouveau. Impeccable.",
+        },
+        {
+          name: 'Daniel Wyss',
+          location: 'Bern',
+          since: 'Client depuis 2018',
+          initials: 'DW',
+          rating: 5,
+          text: "Je suis client depuis les débuts. La qualité de conseil n'a jamais baissé. C'est rare dans ce secteur.",
+        },
+      ],
+    },
+    faqSection: {
+      eyebrow: 'Questions fréquentes',
+      title: 'Tout ce que vous voulez savoir',
+      footerText: 'Une autre question ? Notre équipe vous répond personnellement.',
+      footerCta: 'Contacter un conseiller',
+      items: [
+        {
+          question: 'Les services de COLOS sont-ils payants ?',
+          answer:
+            'Non, notre conseil est entièrement gratuit pour vous. COLOS est rémunéré par les assureurs sous forme de commissions réglementées par la FINMA — cela ne modifie en rien les primes que vous payez, car elles sont fixées par la loi.',
+        },
+        {
+          question: 'Comment se déroule une consultation ?',
+          answer:
+            "La première consultation dure environ 60 à 90 minutes. Elle peut se tenir en personne dans l'un de nos bureaux, par visioconférence ou par téléphone. Votre conseiller analyse votre situation actuelle et vous présente des recommandations claires.",
+        },
+        {
+          question: "Quand peut-on changer d'assurance maladie en Suisse ?",
+          answer:
+            "L'assurance de base (LAMal) peut être résiliée une fois par an, au 30 novembre pour un changement au 1er janvier. En cas d'augmentation de prime notifiée par votre assureur, un droit de résiliation extraordinaire s'applique.",
+        },
+        {
+          question: 'Gérez-vous aussi les assurances complémentaires ?',
+          answer:
+            "Oui. Nous couvrons l'ensemble des assurances complémentaires (dentaire, ambulatoire, hospitalière semi-privée ou privée, médecines alternatives, etc.), ainsi que les assurances vie, habitation, véhicule et voyage.",
+        },
+        {
+          question: "Puis-je obtenir un conseil si je viens d'arriver en Suisse ?",
+          answer:
+            "Absolument. Les nouveaux arrivants ont 3 mois pour s'affilier à une caisse maladie. Notre conseillère Lena est spécialement formée pour accompagner les expatriés et les personnes qui découvrent le système suisse.",
+        },
+        {
+          question: 'Dans quelles langues peut-on être conseillé ?',
+          answer:
+            'Notre équipe conseille en français, allemand, anglais et italien. Nous couvrons l\'ensemble de la Suisse romande, alémanique et du Tessin.',
+        },
+        {
+          question: "Qu'est-ce que COLOS fait que les comparateurs en ligne ne font pas ?",
+          answer:
+            "Les comparateurs en ligne affichent des chiffres. COLOS vous explique ce que ces chiffres signifient pour votre vie. Un conseiller analyse vos habitudes de santé, votre historique, vos projets familiaux et vous aide à choisir avec discernement — pas seulement en fonction du prix.",
+        },
+      ],
+    },
+    footerSection: {
+      heading: 'Prenons le temps de nous parler',
+      description:
+        "Aucun questionnaire en ligne ne remplace une vraie conversation. Réservez votre entretien gratuit — en personne, par téléphone ou en visio.",
+      phoneLabel: 'Téléphone',
+      emailLabel: 'Email',
+      officeLabel: 'Bureau',
+      officeValue: '1902 Evionnaz',
+      formLabel: 'Formulaire de contact',
+      fullNameLabel: 'Nom complet',
+      fullNamePlaceholder: 'Marie Dupont',
+      phoneFieldLabel: 'Téléphone',
+      phoneFieldPlaceholder: '+41 00 000 00 00',
+      emailFieldLabel: 'Email',
+      emailFieldPlaceholder: 'marie@exemple.ch',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Décrivez votre situation ou posez vos questions...',
+      submitButton: 'Envoyer ma demande',
+      responseGuarantee: 'Réponse garantie sous 24 heures ouvrables',
+      sentTitle: 'Message reçu',
+      sentDescription: 'Un conseiller vous contactera dans les 24 heures.',
+      linkCategories: { services: 'Services', company: 'Entreprise', legal: 'Légal' },
+      serviceLinks: ['Assurance maladie', 'Assurance vie', 'Assurance habitation', 'Assurance voiture', 'Assurance voyage'],
+      companyLinks: ['À propos', 'Notre équipe', 'Blog', 'Carrières', 'Presse'],
+      legalLinks: ['Politique de confidentialité', "Conditions d'utilisation", 'Mentions légales', 'Disclosure FINMA'],
+      brandDescription:
+        'Courtier en assurances indépendant, certifié FINMA. Au service des particuliers, familles et entreprises en Suisse depuis 2009.',
+      copyright: '© 2025 COLOS SA. Tous droits réservés. Inscription FINMA n° F00000000.',
     },
     about: {
       eyebrow: 'DÉCOUVREZ VOS MEILLEURES OFFRES',
@@ -376,8 +651,10 @@ const translations: Record<Language, Translation> = {
       contact: 'CONTACT',
       signup: 'Sign up now',
       calculator: 'CALCULATOR',
+      startComparison: 'Start Comparison'
     },
     hero: {
+      broker: 'Insurance Broker — Switzerland',
       badge: 'Swiss coverage',
       titlePrefix: 'Gigantic coverage for your',
       titleHighlight: 'incredible',
@@ -392,7 +669,8 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Coverage types' },
         { value: '15+', label: 'Years of experience' },
       ],
-      startComparision: "Start Comparison"
+      startComparision: "Start Comparison",
+      scrollIndicator: "Scroll"
     },
     calculator: {
       heading: 'Easy insurance calculator',
@@ -412,6 +690,214 @@ const translations: Record<Language, Translation> = {
       insuranceComparison: 'Insurance Comparison',
       detail1: 'Please enter your phone number and click on',
       detail2: 'Calculate premiums" to display the results.'
+    },
+    howItWorks: {
+      eyebrow: 'Our approach',
+      title: 'Insurance is a conversation, not a form',
+      description:
+        'Unlike online platforms, COLOS relies on human contact. Every situation is unique — your advisor takes the time to listen before advising you.',
+      cta: 'Meet an advisor',
+      imageAlt: 'Meeting with a COLOS advisor in a modern office',
+      satisfactionLabel: 'Customer satisfaction',
+      steps: [
+        {
+          number: '01',
+          title: 'Book an appointment',
+          description:
+            'Contact us by phone, email, or via the form. We offer you a time slot within 24 hours.',
+        },
+        {
+          number: '02',
+          title: 'Personalized consultation',
+          description:
+            'A certified advisor meets you — in person or by video call — to understand your situation, needs, and budget.',
+        },
+        {
+          number: '03',
+          title: 'Analysis & recommendations',
+          description:
+            'We analyze all offers on the market and present you with a clear, honest selection, with no jargon or pressure.',
+        },
+        {
+          number: '04',
+          title: 'Full support',
+          description:
+            'We handle the administrative steps — cancellation, enrollment, follow-up — until your new coverage is active.',
+        },
+      ],
+    },
+    insurerLogos: {
+      tagline: 'We compare all approved health insurers in Switzerland',
+      coverageTypes: [
+        { label: 'Basic health insurance', sub: 'LAMal / KVG' },
+        { label: 'Supplementary insurance', sub: 'LCA / VVG' },
+        { label: 'Life insurance', sub: '2nd & 3rd pillar' },
+        { label: 'Home insurance', sub: 'Liability & household' },
+        { label: 'Car insurance', sub: 'Liability & comprehensive' },
+        { label: 'Travel insurance', sub: 'Assistance' },
+      ],
+    },
+    whyColos: {
+      eyebrow: 'Why COLOS',
+      title: 'What sets us apart',
+      description:
+        'In a market saturated with automated comparison tools, we chose the opposite path: getting back to basics.',
+      values: [
+        {
+          number: '01',
+          title: 'Total independence',
+          body: "We are not tied to any insurer. Our recommendations are based solely on your interest — never on a preferential commission.",
+        },
+        {
+          number: '02',
+          title: 'Human advice, not algorithmic',
+          body: "A certified advisor reviews your file. No chatbot will ever replace the nuance of a real conversation.",
+        },
+        {
+          number: '03',
+          title: 'Absolute transparency',
+          body: 'Our fees are regulated by FINMA. You know exactly how we are compensated before you sign anything.',
+        },
+        {
+          number: '04',
+          title: 'Long-term follow-up',
+          body: 'Your advisor contacts you every year before the cancellation period. We do not disappear after you sign.',
+        },
+      ],
+      metrics: [
+        { value: '10,000+', label: 'Clients supported' },
+        { value: '15 years', label: 'Of experience in Switzerland' },
+        { value: 'CHF 820', label: 'Average savings / year' },
+        { value: '98%', label: 'Satisfaction rate' },
+      ],
+    },
+    testimonialsSection: {
+      eyebrow: 'Testimonials',
+      title: 'What our clients say',
+      ratingSuffix: 'out of 5 · 2,400+ reviews',
+      starsLabel: 'stars out of 5',
+      items: [
+        {
+          name: 'Marie-Claire Dubois',
+          location: 'Geneva',
+          since: 'Client since 2021',
+          initials: 'MD',
+          rating: 5,
+          text: 'Sophie took the time to understand our family situation before doing anything. She saved us CHF 1,080 a year — and most importantly, she explained exactly what we were signing.',
+        },
+        {
+          name: 'Thomas Müller',
+          location: 'Zurich',
+          since: 'Client since 2020',
+          initials: 'TM',
+          rating: 5,
+          text: "I had tried an online comparison tool, but I couldn't make sense of it. Marc saw me within 48 hours, and everything was clear within an hour. A different level of service.",
+        },
+        {
+          name: 'Fatima Al-Rashid',
+          location: 'Lausanne',
+          since: 'Client since 2022',
+          initials: 'FA',
+          rating: 5,
+          text: 'New to Switzerland, the system was completely foreign to me. Lena explained everything with remarkable patience. Now I recommend COLOS to every expat I meet.',
+        },
+        {
+          name: 'Jean-François Perret',
+          location: 'Fribourg',
+          since: 'Client since 2019',
+          initials: 'JP',
+          rating: 5,
+          text: 'Five years of loyalty, and at every renewal my advisor contacts me before I even think about it. That is what real brokerage service looks like.',
+        },
+        {
+          name: 'Claudia Bernasconi',
+          location: 'Lugano',
+          since: 'Client since 2023',
+          initials: 'CB',
+          rating: 5,
+          text: 'The consultation was done by video call, which was very convenient. In under two hours, everything was sorted — canceling the old policy, joining the new one. Flawless.',
+        },
+        {
+          name: 'Daniel Wyss',
+          location: 'Bern',
+          since: 'Client since 2018',
+          initials: 'DW',
+          rating: 5,
+          text: "I've been a client since the very beginning. The quality of advice has never dropped. That's rare in this industry.",
+        },
+      ],
+    },
+    faqSection: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Everything you want to know',
+      footerText: 'Have another question? Our team will answer you personally.',
+      footerCta: 'Contact an advisor',
+      items: [
+        {
+          question: 'Are COLOS services paid?',
+          answer:
+            'No, our advice is entirely free for you. COLOS is paid by insurers in the form of commissions regulated by FINMA — this does not change the premiums you pay in any way, since they are set by law.',
+        },
+        {
+          question: 'How does a consultation work?',
+          answer:
+            'The first consultation lasts about 60 to 90 minutes. It can take place in person at one of our offices, by video call, or by phone. Your advisor analyzes your current situation and presents you with clear recommendations.',
+        },
+        {
+          question: 'When can you change health insurance in Switzerland?',
+          answer:
+            'Basic insurance (LAMal) can be cancelled once a year, by November 30th for a change effective January 1st. If your insurer notifies you of a premium increase, a special right of early termination applies.',
+        },
+        {
+          question: 'Do you also handle supplementary insurance?',
+          answer:
+            'Yes. We cover all supplementary insurance (dental, outpatient, semi-private or private hospital, alternative medicine, etc.), as well as life, home, vehicle, and travel insurance.',
+        },
+        {
+          question: 'Can I get advice if I just arrived in Switzerland?',
+          answer:
+            'Absolutely. New arrivals have 3 months to join a health insurer. Our advisor Lena is specially trained to support expats and people discovering the Swiss system.',
+        },
+        {
+          question: 'What languages can I be advised in?',
+          answer:
+            'Our team advises in French, German, English, and Italian. We cover all of French-speaking, German-speaking, and Ticino Switzerland.',
+        },
+        {
+          question: 'What does COLOS do that online comparison tools do not?',
+          answer:
+            'Online comparison tools show you numbers. COLOS explains what those numbers mean for your life. An advisor analyzes your health habits, history, and family plans, and helps you choose wisely — not just based on price.',
+        },
+      ],
+    },
+    footerSection: {
+      heading: "Let's take the time to talk",
+      description:
+        'No online questionnaire replaces a real conversation. Book your free consultation — in person, by phone, or by video call.',
+      phoneLabel: 'Phone',
+      emailLabel: 'Email',
+      officeLabel: 'Office',
+      officeValue: '1902 Evionnaz',
+      formLabel: 'Contact form',
+      fullNameLabel: 'Full name',
+      fullNamePlaceholder: 'Marie Dupont',
+      phoneFieldLabel: 'Phone',
+      phoneFieldPlaceholder: '+41 00 000 00 00',
+      emailFieldLabel: 'Email',
+      emailFieldPlaceholder: 'marie@example.ch',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Describe your situation or ask your questions...',
+      submitButton: 'Send my request',
+      responseGuarantee: 'Guaranteed response within 24 business hours',
+      sentTitle: 'Message received',
+      sentDescription: 'An advisor will contact you within 24 hours.',
+      linkCategories: { services: 'Services', company: 'Company', legal: 'Legal' },
+      serviceLinks: ['Health insurance', 'Life insurance', 'Home insurance', 'Car insurance', 'Travel insurance'],
+      companyLinks: ['About us', 'Our team', 'Blog', 'Careers', 'Press'],
+      legalLinks: ['Privacy policy', 'Terms of use', 'Legal notice', 'FINMA disclosure'],
+      brandDescription:
+        'Independent, FINMA-certified insurance broker. Serving individuals, families, and businesses in Switzerland since 2009.',
+      copyright: '© 2025 COLOS SA. All rights reserved. FINMA registration no. F00000000.',
     },
     about: {
       eyebrow: 'DISCOVER YOUR BEST PLANS',
@@ -627,8 +1113,10 @@ const translations: Record<Language, Translation> = {
       contact: 'KONTAKT',
       signup: 'Jetzt anmelden',
       calculator: 'RECHNER',
+      startComparison: 'Vergleich starten'
     },
     hero: {
+      broker: 'broker für Versicherungen — Schweiz',
       badge: 'Schweizer Schutz',
       titlePrefix: 'Gigantischer Schutz für Ihre',
       titleHighlight: 'unglaubliche',
@@ -643,7 +1131,8 @@ const translations: Record<Language, Translation> = {
         { value: '7', label: 'Deckungsarten' },
         { value: '15+', label: 'Jahre Erfahrung' },
       ],
-      startComparision: "Vergleich starten"
+      startComparision: "Vergleich starten",
+      scrollIndicator: "Scrollen"
     },
     calculator: {
       heading: 'Einfacher Versicherungsrechner',
@@ -663,6 +1152,214 @@ const translations: Record<Language, Translation> = {
       insuranceComparison: "Versicherungsvergleich",
       detail1: "Bitte geben Sie Ihre Telefonnummer ein und klicken Sie auf",
       detail2: "\"Prämien berechnen\", um die Ergebnisse anzuzeigen."
+    },
+    howItWorks: {
+      eyebrow: 'Unser Ansatz',
+      title: 'Versicherung ist ein Gespräch, kein Formular',
+      description:
+        'Im Gegensatz zu Online-Plattformen setzt COLOS auf den persönlichen Kontakt. Jede Situation ist einzigartig — Ihr Berater nimmt sich Zeit, Ihnen zuzuhören, bevor er Sie berät.',
+      cta: 'Berater treffen',
+      imageAlt: 'Gespräch mit einem COLOS-Berater in einem modernen Büro',
+      satisfactionLabel: 'Kundenzufriedenheit',
+      steps: [
+        {
+          number: '01',
+          title: 'Terminvereinbarung',
+          description:
+            'Kontaktieren Sie uns per Telefon, E-Mail oder über das Formular. Wir bieten Ihnen innerhalb von 24 Stunden einen Termin an.',
+        },
+        {
+          number: '02',
+          title: 'Persönliches Gespräch',
+          description:
+            'Ein zertifizierter Berater trifft Sie — persönlich oder per Video — um Ihre Situation, Bedürfnisse und Ihr Budget zu verstehen.',
+        },
+        {
+          number: '03',
+          title: 'Analyse & Empfehlungen',
+          description:
+            'Wir analysieren alle Angebote auf dem Markt und präsentieren Ihnen eine klare, ehrliche Auswahl, ohne Fachjargon oder Druck.',
+        },
+        {
+          number: '04',
+          title: 'Umfassende Betreuung',
+          description:
+            'Wir kümmern uns um die administrativen Schritte — Kündigung, Anmeldung, Nachverfolgung — bis Ihr neuer Versicherungsschutz aktiv ist.',
+        },
+      ],
+    },
+    insurerLogos: {
+      tagline: 'Wir vergleichen alle zugelassenen Krankenkassen in der Schweiz',
+      coverageTypes: [
+        { label: 'Grundversicherung', sub: 'LAMal / KVG' },
+        { label: 'Zusatzversicherung', sub: 'LCA / VVG' },
+        { label: 'Lebensversicherung', sub: '2. & 3. Säule' },
+        { label: 'Hausratversicherung', sub: 'Haftpflicht & Hausrat' },
+        { label: 'Autoversicherung', sub: 'Haftpflicht & Kasko' },
+        { label: 'Reiseversicherung', sub: 'Assistance' },
+      ],
+    },
+    whyColos: {
+      eyebrow: 'Warum COLOS',
+      title: 'Was uns von anderen unterscheidet',
+      description:
+        'In einem Markt voller automatisierter Vergleichsportale haben wir uns für den umgekehrten Weg entschieden: zurück zum Wesentlichen.',
+      values: [
+        {
+          number: '01',
+          title: 'Vollständige Unabhängigkeit',
+          body: 'Wir sind an keinen Versicherer gebunden. Unsere Empfehlungen basieren ausschließlich auf Ihrem Interesse — niemals auf einer bevorzugten Provision.',
+        },
+        {
+          number: '02',
+          title: 'Menschliche Beratung, nicht algorithmisch',
+          body: 'Ein zertifizierter Berater prüft Ihre Unterlagen. Kein Chatbot ersetzt die Nuancen eines echten Gesprächs.',
+        },
+        {
+          number: '03',
+          title: 'Absolute Transparenz',
+          body: 'Unsere Honorare werden von der FINMA reguliert. Sie wissen genau, wie wir vergütet werden, bevor Sie irgendetwas unterschreiben.',
+        },
+        {
+          number: '04',
+          title: 'Langfristige Betreuung',
+          body: 'Ihr Berater kontaktiert Sie jedes Jahr vor der Kündigungsfrist. Wir verschwinden nicht nach der Unterschrift.',
+        },
+      ],
+      metrics: [
+        { value: '10 000+', label: 'Betreute Kunden' },
+        { value: '15 Jahre', label: 'Erfahrung in der Schweiz' },
+        { value: 'CHF 820', label: 'Durchschnittliche Ersparnis / Jahr' },
+        { value: '98 %', label: 'Zufriedenheitsrate' },
+      ],
+    },
+    testimonialsSection: {
+      eyebrow: 'Kundenstimmen',
+      title: 'Was unsere Kunden sagen',
+      ratingSuffix: 'von 5 · 2 400+ Bewertungen',
+      starsLabel: 'Sterne von 5',
+      items: [
+        {
+          name: 'Marie-Claire Dubois',
+          location: 'Genf',
+          since: 'Kundin seit 2021',
+          initials: 'MD',
+          rating: 5,
+          text: 'Sophie hat sich die Zeit genommen, unsere familiäre Situation zu verstehen, bevor irgendetwas unternommen wurde. Sie hat uns CHF 1\'080 pro Jahr gespart — und vor allem hat sie uns genau erklärt, was wir da unterschreiben.',
+        },
+        {
+          name: 'Thomas Müller',
+          location: 'Zürich',
+          since: 'Kunde seit 2020',
+          initials: 'TM',
+          rating: 5,
+          text: 'Ich hatte einen Online-Vergleichsdienst ausprobiert, aber nichts verstanden. Marc hat mich innerhalb von 48 Stunden empfangen, und innerhalb einer Stunde war alles klar. Ein Service auf einem anderen Niveau.',
+        },
+        {
+          name: 'Fatima Al-Rashid',
+          location: 'Lausanne',
+          since: 'Kundin seit 2022',
+          initials: 'FA',
+          rating: 5,
+          text: 'Als Neuling in der Schweiz war mir das System völlig fremd. Lena hat alles mit bemerkenswerter Geduld erklärt. Heute empfehle ich COLOS jedem Expat, den ich treffe.',
+        },
+        {
+          name: 'Jean-François Perret',
+          location: 'Freiburg',
+          since: 'Kunde seit 2019',
+          initials: 'JP',
+          rating: 5,
+          text: 'Fünf Jahre Treue, und bei jeder Erneuerung kontaktiert mich mein Berater, bevor ich überhaupt daran denke. Das ist echter Maklerservice.',
+        },
+        {
+          name: 'Claudia Bernasconi',
+          location: 'Lugano',
+          since: 'Kundin seit 2023',
+          initials: 'CB',
+          rating: 5,
+          text: 'Die Beratung erfolgte per Video, was sehr praktisch war. In weniger als zwei Stunden war alles erledigt — Kündigung der alten Police, Abschluss der neuen. Tadellos.',
+        },
+        {
+          name: 'Daniel Wyss',
+          location: 'Bern',
+          since: 'Kunde seit 2018',
+          initials: 'DW',
+          rating: 5,
+          text: 'Ich bin von Anfang an Kunde. Die Beratungsqualität ist nie gesunken. Das ist selten in dieser Branche.',
+        },
+      ],
+    },
+    faqSection: {
+      eyebrow: 'Häufig gestellte Fragen',
+      title: 'Alles, was Sie wissen möchten',
+      footerText: 'Noch eine Frage? Unser Team beantwortet sie Ihnen persönlich.',
+      footerCta: 'Berater kontaktieren',
+      items: [
+        {
+          question: 'Sind die Dienstleistungen von COLOS kostenpflichtig?',
+          answer:
+            'Nein, unsere Beratung ist für Sie vollkommen kostenlos. COLOS wird von den Versicherern in Form von Provisionen vergütet, die von der FINMA reguliert werden — dies verändert die Prämien, die Sie zahlen, in keiner Weise, da diese gesetzlich festgelegt sind.',
+        },
+        {
+          question: 'Wie läuft eine Beratung ab?',
+          answer:
+            'Die erste Beratung dauert etwa 60 bis 90 Minuten. Sie kann persönlich in einem unserer Büros, per Videokonferenz oder telefonisch stattfinden. Ihr Berater analysiert Ihre aktuelle Situation und präsentiert Ihnen klare Empfehlungen.',
+        },
+        {
+          question: 'Wann kann man die Krankenversicherung in der Schweiz wechseln?',
+          answer:
+            'Die Grundversicherung (LAMal/KVG) kann einmal jährlich zum 30. November für einen Wechsel per 1. Januar gekündigt werden. Bei einer von Ihrem Versicherer angekündigten Prämienerhöhung gilt ein außerordentliches Kündigungsrecht.',
+        },
+        {
+          question: 'Kümmern Sie sich auch um Zusatzversicherungen?',
+          answer:
+            'Ja. Wir decken alle Zusatzversicherungen ab (Zahn, ambulant, halbprivate oder private Spitalversicherung, Alternativmedizin usw.) sowie Lebens-, Hausrat-, Fahrzeug- und Reiseversicherungen.',
+        },
+        {
+          question: 'Kann ich mich beraten lassen, wenn ich gerade erst in die Schweiz gekommen bin?',
+          answer:
+            'Absolut. Neuankömmlinge haben 3 Monate Zeit, um sich einer Krankenkasse anzuschließen. Unsere Beraterin Lena ist speziell darauf geschult, Expats und Personen zu begleiten, die das Schweizer System neu entdecken.',
+        },
+        {
+          question: 'In welchen Sprachen kann man beraten werden?',
+          answer:
+            'Unser Team berät auf Französisch, Deutsch, Englisch und Italienisch. Wir decken die gesamte Romandie, Deutschschweiz und das Tessin ab.',
+        },
+        {
+          question: 'Was macht COLOS, was Online-Vergleichsportale nicht tun?',
+          answer:
+            'Online-Vergleichsportale zeigen Zahlen an. COLOS erklärt Ihnen, was diese Zahlen für Ihr Leben bedeuten. Ein Berater analysiert Ihre Gesundheitsgewohnheiten, Ihre Vorgeschichte, Ihre Familienpläne und hilft Ihnen, eine durchdachte Wahl zu treffen — nicht nur basierend auf dem Preis.',
+        },
+      ],
+    },
+    footerSection: {
+      heading: 'Nehmen wir uns Zeit für ein Gespräch',
+      description:
+        'Kein Online-Fragebogen ersetzt ein echtes Gespräch. Vereinbaren Sie Ihre kostenlose Beratung — persönlich, telefonisch oder per Video.',
+      phoneLabel: 'Telefon',
+      emailLabel: 'E-Mail',
+      officeLabel: 'Büro',
+      officeValue: '1902 Evionnaz',
+      formLabel: 'Kontaktformular',
+      fullNameLabel: 'Vollständiger Name',
+      fullNamePlaceholder: 'Marie Dupont',
+      phoneFieldLabel: 'Telefon',
+      phoneFieldPlaceholder: '+41 00 000 00 00',
+      emailFieldLabel: 'E-Mail',
+      emailFieldPlaceholder: 'marie@beispiel.ch',
+      messageLabel: 'Nachricht',
+      messagePlaceholder: 'Beschreiben Sie Ihre Situation oder stellen Sie Ihre Fragen...',
+      submitButton: 'Anfrage senden',
+      responseGuarantee: 'Antwort garantiert innerhalb von 24 Werkstunden',
+      sentTitle: 'Nachricht erhalten',
+      sentDescription: 'Ein Berater wird Sie innerhalb von 24 Stunden kontaktieren.',
+      linkCategories: { services: 'Dienstleistungen', company: 'Unternehmen', legal: 'Rechtliches' },
+      serviceLinks: ['Krankenversicherung', 'Lebensversicherung', 'Hausratversicherung', 'Autoversicherung', 'Reiseversicherung'],
+      companyLinks: ['Über uns', 'Unser Team', 'Blog', 'Karriere', 'Presse'],
+      legalLinks: ['Datenschutzrichtlinie', 'Nutzungsbedingungen', 'Impressum', 'FINMA-Offenlegung'],
+      brandDescription:
+        'Unabhängiger, FINMA-zertifizierter Versicherungsmakler. Seit 2009 im Dienst von Privatpersonen, Familien und Unternehmen in der Schweiz.',
+      copyright: '© 2025 COLOS SA. Alle Rechte vorbehalten. FINMA-Registrierung Nr. F00000000.',
     },
     about: {
       eyebrow: 'ENTDECKEN SIE IHRE BESTEN ANGEBOTE',

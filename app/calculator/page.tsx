@@ -1,5 +1,7 @@
 import CalculatorClient from "@/components/calculator-section";
+import AppShell from "@/components/app-shell";
 import type { Metadata } from "next";
+import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Calculateur de Primes d'Assurance Maladie Suisse — Gratuit | COLOS SA",
@@ -32,5 +34,10 @@ export const metadata: Metadata = {
 };
 
 export default function CalculatorPage() {
-  return <CalculatorClient />;
+  return (
+    <AppShell>
+      <CalculatorClient />
+      <Footer />
+    </AppShell>
+  );
 }

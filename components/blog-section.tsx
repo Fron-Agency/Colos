@@ -1,128 +1,114 @@
-"use client"
-
 import Image from 'next/image'
-import { ArrowRight, Calendar } from 'lucide-react'
-import translations from '@/lib/translations'
-import Link from 'next/link'
-import { useLanguage } from './app-shell'
+import { ArrowRight, Clock } from 'lucide-react'
 
-interface BlogSectionProps {
-  showViewAllBtn?: boolean
-  asH1: boolean
-}
+const posts = [
+  {
+    tag: 'Health Insurance',
+    tagColor: 'bg-primary/10 text-primary',
+    title: 'How to Switch Your Swiss Health Insurance Before the November Deadline',
+    excerpt:
+      'Every year, Swiss residents can save hundreds of francs by switching health insurer before 30 November. Here is your complete guide.',
+    readTime: '5 min',
+    date: 'Nov 12, 2025',
+    image: '/images/blog-family.webp',
+    imagePosition: 'object-[center_20%]',
+  },
+  {
+    tag: 'Guide',
+    tagColor: 'bg-emerald-500/10 text-emerald-600',
+    title: 'Deductibles Explained: Which Franchise Is Right for You?',
+    excerpt:
+      'Choosing the right deductible can dramatically change your monthly premium. We break down the maths for every life situation.',
+    readTime: '7 min',
+    date: 'Oct 28, 2025',
+    image: '/images/blog-home.webp',
+    imagePosition: 'object-[center_35%]',
+  },
+  {
+    tag: 'Expats',
+    tagColor: 'bg-violet-500/10 text-violet-600',
+    title: "Switzerland Health Insurance for Expats: Everything You Need to Know",
+    excerpt:
+      'Newly arrived in Switzerland? You have 3 months to pick a health insurer. We explain the rules, costs and the best options for expatriates.',
+    readTime: '9 min',
+    date: 'Oct 15, 2025',
+    image: '/images/blog-travel.webp',
+    imagePosition: 'object-[center_25%]',
+  },
+]
 
-export default function BlogSection({ showViewAllBtn = true, asH1 }: BlogSectionProps) {
-  const { lang } = useLanguage()
-  const locale = translations[lang].blog
-  const posts = locale.posts
+export function BlogSection() {
   return (
-    <section id="blog" className="py-20 bg-white" aria-labelledby="blog-heading">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        { asH1 ? (
-        <div className="mb-12">
-          {/* Pink dash */}
-          <div className="w-8 h-1 bg-[#E91E8C] rounded-full mb-5" aria-hidden="true" />
-          <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-3">
-            {locale.headerLabel}
-          </span>
-          <h1
-            id="blog-heading"
-            className="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] text-balance"
+    <section className="py-24 lg:py-32 bg-background" id="blog">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Section header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-4">
+              Guides & Insights
+            </p>
+            <h2 className="font-serif text-4xl lg:text-5xl text-foreground text-balance max-w-md">
+              Insurance{' '}
+              <span className="italic text-primary">made simple</span>
+            </h2>
+          </div>
+          <a
+            href="#"
+            className="flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all"
           >
-            {locale.headingPrefix}{' '}
-            <span className="text-[#E91E8C] italic">{locale.headingHighlight}</span>
-            {locale.headingSuffix ? ` ${locale.headingSuffix}` : ''}
-          </h1>
-          <h2 className="font-sans text-lg text-gray-500 mt-4 max-w-2xl">
-            {locale.subtitle}
-          </h2>
+            Read all articles
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
-        ) : (
-        <div className="mb-12">
-          {/* Pink dash */}
-          <div className="w-8 h-1 bg-[#E91E8C] rounded-full mb-5" aria-hidden="true" />
-          <span className="text-xs font-bold tracking-widest uppercase text-gray-400 block mb-3">
-            {locale.headerLabel}
-          </span>
-          <h5
-            id="blog-heading"
-            className="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] text-balance"
-          >
-            {locale.headingPrefix}{' '}
-            <span className="text-[#E91E8C] italic">{locale.headingHighlight}</span>
-            {locale.headingSuffix ? ` ${locale.headingSuffix}` : ''}
-          </h5>
-          <p className="font-sans text-lg text-gray-500 mt-4 max-w-2xl">
-            {locale.subtitle}
-          </p>
-        </div>
-        )}
 
-
-        {/* Cards */}
-        <Link href="/blog" className="grid md:grid-cols-3 gap-8">
+        {/* Posts grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map((post) => (
-            <article
-              key={post.id}
-              className="group cursor-pointer"
-              aria-label={post.title}
+            <a
+              key={post.title}
+              href="#"
+              className="group bg-card rounded-3xl border border-border"
             >
-              {/* Image */}
-              <div className="overflow-hidden rounded-2xl mb-5 relative">
+              {/* Thumbnail */}
+              <div className="h-56 rounded-t-3xl relative overflow-hidden">
                 <Image
                   src={post.image}
                   alt={post.title}
-                  width={560}
-                  height={320}
-                  sizes="(max-width: 768px) 100vw, 560px"
-                  className="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-transform duration-500"
+                  fill
+                  className={`object-cover ${post.imagePosition} transition-transform duration-500 group-hover:scale-105`}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                {/* Category badge */}
-                <span className="absolute top-4 left-4 bg-[#E91E8C] text-white text-xs font-bold px-3 py-1 rounded-full">
-                  {post.category}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-black/0" />
+                <span className={`absolute top-4 left-4 text-xs font-bold px-3 py-1.5 rounded-full ${post.tagColor} border border-current/20 z-10`}>
+                  {post.tag}
                 </span>
               </div>
 
-              {/* Meta */}
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs font-sans mb-3">
-                <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                <time dateTime={post.date}>{post.date}</time>
+              {/* Content */}
+              <div className="p-6 flex flex-col gap-3 flex-1">
+                <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                  <span>{post.date}</span>
+                  <span className="w-1 h-1 rounded-full bg-muted-foreground/50" />
+                  <Clock className="w-3 h-3" />
+                  <span>{post.readTime} read</span>
+                </div>
+
+                <h3 className="font-semibold text-foreground text-base leading-snug group-hover:text-primary transition-colors">
+                  {post.title}
+                </h3>
+
+                <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+                  {post.excerpt}
+                </p>
+
+                <div className="flex items-center gap-1 text-xs font-semibold text-primary group-hover:gap-2 transition-all mt-1">
+                  Read article
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
               </div>
-
-              {/* Title */}
-              <p className="font-sans font-bold text-[#1a1a1a] text-base leading-snug mb-3 group-hover:text-[#E91E8C] transition-colors duration-200">
-                {post.title}
-              </p>
-
-              {/* Excerpt */}
-              <p className="font-sans text-gray-500 text-sm leading-relaxed mb-4">
-                {post.excerpt}
-              </p>
-
-              {/* Read more */}
-              <span
-                className="inline-flex items-center gap-1.5 text-[#E91E8C] text-xs font-bold uppercase tracking-wide"
-                aria-label={`${locale.readArticle}: ${post.title}`}
-              >
-                {locale.readArticle}
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </article>
+            </a>
           ))}
-        </Link>
-
-        {/* View all */}
-        {showViewAllBtn && (
-          <Link href="/blog" className="flex justify-center mt-12">
-            <span
-              className="inline-flex items-center gap-2 border-2 hover:bg-[#E91E8C] hover:text-white hover:border-none border-[#E91E8C] text-[#E91E8C] font-semibold px-8 py-3 rounded-md"
-            >
-              {locale.viewAll}
-            </span>
-          </Link>
-        )}
-
+        </div>
       </div>
     </section>
   )
