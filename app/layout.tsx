@@ -1,103 +1,29 @@
-import type { Metadata } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import AppShell from '@/components/app-shell'
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-})
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  weight: ['400', '600', '700', '800'],
-})
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: 'COLOS SA — Courtier en Assurances en Suisse | Comparez & Économisez',
-    template: '%s | COLOS SA',
-  },
+  title: 'COLOS — Courtier en Assurances en Suisse',
   description:
-    "Comparez les assurances santé, vie, voiture, habitation et voyage en Suisse. COLOS SA, courtier FINMA agréé, vous trouve la meilleure couverture au meilleur prix. Devis gratuit en 2 minutes.",
-  keywords: [
-    'assurance Suisse',
-    'courtier assurance',
-    'assurance santé Suisse',
-    'assurance vie Suisse',
-    'assurance voiture Suisse',
-    'assurance habitation',
-    'comparateur assurance',
-    'COLOS SA',
-    'FINMA',
-    'devis assurance',
-  ],
-  authors: [{ name: 'COLOS SA', url: siteUrl }],
-  creator: 'COLOS SA',
-  publisher: 'COLOS SA',
+    'COLOS vous accompagne dans le choix de votre assurance maladie en Suisse avec un conseil personnalisé et une rencontre humaine. Prenez rendez-vous aujourd\'hui.',
+  keywords: ['assurance maladie suisse', 'courtier assurance', 'conseil assurance', 'COLOS', 'Krankenkasse Beratung'],
+  authors: [{ name: 'COLOS SA' }],
   openGraph: {
+    title: 'COLOS — Votre Courtier en Assurances Suisse',
+    description: 'Un conseil humain et personnalisé pour votre assurance en Suisse.',
     type: 'website',
     locale: 'fr_CH',
-    alternateLocale: ['en_CH', 'de_CH'],
-    url: siteUrl,
-    siteName: 'COLOS SA',
-    title: 'COLOS SA — Comparez vos Assurances en Suisse',
-    description:
-      "Courtier FINMA agréé. Comparez et souscrivez vos assurances santé, vie, voiture et habitation. Plus de 10 000 clients satisfaits en Suisse.",
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'COLOS SA — Courtier en assurances en Suisse',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'COLOS SA — Comparez vos Assurances en Suisse',
-    description:
-      "Courtier FINMA agréé. Comparez et souscrivez vos assurances santé, vie, voiture et habitation.",
-    images: ['/og-image.png'],
-  },
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: '32x32' },
-      { url: '/lo.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.png',
-  },
-  alternates: {
-    canonical: siteUrl,
-    languages: {
-      'fr-CH': `${siteUrl}`,
-      'en-CH': `${siteUrl}`,
-      'de-CH': `${siteUrl}`,
-    },
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? '',
+    siteName: 'COLOS',
   },
 }
 
-export const viewport = {
-  themeColor: '#3D006E',
-  userScalable: true,
+export const viewport: Viewport = {
+  colorScheme: 'light',
+  themeColor: '#1A2E1A',
+  width: 'device-width',
+  initialScale: 1,
 }
 
 const organizationSchema = {
@@ -181,7 +107,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${playfair.variable} bg-background`}>
+    <html lang="fr">
       <head>
         <script
           type="application/ld+json"
@@ -192,7 +118,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body>
         <AppShell>{children}</AppShell>
       </body>
     </html>

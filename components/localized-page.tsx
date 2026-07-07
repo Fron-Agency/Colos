@@ -1,24 +1,26 @@
-'use client'
+"use client"
 
-import { useLanguage } from '@/components/app-shell'
-import HeroSection from '@/components/hero-section'
-import AboutSection from '@/components/about-section'
-import ServicesSection from '@/components/services-section'
-import WhyUsSection from '@/components/why-us-section'
-import BlogSection from '@/components/blog-section'
-import Footer from '@/components/footer'
+import { Hero } from '@/components/hero'
+import HowItWorks from '@/components/how-it-works'
+import { InsurerLogos } from '@/components/insurer-logos'
+import { WhyCOLOS } from '@/components/why-colos'
+import { Testimonials } from '@/components/testimonials'
+import { FAQ } from '@/components/faq'
+import { Footer } from '@/components/footer'
+import { useLanguage } from './app-shell'
 
-export default function LocalizedPage() {
-  const { lang } = useLanguage()
+export default function Home() {
+  const { lang } = useLanguage();
 
   return (
     <main>
-      <HeroSection lang={lang} />
-      <AboutSection asH1={false} />
-      <ServicesSection asH1={false}/>
-      <WhyUsSection lang={lang} asH1={false} />
-      <BlogSection showViewAllBtn={true} asH1={false} />
-      <Footer lang={lang} />
+      <Hero lang={lang} />
+      <HowItWorks lang={lang}/>
+      <InsurerLogos lang={lang} />
+      <WhyCOLOS lang={lang} />
+      <Testimonials lang={lang} />
+      <FAQ lang={lang} />
+      <Footer />
     </main>
   )
 }

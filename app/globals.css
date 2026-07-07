@@ -3,40 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  /* COLOS brand colors */
-  --brand-pink: #E91E8C;
-  --brand-pink-dark: #c41578;
-  --brand-purple-dark: #3D006E;
-  --brand-purple-mid: #7B2D8B;
-  --brand-gray-light: #f3f3f3;
-  --brand-gray-card: #ebebeb;
-
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --card: #f3f3f3;
-  --card-foreground: #1a1a1a;
-  --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #E91E8C;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f3f3;
-  --secondary-foreground: #1a1a1a;
-  --muted: #f5f5f5;
-  --muted-foreground: #6b7280;
-  --accent: #3D006E;
-  --accent-foreground: #ffffff;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: #e5e7eb;
-  --input: #e5e7eb;
-  --ring: #E91E8C;
-  --radius: 0.75rem;
-}
-
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
-  --font-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --font-sans: var(--font-inter), 'Inter', sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display', serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -52,22 +22,75 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 
-  /* Brand tokens */
-  --color-brand-pink: var(--brand-pink);
-  --color-brand-pink-dark: var(--brand-pink-dark);
-  --color-brand-purple-dark: var(--brand-purple-dark);
-  --color-brand-purple-mid: var(--brand-purple-mid);
-  --color-brand-gray-light: var(--brand-gray-light);
-  --color-brand-gray-card: var(--brand-gray-card);
+  /* COLOS brand tokens */
+  --color-purple:    var(--purple);
+  --color-magenta:   var(--magenta);
+  --color-slate:     var(--slate);
+  --color-cream:     var(--cream);
+  --color-mist:      var(--mist);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+
+  /* COLOS Brand Palette — built around the real logo */
+  --purple:        #6B2D8B;   /* logo deep purple */
+  --magenta:       #C4356A;   /* logo magenta-pink */
+  --slate:         #1C1B2E;   /* near-black with purple undertone */
+  --slate-light:   #2E2C45;   /* hover / dark card surface */
+  --cream:         #FAF8F5;   /* warm page background */
+  --cream-dark:    #F0EDE8;   /* slightly deeper cream for card surfaces */
+  --mist:          #6E6B80;   /* muted text — slate-tinted */
+
+  /* Semantic tokens */
+  --background:        #FAF8F5;
+  --foreground:        #1C1B2E;
+  --card:              #FFFFFF;
+  --card-foreground:   #1C1B2E;
+  --popover:           #FFFFFF;
+  --popover-foreground:#1C1B2E;
+  --primary:           #6B2D8B;
+  --primary-foreground:#FFFFFF;
+  --secondary:         #F0EDE8;
+  --secondary-foreground:#1C1B2E;
+  --muted:             #F0EDE8;
+  --muted-foreground:  #6E6B80;
+  --accent:            #C4356A;
+  --accent-foreground: #FFFFFF;
+  --destructive:       #C4356A;
+  --border:            #E2DDD8;
+  --input:             #E2DDD8;
+  --ring:              #6B2D8B;
+  --radius:            0.5rem;
+
+  --sidebar:                   #FFFFFF;
+  --sidebar-foreground:        #1C1B2E;
+  --sidebar-primary:           #6B2D8B;
+  --sidebar-primary-foreground:#FFFFFF;
+  --sidebar-accent:            #F0EDE8;
+  --sidebar-accent-foreground: #1C1B2E;
+  --sidebar-border:            #E2DDD8;
+  --sidebar-ring:              #6B2D8B;
 }
 
 @layer base {
@@ -75,12 +98,57 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
-  }
-  h1, h2, h3 {
-    @apply font-serif;
+    @apply bg-background text-foreground font-sans;
   }
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #000000; border-radius: 3px; }
+
+/* Brand gradient — mirrors the real logo */
+.brand-gradient {
+  background: linear-gradient(135deg, #6B2D8B 0%, #C4356A 100%);
+}
+.brand-gradient-text {
+  background: linear-gradient(135deg, #6B2D8B 0%, #C4356A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Thin rule */
+.rule-brand {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, #6B2D8B, #C4356A);
+}
+
+/* Animated underline on nav links */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #6B2D8B, #C4356A);
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
 
 /* Smooth scrolling */
 html {
@@ -120,7 +188,6 @@ html {
   text-decoration: none;
   font-size: 14px;
   font-weight: bold;
-  color: var(--line_color);
   letter-spacing: 2px;
   transition: all 0.3s ease;
 }
@@ -130,6 +197,7 @@ html {
   align-items: center;
   width: 100%;
   height: 100%;
+  color: white;
 }
 .button::before,
 .button::after,
@@ -139,7 +207,7 @@ html {
   position: absolute;
   height: 3px;
   border-radius: 2px;
-  background: var(--line_color);
+  background: white;
   transition: all 0.5s ease;
 }
 .button::before {
@@ -177,7 +245,7 @@ html {
   height: 100%;
   box-sizing: border-box;
   border-radius: 300px;
-  border: solid 3px var(--line_color);
+  border: solid 3px white;
 }
 .button__line:nth-child(1),
 .button__line:nth-child(1)::before {

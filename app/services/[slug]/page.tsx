@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Footer from '@/components/footer'
 import { servicesData, getServiceBySlug, getRelatedServices } from '@/lib/services-data'
+import { Footer } from '@/components/footer'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 

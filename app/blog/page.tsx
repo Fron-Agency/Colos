@@ -1,6 +1,6 @@
+import { BlogSection } from '@/components/blog-section'
+import { Footer } from '@/components/footer'
 import type { Metadata } from 'next'
-import Footer from "@/components/footer"
-import BlogSection from "@/components/blog-section"
 
 export const metadata: Metadata = {
   title: 'Blog Assurance Suisse — Conseils, Actualités & Guides | COLOS SA',
@@ -41,7 +41,7 @@ export default function Blog() {
       }}
     >
         <div className="py-24">
-          <BlogSection showViewAllBtn={false} asH1={true} />
+          <BlogSection />
         </div>
         <Footer />
     </main>

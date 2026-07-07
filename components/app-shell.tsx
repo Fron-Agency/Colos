@@ -1,8 +1,8 @@
 'use client'
 
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import Navbar from '@/components/navbar'
 import { type Language } from '@/lib/translations'
+import { Navbar } from './navbar'
 
 interface LanguageContextValue {
   lang: Language
@@ -11,12 +11,14 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined)
 
+const defaultLanguageContext: LanguageContextValue = {
+  lang: 'fr',
+  setLang: () => undefined,
+}
+
 export function useLanguage() {
   const context = useContext(LanguageContext)
-  if (!context) {
-    throw new Error('useLanguage must be used within AppShell')
-  }
-  return context
+  return context ?? defaultLanguageContext
 }
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -24,7 +26,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <LanguageContext.Provider value={{ lang, setLang }}>
-      <Navbar lang={lang} onLanguageChange={setLang} />
+      <Navbar lang={lang} onLanguageChange={setLang}/>
       {children}
     </LanguageContext.Provider>
   )

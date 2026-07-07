@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Footer from "@/components/footer"
-import ServicesSection from "@/components/services-section"
+import { Footer } from '@/components/footer'
+import { SavingsCalculator } from '@/components/savings-calculator'
 
 export const metadata: Metadata = {
   title: 'Nos Assurances en Suisse — Santé, Vie, Voiture, Habitation | COLOS SA',
@@ -44,7 +44,7 @@ export default function Services() {
       }}
     >
         <div className="py-24">
-          <ServicesSection asH1={true}/>
+          <SavingsCalculator />
         </div>
         <Footer />
     </main>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import AboutSection from "@/components/about-section"
-import Footer from "@/components/footer"
+import { BlogSection } from "@/components/blog-section"
+import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "À Propos de COLOS SA — Courtier FINMA Agréé en Suisse",
@@ -41,7 +41,7 @@ export default function About() {
       }}
     >
         <div className="py-24">
-          <AboutSection asH1={true} />
+          <BlogSection />
         </div>
         <Footer />
     </main>
