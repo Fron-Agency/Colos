@@ -50,7 +50,7 @@ const homepageFaqSchema = {
       name: 'Comment obtenir un devis gratuit ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Utilisez notre calculateur en ligne pour estimer vos primes d'assurance maladie instantanément, ou contactez notre équipe par email à info@colos.ch ou par téléphone au +41 78 605 37 58. Réponse garantie en 24h.",
+        text: "Utilisez notre calculateur en ligne pour estimer vos primes d'assurance maladie instantanément, ou contactez notre équipe par email à info@colos.ch ou par téléphone au +41 21 552 60 22. Réponse garantie en 24h.",
       },
     },
   ],

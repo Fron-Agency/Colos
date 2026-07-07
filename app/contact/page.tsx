@@ -5,7 +5,7 @@ import { Footer } from '@/components/footer'
 export const metadata: Metadata = {
   title: 'Contactez COLOS SA — Devis Gratuit en 24h | Courtier Assurance Suisse',
   description:
-    "Contactez notre équipe de courtiers en assurances. Devis gratuit, réponse garantie en 24h. Spécialistes des assurances pour résidents et expatriés en Suisse. Tél : +41 78 605 37 58.",
+    "Contactez notre équipe de courtiers en assurances. Devis gratuit, réponse garantie en 24h. Spécialistes des assurances pour résidents et expatriés en Suisse. Tél : +41 21 552 60 22.",
   keywords: [
     'contact courtier assurance Suisse',
     'devis assurance gratuit',

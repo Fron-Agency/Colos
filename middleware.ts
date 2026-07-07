@@ -65,6 +65,6 @@ export const config = {
   // Explicitly exclude ALL Next.js internals and static files.
   // Never run middleware on /_next/ — doing so breaks CSS, JS, fonts.
   matcher: [
-    '/((?!_next/static|_next/image|_next/webpack|favicon.ico|apple-icon.png|lo.svg|icon.svg|images/|locations.json|og-image.png|sitemap.xml|robots.txt).*)',
+    '/((?!_next/static|_next/image|_next/webpack|favicon.ico|apple-icon.png|lo.svg|icon.svg|images/|locations.json|opengraph-image|sitemap.xml|robots.txt).*)',
   ],
 }

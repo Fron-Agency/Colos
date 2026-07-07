@@ -92,12 +92,12 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
           </select>
 
           <a
-            href="tel:+41786053758"
+            href="tel:+41215526022"
             className={`flex items-center gap-1.5 text-[13px] whitespace-nowrap transition-colors ${linkClasses}`}
             aria-label="Nous appeler"
           >
             <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            +41786053758
+            +41 21 552 60 22
           </a>
 
           <a

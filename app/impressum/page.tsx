@@ -40,8 +40,8 @@ export default function ImpressumPage() {
             <h2 className="font-semibold text-[#3D006E] text-base mb-2">Contact</h2>
             <p>
               Téléphone:{' '}
-              <a href="tel:+41786053758" className="text-[#C41578] hover:underline">
-                +41786053758
+              <a href="tel:+41 21 552 60 22" className="text-[#C41578] hover:underline">
+                +41 21 552 60 22
               </a>
             </p>
             <p>

@@ -96,7 +96,7 @@ export default function ContactSection() {
             <div className="bg-white rounded-2xl p-6 shadow-lg">
               <Phone className="w-6 h-6 text-[#E91E8C] mb-4" />
               <h3 className="font-bold text-[#1a1a1a] mb-2">{t.phonePlaceholder}</h3>
-              <p className="text-gray-600">+417860453758</p>
+              <a href="tel:+41215526022" className="text-gray-600 hover:underline">+41 21 552 60 22</a>
             </div>
 
             <div className="bg-white rounded-2xl p-6 shadow-lg">

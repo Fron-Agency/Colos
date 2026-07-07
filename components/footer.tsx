@@ -51,13 +51,13 @@ export function Footer() {
               </p>
 
               <div className="flex flex-col gap-5">
-                <a href="tel:+41786053758" className="flex items-center gap-3 text-white/60 hover:text-white transition-colors group">
+                <a href="tel:+41215526022" className="flex items-center gap-3 text-white/60 hover:text-white transition-colors group">
                   <div className="w-9 h-9 border border-white/10 flex items-center justify-center group-hover:border-[#C4356A] transition-colors">
                     <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.phoneLabel}</p>
-                    <p className="text-sm">+41786053758</p>
+                    <p className="text-sm">+41 21 552 60 22</p>
                   </div>
                 </a>
                 <a href="mailto:info@colos.ch" className="flex items-center gap-3 text-white/60 hover:text-white transition-colors group">

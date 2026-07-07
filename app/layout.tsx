@@ -5,6 +5,7 @@ import AppShell from '@/components/app-shell'
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'COLOS — Courtier en Assurances en Suisse',
   description:
     'COLOS vous accompagne dans le choix de votre assurance maladie en Suisse avec un conseil personnalisé et une rencontre humaine. Prenez rendez-vous aujourd\'hui.',
@@ -43,7 +44,7 @@ const organizationSchema = {
     width: 200,
     height: 60,
   },
-  image: `${siteUrl}/og-image.png`,
+  image: `${siteUrl}/opengraph-image.png`,
   description:
     "COLOS SA est un courtier en assurances indépendant, enregistré auprès de la FINMA (F01459929). Spécialiste des assurances santé, vie, voiture, habitation, voyage et juridique en Suisse.",
   address: {
@@ -57,14 +58,14 @@ const organizationSchema = {
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+41786053758',
+      telephone: '+41 21 552 60 22',
       contactType: 'customer service',
       availableLanguage: ['French', 'English', 'German'],
       areaServed: 'CH',
     },
   ],
   email: 'info@colos.ch',
-  telephone: '+41786053758',
+  telephone: '+41 21 552 60 22',
   foundingDate: '2009',
   numberOfEmployees: {
     '@type': 'QuantitativeValue',
