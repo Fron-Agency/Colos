@@ -1,4 +1,5 @@
 import { validateOrigin } from "../../../lib/api-sec";
+import { prisma } from "../../../lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
@@ -158,6 +159,24 @@ export async function POST(request: Request) {
         </body>
       </html>
     `;
+
+    // Persist the quote request
+    await prisma.quote.create({
+      data: {
+        name: `${contact.name} ${contact.surname}`,
+        email: contact.email || "",
+        phone: contact.phone,
+        postcode,
+        town,
+        locationId,
+        currentInsurer,
+        yearOfBirth,
+        franchise: franchise ?? 2500,
+        accidentIncluded: accidentIncluded !== false,
+        selectedTariff,
+        source: "colos",
+      },
+    });
 
     // Send email using Resend
     const { data, error } = await resend.emails.send({
