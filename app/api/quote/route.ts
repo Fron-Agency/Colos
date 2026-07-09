@@ -174,7 +174,6 @@ export async function POST(request: Request) {
         franchise: franchise ?? 2500,
         accidentIncluded: accidentIncluded !== false,
         selectedTariff,
-        source: "colos",
       },
     });
 
