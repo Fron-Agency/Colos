@@ -343,7 +343,7 @@ const translations: Record<Language, Translation> = {
       ],
     },
     insurerLogos: {
-      tagline: 'Nous comparons toutes les caisses maladie agréées en Suisse',
+      tagline: 'Nous collaborons avec les principales compagnies d’assurance:',
       coverageTypes: [
         { label: 'Assurance maladie de base', sub: 'LAMal / KVG' },
         { label: 'Assurance complémentaire', sub: 'LCA / VVG' },
@@ -980,7 +980,7 @@ const translations: Record<Language, Translation> = {
       ],
     },
     insurerLogos: {
-      tagline: 'We compare all approved health insurers in Switzerland',
+      tagline: 'We work with the main insurance companies:',
       coverageTypes: [
         { label: 'Basic health insurance', sub: 'LAMal / KVG' },
         { label: 'Supplementary insurance', sub: 'LCA / VVG' },
@@ -1611,7 +1611,7 @@ const translations: Record<Language, Translation> = {
       ],
     },
     insurerLogos: {
-      tagline: 'Wir vergleichen alle zugelassenen Krankenkassen in der Schweiz',
+      tagline: 'Wir arbeiten mit den führenden Versicherungsgesellschaften zusammen:',
       coverageTypes: [
         { label: 'Grundversicherung', sub: 'LAMal / KVG' },
         { label: 'Zusatzversicherung', sub: 'LCA / VVG' },
