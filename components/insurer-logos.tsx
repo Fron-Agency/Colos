@@ -1,16 +1,15 @@
+import Image from 'next/image'
 import translations, { Language } from '@/lib/translations'
 
 const insurers = [
-  { name: 'CSS', color: '#1A1A2E' },
-  { name: 'helsana', color: '#C8102E' },
-  { name: 'SWICA', color: '#007A3D' },
-  { name: 'ASSURA', color: '#003087' },
-  { name: 'SANITAS', color: '#C8102E' },
-  { name: 'visana', color: '#00529B' },
-  { name: 'CONCORDIA', color: '#004990' },
-  { name: 'KPT', color: '#C8102E' },
-  { name: 'sympany', color: '#004B87' },
-  { name: 'GROUPE MUTUEL', color: '#1A1A2E' },
+  { name: 'CSS', src: '/cssLogo.svg' },
+  { name: 'Helsana', src: '/helsanaLogo.png' },
+  { name: 'SWICA', src: '/swicaLogo.png' },
+  { name: 'Assura', src: '/assuraLogo.png' },
+  { name: 'Sanitas', src: '/sanitasLogo.png' },
+  { name: 'Visana', src: '/visanaLogo.svg' },
+  { name: 'Concordia', src: '/concordiaLogo.png' },
+  { name: 'KPT', src: '/kptLogo.png' },
 ]
 
 export function InsurerLogos({ lang }: { lang: Language }) {
@@ -24,14 +23,20 @@ export function InsurerLogos({ lang }: { lang: Language }) {
         <p className="text-center text-[10px] font-semibold tracking-[0.25em] uppercase text-white/30 mb-10">
           {locale.tagline}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 mb-16">
-          {insurers.map(({ name }) => (
-            <span
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-5 mb-16">
+          {insurers.map(({ name, src }) => (
+            <div
               key={name}
-              className="text-white/25 hover:text-white/50 text-[13px] font-bold tracking-wide transition-colors uppercase"
+              className="flex items-center justify-center h-14 w-32 rounded-lg bg-white px-4 py-2.5 opacity-70 hover:opacity-100 transition-opacity"
             >
-              {name}
-            </span>
+              <Image
+                src={src}
+                alt={name}
+                width={120}
+                height={40}
+                className="max-h-8 w-auto object-contain"
+              />
+            </div>
           ))}
         </div>
 

@@ -19,7 +19,6 @@ const CUSTOM_INSURERS = [
   { value: "compact", name: "Compact" },
   { value: "easy-sana", name: "Easy Sana" },
   { value: "flaachtal", name: "Flaachtal" },
-  { value: "groupe-mutuel", name: "Groupe Mutuel" },
   { value: "ingenbohl", name: "Ingenbohl" },
   { value: "innova", name: "Innova" },
   { value: "intras", name: "Intras" },
