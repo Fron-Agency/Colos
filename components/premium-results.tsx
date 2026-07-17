@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Translation } from "@/lib/translations";
 
 type PremiumResult = {
   insurer: string;
@@ -24,6 +25,8 @@ type PremiumResultsProps = {
   currentInsurer: string
   yearOfBirth: string
   franchise: number
+  calculatorLocale: Translation["calculator"]
+  modalLocale: Translation["applicationModal"]
 };
 
 const MODEL_LABELS: Record<string, string> = {
@@ -60,12 +63,16 @@ function PremiumCard({
   premiumKey,
   premium,
   index,
-  onSelect
+  onSelect,
+  locale,
+  modalLocale
 }: {
   premiumKey: string;
   premium: PremiumResult;
   index: number;
   onSelect: () => void
+  locale: Translation["calculator"]
+  modalLocale: Translation["applicationModal"]
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -120,13 +127,13 @@ function PremiumCard({
             <p className="text-3xl font-bold text-white">
               CHF {premium.monthly_premium}
             </p>
-            <p className="text-purple-200 text-sm">per month</p>
+            <p className="text-purple-200 text-sm">{locale.perMonth}</p>
           </div>
         </div>
 
         {/* Rebate + yearly */}
         <div className="flex justify-between text-xs mt-2">
-          <span className="text-purple-200">Monthly rebate</span>
+          <span className="text-purple-200">{locale.monthlyRebate}</span>
           <span className="text-green-300 font-medium">
             − CHF {premium.monthly_rebate}
           </span>
@@ -134,13 +141,13 @@ function PremiumCard({
 
         <div className="mt-3 pt-3 border-t border-white/10 space-y-1">
           <div className="flex justify-between text-xs">
-            <span className="text-purple-200">Yearly</span>
+            <span className="text-purple-200">{locale.yearly}</span>
             <span className="text-white font-medium">
               CHF {premium.yearly_total}
             </span>
           </div>
           <div className="flex justify-between text-xs">
-            <span className="text-purple-200">Yearly rebate</span>
+            <span className="text-purple-200">{locale.yearlyRebate}</span>
             <span className="text-green-300 font-medium">
               − CHF {premium.yearly_rebate}
             </span>
@@ -149,7 +156,7 @@ function PremiumCard({
 
         {/* "Select" hint on hover */}
         <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs text-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-          <span>Select plan</span>
+          <span>{modalLocale.selectPlanHint}</span>
           <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
             <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
@@ -190,12 +197,14 @@ function ApplicationModal({
   onSubmit,
   prefillPhone,
   prefillEmail,
+  locale,
 }: {
   plan: SelectedPlan;
   onClose: () => void;
   onSubmit: (data: FormData) => void;
   prefillPhone?: string;
   prefillEmail?: string;
+  locale: Translation["applicationModal"];
 }) {
   const [form, setForm] = useState<FormData>({
     firstName: "",
@@ -287,36 +296,36 @@ function ApplicationModal({
             {/* Badge */}
             <div className="inline-flex items-center gap-1.5 bg-fuchsia-500/15 border border-fuchsia-400/30 rounded-full px-3 py-1 text-xs text-fuchsia-200 mb-4">
               <span>🛡</span>
-              <span>{plan.label} — {plan.insurer} · CHF {plan.monthly_premium}/mo</span>
+              <span>{plan.label} — {plan.insurer} · CHF {plan.monthly_premium}{locale.perMonth}</span>
             </div>
 
             <h2 className="text-lg font-semibold text-white mb-1">
-              Complete your details
+              {locale.completeDetails}
             </h2>
             <p className="text-sm text-purple-200/70 mb-5">
-              We need a few more details to finalize your application.
+              {locale.detailsSubtitle}
             </p>
 
             {/* Name row */}
             <div className="grid grid-cols-2 gap-3 mb-3">
               <div>
                 <label className="block text-xs text-purple-200/80 font-medium mb-1.5 tracking-wide">
-                  First name
+                  {locale.firstName}
                 </label>
                 <input
                   className={inputCls("firstName")}
-                  placeholder="e.g. Ana"
+                  placeholder={locale.firstNamePlaceholder}
                   value={form.firstName}
                   onChange={set("firstName")}
                 />
               </div>
               <div>
                 <label className="block text-xs text-purple-200/80 font-medium mb-1.5 tracking-wide">
-                  Surname
+                  {locale.surname}
                 </label>
                 <input
                   className={inputCls("surname")}
-                  placeholder="e.g. Berisha"
+                  placeholder={locale.surnamePlaceholder}
                   value={form.surname}
                   onChange={set("surname")}
                 />
@@ -326,7 +335,7 @@ function ApplicationModal({
             {/* DOB */}
             <div className="mb-3">
               <label className="block text-xs text-purple-200/80 font-medium mb-1.5 tracking-wide">
-                Date of birth
+                {locale.dob}
               </label>
               <input
                 type="date"
@@ -339,26 +348,26 @@ function ApplicationModal({
             {/* Persons */}
             <div className="mb-3">
               <label className="block text-xs text-purple-200/80 font-medium mb-1.5 tracking-wide">
-                Persons in household
+                {locale.persons}
               </label>
               <select
                 className={inputCls("persons")}
                 value={form.persons}
                 onChange={set("persons")}
               >
-                <option className="text-black" value="">Select...</option>
-                <option className="text-black" value="1">1 — Just me</option>
-                <option className="text-black" value="2">2 — Me + partner</option>
-                <option className="text-black" value="3">3 — Family of 3</option>
-                <option className="text-black" value="4">4 — Family of 4</option>
-                <option className="text-black" value="5+">5+ — Larger household</option>
+                <option className="text-black" value="">{locale.personsSelect}</option>
+                <option className="text-black" value="1">{locale.personsOption1}</option>
+                <option className="text-black" value="2">{locale.personsOption2}</option>
+                <option className="text-black" value="3">{locale.personsOption3}</option>
+                <option className="text-black" value="4">{locale.personsOption4}</option>
+                <option className="text-black" value="5+">{locale.personsOption5}</option>
               </select>
             </div>
 
             {/* Phone */}
             <div className="mb-5">
               <label className="block text-xs text-purple-200/80 font-medium mb-1.5 tracking-wide">
-                Phone number
+                {locale.phone}
               </label>
               <input
                 type="tel"
@@ -375,14 +384,14 @@ function ApplicationModal({
                 onClick={onClose}
                 className="flex-1 py-2.5 rounded-xl border border-white/20 text-white/70 text-sm hover:bg-white/8 transition-colors"
               >
-                Cancel
+                {locale.cancel}
               </button>
               <button
                 type="button"
                 onClick={handleSubmit}
                 className="flex-[2] py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
               >
-                Confirm &amp; Apply →
+                {locale.confirmApply}
               </button>
             </div>
           </>
@@ -392,16 +401,16 @@ function ApplicationModal({
             <div className="w-14 h-14 rounded-full bg-green-400/15 border border-green-400 flex items-center justify-center text-green-300 text-2xl mx-auto mb-4">
               ✓
             </div>
-            <p className="text-white font-semibold text-lg mb-2">Application sent!</p>
+            <p className="text-white font-semibold text-lg mb-2">{locale.applicationSentTitle}</p>
             <p className="text-purple-200/70 text-sm mb-6">
-              We'll be in touch shortly.
+              {locale.applicationSentDescription}
             </p>
             <button
               type="button"
               onClick={onClose}
               className="px-8 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-semibold hover:opacity-90 transition-opacity"
             >
-              Done
+              {locale.done}
             </button>
           </div>
         )}
@@ -412,17 +421,19 @@ function ApplicationModal({
 
 // ─── Main Export ──────────────────────────────────────────────────────────────
 
-export function PremiumResults({ 
-  results, 
-  isLoading, 
-  preFillPhone, 
+export function PremiumResults({
+  results,
+  isLoading,
+  preFillPhone,
   preFillEmail,
   postCode,
   town,
   locationId,
   currentInsurer,
   yearOfBirth,
-  franchise
+  franchise,
+  calculatorLocale,
+  modalLocale
   }: PremiumResultsProps) {
 
   const [animKey, setAnimKey] = useState(0);
@@ -456,7 +467,7 @@ export function PremiumResults({
   return (
     <>
       <div className="space-y-4">
-        <h2 className="text-lg text-white">Your Premium Comparison</h2>
+        <h2 className="text-lg text-white">{calculatorLocale.insuranceComparison}</h2>
         <div className="grid gap-4">
           {isLoading
             ? Array.from({ length: 4 }).map((_, i) => (
@@ -470,6 +481,8 @@ export function PremiumResults({
                   premium={premium}
                   index={i}
                   onSelect={() => handleSelect(key, premium)}
+                  locale={calculatorLocale}
+                  modalLocale={modalLocale}
                 />
               ))
             : null}
@@ -483,6 +496,7 @@ export function PremiumResults({
           onSubmit={handleSubmit}
           prefillPhone={preFillPhone}
           prefillEmail={preFillEmail}
+          locale={modalLocale}
         />
       )}
     </>

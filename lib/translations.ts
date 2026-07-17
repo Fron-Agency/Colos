@@ -124,6 +124,35 @@ export type Translation = {
     insuranceComparison: string
     detail1: string
     detail2: string
+    calculate: string
+    monthlyRebate: string
+    yearly: string
+    yearlyRebate: string
+    perMonth: string
+  }
+  applicationModal: {
+    selectPlanHint: string
+    completeDetails: string
+    detailsSubtitle: string
+    firstName: string
+    firstNamePlaceholder: string
+    surname: string
+    surnamePlaceholder: string
+    dob: string
+    persons: string
+    personsSelect: string
+    personsOption1: string
+    personsOption2: string
+    personsOption3: string
+    personsOption4: string
+    personsOption5: string
+    phone: string
+    cancel: string
+    confirmApply: string
+    applicationSentTitle: string
+    applicationSentDescription: string
+    done: string
+    perMonth: string
   }
   howItWorks: {
     eyebrow: string
@@ -305,7 +334,36 @@ const translations: Record<Language, Translation> = {
       enterEmail: "Entrez l'adresse e-mail",
       insuranceComparison: "Comparaison des assurances",
       detail1: "Veuillez saisir votre numéro de téléphone et cliquer sur",
-      detail2: "\"Calculer les primes\" pour afficher les résultats."
+      detail2: "\"Calculer les primes\" pour afficher les résultats.",
+      calculate: "CALCULER",
+      monthlyRebate: "Rabais mensuel",
+      yearly: "Annuel",
+      yearlyRebate: "Rabais annuel",
+      perMonth: "par mois"
+    },
+    applicationModal: {
+      selectPlanHint: "Sélectionner",
+      completeDetails: "Complétez vos informations",
+      detailsSubtitle: "Nous avons besoin de quelques informations supplémentaires pour finaliser votre demande.",
+      firstName: "Prénom",
+      firstNamePlaceholder: "ex. Ana",
+      surname: "Nom de famille",
+      surnamePlaceholder: "ex. Berisha",
+      dob: "Date de naissance",
+      persons: "Personnes dans le foyer",
+      personsSelect: "Sélectionnez...",
+      personsOption1: "1 — Juste moi",
+      personsOption2: "2 — Moi + partenaire",
+      personsOption3: "3 — Famille de 3",
+      personsOption4: "4 — Famille de 4",
+      personsOption5: "5+ — Foyer plus grand",
+      phone: "Numéro de téléphone",
+      cancel: "Annuler",
+      confirmApply: "Confirmer et postuler →",
+      applicationSentTitle: "Demande envoyée !",
+      applicationSentDescription: "Nous vous contacterons prochainement.",
+      done: "Terminé",
+      perMonth: "/mois"
     },
     howItWorks: {
       eyebrow: 'Notre approche',
@@ -942,7 +1000,36 @@ const translations: Record<Language, Translation> = {
       enterEmail: 'Enter Email',
       insuranceComparison: 'Insurance Comparison',
       detail1: 'Please enter your phone number and click on',
-      detail2: 'Calculate premiums" to display the results.'
+      detail2: 'Calculate premiums" to display the results.',
+      calculate: 'CALCULATE',
+      monthlyRebate: 'Monthly rebate',
+      yearly: 'Yearly',
+      yearlyRebate: 'Yearly rebate',
+      perMonth: 'per month'
+    },
+    applicationModal: {
+      selectPlanHint: 'Select plan',
+      completeDetails: 'Complete your details',
+      detailsSubtitle: 'We need a few more details to finalize your application.',
+      firstName: 'First name',
+      firstNamePlaceholder: 'e.g. Ana',
+      surname: 'Surname',
+      surnamePlaceholder: 'e.g. Berisha',
+      dob: 'Date of birth',
+      persons: 'Persons in household',
+      personsSelect: 'Select...',
+      personsOption1: '1 — Just me',
+      personsOption2: '2 — Me + partner',
+      personsOption3: '3 — Family of 3',
+      personsOption4: '4 — Family of 4',
+      personsOption5: '5+ — Larger household',
+      phone: 'Phone number',
+      cancel: 'Cancel',
+      confirmApply: 'Confirm & Apply →',
+      applicationSentTitle: 'Application sent!',
+      applicationSentDescription: "We'll be in touch shortly.",
+      done: 'Done',
+      perMonth: '/mo'
     },
     howItWorks: {
       eyebrow: 'Our approach',
@@ -1573,7 +1660,36 @@ const translations: Record<Language, Translation> = {
       enterEmail: "E-Mail-Adresse eingeben",
       insuranceComparison: "Versicherungsvergleich",
       detail1: "Bitte geben Sie Ihre Telefonnummer ein und klicken Sie auf",
-      detail2: "\"Prämien berechnen\", um die Ergebnisse anzuzeigen."
+      detail2: "\"Prämien berechnen\", um die Ergebnisse anzuzeigen.",
+      calculate: "BERECHNEN",
+      monthlyRebate: "Monatlicher Rabatt",
+      yearly: "Jährlich",
+      yearlyRebate: "Jährlicher Rabatt",
+      perMonth: "pro Monat"
+    },
+    applicationModal: {
+      selectPlanHint: "Plan auswählen",
+      completeDetails: "Vervollständigen Sie Ihre Angaben",
+      detailsSubtitle: "Wir benötigen noch ein paar Angaben, um Ihren Antrag abzuschließen.",
+      firstName: "Vorname",
+      firstNamePlaceholder: "z. B. Ana",
+      surname: "Nachname",
+      surnamePlaceholder: "z. B. Berisha",
+      dob: "Geburtsdatum",
+      persons: "Personen im Haushalt",
+      personsSelect: "Auswählen...",
+      personsOption1: "1 — Nur ich",
+      personsOption2: "2 — Ich + Partner/in",
+      personsOption3: "3 — Familie mit 3 Personen",
+      personsOption4: "4 — Familie mit 4 Personen",
+      personsOption5: "5+ — Größerer Haushalt",
+      phone: "Telefonnummer",
+      cancel: "Abbrechen",
+      confirmApply: "Bestätigen & Bewerben →",
+      applicationSentTitle: "Antrag gesendet!",
+      applicationSentDescription: "Wir werden uns in Kürze bei Ihnen melden.",
+      done: "Fertig",
+      perMonth: "/Monat"
     },
     howItWorks: {
       eyebrow: 'Unser Ansatz',

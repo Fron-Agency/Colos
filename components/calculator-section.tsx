@@ -225,7 +225,7 @@ export default function CalculatorClient() {
         <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-[#1C1B2E]/80 to-transparent" />
       </div>
 
-      <div className="relative max-w-5xl mx-auto px-4 py-30">
+      <div className="relative max-w-5xl mx-auto px-2 py-30">
         {/* Header */}
         <div className="text-start mb-2">
           <h1 className="text-2xl font-bold text-white mb-4">
@@ -234,7 +234,7 @@ export default function CalculatorClient() {
 
         </div>
 
-        <div className="grid lg:grid-cols-[380px_1fr] gap-32 p-4 rounded-4xl">
+        <div className="grid lg:grid-cols-[380px_1fr] gap-32 rounded-4xl">
 
           {/* LEFT SIDE */}
           <div>
@@ -379,7 +379,7 @@ export default function CalculatorClient() {
               <div className="button type--C">
                 <div className="button__line"></div>
                 <div className="button__line"></div>
-                <span className="button__text">CALCULATE</span>
+                <span className="button__text">{locale.calculate}</span>
                 <div className="button__drow1"></div>
                 <div className="button__drow2"></div>
               </div>
@@ -407,6 +407,8 @@ export default function CalculatorClient() {
                   currentInsurer={insurer}
                   yearOfBirth={yearOfBirth}
                   franchise={franchise}
+                  calculatorLocale={locale}
+                  modalLocale={translations[lang].applicationModal}
                 />
               ) : (
                 <div className="results-placeholder">
