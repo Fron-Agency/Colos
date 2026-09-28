@@ -123,7 +123,7 @@ export async function POST(request: Request) {
         <body>
           <div class="container">
             <div class="header">
-              <h2 style="margin: 0; color: #2c3e50;">New Quote Request</h2>
+              <h2 style="margin: 0; color: #2c3e50;">New Quote Request From Colos.ch</h2>
             </div>
             
             <div class="section">
@@ -182,7 +182,7 @@ export async function POST(request: Request) {
       from:
         process.env.RESEND_FROM_EMAIL || "Quote System <onboarding@resend.dev>",
       to: [process.env.ADMIN_EMAIL || "admin@yourdomain.com"],
-      subject: `New Quote Request from ${contact.name} ${contact.surname}`,
+      subject: `New Quote Request from ${contact.name} ${contact.surname} on Colos.ch`,
       html: emailHtml,
       replyTo:
         contact.email || process.env.ADMIN_EMAIL || "admin@yourdomain.com",

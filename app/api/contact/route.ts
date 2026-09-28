@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     const { error } = await resend.emails.send({
       from: 'noreply@colos.ch',
       to: ['agron.demiri@colos.ch'],
-      subject: 'New Contact Form Submission',
+      subject: 'New Contact Form Submission from COLOS.CH',
       html: `
         <h2>New Lead From colos.ch Website</h2>
         <p><strong>Name:</strong> ${firstName ?? ''} ${lastName ?? ''}</p>
