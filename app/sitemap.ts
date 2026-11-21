@@ -6,7 +6,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 // Do NOT use `new Date()` — that causes Google to re-crawl every page on
 // every deploy, wasting crawl budget on unchanged content.
 const DATES = {
-  homepage: '2026-06-25',
+  homepage: '2026-11-21',
   services: '2026-06-25',
   servicePages: '2026-06-25',
   calculator: '2026-06-01',

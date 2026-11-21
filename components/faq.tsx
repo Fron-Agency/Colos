@@ -1,71 +1,52 @@
-'use client'
-
-import { useState } from 'react'
-import { Plus, Minus } from 'lucide-react'
-import translations, { Language } from '@/lib/translations'
+import { Plus } from 'lucide-react'
+import translations, { type Language } from '@/lib/translations'
 
 export function FAQ({ lang }: { lang: Language }) {
   const locale = translations[lang].faqSection
-  const faqs = locale.items
-  const [open, setOpen] = useState<number | null>(null)
 
   return (
-    <section id="faq" className="py-28 lg:py-36 bg-muted/50">
-      <div className="max-w-3xl mx-auto px-6 lg:px-10">
+    <section id="faq" className="scroll-mt-20 py-24 lg:py-28 bg-background">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1fr_1.45fr] gap-10 lg:gap-20 items-start">
 
         {/* Header */}
-        <div className="mb-14">
+        <div className="lg:sticky lg:top-28">
           <span className="rule-brand mb-5" aria-hidden="true" />
           <p className="text-[11px] font-semibold tracking-[0.2em] text-accent uppercase mb-4">
             {locale.eyebrow}
           </p>
-          <h5 className="font-serif text-4xl lg:text-5xl text-foreground leading-[1.1] text-balance">
+          <h2 className="font-serif text-4xl lg:text-5xl text-foreground leading-[1.1] text-balance mb-5">
             {locale.title}
-          </h5>
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">{locale.description}</p>
         </div>
 
-        {/* Accordion */}
-        <div className="divide-y divide-border">
-          {faqs.map((faq, i) => (
-            <div key={i}>
-              <button
-                className="w-full flex items-start justify-between gap-6 py-6 text-left group"
-                onClick={() => setOpen(open === i ? null : i)}
-                aria-expanded={open === i}
-              >
-                <span className="text-[15px] font-medium text-foreground leading-snug group-hover:text-accent transition-colors">
-                  {faq.question}
-                </span>
-                <div className="w-6 h-6 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  {open === i
-                    ? <Minus className="w-4 h-4 text-accent" aria-hidden="true" />
-                    : <Plus className="w-4 h-4 text-foreground/40" aria-hidden="true" />
-                  }
-                </div>
-              </button>
+        <div>
+          <div className="divide-y divide-border border-y border-border">
+            {locale.items.map(({ question, answer, link }) => (
+              <details key={question} name="homepage-faq" className="group">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[15px] font-medium leading-snug hover:text-accent [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <Plus className="mt-0.5 size-4 shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden="true" />
+                </summary>
+                <p className="pb-5 pr-7 text-[15px] text-muted-foreground leading-relaxed">
+                  {answer}
+                  {link && (
+                    <> <a href={link.href} className="font-medium text-foreground underline underline-offset-4 hover:text-accent">{link.label}</a></>
+                  )}
+                </p>
+              </details>
+            ))}
+          </div>
 
-              {open === i && (
-                <div className="pb-6 -mt-2">
-                  <p className="text-[15px] text-muted-foreground leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Footer CTA */}
-        <div className="mt-14 pt-10 border-t border-border text-center">
-          <p className="text-muted-foreground text-sm mb-5">
-            {locale.footerText}
-          </p>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3.5 border border-foreground text-foreground text-sm font-semibold hover:bg-foreground hover:text-background transition-colors"
-          >
-            {locale.footerCta}
-          </a>
+          <div className="mt-8">
+            <p className="text-muted-foreground text-sm mb-5">{locale.footerText}</p>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 border border-foreground text-foreground text-sm font-semibold hover:bg-foreground hover:text-background transition-colors"
+            >
+              {locale.footerCta}
+            </a>
+          </div>
         </div>
       </div>
     </section>

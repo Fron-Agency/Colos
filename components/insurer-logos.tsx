@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import translations, { Language } from '@/lib/translations'
 
 function AnimaliaLogo() {
@@ -41,21 +42,20 @@ export function InsurerLogos({ lang }: { lang: Language }) {
   const locale = translations[lang].insurerLogos
 
   return (
-    <section id="assurances" className="py-20 bg-foreground">
+    <div className="py-16 bg-foreground">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
-        {/* Partner logos */}
-        <p className="text-center text-[10px] font-semibold tracking-[0.25em] uppercase text-white/30 mb-10">
+        <p className="text-center text-xs font-semibold tracking-widest uppercase text-white/75 mb-10">
           {locale.tagline}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-5 mb-16">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-5">
           {insurers.map(({ name, src, svg }) => (
             <div
               key={name}
               className="flex items-center justify-center h-14 w-32 rounded-lg bg-white px-4 py-2.5 opacity-70 hover:opacity-100 transition-opacity"
             >
               {svg ? (
-                <AnimaliaLogo />
+                <span role="img" aria-label={name}><AnimaliaLogo /></span>
               ) : (
                 <Image
                   src={src!}
@@ -68,26 +68,43 @@ export function InsurerLogos({ lang }: { lang: Language }) {
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  )
+}
 
-        {/* Divider */}
-        <div className="border-t border-white/10 mb-16" />
+export function InsuranceCoverage({ lang }: { lang: Language }) {
+  const locale = translations[lang].insurerLogos
 
-        {/* Coverage types */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
-          {locale.coverageTypes.map(({ label, sub }) => (
-            <div
-              key={label}
-              className="bg-foreground px-8 py-7 hover:bg-[#2E2C45] transition-colors group"
+  return (
+    <section id="assurances" className="scroll-mt-20 py-24 lg:py-28 bg-foreground text-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <span className="rule-brand mb-5" aria-hidden="true" />
+        <p className="text-xs font-semibold tracking-widest uppercase text-white/75 mb-4">{locale.eyebrow}</p>
+        <h2 className="font-serif text-4xl lg:text-5xl leading-[1.1] text-balance mb-5">{locale.title}</h2>
+        <p className="text-white/75 leading-relaxed max-w-2xl mb-10">{locale.description}</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/20 border border-white/20">
+          {locale.coverageTypes.map(({ id, label, sub, href }) => (
+            <Link
+              key={id}
+              href={href}
+              className="bg-foreground px-8 py-7 hover:bg-[#2E2C45] focus-visible:bg-[#2E2C45] transition-colors"
             >
-              <p className="text-[10px] font-semibold tracking-widest text-[#C4356A] uppercase mb-2">
+              <p className="text-xs font-semibold tracking-widest text-white/70 uppercase mb-2">
                 {sub}
               </p>
-              <p className="text-white font-medium text-[15px] leading-snug group-hover:text-white/90">
+              <h3 className="font-medium text-lg leading-snug mb-3">
                 {label}
-              </p>
-            </div>
+              </h3>
+              <span className="text-sm underline underline-offset-4">
+                {locale.linkLabel} <span aria-hidden="true">→</span>
+              </span>
+            </Link>
           ))}
         </div>
+        <a href="#contact" className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 brand-gradient text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+          {locale.cta} <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   )

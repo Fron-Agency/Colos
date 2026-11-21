@@ -1,29 +1,28 @@
 import type { Metadata } from 'next'
-import ContactSection from "@/components/contact-section"
 import { Footer } from '@/components/footer'
 
+const title = 'Contacter COLOS SA | Conseil en assurances en Suisse'
+const description = 'Contactez COLOS SA pour parler de vos assurances, faire examiner une couverture ou demander un conseil personnalisé. Téléphone : +41 21 552 60 22.'
+
 export const metadata: Metadata = {
-  title: 'Contactez COLOS SA — Devis Gratuit en 24h | Courtier Assurance Suisse',
-  description:
-    "Contactez notre équipe de courtiers en assurances. Devis gratuit, réponse garantie en 24h. Spécialistes des assurances pour résidents et expatriés en Suisse. Tél : +41 21 552 60 22.",
+  title,
+  description,
   keywords: [
     'contact courtier assurance Suisse',
-    'devis assurance gratuit',
     'COLOS contact',
     'courtier FINMA',
     'conseil assurance Suisse',
   ],
   openGraph: {
-    title: 'Contactez COLOS SA — Devis Gratuit en 24h',
-    description:
-      "Courtiers experts en assurances suisses. Devis gratuit, conseil personnalisé, réponse en 24h.",
+    title,
+    description,
     type: 'website',
     url: '/contact',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contactez COLOS SA — Devis Gratuit en 24h',
-    description: "Courtiers experts en assurances suisses. Devis gratuit, conseil personnalisé, réponse en 24h.",
+    title,
+    description,
   },
   alternates: {
     canonical: '/contact',
@@ -39,7 +38,7 @@ export default function Contact() {
           "linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)",
       }}
     >
-        <Footer />
+      <Footer contactPage />
     </main>
   )
 }

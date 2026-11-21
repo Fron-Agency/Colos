@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import translations, { Language } from '@/lib/translations'
 
@@ -12,11 +13,6 @@ interface HeroSectionProps {
 export function Hero({ lang } : HeroSectionProps) {
   const locale = translations[lang].hero
   
-  const stats = [
-    { value: '3+', label: `${locale.stats[2].label}` },
-    { value: '10k+', label: `${locale.stats[0].label}` },
-    { value: '100%', label: `${locale.stats[1].label}` },
-  ]
   return (
     <section
       id="accueil"
@@ -26,7 +22,7 @@ export function Hero({ lang } : HeroSectionProps) {
       <div className="absolute inset-0">
         <Image
           src="/backgroundOfAlps.png"
-          alt="Panorama des Alpes suisses au coucher du soleil"
+          alt=""
           fill
           priority
           className="object-cover"
@@ -43,49 +39,49 @@ export function Hero({ lang } : HeroSectionProps) {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 mb-6">
             <span className="block w-5 h-px bg-[#C4356A]" />
-            <span className="text-[11px] font-semibold tracking-[0.2em] text-[#C4356A] uppercase">
+            <span className="text-[11px] font-semibold tracking-[0.2em] text-[#F2B9DC] uppercase">
               {locale.broker}
             </span>
           </div>
 
           {/* Headline */}
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-[72px] leading-[1.04] text-white font-medium mb-6 text-balance">
+          <h1 className="font-serif text-[clamp(2.25rem,10vw,3rem)] md:text-6xl lg:text-[72px] leading-[1.04] text-white font-medium mb-6 text-balance wrap-anywhere">
             {locale.titlePrefix}{' '}
-            <span className="italic brand-gradient-text">{locale.titleHighlight}</span>{' '}
-            {locale.titleSuffix}
+            <span className="italic text-[#F2B9DC]">{locale.titleHighlight}</span>
+            {locale.titleSuffix && ` ${locale.titleSuffix}`}
           </h1>
 
-          <p className="text-white/65 text-lg leading-relaxed max-w-xl mb-10">
+          <p className="text-white/85 text-lg leading-relaxed max-w-xl mb-10">
             {locale.description}
           </p>
 
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="/calculator"
+              href="#contact"
               className="inline-flex items-center gap-2.5 px-7 py-4 brand-gradient text-white text-sm font-bold tracking-wide hover:opacity-90 transition-opacity"
             >
-              {locale.startComparision}
+              {locale.secondaryCta}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
+            <Link
+              href="/calculator"
+              className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/30 text-white text-sm font-medium hover:border-white/60 hover:bg-white/5 transition-colors"
+            >
+              {locale.startComparision}
+            </Link>
             <a
               href="#approche"
               className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/30 text-white text-sm font-medium hover:border-white/60 hover:bg-white/5 transition-colors"
             >
               {locale.primaryCta}
             </a>
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/30 text-white text-sm font-medium hover:border-white/60 hover:bg-white/5 transition-colors"
-            >
-              {locale.secondaryCta}
-            </a>
           </div>
         </div>
         
         {/* Stats bar */}
         <div className="flex flex-wrap items-center gap-8 mt-16 pt-8 border-t border-white/15">
-          {stats.map(({ value, label }) => (
+          {locale.stats.map(({ value, label }) => (
             <div key={label}>
               <p className="font-serif text-3xl text-white font-semibold">{value}</p>
               <p className="text-white/50 text-xs tracking-wide mt-0.5">{label}</p>

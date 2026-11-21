@@ -1,10 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { MapPin, Phone, Mail, PaperclipIcon, ChevronDown, CheckCircle } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { MapPin, Phone, Mail, PaperclipIcon, CheckCircle } from 'lucide-react'
 import translations, { Language, languages } from '@/lib/translations'
 import { useLanguage } from './app-shell'
-import { useToast } from '@/hooks/use-toast'
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
@@ -12,63 +13,66 @@ const langLabels: Record<Language, string> = {
   de: 'Deutsch',
 }
 
-export function Footer() {
+const initialForm = { firstName: '', email: '', phone: '', insurance: '', referralSource: '', message: '' }
+const fieldClass = 'w-full bg-white/5 border border-white/20 text-white placeholder:text-white/50 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors'
+
+function insuranceOptions(lang: Language) {
+  const { insurerLogos, services, footerSection } = translations[lang]
+  return [
+    ...insurerLogos.coverageTypes.map(({ id, label }) => ({ id, label })),
+    ...services.items
+      .filter(({ id }) => id === 'juridique' || id === 'animaux')
+      .map(({ id, title }) => ({ id, label: title })),
+    { id: 'other', label: footerSection.otherInsurance },
+  ]
+}
+
+export function Footer({ contactPage = false }: { contactPage?: boolean }) {
   const { lang, setLang } = useLanguage()
   const locale = translations[lang].footerSection
+  const ContactHeading = contactPage ? 'h1' : 'h2'
+  const FormHeading = contactPage ? 'h2' : 'h3'
   const footerLinks = {
     [locale.linkCategories.services]: locale.serviceLinks,
     [locale.linkCategories.company]: locale.companyLinks,
     [locale.linkCategories.legal]: locale.legalLinks,
   }
-  const [sent, setSent] = useState(false)
-  const { toast } = useToast()
-  const [form, setForm] = useState({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      referralSource: '',
-      message: ''
-  })
-  const [subscribed, setSubscribed] = useState(false)
-  const handleSubscribe = async (e: React.FormEvent) => {
-      e.preventDefault()
+  const [form, setForm] = useState(initialForm)
+  const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error'>('idle')
 
-      if (!form.email || !form.firstName) return
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const { insurance, message, ...contact } = form
+    const selectedInsurance = insuranceOptions('fr').find(({ id }) => id === insurance)
+    if (status === 'pending' || !selectedInsurance) return
 
-      try {
-      const res = await fetch("/api/contact", {
-          method: "POST",
-          headers: {
-          "Content-Type": "application/json",
-          },
-          body: JSON.stringify(form),
+    // Include the selection in the existing contact email's message field.
+    const insuranceSummary = `${translations.fr.footerSection.insuranceLabel} : ${selectedInsurance.label}`
+    setStatus('pending')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...contact,
+          message: [insuranceSummary, message.trim()].filter(Boolean).join('\n\n'),
+        }),
       })
 
       if (!res.ok) {
-          throw new Error("Failed to submit form")
+        setStatus('error')
+        return
       }
 
-      setSubscribed(true)
-      toast({
-          title: "Success!",
-          description: "Your message has been sent successfully. We'll get back to you soon.",
-      })
-      setForm({
-          firstName: '',
-          lastName: '',
-          email: '',
-          phone: '',
-          referralSource: '',
-          message: ''
-      })
-      } catch (error) {
-      console.error(error)
-      }
+      setForm(initialForm)
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
-    <footer id="contact" className="bg-foreground text-white">
+    <footer id="contact" className="scroll-mt-20 bg-foreground text-white">
 
       {/* Contact + CTA band */}
       <div className="border-b border-white/10">
@@ -78,10 +82,10 @@ export function Footer() {
             {/* Left: appointment pitch */}
             <div>
               <span className="rule-brand mb-6" aria-hidden="true" />
-              <h1 className="font-serif text-4xl lg:text-5xl text-white leading-[1.1] text-balance mb-6">
+              <ContactHeading className="font-serif text-4xl lg:text-5xl text-white leading-[1.1] text-balance mb-6">
                 {locale.heading}
-              </h1>
-              <p className="text-white/55 leading-relaxed max-w-md mb-10">
+              </ContactHeading>
+              <p className="text-white/75 leading-relaxed max-w-md mb-10">
                 {locale.description}
               </p>
 
@@ -123,6 +127,9 @@ export function Footer() {
                   <div>
                     <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.finmaLabel}</p>
                     <p className="text-sm">{locale.finma}</p>
+                    <a href={locale.finmaLink} className="text-sm text-white/80 underline underline-offset-4 hover:text-white">
+                      {locale.finmaLinkLabel}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -130,110 +137,143 @@ export function Footer() {
 
             {/* Right: contact form */}
             <div>
-              {subscribed && (
-                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
+              <FormHeading className="font-serif text-2xl text-white mb-2">{locale.formLabel}</FormHeading>
+              <p className="mb-5 text-sm text-white/75">{locale.formDescription}</p>
+              {status === 'sent' && (
+                <div role="status" className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-600 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-green-900">{locale.sentTitle}</p>
                     <p className="text-sm text-green-700">{locale.sentDescription}</p>
                   </div>
                 </div>
               )}
-              <form onSubmit={handleSubscribe} className="flex flex-col gap-4">
-                <p className="text-[10px] font-semibold tracking-widest text-white/30 uppercase mb-2">
-                  {locale.formLabel}
+              {status === 'error' && (
+                <p role="alert" className="mb-6 border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                  {locale.errorMessage}
                 </p>
+              )}
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="contact-insurance" className="text-xs text-white/75">
+                    {locale.insuranceLabel}
+                  </label>
+                  <select
+                    id="contact-insurance"
+                    name="insurance"
+                    value={form.insurance}
+                    required
+                    onChange={(event) => setForm({ ...form, insurance: event.target.value })}
+                    className={fieldClass}
+                  >
+                    <option value="" className="bg-foreground">{locale.insurancePlaceholder}</option>
+                    {insuranceOptions(lang).map(({ id, label }) => (
+                      <option key={id} value={id} className="bg-foreground">{label}</option>
+                    ))}
+                  </select>
+                </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="contact-name" className="text-[11px] text-white/40 uppercase tracking-wider">
+                    <label htmlFor="contact-name" className="text-xs text-white/75">
                       {locale.fullNameLabel}
                     </label>
                     <input
                       id="contact-name"
+                      name="firstName"
                       type="text"
+                      autoComplete="name"
+                      maxLength={150}
                       required
                       value={form.firstName}
                       onChange={(e) => setForm({...form, firstName: e.target.value})}
                       placeholder={locale.fullNamePlaceholder}
-                      className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors"
+                      className={fieldClass}
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="contact-phone" className="text-[11px] text-white/40 uppercase tracking-wider">
+                    <label htmlFor="contact-phone" className="text-xs text-white/75">
                       {locale.phoneFieldLabel}
                     </label>
                     <input
                       id="contact-phone"
+                      name="phone"
                       type="tel"
+                      autoComplete="tel"
+                      maxLength={32}
+                      required
                       value={form.phone}
                       onChange={(e) => setForm({...form, phone: e.target.value})}
                       placeholder={locale.phoneFieldPlaceholder}
-                      className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors"
+                      className={fieldClass}
                     />
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-email" className="text-[11px] text-white/40 uppercase tracking-wider">
+                  <label htmlFor="contact-email" className="text-xs text-white/75">
                     {locale.emailFieldLabel}
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    maxLength={200}
                     required
                     value={form.email}
                     onChange={(e) => setForm({...form, email: e.target.value})}
                     placeholder={locale.emailFieldPlaceholder}
-                      className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors"
+                    className={fieldClass}
                     />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                      {locale.referralSource}
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="contact-referral" className="text-xs text-white/75">
+                    {locale.referralSource}
                   </label>
 
                   <select
-                      name="referralSource"
-                      value={form.referralSource || ""}
-                      onChange={(e) =>
-                      setForm({
-                          ...form,
-                          referralSource: e.target.value,
-                      })
-                      }
-                      className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#E91E8C]"
+                    id="contact-referral"
+                    name="referralSource"
+                    value={form.referralSource}
+                    onChange={(event) => setForm({ ...form, referralSource: event.target.value })}
+                    className={fieldClass}
                   >
-                      <option value="" className='bg-slate-500 text-white'>{locale.referralOptions.select}</option>
-                      <option value="Facebook" className='bg-slate-500 text-white'>{locale.referralOptions.facebook}</option>
-                      <option value="Instagram" className='bg-slate-500 text-white'>{locale.referralOptions.instagram}</option>
-                      <option value="Website" className='bg-slate-500 text-white'>{locale.referralOptions.website}</option>
-                      <option value="Friend" className='bg-slate-500 text-white'>{locale.referralOptions.friend}</option>
-                      <option value="Company" className='bg-slate-500 text-white'>{locale.referralOptions.company}</option>
-                      <option value="Other" className='bg-slate-500 text-white'>{locale.referralOptions.other}</option>
+                    <option value="" className="bg-foreground">{locale.referralOptions.select}</option>
+                    <option value="Facebook" className="bg-foreground">{locale.referralOptions.facebook}</option>
+                    <option value="Instagram" className="bg-foreground">{locale.referralOptions.instagram}</option>
+                    <option value="Website" className="bg-foreground">{locale.referralOptions.website}</option>
+                    <option value="Friend" className="bg-foreground">{locale.referralOptions.friend}</option>
+                    <option value="Company" className="bg-foreground">{locale.referralOptions.company}</option>
+                    <option value="Other" className="bg-foreground">{locale.referralOptions.other}</option>
                   </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-message" className="text-[11px] text-white/40 uppercase tracking-wider">
+                  <label htmlFor="contact-message" className="text-xs text-white/75">
                     {locale.messageLabel}
                   </label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     rows={4}
+                    maxLength={2500}
                     value={form.message}
                     onChange={(e) => setForm({...form, message: e.target.value})}
                     placeholder={locale.messagePlaceholder}
-                    className="bg-white/5 border border-white/10 text-white placeholder:text-white/20 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors resize-none"
+                    className={fieldClass}
                   />
                 </div>
+                <p className="text-xs text-white/75">
+                  {locale.formNote}{' '}
+                  <Link href="/privacy" className="underline underline-offset-4 hover:text-white">
+                    {locale.legalLinks.find(({ href }) => href === '/privacy')?.label}
+                  </Link>
+                </p>
                 <button
                   type="submit"
-                  className="mt-2 w-full py-4 brand-gradient text-white text-sm font-bold tracking-wide hover:opacity-90 transition-opacity"
+                  disabled={status === 'pending'}
+                  className="mt-2 w-full py-4 brand-gradient text-white text-sm font-bold tracking-wide hover:opacity-90 disabled:opacity-60 transition-opacity"
                 >
-                  {locale.submitButton}
+                  {status === 'pending' ? locale.sendingLabel : locale.submitButton}
                 </button>
-                <p className="text-[11px] text-white/25 text-center">
-                  {locale.responseGuarantee}
-                </p>
               </form>
             </div>
           </div>
@@ -246,7 +286,7 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="mb-4">
-              <img
+              <Image
                 src="/colosLogo.png"
                 alt="COLOS"
                 width={110}
@@ -268,9 +308,9 @@ export function Footer() {
               <ul className="flex flex-col gap-2.5">
                 {links.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="text-sm text-white/45 hover:text-white transition-colors">
+                    <Link href={l.href} className="text-sm text-white/65 hover:text-white transition-colors">
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -287,6 +327,9 @@ export function Footer() {
             {languages.map((l) => (
               <button
                 key={l}
+                type="button"
+                lang={l}
+                aria-pressed={lang === l}
                 onClick={() => setLang(l)}
                 className={`px-3 py-1 text-[11px] font-medium transition-colors ${
                   lang === l

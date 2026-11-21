@@ -11,7 +11,7 @@ export default function HowItWorks({ lang } : { lang: Language }) {
   const steps = locale.steps.map((step, i) => ({ ...step, icon: stepIcons[i] }))
 
   return (
-    <section id="approche" className="py-28 lg:py-36 bg-background">
+    <section id="approche" className="scroll-mt-20 py-28 lg:py-36 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
         {/* Two-column intro */}
@@ -24,8 +24,11 @@ export default function HowItWorks({ lang } : { lang: Language }) {
             <h2 className="font-serif text-4xl lg:text-5xl text-foreground leading-[1.1] text-balance mb-6">
               {locale.title}
             </h2>
-            <p className="text-muted-foreground leading-relaxed mb-8 max-w-md">
+            <p className="text-muted-foreground leading-relaxed mb-4 max-w-md">
               {locale.description}
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-8 max-w-md">
+              {locale.detail}
             </p>
             <a
               href="#contact"
@@ -45,10 +48,9 @@ export default function HowItWorks({ lang } : { lang: Language }) {
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
-            {/* Floating badge */}
             <div className="absolute bottom-6 left-6 bg-[#FDFAF5] px-5 py-3.5 shadow-xl">
-              <p className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase mb-0.5">{locale.satisfactionLabel}</p>
-              <p className="font-serif text-2xl text-foreground font-semibold">98.4 <span className="text-base text-muted-foreground font-sans font-normal">%</span></p>
+              <p className="font-serif text-lg text-foreground font-semibold">{locale.photoTitle}</p>
+              <p className="text-xs text-muted-foreground">{locale.photoDescription}</p>
             </div>
           </div>
         </div>

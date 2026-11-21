@@ -11,14 +11,15 @@ export type Translation = {
     signup: string
     calculator: string
     startComparison: string
+    language: string
+    openMenu: string
+    closeMenu: string
   }
   hero: {
     broker: string
-    badge: string
     titlePrefix: string
     titleHighlight: string
     titleSuffix: string
-    subtitle: string
     description: string
     primaryCta: string
     secondaryCta: string
@@ -158,19 +159,27 @@ export type Translation = {
     eyebrow: string
     title: string
     description: string
+    detail: string
     cta: string
     imageAlt: string
-    satisfactionLabel: string
+    photoTitle: string
+    photoDescription: string
     steps: Array<{ number: string; title: string; description: string }>
   }
   insurerLogos: {
     tagline: string
-    coverageTypes: Array<{ label: string; sub: string }>
+    eyebrow: string
+    title: string
+    description: string
+    linkLabel: string
+    cta: string
+    coverageTypes: Array<{ id: string; label: string; sub: string; href: string }>
   }
   whyColos: {
     eyebrow: string
     title: string
     description: string
+    cta: string
     values: Array<{ number: string; title: string; body: string }>
     metrics: Array<{ value: string; label: string }>
   }
@@ -181,12 +190,19 @@ export type Translation = {
     starsLabel: string
     items: Array<{ name: string; location: string; since: string; initials: string; rating: number; text: string }>
   }
+  trustSection: {
+    eyebrow: string
+    title: string
+    description: string
+    cards: Array<{ title: string; description: string; label: string; href: string }>
+  }
   faqSection: {
     eyebrow: string
     title: string
+    description: string
     footerText: string
     footerCta: string
-    items: Array<{ question: string; answer: string }>
+    items: Array<{ question: string; answer: string; link?: { label: string; href: string } }>
   }
   footerSection: {
     heading: string
@@ -197,6 +213,15 @@ export type Translation = {
     officeValue: string
     officeSalesValue: string
     formLabel: string
+    formDescription: string
+    insuranceLabel: string
+    insurancePlaceholder: string
+    otherInsurance: string
+    formNote: string
+    errorMessage: string
+    sendingLabel: string
+    finmaLinkLabel: string
+    finmaLink: string
     fullNameLabel: string
     fullNamePlaceholder: string
     phoneFieldLabel: string
@@ -206,7 +231,6 @@ export type Translation = {
     messageLabel: string
     messagePlaceholder: string
     submitButton: string
-    responseGuarantee: string
     sentTitle: string
     sentDescription: string
     linkCategories: { services: string; company: string; legal: string }
@@ -289,33 +313,42 @@ export type Translation = {
 const translations: Record<Language, Translation> = {
   fr: {
     navigation: {
-      home: 'HOME',
-      about: 'À PROPOS DE NOUS',
-      services: 'PRESTATIONS DE SERVICE',
+      home: 'ACCUEIL',
+      about: 'À PROPOS',
+      services: 'NOS ASSURANCES',
       blog: 'BLOG',
       contact: 'CONTACT',
       signup: 'Inscrivez-vous maintenant',
       calculator: 'CALCULATEUR',
-      startComparison: 'Commencer la comparaison'
+      startComparison: 'Commencer la comparaison',
+      language: 'Langue du site',
+      openMenu: 'Ouvrir le menu',
+      closeMenu: 'Fermer le menu',
     },
     hero: {
-      broker: 'Courtier en assurances — Suisse',
-      badge: 'Assurance en Suisse',
-      titlePrefix: "L'assurance,",
-      titleHighlight: 'expliquée',
-      titleSuffix: 'humainement.',
-      subtitle: "Des solutions d'assurance suisses personnalisées pour vous protéger au quotidien.",
-      description:
-        "Nous nous engageons à l'excellence, vous offrant un bouclier solide contre les incertitudes de la vie. En tant que partenaire de confiance, nous vous fournissons l'assurance et le soutien nécessaires pour naviguer en toute confiance tout au long du parcours de la vie.",
+      broker: 'Courtier en assurances · Suisse',
+      titlePrefix: 'Vos assurances,',
+      titleHighlight: 'expliquées',
+      titleSuffix: 'clairement.',
+      description: 'Vous souhaitez comparer une assurance, revoir vos contrats ou trouver une couverture adaptée à votre situation ? COLOS SA vous accompagne dans l’examen de vos besoins en assurance maladie, voiture, habitation, vie et prévoyance.',
       primaryCta: 'En savoir plus',
-      secondaryCta: 'Nous contacter',
+      secondaryCta: 'Demander un conseil',
+      startComparision: 'Commencer la comparaison',
       stats: [
-        { value: '10k+', label: 'Clients satisfaits' },
-        { value: '7', label: 'Types de couverture' },
-        { value: '15+', label: "Années d'expérience" },
+        {
+          value: '7',
+          label: 'Domaines d’assurance',
+        },
+        {
+          value: '2',
+          label: 'Implantations en Suisse',
+        },
+        {
+          value: 'COLOS SA',
+          label: 'Société basée en Suisse',
+        },
       ],
-      startComparision: "Commencer la comparaison",
-      scrollIndicator: "Défiler"
+      scrollIndicator: 'Défiler',
     },
     calculator: {
       heading: "Calculateur d’assurance simplifié",
@@ -367,82 +400,126 @@ const translations: Record<Language, Translation> = {
     },
     howItWorks: {
       eyebrow: 'Notre approche',
-      title: "L'assurance, c'est une conversation, pas un formulaire",
-      description:
-        'Contrairement aux plateformes en ligne, COLOS mise sur le contact humain. Chaque situation est unique — votre conseiller prend le temps de vous écouter avant de vous conseiller.',
-      cta: 'Rencontrer un conseiller',
-      imageAlt: 'Entretien avec un conseiller COLOS dans un bureau moderne',
-      satisfactionLabel: 'Satisfaction client',
+      title: 'D’abord vos besoins. Ensuite les options.',
+      description: 'Une bonne assurance ne se résume pas à une prime mensuelle. Les franchises, garanties, exclusions et modalités du contrat comptent aussi.',
+      detail: 'La première étape consiste à comprendre ce que vous cherchez. Que vous ayez déjà un contrat ou que vous envisagiez une nouvelle couverture, vous pouvez nous décrire votre situation et demander un échange.',
+      cta: 'Parler à un conseiller',
+      imageAlt: 'Entretien de conseil en assurances',
+      photoTitle: 'Un échange personnalisé',
+      photoDescription: 'Pour mieux comprendre vos options',
       steps: [
         {
           number: '01',
-          title: 'Prise de rendez-vous',
-          description:
-            'Contactez-nous par téléphone, email ou via le formulaire. Nous vous proposons un créneau en moins de 24 heures.',
+          title: 'Votre demande',
+          description: 'Choisissez le domaine qui vous intéresse, puis indiquez vos coordonnées. Vous pouvez aussi décrire votre situation en quelques mots.',
         },
         {
           number: '02',
-          title: 'Entretien personnalisé',
-          description:
-            'Un conseiller certifié vous rencontre — en personne ou en visio — pour comprendre votre situation, vos besoins et votre budget.',
+          title: 'Un échange adapté à vos besoins',
+          description: 'L’équipe COLOS prend contact avec vous afin de comprendre votre demande, votre couverture actuelle et les points à examiner.',
         },
         {
           number: '03',
-          title: 'Analyse & recommandations',
-          description:
-            'Nous analysons toutes les offres du marché et vous présentons une sélection claire et honnête, sans jargon ni pression.',
+          title: 'Les éléments à comparer',
+          description: 'Selon l’assurance concernée, les primes, franchises, prestations, exclusions et conditions peuvent être examinées avant toute décision.',
         },
         {
           number: '04',
-          title: 'Accompagnement complet',
-          description:
-            "Nous gérons les démarches administratives — résiliation, adhésion, suivi — jusqu'à ce que votre nouvelle couverture soit active.",
+          title: 'Vous décidez de la suite',
+          description: 'Vous pouvez prendre connaissance des options qui vous sont présentées. Le simple envoi du formulaire n’entraîne aucun changement de contrat.',
         },
       ],
     },
     insurerLogos: {
-      tagline: 'Nous collaborons avec les principales compagnies d’assurance:',
+      tagline: 'Acteurs du marché suisse de l’assurance présentés à titre informatif',
+      eyebrow: 'Les assurances',
+      title: 'Pour quel type d’assurance souhaitez-vous un conseil ?',
+      description: 'Découvrez les domaines présentés par COLOS et choisissez celui qui correspond à votre demande. Vous pouvez aussi décrire plusieurs besoins dans le formulaire.',
+      linkLabel: 'Découvrir',
+      cta: 'Faire une demande de conseil',
       coverageTypes: [
-        { label: 'Assurance maladie de base', sub: 'LAMal / KVG' },
-        { label: 'Assurance complémentaire', sub: 'LCA / VVG' },
-        { label: 'Assurance vie', sub: '2e & 3e pilier' },
-        { label: 'Assurance habitation', sub: 'RC & ménage' },
-        { label: 'Assurance voiture', sub: 'RC & casco' },
-        { label: 'Assurance voyage', sub: 'Assistance' },
+        {
+          id: 'basic-health',
+          label: 'Assurance maladie de base',
+          sub: 'LAMal / KVG',
+          href: '/services/assurance-sante',
+        },
+        {
+          id: 'supplementary-health',
+          label: 'Assurance complémentaire',
+          sub: 'LCA / VVG',
+          href: '/services/assurance-sante',
+        },
+        {
+          id: 'life',
+          label: 'Assurance vie et prévoyance',
+          sub: '2e et 3e piliers',
+          href: '/services/assurance-vie',
+        },
+        {
+          id: 'home',
+          label: 'Assurance habitation',
+          sub: 'RC et ménage',
+          href: '/services/assurance-habitation',
+        },
+        {
+          id: 'car',
+          label: 'Assurance voiture',
+          sub: 'RC et casco',
+          href: '/services/assurance-voiture',
+        },
+        {
+          id: 'travel',
+          label: 'Assurance voyage',
+          sub: 'Assistance',
+          href: '/services/assurance-voyage',
+        },
       ],
     },
     whyColos: {
       eyebrow: 'Pourquoi COLOS',
-      title: 'Ce qui nous distingue des autres',
-      description:
-        "Dans un marché saturé de comparateurs automatisés, nous avons fait le choix inverse : revenir à l'essentiel.",
+      title: 'Un conseil qui commence par votre situation.',
+      description: 'Expliquez vos attentes à COLOS pour examiner les garanties, les coûts et les conditions qui comptent pour vous.',
+      cta: 'Poser une question à COLOS',
       values: [
         {
           number: '01',
-          title: 'Indépendance totale',
-          body: 'Nous ne sommes liés à aucun assureur. Nos recommandations sont fondées uniquement sur votre intérêt — jamais sur une commission préférentielle.',
+          title: 'Une démarche personnelle',
+          body: 'Vous expliquez ce dont vous avez besoin, sans devoir choisir vous-même une formule avant le premier contact.',
         },
         {
           number: '02',
-          title: 'Conseil humain, pas algorithmique',
-          body: "Un conseiller certifié analyse votre dossier. Aucun chatbot ne remplacera la nuance d'un vrai dialogue.",
+          title: 'Au-delà du montant des primes',
+          body: 'Les garanties, franchises, exclusions et conditions sont aussi importantes que le prix affiché.',
         },
         {
           number: '03',
-          title: 'Transparence absolue',
-          body: 'Nos honoraires sont réglementés par la FINMA. Vous savez exactement comment nous sommes rémunérés, avant de signer quoi que ce soit.',
+          title: 'Des informations transparentes',
+          body: 'Les modalités de l’accompagnement et les éventuels frais doivent pouvoir être clarifiés avant une décision.',
         },
         {
           number: '04',
-          title: 'Suivi sur le long terme',
-          body: 'Votre conseiller vous contacte chaque année avant la période de résiliation. Nous ne disparaissons pas après la signature.',
+          title: 'Une demande sans engagement de souscription',
+          body: 'Prendre contact ne résilie aucun contrat et ne déclenche pas automatiquement une adhésion.',
         },
       ],
       metrics: [
-        { value: '10 000+', label: 'Clients accompagnés' },
-        { value: '15 ans', label: "D'expérience en Suisse" },
-        { value: 'CHF 820', label: 'Économies moyennes / an' },
-        { value: '98 %', label: 'Taux de satisfaction' },
+        {
+          value: '7',
+          label: 'Catégories de services',
+        },
+        {
+          value: '2',
+          label: 'Implantations en Suisse',
+        },
+        {
+          value: 'CH',
+          label: 'Société suisse',
+        },
+        {
+          value: '1',
+          label: 'Formulaire de contact',
+        },
       ],
     },
     testimonialsSection: {
@@ -501,71 +578,149 @@ const translations: Record<Language, Translation> = {
         },
       ],
     },
+    trustSection: {
+      eyebrow: 'Confiance et transparence',
+      title: 'Des informations que vous pouvez vérifier.',
+      description: 'Avant de transmettre vos coordonnées, découvrez qui traite votre demande et comment se déroule la prise de contact.',
+      cards: [
+        {
+          title: 'Une société enregistrée en Suisse',
+          description: 'COLOS SA publie ses informations de société et son numéro UID dans les mentions légales.',
+          label: 'Voir les mentions légales',
+          href: '/impressum',
+        },
+        {
+          title: 'Des coordonnées accessibles',
+          description: 'Vous pouvez joindre COLOS par téléphone ou par e-mail et consulter les adresses de son siège et de son bureau de vente.',
+          label: 'Voir les coordonnées',
+          href: '#contact',
+        },
+        {
+          title: 'Vos données personnelles',
+          description: 'La politique de confidentialité explique comment vos données sont utilisées lorsque vous contactez COLOS.',
+          label: 'Lire la politique de confidentialité',
+          href: '/privacy',
+        },
+      ],
+    },
     faqSection: {
       eyebrow: 'Questions fréquentes',
-      title: 'Tout ce que vous voulez savoir',
-      footerText: 'Une autre question ? Notre équipe vous répond personnellement.',
-      footerCta: 'Contacter un conseiller',
+      title: 'Tout savoir avant de nous contacter.',
+      description: 'Des réponses concrètes aux questions que l’on se pose avant de demander un conseil en assurances en Suisse.',
+      footerText: 'Votre question ne figure pas ici ? Décrivez votre besoin, et notre équipe pourra vous contacter.',
+      footerCta: 'Envoyer ma demande',
       items: [
         {
+          question: 'Que fait un courtier en assurances en Suisse ?',
+          answer: 'Un courtier en assurances vous accompagne dans l’analyse de vos besoins et l’examen des solutions d’assurance disponibles. Il peut vous aider à comprendre les garanties, les franchises, les limites de couverture et les conditions contractuelles avant votre décision.',
+        },
+        {
+          question: 'Comment demander un conseil à COLOS ?',
+          answer: 'Indiquez vos coordonnées et le type d’assurance qui vous intéresse dans le formulaire. L’équipe COLOS pourra ensuite vous contacter afin de préciser votre demande et les prochaines étapes.',
+        },
+        {
+          question: 'Que se passe-t-il après l’envoi de mon formulaire ?',
+          answer: 'Votre demande est transmise à COLOS. Un membre de l’équipe pourra prendre contact avec vous pour mieux comprendre votre situation. L’envoi du formulaire ne constitue pas une souscription d’assurance.',
+        },
+        {
+          question: 'Dois-je déjà connaître la compagnie d’assurance que je souhaite ?',
+          answer: 'Non. Vous pouvez décrire ce que vous cherchez ou la couverture que vous souhaitez revoir. Il n’est pas nécessaire de choisir un assureur avant de demander un contact.',
+        },
+        {
+          question: 'Puis-je demander une analyse de mes contrats actuels ?',
+          answer: 'Oui. Vous pouvez expliquer les assurances dont vous disposez et les points que vous souhaitez vérifier : montant des primes, garanties, franchises, exclusions ou échéances. COLOS pourra vous indiquer les informations nécessaires à l’examen de votre dossier.',
+        },
+        {
+          question: 'Le formulaire permet-il d’obtenir un devis instantané ?',
+          answer: 'Non. Ce formulaire est une demande de contact destinée à un conseiller. Il ne calcule pas automatiquement un tarif définitif et ne garantit pas qu’une offre sera disponible immédiatement.',
+        },
+        {
+          question: 'Ma demande m’engage-t-elle à changer ou à souscrire une assurance ?',
+          answer: 'Non. Remplir le formulaire ne modifie aucun contrat existant et ne souscrit aucune nouvelle assurance. Toute démarche contractuelle éventuelle fait l’objet d’un processus distinct.',
+        },
+        {
           question: 'Les services de COLOS sont-ils payants ?',
-          answer:
-            'Non, notre conseil est entièrement gratuit pour vous. COLOS est rémunéré par les assureurs sous forme de commissions réglementées par la FINMA — cela ne modifie en rien les primes que vous payez, car elles sont fixées par la loi.',
+          answer: 'Les éventuels frais et modalités de rémunération dépendent du service proposé. Demandez à l’équipe COLOS de vous préciser les conditions applicables avant de donner suite à une recommandation.',
         },
         {
-          question: 'Comment se déroule une consultation ?',
-          answer:
-            "La première consultation dure environ 60 à 90 minutes. Elle peut se tenir en personne dans l'un de nos bureaux, par visioconférence ou par téléphone. Votre conseiller analyse votre situation actuelle et vous présente des recommandations claires.",
+          question: 'Quelle différence existe-t-il entre l’assurance de base LAMal et les complémentaires ?',
+          answer: 'L’assurance-maladie obligatoire (LAMal) fournit les prestations prévues par la loi. Les assurances complémentaires sont facultatives et leurs prestations, conditions d’admission et exclusions varient selon les contrats. Elles doivent être examinées séparément.',
         },
         {
-          question: "Quand peut-on changer d'assurance maladie en Suisse ?",
-          answer:
-            "L'assurance de base (LAMal) peut être résiliée une fois par an, au 30 novembre pour un changement au 1er janvier. En cas d'augmentation de prime notifiée par votre assureur, un droit de résiliation extraordinaire s'applique.",
+          question: 'Quand peut-on changer de caisse-maladie en Suisse ?',
+          answer: 'Pour un changement de l’assurance de base au 1er janvier, la résiliation doit généralement être reçue par l’assureur actuel au plus tard le 30 novembre. Des conditions particulières peuvent s’appliquer. Consultez les informations officielles de l’Office fédéral de la santé publique (OFSP) avant d’envoyer votre résiliation.',
+          link: {
+            label: 'Consulter l’OFSP',
+            href: 'https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes',
+          },
         },
         {
-          question: 'Gérez-vous aussi les assurances complémentaires ?',
-          answer:
-            "Oui. Nous couvrons l'ensemble des assurances complémentaires (dentaire, ambulatoire, hospitalière semi-privée ou privée, médecines alternatives, etc.), ainsi que les assurances vie, habitation, véhicule et voyage.",
+          question: 'Puis-je comparer une assurance voiture avec COLOS ?',
+          answer: 'Vous pouvez demander à discuter d’une assurance automobile, notamment de la responsabilité civile, de la casco partielle et de la casco complète. Les garanties et leurs limites doivent être examinées en fonction de votre véhicule et de votre situation.',
         },
         {
-          question: "Puis-je obtenir un conseil si je viens d'arriver en Suisse ?",
-          answer:
-            "Absolument. Les nouveaux arrivants ont 3 mois pour s'affilier à une caisse maladie. Notre conseillère Lena est spécialement formée pour accompagner les expatriés et les personnes qui découvrent le système suisse.",
+          question: 'Quelle est la différence entre l’assurance ménage et la RC privée ?',
+          answer: 'L’assurance ménage concerne en principe les biens du ménage contre des risques définis au contrat. La responsabilité civile privée couvre, dans les limites contractuelles, certaines prétentions de tiers à votre encontre. Les deux couvertures ont des objectifs différents.',
         },
         {
-          question: 'Dans quelles langues peut-on être conseillé ?',
-          answer:
-            'Notre équipe conseille en français, allemand, anglais et italien. Nous couvrons l\'ensemble de la Suisse romande, alémanique et du Tessin.',
+          question: 'Puis-je demander un conseil en assurance vie ou prévoyance ?',
+          answer: 'Oui. Vous pouvez contacter COLOS pour poser des questions sur l’assurance vie et les solutions de prévoyance. Les possibilités appropriées dépendent notamment de votre situation personnelle et de vos objectifs.',
         },
         {
-          question: "Qu'est-ce que COLOS fait que les comparateurs en ligne ne font pas ?",
-          answer:
-            "Les comparateurs en ligne affichent des chiffres. COLOS vous explique ce que ces chiffres signifient pour votre vie. Un conseiller analyse vos habitudes de santé, votre historique, vos projets familiaux et vous aide à choisir avec discernement — pas seulement en fonction du prix.",
+          question: 'COLOS propose-t-il aussi la protection juridique et l’assurance voyage ?',
+          answer: 'Ces deux domaines figurent parmi les services présentés sur le site COLOS. Vous pouvez les sélectionner dans votre demande ou les préciser dans votre message.',
+        },
+        {
+          question: 'Puis-je faire une demande pour plusieurs assurances ?',
+          answer: 'Oui. Dans votre message, indiquez les domaines que vous souhaitez examiner. L’équipe pourra clarifier la portée de votre demande lors de la prise de contact.',
+        },
+        {
+          question: 'Je viens d’arriver en Suisse : puis-je vous contacter ?',
+          answer: 'Oui. Indiquez dans votre message que vous êtes nouvellement arrivé et précisez les assurances sur lesquelles vous souhaitez être renseigné. Les obligations et délais applicables dépendent de votre situation.',
+        },
+        {
+          question: 'Quelles informations dois-je préparer avant un échange ?',
+          answer: 'Pour une première prise de contact, votre type d’assurance, votre lieu de résidence et vos coordonnées suffisent généralement pour expliquer votre besoin. Si des documents supplémentaires sont nécessaires, l’équipe pourra vous les demander par un moyen approprié. Ne transmettez pas de données médicales sensibles dans le formulaire général.',
+        },
+        {
+          question: 'Comment puis-je vérifier les informations légales de COLOS ?',
+          answer: 'Les coordonnées de la société, son UID et le numéro FINMA indiqué par COLOS figurent dans ses mentions légales. Vous pouvez également vérifier les informations publiées dans les registres officiels. Une inscription au registre ne garantit pas une économie ou un résultat particulier.',
+          link: {
+            label: 'Mentions légales',
+            href: '/impressum',
+          },
+        },
+        {
+          question: 'Comment mes informations personnelles sont-elles utilisées ?',
+          answer: 'Les données fournies servent à traiter votre demande de contact. Pour connaître les détails des traitements, les destinataires éventuels et vos droits, consultez la politique de confidentialité de COLOS avant d’envoyer le formulaire.',
+          link: {
+            label: 'Politique de confidentialité',
+            href: '/privacy',
+          },
         },
       ],
     },
     footerSection: {
-      heading: 'Prenons le temps de nous parler',
-      description:
-        "Aucun questionnaire en ligne ne remplace une vraie conversation. Réservez votre entretien gratuit — en personne, par téléphone ou en visio.",
+      heading: 'Prenons le temps de parler de vos assurances.',
+      description: 'Vous souhaitez obtenir des informations, faire examiner une couverture ou être orienté vers une solution ? Envoyez votre demande depuis le formulaire.',
       phoneLabel: 'Téléphone',
       emailLabel: 'Email',
       officeLabel: 'Bureau',
-      officeValue: 'Siège - Evionnaz',
-      officeSalesValue: 'Bureau de vente - Rue de Lausanne 75 1020 Renens',
-      formLabel: 'Formulaire de contact',
+      officeValue: 'Siège social · 1902 Evionnaz, Suisse',
+      officeSalesValue: 'Bureau de vente · Rue de Lausanne 75, 1020 Renens, Suisse',
+      formLabel: 'Votre demande de conseil',
+      formDescription: 'Sélectionnez votre assurance et laissez-nous vos coordonnées. Un membre de l’équipe pourra vous recontacter.',
       fullNameLabel: 'Nom complet',
       fullNamePlaceholder: 'Marie Dupont',
       phoneFieldLabel: 'Téléphone',
       phoneFieldPlaceholder: '+41 21 552 60 22',
       emailFieldLabel: 'Email',
       emailFieldPlaceholder: 'marie@exemple.ch',
-      messageLabel: 'Message',
-      messagePlaceholder: 'Décrivez votre situation ou posez vos questions...',
+      messageLabel: 'Votre demande (facultatif)',
+      messagePlaceholder: 'Quel type de couverture ou de contrat souhaitez-vous examiner ?',
       submitButton: 'Envoyer ma demande',
-      responseGuarantee: 'Réponse garantie sous 24 heures ouvrables',
       sentTitle: 'Message reçu',
-      sentDescription: 'Un conseiller vous contactera dans les 24 heures.',
+      sentDescription: 'Notre équipe pourra vous contacter au sujet de votre demande.',
       linkCategories: { services: 'Services', company: 'Entreprise', legal: 'Légal' },
       serviceLinks: [
         { label: 'Assurance maladie', href: '/services/assurance-sante' },
@@ -577,13 +732,13 @@ const translations: Record<Language, Translation> = {
       companyLinks: [
         { label: 'À propos', href: '/about' },
         { label: 'Blog', href: '/blog' },
+        { label: 'Contact', href: '/contact' },
       ],
       legalLinks: [
         { label: 'Politique de confidentialité', href: '/privacy' },
         { label: 'Mentions légales', href: '/impressum' },
       ],
-      brandDescription:
-        'Courtier en assurances indépendant, certifié FINMA. Au service des particuliers, familles et entreprises en Suisse depuis 2023.',
+      brandDescription: 'COLOS SA · Courtage en assurances en Suisse. Contactez notre équipe pour faire le point sur vos besoins et vos contrats.',
       copyright: '© 2025 COLOS SA. Tous droits réservés.',
       finma: "Numéro d'enregistrement FINMA : F01459929.",
       finmaLabel: "Numéro d'enregistrement FINMA",
@@ -597,6 +752,14 @@ const translations: Record<Language, Translation> = {
         company: 'Entreprise',
         other: 'Autre',
       },
+      insuranceLabel: 'Type d’assurance',
+      insurancePlaceholder: 'Choisir une assurance',
+      otherInsurance: 'Autre demande',
+      formNote: 'En envoyant ce formulaire, vous acceptez que COLOS vous contacte au sujet de votre demande. L’envoi ne souscrit aucune assurance.',
+      errorMessage: 'Votre demande n’a pas pu être envoyée. Réessayez ou contactez-nous par téléphone ou par e-mail.',
+      sendingLabel: 'Envoi en cours…',
+      finmaLinkLabel: 'Vérifier dans le registre officiel',
+      finmaLink: 'https://www.finma.ch/fr/autorisation/intermediation-dassurance/registersuche/',
     },
     about: {
       eyebrow: 'DÉCOUVREZ VOS MEILLEURES OFFRES',
@@ -962,26 +1125,35 @@ const translations: Record<Language, Translation> = {
       contact: 'CONTACT',
       signup: 'Sign up now',
       calculator: 'CALCULATOR',
-      startComparison: 'Start Comparison'
+      startComparison: 'Start Comparison',
+      language: 'Site language',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     hero: {
-      broker: 'Insurance Broker — Switzerland',
-      badge: 'Swiss coverage',
-      titlePrefix: 'The insurance,',
-      titleHighlight: 'explained',
-      titleSuffix: 'in a human way.',
-      subtitle: 'Personalized Swiss insurance solutions that protect what matters most.',
-      description:
-        "We are committed to excellence, providing a strong shield against life's uncertainties. As your trusted partner, we offer the protection and support you need to move forward with confidence.",
+      broker: 'Insurance broker · Switzerland',
+      titlePrefix: 'Your insurance,',
+      titleHighlight: 'clearly explained.',
+      titleSuffix: '',
+      description: 'Looking to compare insurance, review your policies or find cover that fits? COLOS SA helps you review your health, car, home, life and retirement insurance needs.',
       primaryCta: 'Learn more',
-      secondaryCta: 'Contact us',
+      secondaryCta: 'Ask for advice',
+      startComparision: 'Start comparing',
       stats: [
-        { value: '10k+', label: 'Happy clients' },
-        { value: '7', label: 'Coverage types' },
-        { value: '15+', label: 'Years of experience' },
+        {
+          value: '7',
+          label: 'Types of insurance',
+        },
+        {
+          value: '2',
+          label: 'Locations in Switzerland',
+        },
+        {
+          value: 'COLOS SA',
+          label: 'Based in Switzerland',
+        },
       ],
-      startComparision: "Start Comparison",
-      scrollIndicator: "Scroll"
+      scrollIndicator: 'Scroll',
     },
     calculator: {
       heading: 'Easy insurance calculator',
@@ -1033,82 +1205,126 @@ const translations: Record<Language, Translation> = {
     },
     howItWorks: {
       eyebrow: 'Our approach',
-      title: 'Insurance is a conversation, not a form',
-      description:
-        'Unlike online platforms, COLOS relies on human contact. Every situation is unique — your advisor takes the time to listen before advising you.',
-      cta: 'Meet an advisor',
-      imageAlt: 'Meeting with a COLOS advisor in a modern office',
-      satisfactionLabel: 'Customer satisfaction',
+      title: 'Your needs first. Then your options.',
+      description: 'There’s more to insurance than the monthly premium. Deductibles, benefits, exclusions and policy terms matter too.',
+      detail: 'We start by understanding what you’re looking for. Whether you already have insurance or are considering new cover, tell us about your situation and ask for a conversation.',
+      cta: 'Talk to an advisor',
+      imageAlt: 'Insurance consultation',
+      photoTitle: 'A personal conversation',
+      photoDescription: 'Understand your options',
       steps: [
         {
           number: '01',
-          title: 'Book an appointment',
-          description:
-            'Contact us by phone, email, or via the form. We offer you a time slot within 24 hours.',
+          title: 'Your request',
+          description: 'Select the type of insurance and leave your contact details. You can also briefly describe your situation.',
         },
         {
           number: '02',
-          title: 'Personalized consultation',
-          description:
-            'A certified advisor meets you — in person or by video call — to understand your situation, needs, and budget.',
+          title: 'A conversation about your needs',
+          description: 'The COLOS team contacts you to understand your request, your current cover and what you’d like to review.',
         },
         {
           number: '03',
-          title: 'Analysis & recommendations',
-          description:
-            'We analyze all offers on the market and present you with a clear, honest selection, with no jargon or pressure.',
+          title: 'What to compare',
+          description: 'Depending on the type of insurance, we can look at premiums, deductibles, benefits, exclusions and policy terms before you decide.',
         },
         {
           number: '04',
-          title: 'Full support',
-          description:
-            'We handle the administrative steps — cancellation, enrollment, follow-up — until your new coverage is active.',
+          title: 'You decide what happens next',
+          description: 'Take time to review the options presented to you. Sending the form does not change your policy.',
         },
       ],
     },
     insurerLogos: {
-      tagline: 'We work with the main insurance companies:',
+      tagline: 'Swiss insurers listed for information',
+      eyebrow: 'Insurance options',
+      title: 'What kind of insurance would you like advice on?',
+      description: 'Explore the types of insurance COLOS can discuss with you. You can include several in one contact request.',
+      linkLabel: 'Explore',
+      cta: 'Ask for insurance advice',
       coverageTypes: [
-        { label: 'Basic health insurance', sub: 'LAMal / KVG' },
-        { label: 'Supplementary insurance', sub: 'LCA / VVG' },
-        { label: 'Life insurance', sub: '2nd & 3rd pillar' },
-        { label: 'Home insurance', sub: 'Liability & household' },
-        { label: 'Car insurance', sub: 'Liability & comprehensive' },
-        { label: 'Travel insurance', sub: 'Assistance' },
+        {
+          id: 'basic-health',
+          label: 'Basic health insurance',
+          sub: 'LAMal / KVG',
+          href: '/services/assurance-sante',
+        },
+        {
+          id: 'supplementary-health',
+          label: 'Supplementary health insurance',
+          sub: 'LCA / VVG',
+          href: '/services/assurance-sante',
+        },
+        {
+          id: 'life',
+          label: 'Life insurance and retirement planning',
+          sub: '2nd and 3rd pillars',
+          href: '/services/assurance-vie',
+        },
+        {
+          id: 'home',
+          label: 'Home insurance',
+          sub: 'Liability and contents',
+          href: '/services/assurance-habitation',
+        },
+        {
+          id: 'car',
+          label: 'Car insurance',
+          sub: 'Liability and casco',
+          href: '/services/assurance-voiture',
+        },
+        {
+          id: 'travel',
+          label: 'Travel insurance',
+          sub: 'Travel assistance',
+          href: '/services/assurance-voyage',
+        },
       ],
     },
     whyColos: {
       eyebrow: 'Why COLOS',
-      title: 'What sets us apart',
-      description:
-        'In a market saturated with automated comparison tools, we chose the opposite path: getting back to basics.',
+      title: 'Advice that starts with your situation.',
+      description: 'Tell us what matters to you so we can review the benefits, costs and terms that apply to your situation.',
+      cta: 'Ask COLOS a question',
       values: [
         {
           number: '01',
-          title: 'Total independence',
-          body: "We are not tied to any insurer. Our recommendations are based solely on your interest — never on a preferential commission.",
+          title: 'A personal approach',
+          body: 'Tell us what you need. You can get in touch before choosing a policy.',
         },
         {
           number: '02',
-          title: 'Human advice, not algorithmic',
-          body: "A certified advisor reviews your file. No chatbot will ever replace the nuance of a real conversation.",
+          title: 'Beyond the premium',
+          body: 'Benefits, deductibles, exclusions and terms matter as much as the price.',
         },
         {
           number: '03',
-          title: 'Absolute transparency',
-          body: 'Our fees are regulated by FINMA. You know exactly how we are compensated before you sign anything.',
+          title: 'Clear information',
+          body: 'Ask how the advice works and what fees may apply before making a decision.',
         },
         {
           number: '04',
-          title: 'Long-term follow-up',
-          body: 'Your advisor contacts you every year before the cancellation period. We do not disappear after you sign.',
+          title: 'An enquiry without a commitment',
+          body: 'Contacting us does not cancel or automatically take out a policy.',
         },
       ],
       metrics: [
-        { value: '10,000+', label: 'Clients supported' },
-        { value: '15 years', label: 'Of experience in Switzerland' },
-        { value: 'CHF 820', label: 'Average savings / year' },
-        { value: '98%', label: 'Satisfaction rate' },
+        {
+          value: '7',
+          label: 'Types of insurance',
+        },
+        {
+          value: '2',
+          label: 'Locations in Switzerland',
+        },
+        {
+          value: 'CH',
+          label: 'Swiss company',
+        },
+        {
+          value: '1',
+          label: 'Contact form',
+        },
       ],
     },
     testimonialsSection: {
@@ -1167,71 +1383,149 @@ const translations: Record<Language, Translation> = {
         },
       ],
     },
+    trustSection: {
+      eyebrow: 'Trust and transparency',
+      title: 'Information you can verify.',
+      description: 'Before sharing your contact details, see who handles your request and how we’ll follow up.',
+      cards: [
+        {
+          title: 'A registered Swiss company',
+          description: 'COLOS SA publishes its company details and business identification number in the legal notice.',
+          label: 'Read the legal notice',
+          href: '/impressum',
+        },
+        {
+          title: 'Ways to reach us',
+          description: 'Contact COLOS by phone or email, and find the addresses of our registered office and sales office.',
+          label: 'See our contact details',
+          href: '#contact',
+        },
+        {
+          title: 'Your personal information',
+          description: 'Our privacy policy explains how we handle your personal information when you contact COLOS.',
+          label: 'Read the privacy policy',
+          href: '/privacy',
+        },
+      ],
+    },
     faqSection: {
       eyebrow: 'Frequently asked questions',
-      title: 'Everything you want to know',
-      footerText: 'Have another question? Our team will answer you personally.',
-      footerCta: 'Contact an advisor',
+      title: 'What to know before contacting us',
+      description: 'Answers to common questions about getting insurance advice in Switzerland.',
+      footerText: 'Have another question? Tell us what you need and our team can get in touch.',
+      footerCta: 'Send an enquiry',
       items: [
         {
-          question: 'Are COLOS services paid?',
-          answer:
-            'No, our advice is entirely free for you. COLOS is paid by insurers in the form of commissions regulated by FINMA — this does not change the premiums you pay in any way, since they are set by law.',
+          question: 'What does an insurance broker do in Switzerland?',
+          answer: 'An insurance broker helps you assess your needs and review the available options. Before you decide, a broker can help you understand benefits, deductibles, coverage limits and policy terms.',
         },
         {
-          question: 'How does a consultation work?',
-          answer:
-            'The first consultation lasts about 60 to 90 minutes. It can take place in person at one of our offices, by video call, or by phone. Your advisor analyzes your current situation and presents you with clear recommendations.',
+          question: 'How do I ask COLOS for advice?',
+          answer: 'Enter your contact details and select the type of insurance you’re interested in. The COLOS team can then get in touch to clarify your request and discuss the next steps.',
         },
         {
-          question: 'When can you change health insurance in Switzerland?',
-          answer:
-            'Basic insurance (LAMal) can be cancelled once a year, by November 30th for a change effective January 1st. If your insurer notifies you of a premium increase, a special right of early termination applies.',
+          question: 'What happens after I submit the form?',
+          answer: 'Your request goes to COLOS. A team member can contact you to learn more about your situation. Submitting the form does not take out insurance.',
         },
         {
-          question: 'Do you also handle supplementary insurance?',
-          answer:
-            'Yes. We cover all supplementary insurance (dental, outpatient, semi-private or private hospital, alternative medicine, etc.), as well as life, home, vehicle, and travel insurance.',
+          question: 'Do I need to choose an insurer first?',
+          answer: 'You can start by describing what you’re looking for or which policy you’d like to review. You don’t need to choose an insurer before getting in touch.',
         },
         {
-          question: 'Can I get advice if I just arrived in Switzerland?',
-          answer:
-            'Absolutely. New arrivals have 3 months to join a health insurer. Our advisor Lena is specially trained to support expats and people discovering the Swiss system.',
+          question: 'Can I ask you to review my existing policies?',
+          answer: 'Yes. Tell us what insurance you have and what you’d like to check, such as premiums, benefits, deductibles, exclusions or renewal dates. COLOS can tell you what information is needed.',
         },
         {
-          question: 'What languages can I be advised in?',
-          answer:
-            'Our team advises in French, German, English, and Italian. We cover all of French-speaking, German-speaking, and Ticino Switzerland.',
+          question: 'Can I get an instant quote through the form?',
+          answer: 'The form sends a contact request to an advisor. It does not calculate a final premium or guarantee that a quote is immediately available.',
         },
         {
-          question: 'What does COLOS do that online comparison tools do not?',
-          answer:
-            'Online comparison tools show you numbers. COLOS explains what those numbers mean for your life. An advisor analyzes your health habits, history, and family plans, and helps you choose wisely — not just based on price.',
+          question: 'Am I committing to change or take out insurance?',
+          answer: 'Submitting the form does not change existing policies or take out new insurance. Any contractual steps are handled separately.',
+        },
+        {
+          question: 'Does COLOS charge for its services?',
+          answer: 'Any fees and how COLOS is paid depend on the service. Ask the team which terms apply before acting on a recommendation.',
+        },
+        {
+          question: 'What’s the difference between basic and supplementary health insurance?',
+          answer: 'Compulsory basic health insurance covers benefits set by Swiss law. Supplementary insurance is optional. Its benefits, eligibility requirements and exclusions vary by policy, so it should be reviewed separately.',
+        },
+        {
+          question: 'When can I switch basic health insurers in Switzerland?',
+          answer: 'To switch on 1 January, your current insurer generally needs to receive your cancellation by 30 November. Specific conditions may apply. Check the Federal Office of Public Health’s guidance before sending your notice.',
+          link: {
+            label: 'Read the FOPH guidance',
+            href: 'https://www.bag.admin.ch/en/premiums-and-costs-answers-to-frequently-asked-questions',
+          },
+        },
+        {
+          question: 'Can I compare car insurance with COLOS?',
+          answer: 'You can discuss car insurance with us, including third-party liability, partial casco and comprehensive cover. The relevant benefits and limits depend on your vehicle and circumstances.',
+        },
+        {
+          question: 'What’s the difference between home contents and personal liability insurance?',
+          answer: 'Home contents insurance generally protects your belongings against risks covered by the policy. Personal liability insurance covers certain claims made against you by others, within the policy limits.',
+        },
+        {
+          question: 'Can I ask for advice on life insurance or retirement planning?',
+          answer: 'Yes. Contact COLOS with questions about life insurance and retirement planning. The options that suit you depend on your circumstances and goals.',
+        },
+        {
+          question: 'Does COLOS also advise on legal protection and travel insurance?',
+          answer: 'Both are listed among our services. Select the relevant category in the form or mention it in your message.',
+        },
+        {
+          question: 'Can I ask about several types of insurance at once?',
+          answer: 'Yes. List the types of insurance you want to review in your message. The team can clarify the scope of your request when they get in touch.',
+        },
+        {
+          question: 'I’ve just moved to Switzerland. Can I contact you?',
+          answer: 'Yes. Mention that you’ve recently arrived and tell us which policies you’d like to learn about. The obligations and deadlines that apply depend on your circumstances.',
+        },
+        {
+          question: 'What information should I prepare for the first conversation?',
+          answer: 'The type of insurance, your place of residence and your contact details are usually enough to start. The team can ask for any additional documents through an appropriate channel. Please keep sensitive medical information out of this form.',
+        },
+        {
+          question: 'How can I check COLOS’s legal details?',
+          answer: 'Our legal notice lists the company details, UID and the FINMA number provided by COLOS. You can also check the official registers. Being on a register does not guarantee savings or a particular outcome.',
+          link: {
+            label: 'Legal notice',
+            href: '/impressum',
+          },
+        },
+        {
+          question: 'How will my personal information be used?',
+          answer: 'The details you provide are used to handle your enquiry. See the COLOS privacy policy for how we process your data, who may receive it and what rights you have.',
+          link: {
+            label: 'Privacy policy',
+            href: '/privacy',
+          },
         },
       ],
     },
     footerSection: {
-      heading: "Let's take the time to talk",
-      description:
-        'No online questionnaire replaces a real conversation. Book your free consultation — in person, by phone, or by video call.',
+      heading: 'Let’s talk about your insurance.',
+      description: 'Looking for information, a review of your cover or help finding suitable options? Send us a request using the form.',
       phoneLabel: 'Phone',
       emailLabel: 'Email',
       officeLabel: 'Office',
-      officeValue: 'Headquarters - Evionnaz',
-      officeSalesValue: 'Sales office - 75 Lausanne Street, 1020 Renens',
-      formLabel: 'Contact form',
+      officeValue: 'Registered office · 1902 Evionnaz, Switzerland',
+      officeSalesValue: 'Sales office · Rue de Lausanne 75, 1020 Renens, Switzerland',
+      formLabel: 'Your request for advice',
+      formDescription: 'Choose the type of insurance and leave your contact details so our team can get in touch.',
       fullNameLabel: 'Full name',
       fullNamePlaceholder: 'Marie Dupont',
       phoneFieldLabel: 'Phone',
       phoneFieldPlaceholder: '+41 21 552 60 22',
       emailFieldLabel: 'Email',
       emailFieldPlaceholder: 'marie@example.ch',
-      messageLabel: 'Message',
-      messagePlaceholder: 'Describe your situation or ask your questions...',
+      messageLabel: 'Your enquiry (optional)',
+      messagePlaceholder: 'What cover or policy would you like to review?',
       submitButton: 'Send my request',
-      responseGuarantee: 'Guaranteed response within 24 business hours',
       sentTitle: 'Message received',
-      sentDescription: 'An advisor will contact you within 24 hours.',
+      sentDescription: 'Our team can get in touch about your request.',
       linkCategories: { services: 'Services', company: 'Company', legal: 'Legal' },
       serviceLinks: [
         { label: 'Health insurance', href: '/services/assurance-sante' },
@@ -1243,13 +1537,13 @@ const translations: Record<Language, Translation> = {
       companyLinks: [
         { label: 'About us', href: '/about' },
         { label: 'Blog', href: '/blog' },
+        { label: 'Contact', href: '/contact' },
       ],
       legalLinks: [
         { label: 'Privacy policy', href: '/privacy' },
         { label: 'Legal notice', href: '/impressum' },
       ],
-      brandDescription:
-        'Independent, FINMA-certified insurance broker. Serving individuals, families, and businesses in Switzerland since 2023.',
+      brandDescription: 'COLOS SA · Insurance brokerage in Switzerland. Contact us to review your insurance needs and policies.',
       copyright: '© 2025 COLOS SA. All rights reserved.',
       finma: "FINMA registration number: F01459929.",
       finmaLabel: 'FINMA registration number',
@@ -1263,6 +1557,14 @@ const translations: Record<Language, Translation> = {
         company: 'Company',
         other: 'Other',
       },
+      insuranceLabel: 'Type of insurance',
+      insurancePlaceholder: 'Choose an insurance type',
+      otherInsurance: 'Other enquiry',
+      formNote: 'By submitting this form, you agree that COLOS may contact you about your request. Submitting the form does not take out insurance.',
+      errorMessage: 'Your request could not be sent. Please try again or contact us by phone or email.',
+      sendingLabel: 'Sending…',
+      finmaLinkLabel: 'Check the official register',
+      finmaLink: 'https://www.finma.ch/en/authorisation/insurance-intermediaries/registersuche/',
     },
     about: {
       eyebrow: 'DISCOVER YOUR BEST PLANS',
@@ -1615,33 +1917,42 @@ const translations: Record<Language, Translation> = {
   },
   de: {
     navigation: {
-      home: 'HOME',
+      home: 'STARTSEITE',
       about: 'ÜBER UNS',
       services: 'DIENSTLEISTUNGEN',
       blog: 'BLOG',
       contact: 'KONTAKT',
       signup: 'Jetzt anmelden',
       calculator: 'RECHNER',
-      startComparison: 'Vergleich starten'
+      startComparison: 'Vergleich starten',
+      language: 'Sprache der Website',
+      openMenu: 'Menü öffnen',
+      closeMenu: 'Menü schliessen',
     },
     hero: {
-      broker: 'broker für Versicherungen — Schweiz',
-      badge: 'Schweizer Schutz',
-      titlePrefix: 'Die Versicherung,',
-      titleHighlight: 'erklärt',
-      titleSuffix: 'menschlich.',
-      subtitle: 'Personalisierte Schweizer Versicherungen für das, was Ihnen wirklich wichtig ist.',
-      description:
-        'Wir setzen auf Exzellenz und bieten einen starken Schutzschild gegen die Unsicherheiten des Lebens. Als Ihr vertrauenswürdiger Partner bieten wir den Schutz und die Unterstützung, die Sie brauchen, um mit Zuversicht voranzukommen.',
+      broker: 'Versicherungsmakler · Schweiz',
+      titlePrefix: 'Ihre Versicherungen,',
+      titleHighlight: 'verständlich',
+      titleSuffix: 'erklärt.',
+      description: 'Sie möchten Versicherungen vergleichen, bestehende Verträge prüfen oder eine passende Deckung finden? COLOS SA hilft Ihnen, Ihren Bedarf bei Kranken-, Auto-, Hausrat- und Lebensversicherungen sowie in der Vorsorge zu klären.',
       primaryCta: 'Mehr erfahren',
-      secondaryCta: 'Kontaktieren Sie uns',
+      secondaryCta: 'Beratung anfragen',
+      startComparision: 'Vergleich starten',
       stats: [
-        { value: '10k+', label: 'Zufriedene Kunden' },
-        { value: '7', label: 'Deckungsarten' },
-        { value: '15+', label: 'Jahre Erfahrung' },
+        {
+          value: '7',
+          label: 'Versicherungsbereiche',
+        },
+        {
+          value: '2',
+          label: 'Standorte in der Schweiz',
+        },
+        {
+          value: 'COLOS SA',
+          label: 'Unternehmen mit Sitz in der Schweiz',
+        },
       ],
-      startComparision: "Vergleich starten",
-      scrollIndicator: "Scrollen"
+      scrollIndicator: 'Scrollen',
     },
     calculator: {
       heading: 'Einfacher Versicherungsrechner',
@@ -1693,82 +2004,126 @@ const translations: Record<Language, Translation> = {
     },
     howItWorks: {
       eyebrow: 'Unser Ansatz',
-      title: 'Versicherung ist ein Gespräch, kein Formular',
-      description:
-        'Im Gegensatz zu Online-Plattformen setzt COLOS auf den persönlichen Kontakt. Jede Situation ist einzigartig — Ihr Berater nimmt sich Zeit, Ihnen zuzuhören, bevor er Sie berät.',
-      cta: 'Berater treffen',
-      imageAlt: 'Gespräch mit einem COLOS-Berater in einem modernen Büro',
-      satisfactionLabel: 'Kundenzufriedenheit',
+      title: 'Zuerst Ihre Bedürfnisse. Dann die Möglichkeiten.',
+      description: 'Bei einer Versicherung kommt es auf mehr an als auf die monatliche Prämie. Auch Franchisen, Leistungen, Ausschlüsse und Vertragsbedingungen zählen.',
+      detail: 'Zuerst klären wir, was Sie suchen. Ob Sie bereits einen Vertrag haben oder eine neue Deckung prüfen möchten, schildern Sie uns Ihre Situation und fragen Sie ein Gespräch an.',
+      cta: 'Mit einer Beratungsperson sprechen',
+      imageAlt: 'Gespräch zur Versicherungsberatung',
+      photoTitle: 'Ein persönliches Gespräch',
+      photoDescription: 'Damit Sie Ihre Möglichkeiten besser verstehen',
       steps: [
         {
           number: '01',
-          title: 'Terminvereinbarung',
-          description:
-            'Kontaktieren Sie uns per Telefon, E-Mail oder über das Formular. Wir bieten Ihnen innerhalb von 24 Stunden einen Termin an.',
+          title: 'Ihre Anfrage',
+          description: 'Wählen Sie den Versicherungsbereich und geben Sie Ihre Kontaktdaten an. Sie können Ihre Situation auch kurz beschreiben.',
         },
         {
           number: '02',
-          title: 'Persönliches Gespräch',
-          description:
-            'Ein zertifizierter Berater trifft Sie — persönlich oder per Video — um Ihre Situation, Bedürfnisse und Ihr Budget zu verstehen.',
+          title: 'Ein Gespräch Über Ihren Bedarf',
+          description: 'Das COLOS-Team meldet sich, um Ihre Anfrage, Ihre aktuelle Deckung und die offenen Fragen zu verstehen.',
         },
         {
           number: '03',
-          title: 'Analyse & Empfehlungen',
-          description:
-            'Wir analysieren alle Angebote auf dem Markt und präsentieren Ihnen eine klare, ehrliche Auswahl, ohne Fachjargon oder Druck.',
+          title: 'Was Sie vergleichen können',
+          description: 'Je nach Versicherung können Sie vor Ihrer Entscheidung Prämien, Franchisen, Leistungen, Ausschlüsse und Bedingungen prüfen.',
         },
         {
           number: '04',
-          title: 'Umfassende Betreuung',
-          description:
-            'Wir kümmern uns um die administrativen Schritte — Kündigung, Anmeldung, Nachverfolgung — bis Ihr neuer Versicherungsschutz aktiv ist.',
+          title: 'Sie entscheiden Über das weitere Vorgehen',
+          description: 'Nehmen Sie sich Zeit, um die Möglichkeiten zu prüfen. Das Absenden des Formulars ändert keinen Vertrag.',
         },
       ],
     },
     insurerLogos: {
-      tagline: 'Wir arbeiten mit den führenden Versicherungsgesellschaften zusammen:',
+      tagline: 'Schweizer Versicherer zur Orientierung',
+      eyebrow: 'Versicherungen',
+      title: 'Zu welcher Versicherung wünschen Sie eine Beratung?',
+      description: 'Entdecken Sie die Versicherungsbereiche von COLOS. Im Formular können Sie auch mehrere Anliegen angeben.',
+      linkLabel: 'Entdecken',
+      cta: 'Beratung anfragen',
       coverageTypes: [
-        { label: 'Grundversicherung', sub: 'LAMal / KVG' },
-        { label: 'Zusatzversicherung', sub: 'LCA / VVG' },
-        { label: 'Lebensversicherung', sub: '2. & 3. Säule' },
-        { label: 'Hausratversicherung', sub: 'Haftpflicht & Hausrat' },
-        { label: 'Autoversicherung', sub: 'Haftpflicht & Kasko' },
-        { label: 'Reiseversicherung', sub: 'Assistance' },
+        {
+          id: 'basic-health',
+          label: 'Obligatorische Krankenversicherung',
+          sub: 'KVG / LAMal',
+          href: '/services/assurance-sante',
+        },
+        {
+          id: 'supplementary-health',
+          label: 'Krankenzusatzversicherung',
+          sub: 'VVG / LCA',
+          href: '/services/assurance-sante',
+        },
+        {
+          id: 'life',
+          label: 'Lebensversicherung und Vorsorge',
+          sub: '2. und 3. Säule',
+          href: '/services/assurance-vie',
+        },
+        {
+          id: 'home',
+          label: 'Hausratversicherung',
+          sub: 'Privathaftpflicht und Hausrat',
+          href: '/services/assurance-habitation',
+        },
+        {
+          id: 'car',
+          label: 'Autoversicherung',
+          sub: 'Haftpflicht und Kasko',
+          href: '/services/assurance-voiture',
+        },
+        {
+          id: 'travel',
+          label: 'Reiseversicherung',
+          sub: 'Assistance',
+          href: '/services/assurance-voyage',
+        },
       ],
     },
     whyColos: {
       eyebrow: 'Warum COLOS',
-      title: 'Was uns von anderen unterscheidet',
-      description:
-        'In einem Markt voller automatisierter Vergleichsportale haben wir uns für den umgekehrten Weg entschieden: zurück zum Wesentlichen.',
+      title: 'Beratung, die bei Ihrer Situation ansetzt.',
+      description: 'Schildern Sie uns, was Ihnen wichtig ist. Gemeinsam können wir die relevanten Leistungen, Kosten und Bedingungen prüfen.',
+      cta: 'COLOS eine Frage stellen',
       values: [
         {
           number: '01',
-          title: 'Vollständige Unabhängigkeit',
-          body: 'Wir sind an keinen Versicherer gebunden. Unsere Empfehlungen basieren ausschließlich auf Ihrem Interesse — niemals auf einer bevorzugten Provision.',
+          title: 'Persönliche Beratung',
+          body: 'Sie erklären, was Sie brauchen. Vor dem ersten Kontakt müssen Sie sich noch für kein Versicherungsangebot entscheiden.',
         },
         {
           number: '02',
-          title: 'Menschliche Beratung, nicht algorithmisch',
-          body: 'Ein zertifizierter Berater prüft Ihre Unterlagen. Kein Chatbot ersetzt die Nuancen eines echten Gesprächs.',
+          title: 'Mehr als die Prämie',
+          body: 'Leistungen, Franchisen, Ausschlüsse und Vertragsbedingungen sind genauso wichtig wie der Preis.',
         },
         {
           number: '03',
-          title: 'Absolute Transparenz',
-          body: 'Unsere Honorare werden von der FINMA reguliert. Sie wissen genau, wie wir vergütet werden, bevor Sie irgendetwas unterschreiben.',
+          title: 'Klare Informationen',
+          body: 'Klären Sie vor Ihrer Entscheidung, wie die Beratung abläuft und welche Kosten anfallen können.',
         },
         {
           number: '04',
-          title: 'Langfristige Betreuung',
-          body: 'Ihr Berater kontaktiert Sie jedes Jahr vor der Kündigungsfrist. Wir verschwinden nicht nach der Unterschrift.',
+          title: 'Eine unverbindliche Anfrage',
+          body: 'Mit einer Kontaktanfrage kündigen Sie keinen Vertrag und schliessen keine Versicherung ab.',
         },
       ],
       metrics: [
-        { value: '10 000+', label: 'Betreute Kunden' },
-        { value: '15 Jahre', label: 'Erfahrung in der Schweiz' },
-        { value: 'CHF 820', label: 'Durchschnittliche Ersparnis / Jahr' },
-        { value: '98 %', label: 'Zufriedenheitsrate' },
+        {
+          value: '7',
+          label: 'Versicherungsbereiche',
+        },
+        {
+          value: '2',
+          label: 'Standorte in der Schweiz',
+        },
+        {
+          value: 'CH',
+          label: 'Schweizer Unternehmen',
+        },
+        {
+          value: '1',
+          label: 'Kontaktformular',
+        },
       ],
     },
     testimonialsSection: {
@@ -1827,71 +2182,149 @@ const translations: Record<Language, Translation> = {
         },
       ],
     },
+    trustSection: {
+      eyebrow: 'Vertrauen und Transparenz',
+      title: 'Angaben, die Sie überprüfen können.',
+      description: 'Informieren Sie sich vor dem Absenden, wer Ihre Anfrage bearbeitet und wie die Kontaktaufnahme abläuft.',
+      cards: [
+        {
+          title: 'Ein registriertes Schweizer Unternehmen',
+          description: 'Im Impressum veröffentlicht COLOS SA seine Firmenangaben und die Unternehmens-Identifikationsnummer (UID).',
+          label: 'Impressum lesen',
+          href: '/impressum',
+        },
+        {
+          title: 'So erreichen Sie uns',
+          description: 'Sie erreichen COLOS telefonisch oder per E-Mail. Die Adressen des Hauptsitzes und des Verkaufsbüros finden Sie bei den Kontaktdaten.',
+          label: 'Kontaktdaten ansehen',
+          href: '#contact',
+        },
+        {
+          title: 'Ihre personenbezogenen Daten',
+          description: 'Unsere Datenschutzerklärung erläutert, wie COLOS Ihre Daten bei einer Kontaktanfrage verarbeitet.',
+          label: 'Datenschutzerklärung lesen',
+          href: '/privacy',
+        },
+      ],
+    },
     faqSection: {
-      eyebrow: 'Häufig gestellte Fragen',
-      title: 'Alles, was Sie wissen möchten',
-      footerText: 'Noch eine Frage? Unser Team beantwortet sie Ihnen persönlich.',
-      footerCta: 'Berater kontaktieren',
+      eyebrow: 'Häufige Fragen',
+      title: 'Was Sie vor der Kontaktaufnahme wissen möchten',
+      description: 'Antworten auf häufige Fragen zur Versicherungsberatung in der Schweiz.',
+      footerText: 'Haben Sie eine andere Frage? Schildern Sie Ihr Anliegen, damit sich unser Team bei Ihnen melden kann.',
+      footerCta: 'Anfrage senden',
       items: [
         {
+          question: 'Was macht ein Versicherungsmakler in der Schweiz?',
+          answer: 'Ein Versicherungsmakler hilft Ihnen, Ihren Bedarf zu klären und verfügbare Versicherungen zu prüfen. Vor Ihrer Entscheidung kann er Ihnen Leistungen, Franchisen, Deckungsgrenzen und Vertragsbedingungen erklären.',
+        },
+        {
+          question: 'Wie frage ich eine Beratung bei COLOS an?',
+          answer: 'Geben Sie im Formular Ihre Kontaktdaten und die gewünschte Versicherungsart an. Das COLOS-Team kann sich dann bei Ihnen melden, um Ihre Anfrage und die nächsten Schritte zu besprechen.',
+        },
+        {
+          question: 'Was passiert nach dem Absenden des Formulars?',
+          answer: 'Ihre Anfrage geht an COLOS. Das Team kann Sie kontaktieren, um Ihre Situation besser zu verstehen. Mit dem Absenden schliessen Sie keine Versicherung ab.',
+        },
+        {
+          question: 'Muss ich bereits einen Versicherer ausgewählt haben?',
+          answer: 'Sie können beschreiben, was Sie suchen oder welche bestehende Deckung Sie prüfen möchten. Für eine Kontaktanfrage brauchen Sie noch keinen Versicherer auszuwählen.',
+        },
+        {
+          question: 'Kann ich meine bestehenden Verträge prüfen lassen?',
+          answer: 'Ja. Beschreiben Sie Ihre bestehenden Versicherungen und die Punkte, die Sie prüfen möchten, etwa Prämien, Leistungen, Franchisen, Ausschlüsse oder Kündigungstermine. COLOS kann Ihnen sagen, welche Informationen dafür nötig sind.',
+        },
+        {
+          question: 'Erhalte ich Über das Formular sofort eine Offerte?',
+          answer: 'Das Formular leitet Ihre Kontaktanfrage an eine Beratungsperson weiter. Es berechnet keine endgültige Prämie und garantiert keine sofortige Offerte.',
+        },
+        {
+          question: 'Verpflichte ich mich, eine Versicherung zu wechseln oder abzuschliessen?',
+          answer: 'Das Absenden ändert keine bestehenden Verträge und schliesst keine neue Versicherung ab. Allfällige Vertragsschritte erfolgen separat.',
+        },
+        {
           question: 'Sind die Dienstleistungen von COLOS kostenpflichtig?',
-          answer:
-            'Nein, unsere Beratung ist für Sie vollkommen kostenlos. COLOS wird von den Versicherern in Form von Provisionen vergütet, die von der FINMA reguliert werden — dies verändert die Prämien, die Sie zahlen, in keiner Weise, da diese gesetzlich festgelegt sind.',
+          answer: 'Allfällige Kosten und die Art der Vergütung hängen von der Dienstleistung ab. Fragen Sie beim Team nach den geltenden Bedingungen, bevor Sie einer Empfehlung folgen.',
         },
         {
-          question: 'Wie läuft eine Beratung ab?',
-          answer:
-            'Die erste Beratung dauert etwa 60 bis 90 Minuten. Sie kann persönlich in einem unserer Büros, per Videokonferenz oder telefonisch stattfinden. Ihr Berater analysiert Ihre aktuelle Situation und präsentiert Ihnen klare Empfehlungen.',
+          question: 'Was ist der Unterschied zwischen Grund- und Zusatzversicherung?',
+          answer: 'Die obligatorische Grundversicherung übernimmt die gesetzlich vorgesehenen Leistungen. Zusatzversicherungen sind freiwillig. Leistungen, Aufnahmebedingungen und Ausschlüsse können je nach Vertrag variieren und sollten separat geprüft werden.',
         },
         {
-          question: 'Wann kann man die Krankenversicherung in der Schweiz wechseln?',
-          answer:
-            'Die Grundversicherung (LAMal/KVG) kann einmal jährlich zum 30. November für einen Wechsel per 1. Januar gekündigt werden. Bei einer von Ihrem Versicherer angekündigten Prämienerhöhung gilt ein außerordentliches Kündigungsrecht.',
+          question: 'Wann kann ich in der Schweiz die Krankenkasse wechseln?',
+          answer: 'Für den Wechsel der Grundversicherung zum 1. Januar muss die Kündigung in der Regel bis zum 30. November bei der bisherigen Krankenkasse eingehen. Besondere Bedingungen sind möglich. Beachten Sie vor der Kündigung die Hinweise des Bundesamts für Gesundheit.',
+          link: {
+            label: 'Hinweise des BAG lesen',
+            href: 'https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen',
+          },
         },
         {
-          question: 'Kümmern Sie sich auch um Zusatzversicherungen?',
-          answer:
-            'Ja. Wir decken alle Zusatzversicherungen ab (Zahn, ambulant, halbprivate oder private Spitalversicherung, Alternativmedizin usw.) sowie Lebens-, Hausrat-, Fahrzeug- und Reiseversicherungen.',
+          question: 'Kann ich bei COLOS Autoversicherungen vergleichen?',
+          answer: 'Sie können mit uns Über Motorfahrzeughaftpflicht, Teilkasko und Vollkasko sprechen. Welche Leistungen und Deckungsgrenzen relevant sind, hängt von Ihrem Fahrzeug und Ihrer Situation ab.',
         },
         {
-          question: 'Kann ich mich beraten lassen, wenn ich gerade erst in die Schweiz gekommen bin?',
-          answer:
-            'Absolut. Neuankömmlinge haben 3 Monate Zeit, um sich einer Krankenkasse anzuschließen. Unsere Beraterin Lena ist speziell darauf geschult, Expats und Personen zu begleiten, die das Schweizer System neu entdecken.',
+          question: 'Was ist der Unterschied zwischen Hausrat- und Privathaftpflichtversicherung?',
+          answer: 'Eine Hausratversicherung schützt Ihre Sachen in der Regel gegen vertraglich versicherte Risiken. Die Privathaftpflichtversicherung deckt bestimmte Ansprüche Dritter gegen Sie im Rahmen des Vertrags.',
         },
         {
-          question: 'In welchen Sprachen kann man beraten werden?',
-          answer:
-            'Unser Team berät auf Französisch, Deutsch, Englisch und Italienisch. Wir decken die gesamte Romandie, Deutschschweiz und das Tessin ab.',
+          question: 'Kann ich mich zu Lebensversicherung oder Vorsorge beraten lassen?',
+          answer: 'Ja. Sie können COLOS bei Fragen zu Lebensversicherungen und Vorsorgelösungen kontaktieren. Welche Möglichkeiten zu Ihnen passen, hängt unter anderem von Ihrer Situation und Ihren Zielen ab.',
         },
         {
-          question: 'Was macht COLOS, was Online-Vergleichsportale nicht tun?',
-          answer:
-            'Online-Vergleichsportale zeigen Zahlen an. COLOS erklärt Ihnen, was diese Zahlen für Ihr Leben bedeuten. Ein Berater analysiert Ihre Gesundheitsgewohnheiten, Ihre Vorgeschichte, Ihre Familienpläne und hilft Ihnen, eine durchdachte Wahl zu treffen — nicht nur basierend auf dem Preis.',
+          question: 'Berät COLOS auch zu Rechtsschutz- und Reiseversicherungen?',
+          answer: 'Beide gehören zu den aufgeführten Dienstleistungen. Wählen Sie die entsprechende Kategorie im Formular oder erwähnen Sie sie in Ihrer Nachricht.',
+        },
+        {
+          question: 'Kann ich mehrere Versicherungen in einer Anfrage angeben?',
+          answer: 'Ja. Nennen Sie in Ihrer Nachricht die Versicherungen, die Sie prüfen möchten. Das Team kann beim ersten Kontakt den Umfang Ihrer Anfrage mit Ihnen klären.',
+        },
+        {
+          question: 'Ich bin neu in der Schweiz. Kann ich mich an COLOS wenden?',
+          answer: 'Ja. Erwähnen Sie Ihren Zuzug und geben Sie an, zu welchen Versicherungen Sie Fragen haben. Die geltenden Pflichten und Fristen hängen von Ihrer Situation ab.',
+        },
+        {
+          question: 'Welche Informationen sollte ich für das erste Gespräch bereithalten?',
+          answer: 'Für den Einstieg reichen meist die Versicherungsart, Ihr Wohnort und Ihre Kontaktdaten. Weitere Unterlagen kann das Team auf geeignetem Weg anfordern. Bitte geben Sie in diesem Formular keine sensiblen Gesundheitsdaten an.',
+        },
+        {
+          question: 'Wie überprüfe ich die rechtlichen Angaben von COLOS?',
+          answer: 'Im Impressum finden Sie die Firmenangaben, die UID und die von COLOS angegebene FINMA-Nummer. Sie können die Angaben in den offiziellen Registern prüfen. Ein Registereintrag garantiert weder Einsparungen noch ein bestimmtes Ergebnis.',
+          link: {
+            label: 'Impressum',
+            href: '/impressum',
+          },
+        },
+        {
+          question: 'Wie werden meine personenbezogenen Daten verwendet?',
+          answer: 'Ihre Angaben dienen der Bearbeitung Ihrer Kontaktanfrage. In der Datenschutzerklärung von COLOS erfahren Sie mehr Über die Verarbeitung, mögliche Empfänger und Ihre Rechte.',
+          link: {
+            label: 'Datenschutzerklärung',
+            href: '/privacy',
+          },
         },
       ],
     },
     footerSection: {
-      heading: 'Nehmen wir uns Zeit für ein Gespräch',
-      description:
-        'Kein Online-Fragebogen ersetzt ein echtes Gespräch. Vereinbaren Sie Ihre kostenlose Beratung — persönlich, telefonisch oder per Video.',
+      heading: 'Sprechen wir Über Ihre Versicherungen.',
+      description: 'Sie möchten Informationen, einen bestehenden Vertrag prüfen lassen oder passende Möglichkeiten kennenlernen? Senden Sie uns Ihre Anfrage Über das Formular.',
       phoneLabel: 'Telefon',
       emailLabel: 'E-Mail',
       officeLabel: 'Büro',
-      officeValue: 'Sitz - Evionnaz',
-      officeSalesValue: 'Verkaufsbüro - Rue de Lausanne 75, 1020 Renens',
-      formLabel: 'Kontaktformular',
+      officeValue: 'Hauptsitz · 1902 Evionnaz, Schweiz',
+      officeSalesValue: 'Verkaufsbüro · Rue de Lausanne 75, 1020 Renens, Schweiz',
+      formLabel: 'Ihre Beratungsanfrage',
+      formDescription: 'Wählen Sie die Versicherungsart und hinterlassen Sie Ihre Kontaktdaten, damit sich unser Team bei Ihnen melden kann.',
       fullNameLabel: 'Vollständiger Name',
       fullNamePlaceholder: 'Marie Dupont',
       phoneFieldLabel: 'Telefon',
       phoneFieldPlaceholder: '+41 21 552 60 22',
       emailFieldLabel: 'E-Mail',
       emailFieldPlaceholder: 'marie@beispiel.ch',
-      messageLabel: 'Nachricht',
-      messagePlaceholder: 'Beschreiben Sie Ihre Situation oder stellen Sie Ihre Fragen...',
+      messageLabel: 'Ihr Anliegen (optional)',
+      messagePlaceholder: 'Welche Deckung oder welchen Vertrag möchten Sie prüfen?',
       submitButton: 'Anfrage senden',
-      responseGuarantee: 'Antwort garantiert innerhalb von 24 Werkstunden',
       sentTitle: 'Nachricht erhalten',
-      sentDescription: 'Ein Berater wird Sie innerhalb von 24 Stunden kontaktieren.',
+      sentDescription: 'Unser Team kann Sie zu Ihrer Anfrage kontaktieren.',
       linkCategories: { services: 'Dienstleistungen', company: 'Unternehmen', legal: 'Rechtliches' },
       serviceLinks: [
         { label: 'Krankenversicherung', href: '/services/assurance-sante' },
@@ -1903,13 +2336,13 @@ const translations: Record<Language, Translation> = {
       companyLinks: [
         { label: 'Über uns', href: '/about' },
         { label: 'Blog', href: '/blog' },
+        { label: 'Kontakt', href: '/contact' },
       ],
       legalLinks: [
         { label: 'Datenschutzrichtlinie', href: '/privacy' },
         { label: 'Impressum', href: '/impressum' },
       ],
-      brandDescription:
-        'Unabhängiger, FINMA-zertifizierter Versicherungsmakler. Seit 2023 im Dienst von Privatpersonen, Familien und Unternehmen in der Schweiz.',
+      brandDescription: 'COLOS SA · Versicherungsmakler in der Schweiz. Kontaktieren Sie uns, um Ihren Bedarf und bestehende Verträge zu besprechen.',
       copyright: '© 2025 COLOS SA. Alle Rechte vorbehalten.',
       finma: "FINMA-Registrierungsnummer: F01459929.",
       finmaLabel: "FINMA-Registrierungsnummer",
@@ -1923,6 +2356,14 @@ const translations: Record<Language, Translation> = {
         company: 'Unternehmen',
         other: 'Andere',
       },
+      insuranceLabel: 'Versicherungsart',
+      insurancePlaceholder: 'Versicherung auswählen',
+      otherInsurance: 'Anderes Anliegen',
+      formNote: 'Mit dem Absenden stimmen Sie zu, dass COLOS Sie zu Ihrer Anfrage kontaktiert. Sie schliessen damit keine Versicherung ab.',
+      errorMessage: 'Ihre Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder kontaktieren Sie uns telefonisch oder per E-Mail.',
+      sendingLabel: 'Wird gesendet…',
+      finmaLinkLabel: 'Im offiziellen Register nachsehen',
+      finmaLink: 'https://www.finma.ch/bewilligung/versicherungsvermittlung/registersuche/',
     },
     about: {
       eyebrow: 'ENTDECKEN SIE IHRE BESTEN ANGEBOTE',
