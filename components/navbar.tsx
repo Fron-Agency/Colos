@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { homePaths } from '@/lib/guide-routes'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Menu, X, Phone } from 'lucide-react'
@@ -11,8 +12,8 @@ interface NavbarProps {
   onLanguageChange: (lang: Language) => void
 }
 
-const navLinks = (locale: Translation['navigation']) => [
-  { label: locale.home, href: '/' },
+const navLinks = (locale: Translation['navigation'], lang: Language) => [
+  { label: locale.home, href: homePaths[lang] },
   { label: locale.calculator, href: '/calculator' },
   { label: locale.services, href: '/services' },
   { label: locale.about, href: '/about' },
@@ -22,7 +23,7 @@ const navLinks = (locale: Translation['navigation']) => [
 
 export function Navbar({ lang, onLanguageChange } : NavbarProps) {
   const locale = translations[lang].navigation
-  const navItems = navLinks(locale)
+  const navItems = navLinks(locale, lang)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -52,7 +53,7 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
         className="w-full px-6 md:px-12 h-20 flex items-center justify-between gap-4"
       >
         {/* Logo */}
-        <Link href="/" className="flex items-center shrink-0" aria-label={`COLOS · ${locale.home}`} onClick={() => setOpen(false)}>
+        <Link href={homePaths[lang]} className="flex items-center shrink-0" aria-label={`COLOS · ${locale.home}`} onClick={() => setOpen(false)}>
           <Image
             src="/colosLogo.png"
             alt="COLOS"

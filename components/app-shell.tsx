@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react'
 import { languages, type Language } from '@/lib/translations'
+import { usePathname, useRouter } from 'next/navigation'
+import { guideLanguage, homePaths } from '@/lib/guide-routes'
 import { Navbar } from './navbar'
 
 interface LanguageContextValue {
@@ -54,15 +56,30 @@ function subscribeToLanguage(callback: () => void) {
 }
 
 export default function AppShell({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribeToLanguage, readLanguage, () => defaultLanguageContext.lang)
+  const pathname = usePathname()
+  const router = useRouter()
+  const preference = useSyncExternalStore(subscribeToLanguage, readLanguage, () => defaultLanguageContext.lang)
+
+  const routeLanguage = guideLanguage(pathname)
+  const lang = routeLanguage ?? preference
+
+  function selectLanguage(language: Language) {
+    setLang(language)
+    if (routeLanguage && language !== routeLanguage) {
+      const equivalent = pathname === '/changer-caisse-maladie' && language === 'de' ? '/de/krankenkasse-wechseln'
+        : pathname === '/de/krankenkasse-wechseln' && language === 'fr' ? '/changer-caisse-maladie' : homePaths[language]
+      router.push(equivalent)
+    }
+  }
 
   useEffect(() => {
+    if (routeLanguage) setLang(routeLanguage)
     document.documentElement.lang = lang
-  }, [lang])
+  }, [lang, routeLanguage])
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang }}>
-      <Navbar lang={lang} onLanguageChange={setLang} />
+    <LanguageContext.Provider value={{ lang, setLang: selectLanguage }}>
+      <Navbar lang={lang} onLanguageChange={selectLanguage} />
       {children}
     </LanguageContext.Provider>
   )

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 
+import { guidePaths } from '@/lib/guide-routes'
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
 // Update these dates whenever the corresponding page content changes.
@@ -48,6 +50,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     ...servicePages,
+    ...[...guidePaths.filter(path => path !== '/'), '/en'].map(path => ({
+      url: siteUrl + path,
+      lastModified: new Date(DATES.homepage),
+    })),
     {
       url: `${siteUrl}/calculator`,
       lastModified: new Date(DATES.calculator),

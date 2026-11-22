@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import './globals.css'
 import AppShell from '@/components/app-shell'
 
@@ -107,13 +108,14 @@ const websiteSchema = {
   inLanguage: ['fr-CH', 'en-CH', 'de-CH'],
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const language = (await headers()).get('x-colos-language') ?? 'fr'
   return (
-    <html lang="fr">
+    <html lang={language}>
       <head>
         <script
           type="application/ld+json"

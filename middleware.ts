@@ -58,7 +58,9 @@ export function middleware(request: NextRequest) {
     return response
   }
 
-  return NextResponse.next()
+  const headers = new Headers(request.headers)
+  headers.set('x-colos-language', pathname === '/de' || pathname.startsWith('/de/') ? 'de' : pathname === '/en' ? 'en' : 'fr')
+  return NextResponse.next({ request: { headers } })
 }
 
 export const config = {
