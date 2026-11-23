@@ -750,42 +750,37 @@ export default function CalculatorSection() {
                 </Field>
 
                 {premiumDetails && (
-                  <button
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className="brand-gradient mt-6 grid w-full grid-cols-1 gap-3 rounded-md p-4 text-left shadow-md transition-opacity hover:opacity-95 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-5 sm:px-5 sm:py-4"
-                  >
-                    <span className="min-w-0">
-                      <span className="mb-1 inline-flex rounded-sm bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
-                        {isCheapestSelection
-                          ? text.bestChoice
-                          : text.step2.selectedChoice}
-                      </span>
-                      <span className="block break-words text-base font-semibold leading-snug text-white">
-                        {premiumDetails.insurer} — {premiumDetails.model}
-                      </span>
-                      <span className="mt-1 block text-xs text-white/70">
-                        {selectedModelDefinition?.label} · {premiumDetails.source_model}
-                      </span>
+                  <div className="brand-gradient mt-6 w-full rounded-xl p-4 text-white shadow-md sm:max-w-sm">
+                    <span className="inline-flex rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-primary">
+                      {isCheapestSelection
+                        ? text.bestChoice
+                        : text.step2.selectedChoice}
                     </span>
-                    <span className="flex items-center justify-between gap-3 sm:justify-end">
-                      <span className="text-left sm:text-right">
-                        <span className="block text-lg font-bold text-white">
-                          CHF {formatCHF(premiumDetails.monthly_premium_value)}
-                        </span>
-                        <span className="block text-xs text-white/70">
-                          {text.perMonth}
-                        </span>
-                        <span className="mt-1 block text-[11px] text-white/60">
-                          {text.step2.monthlyTotalColumn}: {premiumDetails.monthly_total}
-                        </span>
+                    <p className="mt-2 break-words text-base font-semibold leading-snug">
+                      {premiumDetails.insurer} — {premiumDetails.model}
+                    </p>
+                    {selectedModelDefinition?.label && (
+                      <p className="mt-0.5 text-xs text-white/70">
+                        {selectedModelDefinition.label}
+                      </p>
+                    )}
+                    <p className="mt-3 flex items-baseline gap-1.5">
+                      <span className="text-2xl font-semibold">
+                        CHF {formatCHF(premiumDetails.monthly_premium_value)}
                       </span>
-                      <ArrowRight
-                        className="h-4 w-4 shrink-0 text-white"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </button>
+                      <span className="text-sm text-white/70">
+                        {text.perMonth}
+                      </span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setStep(2)}
+                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                    >
+                      {text.step2.continueWithOffer}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
                 )}
 
                 {premiums && !premiumsLoading && premiumRows.length > 0 && (

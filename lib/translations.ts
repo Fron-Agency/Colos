@@ -175,6 +175,7 @@ export type Translation = {
       selectAnyOption: string
       selectOption: string
       selectedChoice: string
+      continueWithOffer: string
       actionColumn: string
       insurerColumn: string
       modelColumn: string
@@ -491,6 +492,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
         selectAnyOption: "Sélectionnez une ligne pour choisir cette prime.",
         selectOption: "Choisir cette prime",
         selectedChoice: "Votre choix",
+        continueWithOffer: "Continuer avec cette offre",
         actionColumn: "Action",
         insurerColumn: "Assureur",
         modelColumn: "Modèle",
@@ -1369,6 +1371,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
         selectAnyOption: 'Select any row to choose that premium.',
         selectOption: 'Select this premium',
         selectedChoice: 'Your selection',
+        continueWithOffer: 'Continue with this offer',
         actionColumn: 'Action',
         insurerColumn: 'Insurer',
         modelColumn: 'Model',
@@ -2241,6 +2244,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
         selectAnyOption: "Wählen Sie eine Zeile, um diese Prämie auszuwählen.",
         selectOption: "Diese Prämie wählen",
         selectedChoice: "Ihre Auswahl",
+        continueWithOffer: "Mit diesem Angebot fortfahren",
         actionColumn: "Aktion",
         insurerColumn: "Versicherer",
         modelColumn: "Modell",
