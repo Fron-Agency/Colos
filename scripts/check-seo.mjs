@@ -34,6 +34,8 @@ const paths = [
   ['/blog', '/de/blog', '/en/blog'],
   ['/confidentialite', '/de/datenschutz', '/en/privacy'],
   ['/mentions-legales', '/de/impressum', '/en/legal-notice'],
+  // Structured landing pages. null = language edition not yet published.
+  ['/changer-caisse-maladie', '/de/krankenkasse-wechseln', null],
 ]
 const services = [
   [
@@ -123,11 +125,27 @@ const index = new Set(
     .map((_, e) => xml(e).text())
     .get(),
 )
-assert.equal(index.size, 45)
+assert.equal(index.size, 47)
+for (const path of ['/changer-caisse-maladie', '/de/krankenkasse-wechseln'])
+  assert(
+    xml('url')
+      .toArray()
+      .some(
+        (u) =>
+          xml(u).find('loc').text() === production + path &&
+          xml(u).find('lastmod').text().startsWith('2026-'),
+      ),
+    path + ' lastmod',
+  )
 assert.equal(xml('loc').length, index.size)
 const titles = new Set()
 const descriptions = new Set()
-const known = new Set([...paths.flat(), '/merci', '/de/danke', '/en/thank-you'])
+const known = new Set([
+  ...paths.flat().filter(Boolean),
+  '/merci',
+  '/de/danke',
+  '/en/thank-you',
+])
 const drafts = [
   '/it/',
   '/it/assicurazioni',
@@ -135,8 +153,6 @@ const drafts = [
   '/it/protezione-dei-dati',
   '/it/note-legali',
   ...services.map((row) => '/it/' + row[5]),
-  '/de/krankenkasse-wechseln',
-  '/changer-caisse-maladie',
   '/de/autoversicherung-wechseln',
   '/de/privathaftpflichtversicherung',
   '/courtier-assurance-lausanne',
@@ -145,10 +161,13 @@ if (review) drafts.forEach((p) => known.add(p))
 let links = 0
 for (const group of paths) {
   const expected = Object.fromEntries(
-    ['fr-CH', 'de-CH', 'en-CH'].map((lang, i) => [lang, production + group[i]]),
+    ['fr-CH', 'de-CH', 'en-CH'].flatMap((lang, i) =>
+      group[i] ? [[lang, production + group[i]]] : [],
+    ),
   )
   if (group[0] === '/') expected['x-default'] = production + '/'
   for (const [i, path] of group.entries()) {
+    if (!path) continue
     const r = await get(path)
     assert.equal(r.status, 200, path)
     const $ = load(r.body)
@@ -177,6 +196,8 @@ for (const group of paths) {
     descriptions.add(description)
     for (const a of $('a[href]').toArray()) {
       const href = $(a).attr('href')
+      if (href.startsWith('#') && href.length > 1)
+        assert.equal($(href).length, 1, path + ' anchor ' + href)
       if (href.startsWith('/') && !href.startsWith('//')) {
         assert(
           known.has(new URL(href, production).pathname),
@@ -235,6 +256,7 @@ for (const path of [
   '/en/services/assurance-voiture',
   '/advice/switch-health',
   '/de/krankenkassenofferte',
+  '/en/switch-health-insurance',
   '/devis-assurance-auto',
   '/devis-assurance-voyage',
 ])

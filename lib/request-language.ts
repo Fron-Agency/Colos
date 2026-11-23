@@ -19,7 +19,7 @@ export async function localizedMetadata(internal: string): Promise<Metadata> {
   const lang = await requestLanguage()
   const variant = page && available(page, lang)
   if (!page || !variant) return { robots: { index: false } }
-  const title = variant.title.endsWith('COLOS SA')
+  const title = /\bCOLOS\b/.test(variant.title)
     ? variant.title
     : variant.title + ' | COLOS SA'
   const url = origin + variant.path

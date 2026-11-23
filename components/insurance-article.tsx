@@ -199,7 +199,7 @@ export function InsuranceArticle({
               {links.map((link) => (
                 <li key={link.path}>
                   <Link href={link.path} className="underline">
-                    {link.title}
+                    {link.label ?? link.title}
                   </Link>
                 </li>
               ))}

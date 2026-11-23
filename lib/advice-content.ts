@@ -14,53 +14,9 @@ type Topic = {
   editions: Partial<Record<Language, Guide>>
 }
 
+// Placeholder drafts written before the editorial documents arrived. Each topic moves to
+// content/landing once its supplied document is integrated; never published from here.
 export const guides: Topic[] = [
-  {
-    id: 'switch-health',
-    category: 'basic-health',
-    editions: {
-      fr: {
-        path: '/changer-caisse-maladie',
-        title: 'Changer de caisse maladie en Suisse',
-        description:
-          'Préparez le passage à une autre caisse pour l’assurance de base, de la comparaison des primes à la confirmation de continuité.',
-        compare:
-          'Commencez par votre avis de prime et la police actuelle. Comparez une même franchise et vérifiez la liste de médecins du nouveau modèle. Pour un changement au 1er janvier, vérifiez le délai de réception de la résiliation indiqué par l’OFSP et les conditions de votre situation.',
-        prepare:
-          'Demandez l’affiliation à la nouvelle caisse et conservez les confirmations ainsi qu’une preuve de réception de votre résiliation. Lors du conseil, nous pouvons relire la chronologie avec vous. Gardez les démarches de la complémentaire LCA dans un dossier distinct.',
-        faq: [
-          [
-            'Puis-je garder ma complémentaire ?',
-            'Oui. Le changement de caisse pour la LAMal ne nécessite pas de déplacer la complémentaire.',
-          ],
-          [
-            'Quelles pièces préparer ?',
-            'L’avis de prime, la police actuelle et la désignation exacte du nouveau modèle permettent de vérifier la franchise et les dates. Ne transmettez pas de dossier médical dans le formulaire.',
-          ],
-        ],
-      },
-      de: {
-        path: '/de/krankenkasse-wechseln',
-        title: 'Krankenkasse wechseln in der Schweiz',
-        description:
-          'Planen Sie den Wechsel der Grundversicherung mit einem Vergleich der Modelle, der Kündigung und den Bestätigungen beider Kassen.',
-        compare:
-          'Nehmen Sie die neue Prämienmitteilung zur Hand. Vergleichen Sie für Ihren Wohnort dieselbe Franchise und prüfen Sie, ob Ihre Arztpraxis im neuen Modell zugelassen ist. Für einen Wechsel auf den 1. Januar ist der rechtzeitige Eingang der Kündigung bei der bisherigen Kasse entscheidend. Prüfen Sie die aktuellen Hinweise des BAG.',
-        prepare:
-          'Melden Sie sich bei der neuen Kasse an und bewahren Sie die Bestätigung sowie den Zustellnachweis Ihrer Kündigung auf. COLOS kann mit Ihnen die einzelnen Schritte durchgehen. Behandeln Sie Zusatzversicherungen nach VVG getrennt und klären Sie eine neue Aufnahme vor der Kündigung.',
-        faq: [
-          [
-            'Wird meine Zusatzversicherung automatisch gekündigt?',
-            'Nein. Grund- und Zusatzversicherung sind separate Verträge. Sie können die Zusatzversicherung bei der bisherigen Gesellschaft behalten.',
-          ],
-          [
-            'Welche Unterlagen helfen beim Wechsel?',
-            'Prämienmitteilung, aktuelle Police und die genaue Bezeichnung des gewünschten Modells. Medizinische Unterlagen gehören nicht in das Kontaktformular.',
-          ],
-        ],
-      },
-    },
-  },
   {
     id: 'switch-car',
     category: 'car',

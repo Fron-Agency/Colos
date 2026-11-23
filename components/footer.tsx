@@ -7,6 +7,7 @@ import Link from '@/components/localized-link'
 import { MapPin, Phone, Mail, PaperclipIcon, CheckCircle } from 'lucide-react'
 import translations, { Language } from '@/lib/translations'
 import { useLanguage } from './app-shell'
+import type { LeadForm } from '@/content/landing/types'
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
@@ -15,8 +16,14 @@ const langLabels: Record<Language, string> = {
   it: 'Italiano',
 }
 
-const initialForm = { firstName: '', email: '', phone: '', insurance: '', referralSource: '', message: '' }
+const initialForm = { firstName: '', email: '', phone: '', insurance: '', referralSource: '', message: '', postcode: '', topic: '' }
 const fieldClass = 'w-full bg-white/5 border border-white/20 text-white placeholder:text-white/50 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors'
+const extraFields: Record<Language, { postcode: string; choose: string }> = {
+  fr: { postcode: 'Code postal (facultatif)', choose: 'Sélectionnez (facultatif)' },
+  de: { postcode: 'Postleitzahl (optional)', choose: 'Bitte wählen (optional)' },
+  en: { postcode: 'Postcode (optional)', choose: 'Please select (optional)' },
+  it: { postcode: 'NPA (facoltativo)', choose: 'Selezioni (facoltativo)' },
+}
 
 function insuranceOptions(lang: Language) {
   const { insurerLogos, services, footerSection } = translations[lang]
@@ -30,9 +37,22 @@ function insuranceOptions(lang: Language) {
   ]
 }
 
-export function Footer({ contactPage = false, category = '' }: { contactPage?: boolean; category?: string }) {
+// `part="contact"` renders only the inquiry band (placed mid-page on SEO landing pages, with the
+// page's own form copy and anchor), `part="links"` only the site footer below it.
+export function Footer({
+  contactPage = false,
+  category = '',
+  form: leadForm,
+  part = 'all',
+}: {
+  contactPage?: boolean
+  category?: string
+  form?: LeadForm
+  part?: 'all' | 'contact' | 'links'
+}) {
   const { lang, setLang, choices } = useLanguage()
   const locale = translations[lang].footerSection
+  const extra = extraFields[lang]
   const submitLead = useLeadSubmission()
   const validation = {
     fr: ['Veuillez compléter ce champ.', 'Veuillez saisir une adresse e-mail valide.'],
@@ -52,7 +72,7 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const { insurance, message, ...contact } = form
+    const { insurance, message, postcode, topic, ...contact } = form
     const selectedInsurance = insuranceOptions(lang).find(({ id }) => id === insurance)
     if (status === 'pending' || !selectedInsurance) return
 
@@ -63,7 +83,13 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
     try {
       await submitLead('/api/contact', {
         ...contact,
-        message: [insuranceSummary, message.trim()].filter(Boolean).join('\n\n'),
+        message: [
+          insuranceSummary,
+          topic && `Demande : ${topic}`,
+          postcode.trim() && `Code postal : ${postcode.trim()}`,
+          leadForm && `Formulaire : ${leadForm.id}`,
+          message.trim(),
+        ].filter(Boolean).join('\n\n'),
       }, insurance)
       setForm({ ...initialForm, insurance: category })
       setStatus('sent')
@@ -72,11 +98,11 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
     }
   }
 
-  return (
-    <footer id="contact" className="scroll-mt-20 bg-foreground text-white">
-
-      {/* Contact + CTA band */}
-      <div className="border-b border-white/10">
+  const contactBand = (
+      <div
+        id={part === 'contact' ? leadForm?.id ?? 'contact' : undefined}
+        className="scroll-mt-24 border-b border-white/10 bg-foreground text-white"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
 
@@ -84,13 +110,15 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
             <div>
               <span className="rule-brand mb-6" aria-hidden="true" />
               <ContactHeading className="font-serif text-4xl lg:text-5xl text-white leading-[1.1] text-balance mb-6">
-                {locale.heading}
+                {leadForm?.heading ?? locale.heading}
               </ContactHeading>
-              <p className="text-white/75 leading-relaxed max-w-md mb-10">
-                {locale.description}
-              </p>
+              {(leadForm?.intro ?? [locale.description]).map((text) => (
+                <p key={text} className="text-white/75 leading-relaxed max-w-md mb-4">
+                  {text}
+                </p>
+              ))}
 
-              <div className="flex flex-col gap-5">
+              <div className="mt-6 flex flex-col gap-5">
                 <a href="tel:+41215526022" className="flex items-center gap-3 text-white/60 hover:text-white transition-colors group">
                   <div className="w-9 h-9 border border-white/10 flex items-center justify-center group-hover:border-[#C4356A] transition-colors">
                     <Phone className="w-4 h-4" aria-hidden="true" />
@@ -138,8 +166,8 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
 
             {/* Right: contact form */}
             <div>
-              <FormHeading className="font-serif text-2xl text-white mb-2">{locale.formLabel}</FormHeading>
-              <p className="mb-5 text-sm text-white/75">{locale.formDescription}</p>
+              <FormHeading className="font-serif text-2xl text-white mb-2">{leadForm?.title ?? locale.formLabel}</FormHeading>
+              <p className="mb-5 text-sm text-white/75">{leadForm?.description ?? locale.formDescription}</p>
               {status === 'sent' && (
                 <div role="status" className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
                   <CheckCircle className="w-5 h-5 text-green-600 shrink-0" aria-hidden="true" />
@@ -179,6 +207,25 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
                     ))}
                   </select>
                 </div>
+                {leadForm && leadForm.topics.length > 0 && (
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-topic" className="text-xs text-white/75">
+                      {leadForm.topicLabel}
+                    </label>
+                    <select
+                      id="contact-topic"
+                      name="topic"
+                      value={form.topic}
+                      onChange={(event) => setForm({ ...form, topic: event.target.value })}
+                      className={fieldClass}
+                    >
+                      <option value="" className="bg-foreground">{extra.choose}</option>
+                      {leadForm.topics.map((topic) => (
+                        <option key={topic} value={topic} className="bg-foreground">{topic}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="contact-name" className="text-xs text-white/75">
@@ -232,6 +279,25 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
                     className={fieldClass}
                     />
                 </div>
+                {leadForm?.postcode && (
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-postcode" className="text-xs text-white/75">
+                      {extra.postcode}
+                    </label>
+                    <input
+                      id="contact-postcode"
+                      name="postcode"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="postal-code"
+                      pattern="[0-9]{4}"
+                      maxLength={4}
+                      value={form.postcode}
+                      onChange={(e) => setForm({ ...form, postcode: e.target.value })}
+                      className={fieldClass}
+                    />
+                  </div>
+                )}
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="contact-referral" className="text-xs text-white/75">
                     {locale.referralSource}
@@ -268,6 +334,9 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
                     className={fieldClass}
                   />
                 </div>
+                {leadForm?.disclaimer.map((text) => (
+                  <p key={text} className="text-xs italic text-white/75">{text}</p>
+                ))}
                 <p className="text-xs text-white/75">
                   {locale.formNote}{' '}
                   <Link href="/privacy" className="underline underline-offset-4 hover:text-white">
@@ -279,13 +348,22 @@ export function Footer({ contactPage = false, category = '' }: { contactPage?: b
                   disabled={status === 'pending'}
                   className="mt-2 w-full py-4 brand-gradient text-white text-sm font-bold tracking-wide hover:opacity-90 disabled:opacity-60 transition-opacity"
                 >
-                  {status === 'pending' ? locale.sendingLabel : locale.submitButton}
+                  {status === 'pending' ? locale.sendingLabel : leadForm?.submit ?? locale.submitButton}
                 </button>
               </form>
             </div>
           </div>
         </div>
       </div>
+  )
+
+  if (part === 'contact') return <section>{contactBand}</section>
+
+  return (
+    <footer id={part === 'all' ? 'contact' : undefined} className="scroll-mt-20 bg-foreground text-white">
+
+      {/* Contact + CTA band */}
+      {part === 'all' && contactBand}
 
       {/* Bottom links */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
