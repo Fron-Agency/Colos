@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as cheerio from "cheerio";
 import { Redis } from "@upstash/redis";
 import * as crypto from "crypto";
-import { validateOrigin } from "../../../lib/api-sec"
+import { validateOrigin } from "@/lib/api-sec";
 
 export const dynamic = "force-dynamic";
 

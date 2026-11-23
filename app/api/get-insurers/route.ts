@@ -2,44 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import * as cheerio from "cheerio";
 import { Redis } from "@upstash/redis";
 import * as crypto from "crypto";
-import { validateOrigin } from "../../../lib/api-sec"
+import { validateOrigin } from "@/lib/api-sec";
 
 export const dynamic = "force-dynamic";
-
-// Custom hardcoded insurers to add to the fetched list
-const CUSTOM_INSURERS = [
-  { value: "grenzgaenger", name: "Grenzgänger" },
-  { value: "keine", name: "Keine" },
-  { value: "neu-in-schweiz", name: "Neu in der Schweiz" },
-  { value: "vorgeburt", name: "Vorgeburt" },
-  { value: "amb", name: "AMB" },
-  { value: "arcosana", name: "Arcosana" },
-  { value: "avanex", name: "Avanex" },
-  { value: "birchmeier", name: "Birchmeier" },
-  { value: "compact", name: "Compact" },
-  { value: "easy-sana", name: "Easy Sana" },
-  { value: "flaachtal", name: "Flaachtal" },
-  { value: "ingenbohl", name: "Ingenbohl" },
-  { value: "innova", name: "Innova" },
-  { value: "intras", name: "Intras" },
-  { value: "kmu", name: "Kmu" },
-  { value: "kolping", name: "Kolping" },
-  { value: "lumneziana", name: "Lumneziana" },
-  { value: "luzerner-hinterland", name: "Luzerner Hinterland" },
-  { value: "progres", name: "Progrès" },
-  { value: "provita", name: "Provita" },
-  { value: "sanagate", name: "Sanagate" },
-  { value: "sanavals", name: "Sanavals" },
-  { value: "sansan", name: "Sansan" },
-  { value: "simplon", name: "Simplon" },
-  { value: "sodalis", name: "Sodalis" },
-  { value: "steffisburg", name: "Steffisburg" },
-  { value: "stoffel", name: "Stoffel" },
-  { value: "supra", name: "Supra" },
-  { value: "turbenthal", name: "Turbenthal" },
-  { value: "visperterminen", name: "Visperterminen" },
-  { value: "waedenswil", name: "Wädenswil" },
-];
 
 // Initialize Upstash Redis client
 const redis = Redis.fromEnv();
@@ -92,37 +57,10 @@ export async function POST(request: Request) {
   const cachedResult = await readFromCache(cacheKey);
 
   if (cachedResult) {
-    // Combine cached external insurers with custom insurers
-    const combinedInsurers = [...CUSTOM_INSURERS, ...cachedResult].sort(
-      (a, b) => {
-        // Keep the first 4 options (grenzgaenger, keine, neu-in-schweiz, vorgeburt) in their current order
-        const specialOptions = [
-          "grenzgaenger",
-          "keine",
-          "neu-in-schweiz",
-          "vorgeburt",
-        ];
-        const aIsSpecial = specialOptions.includes(a.value);
-        const bIsSpecial = specialOptions.includes(b.value);
-
-        if (aIsSpecial && bIsSpecial) {
-          // Both are special options, maintain their order
-          return (
-            specialOptions.indexOf(a.value) - specialOptions.indexOf(b.value)
-          );
-        } else if (aIsSpecial) {
-          // A is special, B is not - A comes first
-          return -1;
-        } else if (bIsSpecial) {
-          // B is special, A is not - B comes first
-          return 1;
-        } else {
-          // Neither is special, sort alphabetically
-          return a.name.localeCompare(b.name);
-        }
-      }
-    );
-    return NextResponse.json({ insurers: combinedInsurers });
+    const insurers = [
+      ...cachedResult,
+    ];
+    return NextResponse.json({ insurers });
   }
 
   const response = await fetch(url, {
@@ -157,39 +95,12 @@ export async function POST(request: Request) {
     }
   });
 
-  // Combine custom insurers with external insurers
-  const combinedInsurers = [...CUSTOM_INSURERS, ...externalInsurers].sort(
-    (a, b) => {
-      // Keep the first 4 options (grenzgaenger, keine, neu-in-schweiz, vorgeburt) in their current order
-      const specialOptions = [
-        "grenzgaenger",
-        "keine",
-        "neu-in-schweiz",
-        "vorgeburt",
-      ];
-      const aIsSpecial = specialOptions.includes(a.value);
-      const bIsSpecial = specialOptions.includes(b.value);
+  const insurers = [
+    ...externalInsurers,
+  ];
 
-      if (aIsSpecial && bIsSpecial) {
-        // Both are special options, maintain their order
-        return (
-          specialOptions.indexOf(a.value) - specialOptions.indexOf(b.value)
-        );
-      } else if (aIsSpecial) {
-        // A is special, B is not - A comes first
-        return -1;
-      } else if (bIsSpecial) {
-        // B is special, A is not - B comes first
-        return 1;
-      } else {
-        // Neither is special, sort alphabetically
-        return a.name.localeCompare(b.name);
-      }
-    }
-  );
-
-  // Cache the external insurers result in Redis (without custom insurers to avoid duplication)
+  // Cache the external insurer list without a duplicate CSS entry.
   await writeToCache(cacheKey, externalInsurers);
 
-  return NextResponse.json({ insurers: combinedInsurers });
+  return NextResponse.json({ insurers });
 }

@@ -131,6 +131,61 @@ export type Translation = {
     yearlyRebate: string
     perMonth: string
   }
+  calculatorWizard: {
+    title: string
+    stepCounter: string
+    next: string
+    back: string
+    submit: string
+    submitting: string
+    trustLine: string
+    savingsPreview: string
+    savingsPerYear: string
+    bestChoice: string
+    perMonth: string
+    step0: {
+      heading: string
+      subtext: string
+      postcodeLabel: string
+      postcodePlaceholder: string
+    }
+    step1: {
+      birthYearLabel: string
+      birthYearPlaceholder: string
+    }
+    step2: {
+      heading: string
+      subtext: string
+      insurerLabel: string
+      loadingInsurers: string
+      insurerPlaceholder: string
+      modelLabel: string
+      modelHausarzt: string
+      modelHausarztDesc: string
+      modelStandard: string
+      modelStandardDesc: string
+      modelHmo: string
+      modelHmoDesc: string
+      modelTelmed: string
+      modelTelmedDesc: string
+    }
+    step3: {
+      franchiseLabel: string
+      loadingPremiums: string
+    }
+    step4: {
+      heading: string
+      firstNameLabel: string
+      firstNamePlaceholder: string
+      lastNameLabel: string
+      lastNamePlaceholder: string
+      phoneLabel: string
+      phonePlaceholder: string
+      emailLabel: string
+      emailPlaceholder: string
+      privacyNote: string
+    }
+  }
   applicationModal: {
     selectPlanHint: string
     completeDetails: string
@@ -373,6 +428,61 @@ const translations: Record<Language, Translation> = {
       yearly: "Annuel",
       yearlyRebate: "Rabais annuel",
       perMonth: "par mois"
+    },
+    calculatorWizard: {
+      title: "Comparateur d’assurances maladie",
+      stepCounter: "Étape {step} sur {total}",
+      next: "Continuer",
+      back: "Retour",
+      submit: "Envoyer ma demande",
+      submitting: "Envoi en cours...",
+      trustLine: "Vos données sont traitées de manière confidentielle.",
+      savingsPreview: "Économies estimées",
+      savingsPerYear: "par an",
+      bestChoice: "Meilleur choix",
+      perMonth: "par mois",
+      step0: {
+        heading: "Commençons par votre lieu de résidence",
+        subtext: "Indiquez votre code postal, votre année de naissance et votre assurance actuelle.",
+        postcodeLabel: "Code postal / localité",
+        postcodePlaceholder: "Ex. 1000",
+      },
+      step1: {
+        birthYearLabel: "Année de naissance",
+        birthYearPlaceholder: "AAAA",
+      },
+      step2: {
+        heading: "Comparez vos primes",
+        subtext: "Choisissez votre franchise et votre modèle, puis indiquez vos coordonnées.",
+        insurerLabel: "Votre assurance actuelle",
+        loadingInsurers: "Chargement des assureurs...",
+        insurerPlaceholder: "Choisissez un assureur",
+        modelLabel: "Modèle d’assurance",
+        modelHausarzt: "Médecin de famille",
+        modelHausarztDesc: "Modèle avec médecin de famille",
+        modelStandard: "Standard",
+        modelStandardDesc: "Libre choix du médecin",
+        modelHmo: "HMO",
+        modelHmoDesc: "Réseau de médecins HMO",
+        modelTelmed: "Télémédecine",
+        modelTelmedDesc: "Conseil médical par téléphone",
+      },
+      step3: {
+        franchiseLabel: "Franchise annuelle",
+        loadingPremiums: "Calcul des primes...",
+      },
+      step4: {
+        heading: "Recevez votre offre personnalisée",
+        firstNameLabel: "Prénom",
+        firstNamePlaceholder: "Votre prénom",
+        lastNameLabel: "Nom",
+        lastNamePlaceholder: "Votre nom",
+        phoneLabel: "Téléphone",
+        phonePlaceholder: "+41 79 000 00 00",
+        emailLabel: "E-mail",
+        emailPlaceholder: "vous@exemple.ch",
+        privacyNote: "Vos données sont utilisées uniquement pour traiter votre demande.",
+      },
     },
     applicationModal: {
       selectPlanHint: "Sélectionner",
@@ -1179,6 +1289,61 @@ const translations: Record<Language, Translation> = {
       yearlyRebate: 'Yearly rebate',
       perMonth: 'per month'
     },
+    calculatorWizard: {
+      title: 'Health insurance comparison',
+      stepCounter: 'Step {step} of {total}',
+      next: 'Continue',
+      back: 'Back',
+      submit: 'Send my request',
+      submitting: 'Submitting...',
+      trustLine: 'Your information is handled confidentially.',
+      savingsPreview: 'Estimated savings',
+      savingsPerYear: 'per year',
+      bestChoice: 'Best choice',
+      perMonth: 'per month',
+      step0: {
+        heading: 'Let’s start with where you live',
+        subtext: 'Enter your postcode, birth year, and current insurer.',
+        postcodeLabel: 'Postcode / town',
+        postcodePlaceholder: 'e.g. 1000',
+      },
+      step1: {
+        birthYearLabel: 'Year of birth',
+        birthYearPlaceholder: 'YYYY',
+      },
+      step2: {
+        heading: 'Compare your premiums',
+        subtext: 'Choose your deductible and model, then enter your contact details.',
+        insurerLabel: 'Your current insurer',
+        loadingInsurers: 'Loading insurers...',
+        insurerPlaceholder: 'Select an insurer',
+        modelLabel: 'Insurance model',
+        modelHausarzt: 'Family doctor',
+        modelHausarztDesc: 'Family doctor model',
+        modelStandard: 'Standard',
+        modelStandardDesc: 'Free choice of doctor',
+        modelHmo: 'HMO',
+        modelHmoDesc: 'HMO doctor network',
+        modelTelmed: 'Telemedicine',
+        modelTelmedDesc: 'Medical advice by phone',
+      },
+      step3: {
+        franchiseLabel: 'Annual deductible',
+        loadingPremiums: 'Calculating premiums...',
+      },
+      step4: {
+        heading: 'Get your personalized offer',
+        firstNameLabel: 'First name',
+        firstNamePlaceholder: 'Your first name',
+        lastNameLabel: 'Last name',
+        lastNamePlaceholder: 'Your last name',
+        phoneLabel: 'Phone',
+        phonePlaceholder: '+41 79 000 00 00',
+        emailLabel: 'Email',
+        emailPlaceholder: 'you@example.ch',
+        privacyNote: 'Your information is only used to process your request.',
+      },
+    },
     applicationModal: {
       selectPlanHint: 'Select plan',
       completeDetails: 'Complete your details',
@@ -1977,6 +2142,61 @@ const translations: Record<Language, Translation> = {
       yearly: "Jährlich",
       yearlyRebate: "Jährlicher Rabatt",
       perMonth: "pro Monat"
+    },
+    calculatorWizard: {
+      title: "Krankenversicherungsvergleich",
+      stepCounter: "Schritt {step} von {total}",
+      next: "Weiter",
+      back: "Zurück",
+      submit: "Anfrage senden",
+      submitting: "Wird gesendet...",
+      trustLine: "Ihre Angaben werden vertraulich behandelt.",
+      savingsPreview: "Geschätzte Ersparnis",
+      savingsPerYear: "pro Jahr",
+      bestChoice: "Beste Wahl",
+      perMonth: "pro Monat",
+      step0: {
+        heading: "Beginnen wir mit Ihrem Wohnort",
+        subtext: "Geben Sie Ihre Postleitzahl, Ihr Geburtsjahr und Ihre aktuelle Versicherung ein.",
+        postcodeLabel: "Postleitzahl / Ort",
+        postcodePlaceholder: "z. B. 1000",
+      },
+      step1: {
+        birthYearLabel: "Geburtsjahr",
+        birthYearPlaceholder: "JJJJ",
+      },
+      step2: {
+        heading: "Vergleichen Sie Ihre Prämien",
+        subtext: "Wählen Sie Franchise und Modell und geben Sie Ihre Kontaktdaten ein.",
+        insurerLabel: "Ihre aktuelle Versicherung",
+        loadingInsurers: "Versicherer werden geladen...",
+        insurerPlaceholder: "Versicherer auswählen",
+        modelLabel: "Versicherungsmodell",
+        modelHausarzt: "Hausarzt",
+        modelHausarztDesc: "Hausarztmodell",
+        modelStandard: "Standard",
+        modelStandardDesc: "Freie Arztwahl",
+        modelHmo: "HMO",
+        modelHmoDesc: "HMO-Ärztenetz",
+        modelTelmed: "Telmed",
+        modelTelmedDesc: "Medizinische Beratung per Telefon",
+      },
+      step3: {
+        franchiseLabel: "Jährliche Franchise",
+        loadingPremiums: "Prämien werden berechnet...",
+      },
+      step4: {
+        heading: "Erhalten Sie Ihr persönliches Angebot",
+        firstNameLabel: "Vorname",
+        firstNamePlaceholder: "Ihr Vorname",
+        lastNameLabel: "Nachname",
+        lastNamePlaceholder: "Ihr Nachname",
+        phoneLabel: "Telefon",
+        phonePlaceholder: "+41 79 000 00 00",
+        emailLabel: "E-Mail",
+        emailPlaceholder: "sie@beispiel.ch",
+        privacyNote: "Ihre Angaben werden ausschliesslich zur Bearbeitung Ihrer Anfrage verwendet.",
+      },
     },
     applicationModal: {
       selectPlanHint: "Plan auswählen",
