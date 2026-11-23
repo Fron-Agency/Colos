@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { localizedHref, matchLocalizedPath } from './lib/localized-routes'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
@@ -56,6 +57,20 @@ export function middleware(request: NextRequest) {
     const response = NextResponse.next()
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')
     return response
+  }
+
+  const route = matchLocalizedPath(pathname)
+  const canonical = localizedHref(route?.path ?? pathname, route?.lang ?? 'fr')
+  if (canonical !== pathname) {
+    const destination = request.nextUrl.clone()
+    destination.pathname = canonical
+    return NextResponse.redirect(destination, 308)
+  }
+
+  if (route) {
+    const headers = new Headers(request.headers)
+    headers.set('x-colos-language', route.lang)
+    return NextResponse.next({ request: { headers } })
   }
 
   return NextResponse.next()

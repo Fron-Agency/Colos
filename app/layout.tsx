@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import AppShell from '@/components/app-shell'
+import { requestLanguage } from '@/lib/request-language'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
@@ -107,13 +108,14 @@ const websiteSchema = {
   inLanguage: ['fr-CH', 'en-CH', 'de-CH'],
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const lang = await requestLanguage()
   return (
-    <html lang="fr">
+    <html lang={lang}>
       <head>
         <script
           type="application/ld+json"
@@ -125,7 +127,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <AppShell>{children}</AppShell>
+        <AppShell initialLanguage={lang}>{children}</AppShell>
       </body>
     </html>
   )

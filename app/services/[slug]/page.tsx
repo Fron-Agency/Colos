@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/localized-link'
 import { servicesData, getServiceBySlug, getRelatedServices } from '@/lib/services-data'
 import { Footer } from '@/components/footer'
+import { localizedMetadata } from '@/lib/request-language'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonicalUrl = `/services/${service.slug}`
 
-  return {
+  return localizedMetadata(canonicalUrl, {
     title: service.metaTitleFr,
     description: service.metaDescFr,
     keywords: service.keywordsFr,
@@ -46,10 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: service.metaDescFr,
       images: ['/og-image.png'],
     },
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  }
+  })
 }
 
 export default async function ServicePage({ params }: PageProps) {

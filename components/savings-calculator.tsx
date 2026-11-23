@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { TrendingDown, Calendar, Wallet, ArrowRight } from 'lucide-react'
 import translations from '@/lib/translations'
 import { useLanguage } from './app-shell'
+import { localizedHref } from '@/lib/localized-routes'
 
 const monthlyPremiums: Record<number, { best: number; average: number; worst: number }> = {
   300: { best: 298, average: 387, worst: 478 },
@@ -162,7 +163,7 @@ export function SavingsCalculator() {
                 </div>
 
                 <a
-                  href="/calculator"
+                  href={localizedHref('/calculator', lang)}
                   className="flex items-center justify-center gap-2 bg-primary text-primary-foreground font-semibold py-4 rounded-2xl hover:bg-primary/90 transition-all hover:shadow-lg"
                 >
                   {t.claimSavings}

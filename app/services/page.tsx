@@ -3,7 +3,13 @@ import { Footer } from '@/components/footer'
 import { SavingsCalculator } from '@/components/savings-calculator'
 import { ServicesHero } from '@/components/services-hero'
 
-export const metadata: Metadata = {
+import { localizedMetadata } from '@/lib/request-language'
+
+export function generateMetadata() {
+  return localizedMetadata('/services', metadata)
+}
+
+const metadata: Metadata = {
   title: 'Nos Assurances en Suisse — Santé, Vie, Voiture, Habitation | COLOS SA',
   description:
     "Découvrez toutes nos assurances : santé, vie, voiture, habitation, voyage, juridique et animaux. Solutions personnalisées pour les résidents suisses. Devis gratuit, réponse en 24h.",
@@ -28,9 +34,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Nos Assurances en Suisse — COLOS SA',
     description: "Santé, vie, voiture, habitation, voyage et plus. Comparez et souscrivez au meilleur prix.",
-  },
-  alternates: {
-    canonical: '/services',
   },
 }
 

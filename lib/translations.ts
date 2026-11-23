@@ -168,6 +168,24 @@ export type Translation = {
       modelHmoDesc: string
       modelTelmed: string
       modelTelmedDesc: string
+      resultsHeading: string
+      rowsCount: string
+      findCheapest: string
+      selectAnyOption: string
+      selectOption: string
+      selectedChoice: string
+      actionColumn: string
+      insurerColumn: string
+      modelColumn: string
+      monthlyGroup: string
+      monthlyTotalColumn: string
+      yearlyGroup: string
+      premiumColumn: string
+      rebateColumn: string
+      totalColumn: string
+      previousPage: string
+      nextPage: string
+      pageOf: string
     }
     step3: {
       franchiseLabel: string
@@ -453,7 +471,7 @@ const translations: Record<Language, Translation> = {
       },
       step2: {
         heading: "Comparez vos primes",
-        subtext: "Choisissez votre franchise et votre modèle, puis indiquez vos coordonnées.",
+        subtext: "Choisissez votre franchise, trouvez la prime la moins chère parmi les résultats, puis indiquez vos coordonnées.",
         insurerLabel: "Votre assurance actuelle",
         loadingInsurers: "Chargement des assureurs...",
         insurerPlaceholder: "Choisissez un assureur",
@@ -466,6 +484,24 @@ const translations: Record<Language, Translation> = {
         modelHmoDesc: "Réseau de médecins HMO",
         modelTelmed: "Télémédecine",
         modelTelmedDesc: "Conseil médical par téléphone",
+        resultsHeading: "Toutes les primes retournées",
+        rowsCount: "résultats",
+        findCheapest: "Trouver la prime la moins chère",
+        selectAnyOption: "Sélectionnez une ligne pour choisir cette prime.",
+        selectOption: "Choisir cette prime",
+        selectedChoice: "Votre choix",
+        actionColumn: "Action",
+        insurerColumn: "Assureur",
+        modelColumn: "Modèle",
+        monthlyGroup: "Par mois",
+        monthlyTotalColumn: "Total mensuel",
+        yearlyGroup: "Par an",
+        premiumColumn: "Prime",
+        rebateColumn: "Rabais",
+        totalColumn: "Total",
+        previousPage: "Précédent",
+        nextPage: "Suivant",
+        pageOf: "Page",
       },
       step3: {
         franchiseLabel: "Franchise annuelle",
@@ -1313,7 +1349,7 @@ const translations: Record<Language, Translation> = {
       },
       step2: {
         heading: 'Compare your premiums',
-        subtext: 'Choose your deductible and model, then enter your contact details.',
+        subtext: 'Choose your deductible, find the cheapest returned premium, then enter your contact details.',
         insurerLabel: 'Your current insurer',
         loadingInsurers: 'Loading insurers...',
         insurerPlaceholder: 'Select an insurer',
@@ -1326,6 +1362,24 @@ const translations: Record<Language, Translation> = {
         modelHmoDesc: 'HMO doctor network',
         modelTelmed: 'Telemedicine',
         modelTelmedDesc: 'Medical advice by phone',
+        resultsHeading: 'All returned premiums',
+        rowsCount: 'results',
+        findCheapest: 'Find cheapest premium',
+        selectAnyOption: 'Select any row to choose that premium.',
+        selectOption: 'Select this premium',
+        selectedChoice: 'Your selection',
+        actionColumn: 'Action',
+        insurerColumn: 'Insurer',
+        modelColumn: 'Model',
+        monthlyGroup: 'Monthly',
+        monthlyTotalColumn: 'Monthly total',
+        yearlyGroup: 'Yearly',
+        premiumColumn: 'Premium',
+        rebateColumn: 'Rebate',
+        totalColumn: 'Total',
+        previousPage: 'Previous',
+        nextPage: 'Next',
+        pageOf: 'Page',
       },
       step3: {
         franchiseLabel: 'Annual deductible',
@@ -2167,7 +2221,7 @@ const translations: Record<Language, Translation> = {
       },
       step2: {
         heading: "Vergleichen Sie Ihre Prämien",
-        subtext: "Wählen Sie Franchise und Modell und geben Sie Ihre Kontaktdaten ein.",
+        subtext: "Wählen Sie Ihre Franchise, finden Sie die günstigste Prämie und geben Sie anschliessend Ihre Kontaktdaten ein.",
         insurerLabel: "Ihre aktuelle Versicherung",
         loadingInsurers: "Versicherer werden geladen...",
         insurerPlaceholder: "Versicherer auswählen",
@@ -2180,6 +2234,24 @@ const translations: Record<Language, Translation> = {
         modelHmoDesc: "HMO-Ärztenetz",
         modelTelmed: "Telmed",
         modelTelmedDesc: "Medizinische Beratung per Telefon",
+        resultsHeading: "Alle zurückgegebenen Prämien",
+        rowsCount: "Ergebnisse",
+        findCheapest: "Günstigste Prämie finden",
+        selectAnyOption: "Wählen Sie eine Zeile, um diese Prämie auszuwählen.",
+        selectOption: "Diese Prämie wählen",
+        selectedChoice: "Ihre Auswahl",
+        actionColumn: "Aktion",
+        insurerColumn: "Versicherer",
+        modelColumn: "Modell",
+        monthlyGroup: "Monatlich",
+        monthlyTotalColumn: "Monatlicher Gesamtbetrag",
+        yearlyGroup: "Jährlich",
+        premiumColumn: "Prämie",
+        rebateColumn: "Rabatt",
+        totalColumn: "Gesamtbetrag",
+        previousPage: "Zurück",
+        nextPage: "Weiter",
+        pageOf: "Seite",
       },
       step3: {
         franchiseLabel: "Jährliche Franchise",

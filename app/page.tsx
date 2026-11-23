@@ -1,17 +1,19 @@
 import type { Metadata } from 'next'
 import LocalizedPage from '@/components/localized-page'
 import translations from '@/lib/translations'
+import { localizedMetadata } from '@/lib/request-language'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 const title = 'Courtier en assurances en Suisse | COLOS SA'
 const description = 'COLOS SA vous accompagne dans la compréhension et l’examen de vos assurances en Suisse. Maladie, voiture, ménage et prévoyance : demandez un contact personnalisé.'
 
-export const metadata: Metadata = {
+export function generateMetadata() {
+  return localizedMetadata('/', metadata)
+}
+
+const metadata: Metadata = {
   title,
   description,
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title,
     description,

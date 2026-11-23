@@ -1,9 +1,14 @@
 import CalculatorClient from "@/components/calculator-section";
-import AppShell from "@/components/app-shell";
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 
-export const metadata: Metadata = {
+import { localizedMetadata } from '@/lib/request-language'
+
+export function generateMetadata() {
+  return localizedMetadata('/calculator', metadata)
+}
+
+const metadata: Metadata = {
   title: "Calculateur de Primes d'Assurance Maladie Suisse — Gratuit | COLOS SA",
   description:
     "Comparez les primes d'assurance maladie par code postal, âge et franchise. Outil officiel basé sur les données priminfo.admin.ch. Résultats instantanés, devis gratuit, sans engagement.",
@@ -28,16 +33,13 @@ export const metadata: Metadata = {
     title: "Calculateur Assurance Maladie Suisse Gratuit — COLOS SA",
     description: "Comparez les primes d'assurance maladie en Suisse. Gratuit et sans engagement.",
   },
-  alternates: {
-    canonical: '/calculator',
-  },
 };
 
 export default function CalculatorPage() {
   return (
-    <AppShell>
+    <>
       <CalculatorClient />
       <Footer />
-    </AppShell>
+    </>
   );
 }

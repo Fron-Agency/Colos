@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react'
 import translations, { type Language } from '@/lib/translations'
+import { localizedHref } from '@/lib/localized-routes'
 
 export function FAQ({ lang }: { lang: Language }) {
   const locale = translations[lang].faqSection
@@ -31,7 +32,7 @@ export function FAQ({ lang }: { lang: Language }) {
                 <p className="pb-5 pr-7 text-[15px] text-muted-foreground leading-relaxed">
                   {answer}
                   {link && (
-                    <> <a href={link.href} className="font-medium text-foreground underline underline-offset-4 hover:text-accent">{link.label}</a></>
+                    <> <a href={localizedHref(link.href, lang)} className="font-medium text-foreground underline underline-offset-4 hover:text-accent">{link.label}</a></>
                   )}
                 </p>
               </details>

@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/localized-link'
 import translations, { Language } from '@/lib/translations'
 
 function AnimaliaLogo() {

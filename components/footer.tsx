@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/localized-link'
 import { MapPin, Phone, Mail, PaperclipIcon, CheckCircle } from 'lucide-react'
 import translations, { Language, languages } from '@/lib/translations'
 import { useLanguage } from './app-shell'

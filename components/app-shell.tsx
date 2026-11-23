@@ -1,7 +1,9 @@
 'use client'
 
-import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react'
-import { languages, type Language } from '@/lib/translations'
+import { createContext, useContext, useEffect, type ReactNode } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import type { Language } from '@/lib/translations'
+import { localizedHref, matchLocalizedPath } from '@/lib/localized-routes'
 import { Navbar } from './navbar'
 
 interface LanguageContextValue {
@@ -21,40 +23,17 @@ export function useLanguage() {
   return context ?? defaultLanguageContext
 }
 
-const languageKey = 'colos-language'
-const languageChangeEvent = 'colos-language-change'
-let currentLanguage: Language = 'fr'
+export default function AppShell({ children, initialLanguage }: { children: ReactNode; initialLanguage: Language }) {
+  const pathname = usePathname()
+  const router = useRouter()
+  const lang = matchLocalizedPath(pathname)?.lang ?? initialLanguage
 
-function readLanguage(): Language {
-  try {
-    const storedLanguage = window.localStorage.getItem(languageKey)
-    return languages.find((language) => language === storedLanguage) ?? currentLanguage
-  } catch {
-    return currentLanguage
+  function setLang(language: Language) {
+    const { pathname, search, hash } = window.location
+    const path = matchLocalizedPath(pathname)?.path ?? '/'
+    const destination = localizedHref(path, language)
+    router.push(destination + search + hash, { scroll: false })
   }
-}
-
-function setLang(language: Language) {
-  currentLanguage = language
-  try {
-    window.localStorage.setItem(languageKey, language)
-  } catch {
-    // Keep switching languages when browser storage is unavailable.
-  }
-  window.dispatchEvent(new Event(languageChangeEvent))
-}
-
-function subscribeToLanguage(callback: () => void) {
-  window.addEventListener(languageChangeEvent, callback)
-  window.addEventListener('storage', callback)
-  return () => {
-    window.removeEventListener(languageChangeEvent, callback)
-    window.removeEventListener('storage', callback)
-  }
-}
-
-export default function AppShell({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribeToLanguage, readLanguage, () => defaultLanguageContext.lang)
 
   useEffect(() => {
     document.documentElement.lang = lang

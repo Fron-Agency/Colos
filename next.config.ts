@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { localizedRewrites } from './lib/localized-routes'
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -17,6 +18,10 @@ const cspHeader = `
 `
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return { beforeFiles: localizedRewrites(), afterFiles: [], fallback: [] }
+  },
+
   async redirects() {
     return [
       // ── Hard backstop: /dp/* → 410 Gone ────────────────────────────────────

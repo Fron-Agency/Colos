@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -14,6 +13,7 @@ import {
 } from "react";
 import { useLanguage } from "@/components/app-shell";
 import translations from "@/lib/translations";
+import { localizedHref } from "@/lib/localized-routes";
 
 type LocationData = {
   index: Record<string, string[]>;
@@ -48,6 +48,8 @@ type PremiumRow = {
   yearly_total: string;
   monthly_premium_value: number;
   monthly_total_value: number;
+  yearly_premium_value: number;
+  yearly_total_value: number;
 };
 
 type PremiumApiResult = {
@@ -61,6 +63,7 @@ type ModelSelection = "STANDARD" | "HAUSARZT" | "HMO" | "TELMED";
 
 const FRANCHISE_OPTIONS = [300, 500, 1000, 1500, 2000, 2500];
 const CHILD_FRANCHISE_OPTIONS = [0, 100, 200, 300, 400, 500, 600];
+const PREMIUMS_PER_PAGE = 10;
 const SOURCE_MODELS: SourceModel[] = [
   "BASE",
   "HAM",
@@ -75,11 +78,11 @@ const SOURCE_MODELS: SourceModel[] = [
 const inputStyle: CSSProperties = {
   width: "100%",
   fontSize: 15,
-  padding: "12px 14px",
-  border: "1.5px solid #D1D5DB",
-  borderRadius: 10,
-  background: "#fff",
-  color: "#0F1B3D",
+  padding: "11px 12px",
+  border: "1px solid #E2DDD8",
+  borderRadius: 5,
+  background: "#FFFFFF",
+  color: "#1C1B2E",
   fontFamily: "inherit",
   outline: "none",
 };
@@ -110,13 +113,29 @@ function classifyPremiumCategory(row: PremiumRow): PremiumCategory {
   }
 }
 
+function modelSelectionForRow(row: PremiumRow): ModelSelection {
+  switch (row.source_model) {
+    case "BASE":
+      return "STANDARD";
+    case "HAM":
+      return "HAUSARZT";
+    case "HMO":
+      return "HMO";
+    default:
+      return "TELMED";
+  }
+}
+
 function cheapestByCategory(
   rows: PremiumRow[],
   category: PremiumCategory
 ): PremiumRow | null {
   return rows.reduce<PremiumRow | null>((cheapest, row) => {
     if (classifyPremiumCategory(row) !== category) return cheapest;
-    if (!cheapest || row.monthly_total_value < cheapest.monthly_total_value) {
+    if (
+      !cheapest ||
+      row.monthly_premium_value < cheapest.monthly_premium_value
+    ) {
       return row;
     }
     return cheapest;
@@ -138,32 +157,6 @@ function selectedInsurerByCategory(
   return selected ?? cheapestByCategory(rows, category);
 }
 
-function ProgressBar({ step, total }: { step: number; total: number }) {
-  const percent = (step / (total - 1)) * 100;
-
-  return (
-    <div
-      style={{
-        height: 4,
-        background: "rgba(255,255,255,.2)",
-        borderRadius: 100,
-        marginTop: 16,
-        overflow: "hidden",
-      }}
-    >
-      <div
-        style={{
-          height: "100%",
-          width: `${percent}%`,
-          background: "linear-gradient(90deg, #6B2D8B, #C4356A)",
-          borderRadius: 100,
-          transition: "width .5s cubic-bezier(.22,.61,.36,1)",
-        }}
-      />
-    </div>
-  );
-}
-
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
@@ -172,7 +165,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
           display: "block",
           fontSize: 12.5,
           fontWeight: 600,
-          color: "rgba(255,255,255,.78)",
+          color: "#1C1B2E",
           marginBottom: 7,
         }}
       >
@@ -205,6 +198,9 @@ export default function CalculatorSection() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [premiums, setPremiums] = useState<PremiumApiResult | null>(null);
+  const [premiumPage, setPremiumPage] = useState(0);
+  const [premiumDetails, setPremiumDetails] = useState<PremiumRow | null>(null);
+  const [isCheapestSelection, setIsCheapestSelection] = useState(false);
   const [premiumsLoading, setPremiumsLoading] = useState(false);
   const [savingsDisplay, setSavingsDisplay] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -330,6 +326,10 @@ export default function CalculatorSection() {
 
       setPremiumsLoading(true);
       setApiError(null);
+      setPremiumPage(0);
+      setPremiumDetails(null);
+      setIsCheapestSelection(false);
+      setModel(null);
 
       try {
         const params = new URLSearchParams({
@@ -366,9 +366,9 @@ export default function CalculatorSection() {
           selectedInsurerByCategory(data.results!.rows, category, insurerName)
         );
         const basePrice =
-          selectedRows[categories.indexOf("BASE")]?.monthly_total_value ?? 350;
+          selectedRows[categories.indexOf("BASE")]?.monthly_premium_value ?? 350;
         const prices = selectedRows
-          .map((row) => row?.monthly_total_value)
+          .map((row) => row?.monthly_premium_value)
           .filter((value): value is number => Number.isFinite(value));
 
         if (prices.length > 0) {
@@ -412,12 +412,14 @@ export default function CalculatorSection() {
       ? selectedInsurerByCategory(premiums.rows, "TELMED", insurerName)
       : null,
   };
-
-  const visiblePrices = Object.values(selectedRows)
-    .map((row) => row?.monthly_total_value)
-    .filter((value): value is number => Number.isFinite(value));
-  const bestModelPrice =
-    visiblePrices.length > 0 ? Math.min(...visiblePrices) : Number.POSITIVE_INFINITY;
+  const premiumRows = premiums?.rows ?? [];
+  const premiumPageCount = Math.ceil(
+    premiumRows.length / PREMIUMS_PER_PAGE
+  );
+  const visiblePremiumRows = premiumRows.slice(
+    premiumPage * PREMIUMS_PER_PAGE,
+    (premiumPage + 1) * PREMIUMS_PER_PAGE
+  );
 
   const year = Number(birthYear);
   const canContinue =
@@ -467,9 +469,11 @@ export default function CalculatorSection() {
   const selectedModelDefinition = modelDefinitions.find(
     (definition) => definition.key === model
   );
-  const selectedPriceRow = selectedModelDefinition
-    ? selectedRows[selectedModelDefinition.category]
-    : null;
+  const selectedPriceRow =
+    premiumDetails ??
+    (selectedModelDefinition
+      ? selectedRows[selectedModelDefinition.category]
+      : null);
 
   const goToStepTwo = () => {
     if (canContinue) {
@@ -478,6 +482,28 @@ export default function CalculatorSection() {
       void fetchPremiums(franchise);
     }
   };
+
+  const handleFindCheapest = () => {
+    const cheapest = premiums?.cheapest;
+    if (!cheapest) return;
+
+    setPremiumDetails(cheapest);
+    setModel(modelSelectionForRow(cheapest));
+    setIsCheapestSelection(true);
+    setApiError(null);
+  };
+
+  const handleSelectPremium = (row: PremiumRow) => {
+    setPremiumDetails(row);
+    setModel(modelSelectionForRow(row));
+    setIsCheapestSelection(false);
+    setApiError(null);
+  };
+
+  const isPremiumSelected = (row: PremiumRow) =>
+    premiumDetails?.insurer === row.insurer &&
+    premiumDetails?.model === row.model &&
+    premiumDetails?.source_model === row.source_model;
 
   const handleSubmit = async () => {
     if (!canSubmit || !model) return;
@@ -493,7 +519,8 @@ export default function CalculatorSection() {
           postcode,
           town,
           locationId,
-          currentInsurer: insurerName || insurer,
+          currentInsurer:
+            premiumDetails?.insurer ?? (insurerName || insurer),
           ageGroup: age <= 25 ? "18-25" : "26+",
           yearOfBirth: birthYear,
           franchise,
@@ -515,7 +542,7 @@ export default function CalculatorSection() {
         throw new Error(data.error || "Unable to submit your request.");
       }
 
-      router.push("/thank-you");
+      router.push(localizedHref("/thank-you", lang));
     } catch (error: unknown) {
       setApiError(
         error instanceof Error ? error.message : "Unable to submit your request."
@@ -528,66 +555,41 @@ export default function CalculatorSection() {
   return (
     <section
       id="calculator"
-      className="relative min-h-screen overflow-hidden px-4 py-16 sm:py-24"
+      className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-8 sm:py-14 lg:px-12"
     >
-      <div className="absolute inset-0">
-        <Image
-          src="/backgroundOfAlps.png"
-          alt=""
-          fill
-          priority
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1C1B2E]/80 via-[#1C1B2E]/42 to-[#1C1B2E]/18" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1B2E]/45 via-transparent to-[#1C1B2E]/10" />
-      </div>
-
-      <div className="relative mx-auto grid min-h-[72vh] max-w-7xl items-center gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(420px,500px)]">
-        <div
-          style={{
-            background: "rgba(28,27,46,.52)",
-            border: "1px solid rgba(255,255,255,.24)",
-            borderRadius: 26,
-            boxShadow: "0 30px 90px -38px rgba(0,0,0,.65)",
-            overflow: "hidden",
-            backdropFilter: "blur(24px) saturate(140%)",
-            WebkitBackdropFilter: "blur(24px) saturate(140%)",
-          }}
-        >
-          <div className="px-5 pt-5 sm:px-7 sm:pt-6">
-            <div className="flex items-center justify-between">
-              <span style={{ fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,.9)" }}>
+      <div className="mx-auto w-full max-w-[1600px]">
+        <header className="border-b border-border pb-5">
+          <div className="flex items-center justify-between gap-4">
+              <span style={{ fontSize: 16, fontWeight: 650, color: "#1C1B2E" }}>
                 {text.title}
               </span>
-              <span style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,.65)" }}>
+              <span style={{ fontSize: 12, fontWeight: 500, color: "#6E6B80" }}>
                 {text.stepCounter
                   .replace("{step}", String(step + 1))
                   .replace("{total}", String(totalSteps))}
               </span>
-            </div>
-            <ProgressBar step={step} total={totalSteps} />
           </div>
+        </header>
 
-          <div className="px-5 pb-6 pt-5 sm:px-7 sm:pb-7 sm:pt-6">
+        <main className="pt-7">
             {step === 0 ? (
               <div style={{ animation: "riseIn .4s ease both" }}>
                 <h2
                   style={{
-                    fontSize: 20,
-                    fontWeight: 600,
-                    letterSpacing: "-.01em",
-                    color: "#fff",
-                    marginBottom: 4,
+                    fontSize: 26,
+                    fontWeight: 650,
+                    letterSpacing: "-.02em",
+                    color: "#1C1B2E",
+                    marginBottom: 6,
                   }}
                 >
                   {text.step0.heading}
                 </h2>
-                <p style={{ fontSize: 13.5, color: "rgba(255,255,255,.68)", marginBottom: 20 }}>
+                <p style={{ fontSize: 14, color: "#6E6B80", marginBottom: 24 }}>
                   {text.step0.subtext}
                 </p>
 
-                <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                   <Field label={text.step0.postcodeLabel}>
                     <div className="relative">
                       <input
@@ -616,8 +618,8 @@ export default function CalculatorSection() {
                         placeholder={text.step0.postcodePlaceholder}
                         style={{
                           ...inputStyle,
-                          borderColor: locationId ? "#2563EB" : "#D1D5DB",
-                          background: locationId ? "#EFF4FF" : "#fff",
+                          borderColor: locationId ? "#6B2D8B" : "#E2DDD8",
+                          background: locationId ? "#FAF8F5" : "#FFFFFF",
                         }}
                       />
                       {locationId && (
@@ -626,7 +628,7 @@ export default function CalculatorSection() {
                         </span>
                       )}
                       {showLocationDropdown && (
-                        <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-xl">
+                        <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-md border border-border bg-card shadow-lg">
                           {locationResults.map((location) => (
                             <button
                               key={location.id}
@@ -640,12 +642,12 @@ export default function CalculatorSection() {
                                 setPremiums(null);
                                 void fetchInsurers(location.id);
                               }}
-                              className="w-full border-b border-gray-100 px-4 py-3 text-left text-sm text-[#0F1B3D] hover:bg-gray-50"
+                              className="w-full border-b border-border px-4 py-3 text-left text-sm text-foreground hover:bg-secondary"
                             >
                               <span className="font-semibold">
                                 {location.postcode}
                               </span>{" "}
-                              <span className="text-gray-600">
+                              <span className="text-muted-foreground">
                                 {location.name.split(" ").slice(1).join(" ")}
                               </span>
                             </button>
@@ -671,7 +673,7 @@ export default function CalculatorSection() {
 
                   <Field label={text.step2.insurerLabel}>
                     {insurersLoading ? (
-                      <p className="text-sm text-gray-400">
+                      <p className="text-sm text-muted-foreground">
                         {text.step2.loadingInsurers}
                       </p>
                     ) : (
@@ -680,8 +682,8 @@ export default function CalculatorSection() {
                         onChange={(event) => setInsurer(event.target.value)}
                         style={{
                           ...inputStyle,
-                          borderColor: insurer ? "#2563EB" : "#D1D5DB",
-                          background: insurer ? "#EFF4FF" : "#fff",
+                          borderColor: insurer ? "#6B2D8B" : "#E2DDD8",
+                          background: insurer ? "#FAF8F5" : "#FFFFFF",
                         }}
                       >
                         <option value="">{text.step2.insurerPlaceholder}</option>
@@ -696,7 +698,7 @@ export default function CalculatorSection() {
                 </div>
 
                 {apiError && (
-                  <p role="alert" className="mt-3 rounded-xl border border-red-300/30 bg-red-950/30 px-3 py-2 text-sm text-red-100">
+                  <p role="alert" className="mt-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
                     {apiError}
                   </p>
                 )}
@@ -705,7 +707,7 @@ export default function CalculatorSection() {
                   type="button"
                   onClick={goToStepTwo}
                   disabled={!canContinue}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl brand-gradient p-3.5 text-base font-semibold text-white shadow-lg shadow-[#6B2D8B]/20 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md brand-gradient px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
                 >
                   {text.next}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -715,26 +717,26 @@ export default function CalculatorSection() {
               <div style={{ animation: "riseIn .4s ease both" }}>
                 <div className="mb-4 flex items-start justify-between gap-3">
                   <div>
-                    <h2 style={{ fontSize: 20, fontWeight: 600, color: "#fff" }}>
+                    <h2 style={{ fontSize: 26, fontWeight: 650, color: "#1C1B2E" }}>
                       {text.step2.heading}
                     </h2>
-                    <p className="text-sm text-white/65">{text.step2.subtext}</p>
+                    <p className="text-sm text-muted-foreground">{text.step2.subtext}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setStep(0)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-white/75 transition-colors hover:bg-white/10"
+                    className="inline-flex shrink-0 items-center gap-1 px-2 py-1.5 text-sm font-medium text-primary transition-colors hover:text-accent"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     {text.back}
                   </button>
                 </div>
-                <p className="mb-4 text-xs text-white/55">
+                <p className="mb-5 text-sm text-muted-foreground">
                   {postcode} {town.replace(/^\d+\s*/, "")}
                 </p>
 
                 <Field label={text.step3.franchiseLabel}>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-3 gap-1 sm:grid-cols-6 sm:gap-2">
                     {franchiseOptions.map((option) => (
                       <button
                         key={option}
@@ -743,10 +745,10 @@ export default function CalculatorSection() {
                           setFranchise(option);
                           void fetchPremiums(option);
                         }}
-                        className={`rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${
+                        className={`w-full min-w-0 border-b-2 px-1 py-2.5 text-[13px] font-semibold transition-colors sm:px-2 sm:text-sm ${
                           franchise === option
-                            ? "border-[#F2B9DC] bg-white/20 text-white shadow-sm"
-                            : "border-white/20 bg-white/5 text-white/75 hover:bg-white/10"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-transparent text-muted-foreground hover:border-accent/40 hover:bg-secondary"
                         }`}
                       >
                         CHF {option}
@@ -755,88 +757,173 @@ export default function CalculatorSection() {
                   </div>
                 </Field>
 
-                <div className="mt-4">
-                  <Field label={text.step2.modelLabel}>
-                    {premiumsLoading ? (
-                      <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/60">
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/25 border-t-[#F2B9DC]" />
-                        {text.step3.loadingPremiums}
-                      </div>
-                    ) : (
-                      <div className="flex flex-col gap-2">
-                        {modelDefinitions.map((definition) => {
-                          const selected = model === definition.key;
-                          const row = selectedRows[definition.category];
-                          const price = row?.monthly_total_value;
-                          const isBest =
-                            price !== undefined &&
-                            Number.isFinite(bestModelPrice) &&
-                            Math.abs(price - bestModelPrice) < 0.005;
+                {premiumDetails && (
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="brand-gradient mt-6 grid w-full grid-cols-1 gap-3 rounded-md p-4 text-left shadow-md transition-opacity hover:opacity-95 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-5 sm:px-5 sm:py-4"
+                  >
+                    <span className="min-w-0">
+                      <span className="mb-1 inline-flex rounded-sm bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+                        {isCheapestSelection
+                          ? text.bestChoice
+                          : text.step2.selectedChoice}
+                      </span>
+                      <span className="block break-words text-base font-semibold leading-snug text-white">
+                        {premiumDetails.insurer} — {premiumDetails.model}
+                      </span>
+                      <span className="mt-1 block text-xs text-white/70">
+                        {selectedModelDefinition?.label} · {premiumDetails.source_model}
+                      </span>
+                    </span>
+                    <span className="flex items-center justify-between gap-3 sm:justify-end">
+                      <span className="text-left sm:text-right">
+                        <span className="block text-lg font-bold text-white">
+                          CHF {formatCHF(premiumDetails.monthly_premium_value)}
+                        </span>
+                        <span className="block text-xs text-white/70">
+                          {text.perMonth}
+                        </span>
+                        <span className="mt-1 block text-[11px] text-white/60">
+                          {text.step2.monthlyTotalColumn}: {premiumDetails.monthly_total}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-white"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
+                )}
 
-                          return (
-                            <button
-                              key={definition.key}
-                              type="button"
-                              onClick={() => {
-                                setModel(definition.key);
-                                setApiError(null);
-                                setStep(2);
-                              }}
-                              disabled={!row || premiumsLoading}
-                              className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
-                                selected
-                                  ? "border-[#F2B9DC]/80 bg-white/15 shadow-lg shadow-black/10"
-                                  : "border-white/15 bg-white/5 hover:bg-white/10"
+                {premiums && !premiumsLoading && premiumRows.length > 0 && (
+                  <section className="mt-8">
+                    <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <h3 className="text-lg font-semibold text-foreground">
+                          {text.step2.resultsHeading}
+                        </h3>
+                        <p className="text-xs text-muted-foreground">
+                          {premiumRows.length} {text.step2.rowsCount}
+                        </p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {text.step2.selectAnyOption}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!premiums.cheapest}
+                        onClick={handleFindCheapest}
+                        className="whitespace-nowrap rounded-sm brand-gradient px-3 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        {text.step2.findCheapest}
+                      </button>
+                    </div>
+
+                    <div className="overflow-x-auto border-y border-border">
+                      <table className="w-full min-w-[800px] border-collapse text-left text-xs text-foreground">
+                        <colgroup span={2} />
+                        <colgroup span={3} className="border-l border-border" />
+                        <colgroup span={3} className="border-l border-border" />
+                        <thead className="bg-secondary text-[11px] uppercase text-primary">
+                          <tr>
+                            <th scope="col" rowSpan={2} className="px-3 py-2">
+                              {text.step2.insurerColumn}
+                            </th>
+                            <th scope="col" rowSpan={2} className="px-3 py-2">
+                              {text.step2.modelColumn}
+                            </th>
+                            <th
+                              scope="colgroup"
+                              colSpan={3}
+                              className="px-3 py-2 text-center"
+                            >
+                              {text.step2.monthlyGroup}
+                            </th>
+                            <th
+                              scope="colgroup"
+                              colSpan={3}
+                              className="px-3 py-2 text-center"
+                            >
+                              {text.step2.yearlyGroup}
+                            </th>
+                          </tr>
+                          <tr className="border-t border-border">
+                            <th scope="col" className="px-3 py-2">{text.step2.premiumColumn}</th>
+                            <th scope="col" className="px-3 py-2">{text.step2.rebateColumn}</th>
+                            <th scope="col" className="px-3 py-2">{text.step2.totalColumn}</th>
+                            <th scope="col" className="px-3 py-2">{text.step2.premiumColumn}</th>
+                            <th scope="col" className="px-3 py-2">{text.step2.rebateColumn}</th>
+                            <th scope="col" className="px-3 py-2">{text.step2.totalColumn}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {visiblePremiumRows.map((row, index) => (
+                            <tr
+                              key={`${row.insurer}-${row.model}-${row.source_model}-${premiumPage * PREMIUMS_PER_PAGE + index}`}
+                              className={`border-b border-border transition-colors hover:bg-secondary/70 ${
+                                isPremiumSelected(row)
+                                  ? "bg-primary/10"
+                                  : "odd:bg-card even:bg-background"
                               }`}
                             >
-                              <span>
-                                <span className="flex items-center gap-2">
-                                  <span
-                                    className={`text-sm font-semibold ${
-                                      selected ? "text-[#F2B9DC]" : "text-white"
-                                    }`}
-                                  >
-                                    {definition.label}
-                                  </span>
-                                  {isBest && (
-                                    <span className="rounded border border-emerald-300/30 bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-100">
-                                      {text.bestChoice}
-                                    </span>
-                                  )}
-                                </span>
-                                <span className="block text-xs text-white/60">
-                                  {definition.description}
-                                </span>
-                                {row && (
-                                  <span className="mt-1 block text-[11px] text-white/55">
-                                    {row.insurer} — {row.model}
-                                  </span>
-                                )}
-                              </span>
-                              <span className="ml-3 shrink-0 text-right">
-                                {price !== undefined ? (
-                                  <>
-                                    <span className="block text-lg font-bold text-white">
-                                      CHF {formatCHF(price)}
-                                    </span>
-                                    <span className="block text-[11px] text-white/55">
-                                      {text.perMonth}
-                                    </span>
-                                  </>
-                                ) : (
-                                  <span className="text-sm text-white/45">—</span>
-                                )}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </Field>
-                </div>
+                              <td className="px-3 py-2">
+                                <label className="flex cursor-pointer items-center gap-2">
+                                  <input
+                                    type="radio"
+                                    name="selected-premium"
+                                    checked={isPremiumSelected(row)}
+                                    onChange={() => handleSelectPremium(row)}
+                                    aria-label={`${text.step2.selectOption}: ${row.insurer} — ${row.model}`}
+                                    className="h-4 w-4 shrink-0 accent-primary"
+                                  />
+                                  {row.insurer}
+                                </label>
+                              </td>
+                              <td className="px-3 py-2">{row.model}</td>
+                              <td className="px-3 py-2 tabular-nums">{row.monthly_premium}</td>
+                              <td className="px-3 py-2 tabular-nums">{row.monthly_rebate}</td>
+                              <td className="px-3 py-2 tabular-nums">{row.monthly_total}</td>
+                              <td className="px-3 py-2 tabular-nums">{row.yearly_premium}</td>
+                              <td className="px-3 py-2 tabular-nums">{row.yearly_rebate}</td>
+                              <td className="px-3 py-2 tabular-nums">{row.yearly_total}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+                      <button
+                        type="button"
+                        onClick={() => setPremiumPage((page) => Math.max(0, page - 1))}
+                        disabled={premiumPage === 0}
+                        className="px-2 py-1.5 font-medium text-primary underline decoration-accent/50 underline-offset-2 transition-colors hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        {text.step2.previousPage}
+                      </button>
+                      <span>
+                        {text.step2.pageOf} {premiumPage + 1} / {premiumPageCount}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPremiumPage((page) =>
+                            Math.min(premiumPageCount - 1, page + 1)
+                          )
+                        }
+                        disabled={premiumPage >= premiumPageCount - 1}
+                        className="px-2 py-1.5 font-medium text-primary underline decoration-accent/50 underline-offset-2 transition-colors hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        {text.step2.nextPage}
+                      </button>
+                    </div>
+
+                  </section>
+                )}
 
                 {apiError && (
-                  <p role="alert" className="mt-3 rounded-xl border border-red-300/30 bg-red-950/30 px-3 py-2 text-sm text-red-100">
+                  <p role="alert" className="mt-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
                     {apiError}
                   </p>
                 )}
@@ -845,10 +932,10 @@ export default function CalculatorSection() {
               <div style={{ animation: "riseIn .4s ease both" }}>
                 <div className="mb-5 flex items-start justify-between gap-3">
                   <div>
-                    <h2 style={{ fontSize: 20, fontWeight: 600, color: "#fff" }}>
+                    <h2 style={{ fontSize: 26, fontWeight: 650, color: "#1C1B2E" }}>
                       {text.step4.heading}
                     </h2>
-                    <p className="mt-1 text-sm text-white/65">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       {text.step4.privacyNote}
                     </p>
                   </div>
@@ -858,7 +945,7 @@ export default function CalculatorSection() {
                       setStep(1);
                       setApiError(null);
                     }}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-white/75 transition-colors hover:bg-white/10"
+                    className="inline-flex shrink-0 items-center gap-1 px-2 py-1.5 text-sm font-medium text-primary transition-colors hover:text-accent"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     {text.back}
@@ -866,20 +953,20 @@ export default function CalculatorSection() {
                 </div>
 
                 {selectedModelDefinition && selectedPriceRow && (
-                  <div className="mb-5 flex items-center justify-between rounded-2xl border border-[#F2B9DC]/35 bg-white/10 px-4 py-3 backdrop-blur-md">
+                  <div className="mb-5 flex items-center justify-between border-y border-border py-4">
                     <div>
-                      <p className="text-sm font-semibold text-white">
+                      <p className="text-sm font-semibold text-primary">
                         {selectedModelDefinition.label}
                       </p>
-                      <p className="mt-1 text-xs text-white/60">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         {selectedPriceRow.insurer} — {selectedPriceRow.model}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-lg font-bold text-white">
-                        CHF {formatCHF(selectedPriceRow.monthly_total_value)}
+                      <p className="text-lg font-bold text-foreground">
+                        CHF {formatCHF(selectedPriceRow.monthly_premium_value)}
                       </p>
-                      <p className="text-xs text-white/60">{text.perMonth}</p>
+                      <p className="text-xs text-muted-foreground">{text.perMonth}</p>
                     </div>
                   </div>
                 )}
@@ -903,7 +990,7 @@ export default function CalculatorSection() {
                       />
                     </Field>
                   </div>
-                  <div className="flex flex-col gap-2.5">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <Field label={text.step4.phoneLabel}>
                       <input
                         value={phone}
@@ -926,13 +1013,13 @@ export default function CalculatorSection() {
                 </div>
 
                 {apiError && (
-                  <p role="alert" className="mb-3 rounded-xl border border-red-300/30 bg-red-950/30 px-3 py-2 text-sm text-red-100">
+                  <p role="alert" className="mb-3 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
                     {apiError}
                   </p>
                 )}
 
-                <p className="mb-4 flex items-start gap-2 text-xs leading-relaxed text-white/60">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B9DC]" aria-hidden="true" />
+                <p className="mb-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   {text.step4.privacyNote}
                 </p>
 
@@ -943,7 +1030,7 @@ export default function CalculatorSection() {
                       setStep(1);
                       setApiError(null);
                     }}
-                    className="rounded-xl border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white/85 transition-colors hover:bg-white/10"
+                    className="px-3 py-3 text-sm font-semibold text-primary underline decoration-accent/50 underline-offset-2 transition-colors hover:text-accent"
                   >
                     {text.back}
                   </button>
@@ -951,15 +1038,14 @@ export default function CalculatorSection() {
                     type="button"
                     onClick={handleSubmit}
                     disabled={!canSubmit || !model || isSubmitting}
-                    className="flex-1 rounded-xl brand-gradient p-3 text-base font-semibold text-white shadow-lg shadow-[#6B2D8B]/20 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex-1 rounded-md brand-gradient p-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     {isSubmitting ? text.submitting : text.submit}
                   </button>
                 </div>
               </div>
             )}
-          </div>
-        </div>
+        </main>
       </div>
     </section>
   );

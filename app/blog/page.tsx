@@ -3,7 +3,13 @@ import { BlogHero } from '@/components/blog-hero'
 import { Footer } from '@/components/footer'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
+import { localizedMetadata } from '@/lib/request-language'
+
+export function generateMetadata() {
+  return localizedMetadata('/blog', metadata)
+}
+
+const metadata: Metadata = {
   title: 'Blog Assurance Suisse — Conseils, Actualités & Guides | COLOS SA',
   description:
     "Conseils d'experts sur l'assurance santé, vie, habitation et voyage en Suisse. Guides pratiques, actualités et astuces pour faire les meilleurs choix d'assurance.",
@@ -26,9 +32,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Blog Assurance Suisse — Conseils & Guides | COLOS SA',
     description: "Conseils d'experts et guides pratiques sur toutes vos assurances en Suisse.",
-  },
-  alternates: {
-    canonical: '/blog',
   },
 }
 

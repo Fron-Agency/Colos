@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next'
+import { localizedHref } from '@/lib/localized-routes'
+import { languages } from '@/lib/translations'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://colos.ch'
 
@@ -34,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [
+  const pages: MetadataRoute.Sitemap = [
     {
       url: siteUrl,
       lastModified: new Date(DATES.homepage),
@@ -85,4 +87,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.2,
     },
   ]
+  return pages.flatMap(page => {
+    const path = new URL(page.url).pathname
+    const urls = Object.fromEntries(languages.map(lang => [lang, new URL(localizedHref(path, lang), siteUrl).href]))
+    return languages.map(lang => ({ ...page, url: urls[lang], alternates: { languages: urls } }))
+  })
 }

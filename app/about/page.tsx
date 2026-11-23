@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { BlogSection } from "@/components/blog-section"
 import { Footer } from "@/components/footer";
 
-export const metadata: Metadata = {
+import { localizedMetadata } from '@/lib/request-language'
+
+export function generateMetadata() {
+  return localizedMetadata('/about', metadata)
+}
+
+const metadata: Metadata = {
   title: "À Propos de COLOS SA — Courtier FINMA Agréé en Suisse",
   description:
     "COLOS SA est un courtier en assurances indépendant, enregistré auprès de la FINMA. Plus de 15 ans d'expérience, plus de 10 000 clients satisfaits en Suisse. Découvrez notre équipe.",
@@ -25,9 +31,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "À Propos de COLOS SA — Courtier FINMA Agréé",
     description: "Courtier en assurances indépendant, enregistré FINMA. Plus de 15 ans d'expérience.",
-  },
-  alternates: {
-    canonical: '/about',
   },
 };
 

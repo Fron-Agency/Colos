@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/localized-link'
 import { Menu, X, Phone } from 'lucide-react'
 import translations, { Language, languages, Translation } from '@/lib/translations'
 
@@ -49,7 +49,7 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${headerClasses}`}
     >
       <nav
-        className="w-full px-6 md:px-12 h-20 flex items-center justify-between gap-4"
+        className="w-full px-4 sm:px-6 md:px-12 h-20 flex items-center justify-between gap-2 xl:gap-4"
       >
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0" aria-label={`COLOS · ${locale.home}`} onClick={() => setOpen(false)}>
@@ -77,13 +77,12 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
         </ul>
 
         {/* Right */}
-        <div className="hidden xl:flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-2 xl:gap-4 shrink-0">
           <select
-            id="language-select-desktop"
             aria-label={locale.language}
             value={lang}
             onChange={(e) => onLanguageChange(e.target.value as Language)}
-            className={`w-[72px] rounded-full border px-3 py-2 text-[11px] font-semibold tracking-[0.12em] outline-none transition-colors ${selectClasses}`}
+            className={`w-[72px] rounded-full border px-3 py-2 text-[11px] font-semibold tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-2 transition-colors ${selectClasses}`}
           >
             {languages.map((l) => (
               <option key={l} value={l} className="text-slate-700 bg-white">
@@ -94,7 +93,7 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
 
           <a
             href="tel:+41215526022"
-            className={`flex items-center gap-1.5 text-[13px] whitespace-nowrap transition-colors ${linkClasses}`}
+            className={`hidden xl:flex items-center gap-1.5 text-[13px] whitespace-nowrap transition-colors ${linkClasses}`}
           >
             <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             +41 21 552 60 22
@@ -102,7 +101,7 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
 
           <Link
             href="/calculator"
-            className={`whitespace-nowrap px-5 py-2.5 text-[13px] font-semibold tracking-[0.12em] rounded-full transition-all ${
+            className={`hidden xl:inline-block whitespace-nowrap px-5 py-2.5 text-[13px] font-semibold tracking-[0.12em] rounded-full transition-all ${
               scrolled
                 ? 'bg-[#3B0A66] text-white shadow-[0_10px_25px_rgba(59,10,102,0.25)] hover:opacity-90'
                 : 'bg-white/90 text-slate-900 shadow-[0_10px_25px_rgba(255,255,255,0.2)] hover:bg-white'
@@ -110,20 +109,18 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
           >
             {locale.startComparison}
           </Link>
+          <button
+            type="button"
+            className={`xl:hidden p-2 rounded-full transition-colors ${
+              scrolled ? 'text-slate-700 hover:bg-slate-100' : 'text-white hover:bg-white/10'
+            }`}
+            onClick={() => setOpen(!open)}
+            aria-label={open ? locale.closeMenu : locale.openMenu}
+            aria-expanded={open}
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className={`xl:hidden p-2 rounded-full transition-colors ${
-            scrolled ? 'text-slate-700 hover:bg-slate-100' : 'text-white hover:bg-white/10'
-          }`}
-          onClick={() => setOpen(!open)}
-          aria-label={open ? locale.closeMenu : locale.openMenu}
-          aria-expanded={open}
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
       </nav>
 
       {/* Mobile drawer */}
@@ -142,21 +139,6 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
               </li>
             ))}
           </ul>
-          <div className="mb-5">
-            <select
-              id="language-select-mobile"
-              aria-label={locale.language}
-              value={lang}
-              onChange={(e) => onLanguageChange(e.target.value as Language)}
-              className="w-full rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none"
-            >
-              {languages.map((l) => (
-                <option key={l} value={l} className="text-slate-700 bg-white">
-                  {l}
-                </option>
-              ))}
-            </select>
-          </div>
           <Link
             href="/calculator"
             onClick={() => setOpen(false)}

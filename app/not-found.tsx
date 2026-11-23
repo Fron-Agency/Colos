@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/localized-link'
 
 export const metadata: Metadata = {
   title: 'Page non trouvée — COLOS SA',

@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 const PRIMINFO_URL =
   "https://www.priminfo.admin.ch/de/praemien";
 
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 
 const CACHE_TTL = 60 * 60 * 24; // 24 hours
 
@@ -494,13 +494,9 @@ function sortPremiums(
 ): PremiumRow[] {
   return [...rows].sort(
     (a, b) => {
-      /**
-       * We sort by TOTAL because this is the
-       * actual amount the customer pays.
-       */
       const difference =
-        a.monthly_total_value -
-        b.monthly_total_value;
+        a.monthly_premium_value -
+        b.monthly_premium_value;
 
       if (difference !== 0) {
         return difference;
@@ -536,8 +532,8 @@ function findCheapest(
       current
     ) => {
       if (
-        current.monthly_total_value <
-        cheapest.monthly_total_value
+        current.monthly_premium_value <
+        cheapest.monthly_premium_value
       ) {
         return current;
       }
