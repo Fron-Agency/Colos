@@ -1,13 +1,15 @@
 'use client'
 
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import type { Language } from '@/lib/translations'
-import { localizedHref, matchLocalizedPath } from '@/lib/localized-routes'
+import { available, languages, matchLocalizedPath } from '@/lib/localized-routes'
+import { captureEntrance } from '@/lib/lead-attribution'
 import { Navbar } from './navbar'
 
 interface LanguageContextValue {
   lang: Language
+  choices: Language[]
   setLang: (lang: Language) => void
 }
 
@@ -15,6 +17,7 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 
 const defaultLanguageContext: LanguageContextValue = {
   lang: 'fr',
+  choices: [],
   setLang: () => undefined,
 }
 
@@ -25,23 +28,27 @@ export function useLanguage() {
 
 export default function AppShell({ children, initialLanguage }: { children: ReactNode; initialLanguage: Language }) {
   const pathname = usePathname()
-  const router = useRouter()
-  const lang = matchLocalizedPath(pathname)?.lang ?? initialLanguage
+  const current = matchLocalizedPath(pathname)
+  const lang = current?.lang ?? initialLanguage
+  const choices = current ? languages.filter(language => available(current.page, language)) : []
 
   function setLang(language: Language) {
     const { pathname, search, hash } = window.location
-    const path = matchLocalizedPath(pathname)?.path ?? '/'
-    const destination = localizedHref(path, language)
-    router.push(destination + search + hash, { scroll: false })
+    const route = matchLocalizedPath(pathname)
+    const destination = route && available(route.page, language)?.path
+    if (!destination) return
+    // Locale editions share App Router segments. Fetch the new document and its server-rendered metadata.
+    window.location.assign(destination + search + hash)
   }
 
   useEffect(() => {
-    document.documentElement.lang = lang
-  }, [lang])
+    captureEntrance()
+    document.documentElement.lang = lang + '-CH'
+  }, [lang, pathname])
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang }}>
-      <Navbar lang={lang} onLanguageChange={setLang} />
+    <LanguageContext.Provider value={{ lang, setLang, choices }}>
+      <Navbar choices={choices} lang={lang} onLanguageChange={setLang} />
       {children}
     </LanguageContext.Provider>
   )

@@ -1,3 +1,4 @@
+import { leadDetails, escapeHtml, attributionHtml, recordLead } from '@/lib/lead-receipt'
 import { validateOrigin } from '@/lib/api-sec'
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
@@ -20,26 +21,29 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Valid email is required' }, { status: 400 })
     }
 
+    const details = leadDetails(body.attribution, 'contact')
     const { error } = await resend.emails.send({
       from: 'noreply@colos.ch',
       to: ['agron.demiri@colos.ch'],
       subject: 'New Contact Form Submission from COLOS.CH',
       html: `
         <h2>New Lead From colos.ch Website</h2>
-        <p><strong>Name:</strong> ${firstName ?? ''} ${lastName ?? ''}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
-        ${referralSource ? `<p><strong>Referral Source:</strong> ${referralSource}</p>` : ''}
-        ${message ? `<p><strong>Message:</strong></p><p>${String(message).replace(/\n/g, '<br />')}</p>` : ''}
+        <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        ${phone ? `<p><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ''}
+        ${referralSource ? `<p><strong>Referral Source:</strong> ${escapeHtml(referralSource)}</p>` : ''}
+        ${message ? `<p><strong>Message:</strong></p><p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>` : ''}
+        ${attributionHtml(details)}
       `,
-    })
+    }, { idempotencyKey: 'contact/' + details.lead_id })
 
     if (error) {
       console.error('[/api/contact] Resend error:', error)
       return NextResponse.json({ error: 'Failed to send message' }, { status: 500 })
     }
 
-    return NextResponse.json({ success: true })
+    await recordLead(details)
+    return NextResponse.json({ success: true, lead_id: details.lead_id })
   } catch (err) {
     console.error('[/api/contact] Unexpected error:', err)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

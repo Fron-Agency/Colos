@@ -1,8 +1,8 @@
 import { Star } from 'lucide-react'
-import translations, { Language } from '@/lib/translations'
+import { existingTranslation, type Language } from '@/lib/translations'
 
 export function Testimonials({ lang }: { lang: Language }) {
-  const locale = translations[lang].testimonialsSection
+  const locale = existingTranslation(lang).testimonialsSection
   const testimonials = locale.items
 
   return (

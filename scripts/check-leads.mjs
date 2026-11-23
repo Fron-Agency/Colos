@@ -1,0 +1,267 @@
+// Run on a machine with a disposable, migrated loopback PostgreSQL database.
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { createServer } from 'node:http'
+import { randomUUID } from 'node:crypto'
+import { setTimeout as delay } from 'node:timers/promises'
+import { pathToFileURL } from 'node:url'
+import pg from 'pg'
+
+const connectionString = process.env.SEO_TEST_DATABASE_URL
+assert(
+  connectionString,
+  'Set SEO_TEST_DATABASE_URL to a disposable local database',
+)
+assert(['localhost', '127.0.0.1'].includes(new URL(connectionString).hostname))
+const pool = new pg.Pool({ connectionString })
+const messages = new Map()
+let rejectNext = false
+const mail = createServer(async (req, res) => {
+  const parts = []
+  for await (const chunk of req) parts.push(chunk)
+  assert.equal(req.headers.authorization, 'Bearer re_local_test')
+  const key = req.headers['idempotency-key']
+  if (rejectNext) {
+    rejectNext = false
+    res
+      .writeHead(422, { 'Content-Type': 'application/json' })
+      .end(
+        JSON.stringify({
+          name: 'validation_error',
+          message: 'Fixture decline',
+        }),
+      )
+    return
+  }
+  const data = JSON.parse(Buffer.concat(parts))
+  if (messages.has(key)) assert.deepEqual(messages.get(key), data)
+  messages.set(key, data)
+  res
+    .writeHead(200, { 'Content-Type': 'application/json' })
+    .end(JSON.stringify({ id: 'fixture-' + key }))
+})
+mail.listen(0, '127.0.0.1')
+await once(mail, 'listening')
+const port = Number(process.env.SEO_FORM_PORT ?? '3115')
+const base = 'http://localhost:' + port
+const next = spawn(
+  process.execPath,
+  [
+    'node_modules/next/dist/bin/next',
+    'start',
+    '-H',
+    '127.0.0.1',
+    '-p',
+    String(port),
+  ],
+  {
+    windowsHide: true,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: {
+      ...process.env,
+      PRISMA_DATABASE_URL: connectionString,
+      DATABASE_URL: connectionString,
+      RESEND_BASE_URL: 'http://127.0.0.1:' + mail.address().port,
+      RESEND_API_KEY: 're_local_test',
+      COLOS_STAGING_ORIGIN: base,
+      ADMIN_EMAIL: 'test@example.invalid',
+    },
+  },
+)
+let output = ''
+next.stdout.on('data', (s) => (output += s))
+next.stderr.on('data', (s) => (output += s))
+const post = (path, body, origin = base) =>
+  fetch(base + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', origin },
+    body: JSON.stringify(body),
+  })
+const attrib = (path, category) => ({
+  lead_id: randomUUID(),
+  submitted_at: new Date().toISOString(),
+  page_url: 'https://colos.ch' + path,
+  landing_page: '/de/krankenversicherung',
+  insurance_category: category,
+  utm_source: 'google',
+  utm_medium: 'organic',
+  utm_campaign: 'gbp_health_de',
+  utm_content: 'post_01',
+})
+let browser
+try {
+  for (let tries = 0; tries < 80; tries++) {
+    if (next.exitCode !== null) throw Error(output)
+    try {
+      if ((await fetch(base + '/contact')).ok) break
+    } catch {}
+    await delay(250)
+  }
+  assert.equal((await post('/api/contact', { email: 'invalid' })).status, 400)
+  assert.equal((await post('/api/quote', {})).status, 400)
+  assert.equal(
+    (
+      await post(
+        '/api/contact',
+        { email: 'test@example.invalid' },
+        'https://example.invalid',
+      )
+    ).status,
+    403,
+  )
+  const contact = {
+    firstName: 'Fixture',
+    email: 'test@example.invalid',
+    phone: '0000000000',
+    message: 'Fixture message',
+    referralSource: 'Friend',
+    attribution: attrib('/de/kontakt', 'car'),
+  }
+  const quote = {
+    postcode: '1000',
+    town: 'Lausanne',
+    locationId: 'fixture',
+    currentInsurer: 'Fixture',
+    yearOfBirth: '1980',
+    franchise: 500,
+    accidentIncluded: false,
+    selectedTariff: 'HMO',
+    contact: {
+      name: 'Fixture',
+      surname: 'Test',
+      phone: '0000000000',
+      yearOfBirth: '1980',
+      householdSize: '1',
+    },
+    attribution: attrib('/de/praemienrechner', 'basic-health'),
+  }
+  for (const [path, body] of [
+    ['/api/contact', contact],
+    ['/api/quote', quote],
+  ]) {
+    rejectNext = true
+    assert.equal((await post(path, body)).status, 500)
+    const query = 'SELECT * FROM "LeadConversion" WHERE "leadId"=$1'
+    assert.equal(
+      (await pool.query(query, [body.attribution.lead_id])).rowCount,
+      0,
+    )
+    for (let i = 0; i < 2; i++) {
+      const r = await post(path, body)
+      assert.equal(r.status, 200)
+      assert.equal((await r.json()).lead_id, body.attribution.lead_id)
+    }
+    const rows = await pool.query(query, [body.attribution.lead_id])
+    assert.equal(rows.rowCount, 1)
+    assert.equal(rows.rows[0].source, 'google_business_profile')
+    assert.equal(rows.rows[0].locale, 'de-CH')
+    const email = messages.get(path.slice(5) + '/' + body.attribution.lead_id)
+    for (const field of [
+      'lead_id',
+      'lead_source',
+      'landing_page',
+      'page_id',
+      'page_url',
+      'locale',
+      'insurance_category',
+      'utm_source',
+      'utm_medium',
+      'utm_campaign',
+      'utm_content',
+      'submitted_at',
+    ])
+      assert(email.html.includes(field), field)
+    assert(!JSON.stringify(rows.rows[0]).includes('test@example.invalid'))
+  }
+  assert.equal(
+    (
+      await pool.query('SELECT 1 FROM "Quote" WHERE "leadId"=$1', [
+        quote.attribution.lead_id,
+      ])
+    ).rowCount,
+    1,
+  )
+  console.log(
+    'Contact and calculator passed validation, refusal, delivery, failure, retry, attribution and conversion deduplication checks.',
+  )
+  if (process.env.SEO_BROWSER_DRIVER) {
+    const { chromium } = await import(
+      pathToFileURL(process.env.SEO_BROWSER_DRIVER).href
+    )
+    browser = await chromium.launch({
+      executablePath: process.env.SEO_BROWSER_BINARY,
+      headless: true,
+    })
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    })
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto(
+      base +
+        '/de/autoversicherung?utm_source=google&utm_medium=organic&utm_campaign=gbp_auto_de&utm_content=post_02',
+    )
+    await page.locator('#contact-insurance').waitFor()
+    assert.equal(await page.locator('#contact-insurance').inputValue(), 'car')
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      'mobile overflow',
+    )
+    await page.getByRole('button', { name: /Menü öffnen/i }).click()
+    await page
+      .locator('header a:visible')
+      .filter({ hasText: /kontakt/i })
+      .first()
+      .click()
+    await page.waitForURL('**/de/kontakt')
+    const select = page.locator('header select')
+    await select.selectOption('en')
+    await page.waitForURL('**/en/contact')
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en-CH')
+    await page.locator('#contact-insurance').selectOption('car')
+    await page.locator('#contact-name').fill('Browser Fixture')
+    await page.locator('#contact-email').fill('browser@example.invalid')
+    await page.locator('#contact-phone').fill('0000000000')
+    await page.locator('form button[type=submit]').click()
+    await page.locator('footer [role=status]').waitFor()
+    const sent = [...messages.values()].find((m) =>
+      m.html.includes('browser@example.invalid'),
+    )
+    for (const value of [
+      'gbp_auto_de',
+      '/de/autoversicherung',
+      '/en/contact',
+      'en-CH',
+      'post_02',
+    ])
+      assert(sent.html.includes(value), value)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(base + '/services/assurance-voiture')
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      'desktop overflow',
+    )
+    if (process.env.SEO_REVIEW === '1') {
+      await page.locator('header select').selectOption('it')
+      await page.waitForURL('**/it/assicurazione-auto')
+      assert.match(await page.locator('h1').innerText(), /Assicurazione auto/)
+      assert.equal(await page.locator('#contact-insurance').inputValue(), 'car')
+    }
+    assert.deepEqual(errors, [])
+    console.log(
+      'Browser passed mobile menu, equivalent language switching, category preselection, form submission, first-touch campaign retention and desktop width checks.',
+    )
+  }
+} finally {
+  if (browser) await browser.close()
+  next.kill()
+  mail.close()
+  await pool.end()
+}

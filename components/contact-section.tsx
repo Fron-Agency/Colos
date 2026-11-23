@@ -1,6 +1,6 @@
 "use client"
 
-import translations, { Language } from "@/lib/translations"
+import { existingTranslation, type Language } from "@/lib/translations"
 import { Mail, Phone, MapPin, Send, ChevronDown, CheckCircle } from "lucide-react"
 import { useState } from "react"
 import { useToast } from "@/hooks/use-toast"
@@ -8,8 +8,8 @@ import { useLanguage } from "./app-shell"
 
 export default function ContactSection() {
     const { lang } = useLanguage()
-    const t = translations[lang].footer
-    const contact = translations[lang].contact
+    const t = existingTranslation(lang).footer
+    const contact = existingTranslation(lang).contact
 
     const { toast } = useToast()
     const [form, setForm] = useState({

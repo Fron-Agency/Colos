@@ -1,16 +1,18 @@
 'use client'
 
+import { useLeadSubmission } from '@/hooks/use-lead-submission'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/localized-link'
 import { MapPin, Phone, Mail, PaperclipIcon, CheckCircle } from 'lucide-react'
-import translations, { Language, languages } from '@/lib/translations'
+import translations, { Language } from '@/lib/translations'
 import { useLanguage } from './app-shell'
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
   en: 'English',
   de: 'Deutsch',
+  it: 'Italiano',
 }
 
 const initialForm = { firstName: '', email: '', phone: '', insurance: '', referralSource: '', message: '' }
@@ -23,13 +25,21 @@ function insuranceOptions(lang: Language) {
     ...services.items
       .filter(({ id }) => id === 'juridique' || id === 'animaux')
       .map(({ id, title }) => ({ id, label: title })),
+    ...(lang === 'de' ? [{ id: 'private-liability', label: 'Privathaftpflicht' }] : []),
     { id: 'other', label: footerSection.otherInsurance },
   ]
 }
 
-export function Footer({ contactPage = false }: { contactPage?: boolean }) {
-  const { lang, setLang } = useLanguage()
+export function Footer({ contactPage = false, category = '' }: { contactPage?: boolean; category?: string }) {
+  const { lang, setLang, choices } = useLanguage()
   const locale = translations[lang].footerSection
+  const submitLead = useLeadSubmission()
+  const validation = {
+    fr: ['Veuillez compléter ce champ.', 'Veuillez saisir une adresse e-mail valide.'],
+    de: ['Bitte füllen Sie dieses Feld aus.', 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'],
+    en: ['Please complete this field.', 'Please enter a valid email address.'],
+    it: ['Compili questo campo.', 'Inserisca un indirizzo e-mail valido.'],
+  }[lang]
   const ContactHeading = contactPage ? 'h1' : 'h2'
   const FormHeading = contactPage ? 'h2' : 'h3'
   const footerLinks = {
@@ -37,34 +47,25 @@ export function Footer({ contactPage = false }: { contactPage?: boolean }) {
     [locale.linkCategories.company]: locale.companyLinks,
     [locale.linkCategories.legal]: locale.legalLinks,
   }
-  const [form, setForm] = useState(initialForm)
+  const [form, setForm] = useState({ ...initialForm, insurance: category })
   const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error'>('idle')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const { insurance, message, ...contact } = form
-    const selectedInsurance = insuranceOptions('fr').find(({ id }) => id === insurance)
+    const selectedInsurance = insuranceOptions(lang).find(({ id }) => id === insurance)
     if (status === 'pending' || !selectedInsurance) return
 
     // Include the selection in the existing contact email's message field.
-    const insuranceSummary = `${translations.fr.footerSection.insuranceLabel} : ${selectedInsurance.label}`
+    const categoryLabel = insuranceOptions('fr').find(option => option.id === insurance)?.label ?? selectedInsurance.label
+    const insuranceSummary = `${translations.fr.footerSection.insuranceLabel} : ${categoryLabel}`
     setStatus('pending')
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...contact,
-          message: [insuranceSummary, message.trim()].filter(Boolean).join('\n\n'),
-        }),
-      })
-
-      if (!res.ok) {
-        setStatus('error')
-        return
-      }
-
-      setForm(initialForm)
+      await submitLead('/api/contact', {
+        ...contact,
+        message: [insuranceSummary, message.trim()].filter(Boolean).join('\n\n'),
+      }, insurance)
+      setForm({ ...initialForm, insurance: category })
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -153,7 +154,13 @@ export function Footer({ contactPage = false }: { contactPage?: boolean }) {
                   {locale.errorMessage}
                 </p>
               )}
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <form onInvalid={event => {
+                const field = event.target as HTMLInputElement
+                field.setCustomValidity(field.validity.typeMismatch ? validation[1] : validation[0])
+              }} onInput={event => {
+                const field = event.target
+                if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) field.setCustomValidity('')
+              }} onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="contact-insurance" className="text-xs text-white/75">
                     {locale.insuranceLabel}
@@ -324,7 +331,7 @@ export function Footer({ contactPage = false }: { contactPage?: boolean }) {
             {locale.copyright}
           </p>
           <div className="flex flex-wrap items-center gap-1">
-            {languages.map((l) => (
+            {choices.map((l) => (
               <button
                 key={l}
                 type="button"

@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowRight, Clock } from 'lucide-react'
-import translations from '@/lib/translations'
+import { Clock } from 'lucide-react'
+import { existingTranslation } from '@/lib/translations'
 import { useLanguage } from './app-shell'
 
 const tagColors = [
@@ -19,7 +19,7 @@ const imagePositions = [
 
 export function BlogSection() {
   const { lang } = useLanguage()
-  const t = translations[lang].blog
+  const t = existingTranslation(lang).blog
 
   return (
     <section className="py-24 lg:py-32 bg-background" id="blog">
@@ -36,21 +36,13 @@ export function BlogSection() {
               {t.headingSuffix}
             </h2>
           </div>
-          <a
-            href="#"
-            className="flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all"
-          >
-            {t.viewAll}
-            <ArrowRight className="w-4 h-4" />
-          </a>
         </div>
 
         {/* Posts grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {t.posts.map((post, index) => (
-            <a
+            <article
               key={post.id}
-              href="#"
               className="group bg-card rounded-3xl border border-border"
             >
               {/* Thumbnail */}
@@ -85,12 +77,9 @@ export function BlogSection() {
                   {post.excerpt}
                 </p>
 
-                <div className="flex items-center gap-1 text-xs font-semibold text-primary group-hover:gap-2 transition-all mt-1">
-                  {t.readArticle}
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </div>
+
               </div>
-            </a>
+            </article>
           ))}
         </div>
       </div>

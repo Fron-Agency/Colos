@@ -1,9 +1,9 @@
 import { Plus } from 'lucide-react'
-import translations, { type Language } from '@/lib/translations'
+import translations, { type Language, type Translation } from '@/lib/translations'
 import { localizedHref } from '@/lib/localized-routes'
 
 export function FAQ({ lang }: { lang: Language }) {
-  const locale = translations[lang].faqSection
+  const locale: Translation['faqSection'] = translations[lang].faqSection
 
   return (
     <section id="faq" className="scroll-mt-20 py-24 lg:py-28 bg-background">

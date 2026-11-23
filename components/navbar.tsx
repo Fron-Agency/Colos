@@ -3,10 +3,12 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from '@/components/localized-link'
+import { available, pageFor } from '@/lib/localized-routes'
 import { Menu, X, Phone } from 'lucide-react'
-import translations, { Language, languages, Translation } from '@/lib/translations'
+import translations, { Language, Translation } from '@/lib/translations'
 
 interface NavbarProps {
+  choices: Language[]
   lang: Language
   onLanguageChange: (lang: Language) => void
 }
@@ -20,9 +22,12 @@ const navLinks = (locale: Translation['navigation']) => [
   { label: locale.contact, href: '/contact' },
 ]
 
-export function Navbar({ lang, onLanguageChange } : NavbarProps) {
+export function Navbar({ lang, choices, onLanguageChange } : NavbarProps) {
   const locale = translations[lang].navigation
-  const navItems = navLinks(locale)
+  const navItems = navLinks(locale).filter(({ href }) => {
+    const page = pageFor(href)
+    return page && available(page, lang)
+  })
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -84,7 +89,7 @@ export function Navbar({ lang, onLanguageChange } : NavbarProps) {
             onChange={(e) => onLanguageChange(e.target.value as Language)}
             className={`w-[72px] rounded-full border px-3 py-2 text-[11px] font-semibold tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-2 transition-colors ${selectClasses}`}
           >
-            {languages.map((l) => (
+            {choices.map((l) => (
               <option key={l} value={l} className="text-slate-700 bg-white">
                 {l}
               </option>

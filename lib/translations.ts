@@ -1,5 +1,6 @@
-﻿export const languages = ['fr', 'en', 'de'] as const
-export type Language = typeof languages[number]
+﻿import { italian } from './italian'
+import type { Language } from './localized-routes'
+export { languages, type Language } from './localized-routes'
 
 export type Translation = {
   navigation: {
@@ -383,7 +384,7 @@ export type Translation = {
   }
 }
 
-const translations: Record<Language, Translation> = {
+const translations: Record<Exclude<Language, 'it'>, Translation> = {
   fr: {
     navigation: {
       home: 'ACCUEIL',
@@ -1137,7 +1138,7 @@ const translations: Record<Language, Translation> = {
     privacyPage: {
       backLabel: '← Retour',
       title: 'Politique de confidentialité',
-      lastUpdated: 'Dernière mise à jour : juillet 2026',
+      lastUpdated: 'Dernière mise à jour : novembre 2026',
       sections: [
         {
           heading: '1. Responsable du traitement',
@@ -1150,7 +1151,7 @@ const translations: Record<Language, Translation> = {
           heading: '2. Données collectées',
           body: [
             'Nous collectons les données suivantes lorsque vous remplissez notre formulaire de contact ou de newsletter : prénom et nom, adresse e-mail, numéro de téléphone (facultatif).',
-            "Nous collectons également des données de navigation anonymisées (pages visitées, durée de visite) à des fins statistiques.",
+            "Pour attribuer une demande, nous conservons la page d’entrée, la page du formulaire, sa langue et les paramètres de campagne. Un identifiant de demande permet de compter les envois confirmés.",
           ],
         },
         {
@@ -2009,7 +2010,7 @@ const translations: Record<Language, Translation> = {
     privacyPage: {
       backLabel: '← Back',
       title: 'Privacy Policy',
-      lastUpdated: 'Last updated: July 2026',
+      lastUpdated: 'Last updated: November 2026',
       sections: [
         {
           heading: '1. Data Controller',
@@ -2022,7 +2023,7 @@ const translations: Record<Language, Translation> = {
           heading: '2. Data We Collect',
           body: [
             'We collect the following data when you fill in our contact or newsletter form: first and last name, email address, phone number (optional).',
-            'We also collect anonymised browsing data (pages visited, time spent) for statistical purposes.',
+            'To attribute an enquiry, we record its landing page, form page, language and campaign parameters. A request identifier lets us count confirmed submissions.',
           ],
         },
         {
@@ -2149,7 +2150,7 @@ const translations: Record<Language, Translation> = {
       closeMenu: 'Menü schliessen',
     },
     hero: {
-      broker: 'Versicherungsmakler · Schweiz',
+      broker: 'Versicherungsbroker · Schweiz',
       titlePrefix: 'Ihre Versicherungen,',
       titleHighlight: 'verständlich',
       titleSuffix: 'erklärt.',
@@ -2886,7 +2887,7 @@ const translations: Record<Language, Translation> = {
     privacyPage: {
       backLabel: '← Zurück',
       title: 'Datenschutzrichtlinie',
-      lastUpdated: 'Letzte Aktualisierung: Juli 2026',
+      lastUpdated: 'Letzte Aktualisierung: November 2026',
       sections: [
         {
           heading: '1. Verantwortlicher für die Datenverarbeitung',
@@ -2899,7 +2900,7 @@ const translations: Record<Language, Translation> = {
           heading: '2. Erhobene Daten',
           body: [
             'Wir erheben folgende Daten, wenn Sie unser Kontakt- oder Newsletter-Formular ausfüllen: Vor- und Nachname, E-Mail-Adresse, Telefonnummer (optional).',
-            'Wir erheben zudem anonymisierte Navigationsdaten (besuchte Seiten, Verweildauer) zu statistischen Zwecken.',
+            'Zur Zuordnung einer Anfrage erfassen wir Einstiegsseite, Formularseite, Sprache und Kampagnenparameter. Mit einer Anfragekennung zählen wir bestätigte Übermittlungen.',
           ],
         },
         {
@@ -3013,4 +3014,9 @@ const translations: Record<Language, Translation> = {
   },
 }
 
-export default translations
+// Only routes with a prepared dictionary are registered for Italian.
+export function existingTranslation(lang: Language) {
+  if (lang === 'it') throw new Error('This page has no Italian edition')
+  return translations[lang]
+}
+export default { ...translations, it: italian }

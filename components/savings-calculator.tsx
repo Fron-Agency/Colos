@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { TrendingDown, Calendar, Wallet, ArrowRight } from 'lucide-react'
-import translations from '@/lib/translations'
+import { existingTranslation } from '@/lib/translations'
 import { useLanguage } from './app-shell'
 import { localizedHref } from '@/lib/localized-routes'
 
@@ -17,7 +17,7 @@ const monthlyPremiums: Record<number, { best: number; average: number; worst: nu
 
 export function SavingsCalculator() {
   const { lang } = useLanguage()
-  const t = translations[lang].savingsCalculator
+  const t = existingTranslation(lang).savingsCalculator
   const [deductible, setDeductible] = useState(300)
   const [age, setAge] = useState(32)
 
