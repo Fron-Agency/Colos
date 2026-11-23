@@ -46,6 +46,7 @@ model Premium {
 
 // Model to store quote requests from users
 model Quote {
+  leadId String? @unique
   id Int @id @default(autoincrement())
 
   // Contact information
@@ -106,4 +107,15 @@ model UserSession {
 
   @@index([userId])
   @@map("colos_sessions")
+}
+
+// One first-party generate_lead event per accepted submission.
+model LeadConversion {
+  leadId      String   @id
+  source      String
+  landingPage String
+  pageId      String
+  locale      String
+  campaign    String
+  submittedAt DateTime
 }

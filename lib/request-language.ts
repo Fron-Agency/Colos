@@ -1,22 +1,53 @@
 import { headers } from 'next/headers'
 import type { Metadata } from 'next'
-import { isLanguage, localizedHref } from './localized-routes'
-import { languages } from './translations'
+import {
+  alternates,
+  available,
+  isLanguage,
+  origin,
+  pageFor,
+  previewDrafts,
+} from './localized-routes'
 
 export async function requestLanguage() {
   const lang = (await headers()).get('x-colos-language')
   return isLanguage(lang) ? lang : 'fr'
 }
 
-export async function localizedMetadata(path: string, metadata: Metadata): Promise<Metadata> {
+export async function localizedMetadata(internal: string): Promise<Metadata> {
+  const page = pageFor(internal)
   const lang = await requestLanguage()
-  const canonical = localizedHref(path, lang)
+  const variant = page && available(page, lang)
+  if (!page || !variant) return { robots: { index: false } }
+  const title = variant.title.endsWith('COLOS SA')
+    ? variant.title
+    : variant.title + ' | COLOS SA'
+  const url = origin + variant.path
   return {
-    ...metadata,
-    alternates: {
-      canonical,
-      languages: Object.fromEntries(languages.map(language => [language, localizedHref(path, language)])),
+    title,
+    description: variant.description,
+    robots: {
+      index: page.indexable && variant.published && !previewDrafts,
+      follow: page.indexable && !previewDrafts,
     },
-    ...(metadata.openGraph && { openGraph: { ...metadata.openGraph, url: canonical, locale: `${lang}_CH` } }),
+    alternates: variant.published
+      ? {
+          canonical: url,
+          languages: page.indexable ? alternates(page) : undefined,
+        }
+      : undefined,
+    openGraph: {
+      type: 'website',
+      siteName: 'COLOS SA',
+      locale: lang + '_CH',
+      title,
+      description: variant.description,
+      url,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: variant.description,
+    },
   }
 }

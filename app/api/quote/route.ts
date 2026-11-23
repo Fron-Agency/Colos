@@ -1,3 +1,4 @@
+import { leadDetails, escapeHtml, attributionHtml, recordLead } from "../../../lib/lead-receipt";
 import { validateOrigin } from "../../../lib/api-sec";
 import { prisma } from "../../../lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
       );
     }
 
+    const details = leadDetails(body.attribution, "calculator");
     // Prepare email content as HTML string
     const emailHtml = `
       <html>
@@ -129,31 +131,32 @@ export async function POST(request: Request) {
             <div class="section">
               <h3>Contact Information</h3>
               <ul class="info-list">
-                <li><strong>Name:</strong> ${contact.name}</li>
-                <li><strong>Surname:</strong> ${contact.surname}</li>
-                <li><strong>Email:</strong> ${contact.email || "Not provided"}</li>
-                <li><strong>Phone:</strong> ${contact.phone}</li>
-                <li><strong>Year of Birth:</strong> ${contact.yearOfBirth}</li>
-                <li><strong>Household Size:</strong> ${contact.householdSize}</li>
+                <li><strong>Name:</strong> ${escapeHtml(contact.name)}</li>
+                <li><strong>Surname:</strong> ${escapeHtml(contact.surname)}</li>
+                <li><strong>Email:</strong> ${escapeHtml(contact.email || "Not provided")}</li>
+                <li><strong>Phone:</strong> ${escapeHtml(contact.phone)}</li>
+                <li><strong>Year of Birth:</strong> ${escapeHtml(contact.yearOfBirth)}</li>
+                <li><strong>Household Size:</strong> ${escapeHtml(contact.householdSize)}</li>
               </ul>
             </div>
             
             <div class="section">
               <h3>Quote Details</h3>
               <ul class="info-list">
-                <li><strong>Postcode:</strong> ${postcode}</li>
-                <li><strong>Town:</strong> ${town}</li>
-                <li><strong>Location ID:</strong> ${locationId}</li>
-                <li><strong>Current Insurer:</strong> ${currentInsurer}</li>
-                <li><strong>Year of Birth:</strong> ${yearOfBirth}</li>
-                <li><strong>Franchise:</strong> ${franchise || 2500}</li>
-                <li><strong>Accident Included:</strong> ${accidentIncluded !== false ? "Yes" : "No"}</li>
-                <li><strong>Selected Tariff:</strong> ${selectedTariff}</li>
+                <li><strong>Postcode:</strong> ${escapeHtml(postcode)}</li>
+                <li><strong>Town:</strong> ${escapeHtml(town)}</li>
+                <li><strong>Location ID:</strong> ${escapeHtml(locationId)}</li>
+                <li><strong>Current Insurer:</strong> ${escapeHtml(currentInsurer)}</li>
+                <li><strong>Year of Birth:</strong> ${escapeHtml(yearOfBirth)}</li>
+                <li><strong>Franchise:</strong> ${escapeHtml(franchise || 2500)}</li>
+                <li><strong>Accident Included:</strong> ${escapeHtml(accidentIncluded !== false ? "Yes" : "No")}</li>
+                <li><strong>Selected Tariff:</strong> ${escapeHtml(selectedTariff)}</li>
               </ul>
             </div>
             
+            ${attributionHtml(details)}
             <div class="timestamp">
-              Quote request submitted on: ${new Date().toLocaleString()}
+              Quote request submitted on: ${escapeHtml(details.submitted_at)}
             </div>
           </div>
         </body>
@@ -161,8 +164,10 @@ export async function POST(request: Request) {
     `;
 
     // Persist the quote request
-    await prisma.quote.create({
+    await prisma.quote.createMany({
+      skipDuplicates: true,
       data: {
+        leadId: details.lead_id,
         name: `${contact.name} ${contact.surname}`,
         email: contact.email || "",
         phone: contact.phone,
@@ -187,7 +192,7 @@ export async function POST(request: Request) {
       html: emailHtml,
       replyTo:
         contact.email || process.env.ADMIN_EMAIL || "admin@yourdomain.com",
-    });
+    }, { idempotencyKey: "quote/" + details.lead_id });
 
     if (error) {
       console.error("Resend error:", error);
@@ -197,8 +202,10 @@ export async function POST(request: Request) {
       );
     }
 
+    await recordLead(details);
     return NextResponse.json({
       success: true,
+      lead_id: details.lead_id,
       message: "Quote request sent successfully",
       emailId: data?.id,
     });

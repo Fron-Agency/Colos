@@ -1,5 +1,9 @@
+import { available, languages, pages } from './lib/localized-routes'
 import type { NextConfig } from 'next'
-import { localizedRewrites } from './lib/localized-routes'
+
+if (process.env.VERCEL_ENV === 'production' && process.env.NEXT_PUBLIC_SEO_REVIEW === '1') {
+  throw new Error('Disable SEO review mode for a production deployment')
+}
 
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -18,35 +22,17 @@ const cspHeader = `
 `
 
 const nextConfig: NextConfig = {
+  skipTrailingSlashRedirect: true,
+  htmlLimitedBots: /.*/,
   async rewrites() {
-    return { beforeFiles: localizedRewrites(), afterFiles: [], fallback: [] }
-  },
-
-  async redirects() {
-    return [
-      // ── Hard backstop: /dp/* → 410 Gone ────────────────────────────────────
-      // Middleware already intercepts these, but next.config redirects fire at
-      // the server/CDN edge before middleware when deployed on Vercel, so this
-      // catches any edge case where middleware is bypassed (e.g. direct origin
-      // hits, health checks from load balancers, ISR revalidation paths).
-      //
-      // We use permanent:true here (308/301). The middleware returns 410 for
-      // the same paths which is stronger — Vercel CDN will pick up the 410
-      // from middleware on live traffic. The redirect here is a safety net.
-      {
-        source: '/dp/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      // ── Trailing slash normalisation ────────────────────────────────────────
-      // Prevents /about/ and /about being treated as separate URLs.
-      // Next.js handles this by default but explicit is safer.
-      {
-        source: '/:path+/',
-        destination: '/:path+',
-        permanent: true,
-      },
-    ]
+    const beforeFiles = pages.flatMap(page => languages.flatMap(lang => {
+      const v = available(page, lang)
+      return v && v.path !== page.internal ? [{
+        source: v.path, destination: page.internal,
+        has: [{ type: 'header' as const, key: 'x-colos-language', value: lang }],
+      }] : []
+    }))
+    return { beforeFiles, afterFiles: [], fallback: [] }
   },
 
   async headers() {

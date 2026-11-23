@@ -2,11 +2,11 @@
 
 import Link from "@/components/localized-link";
 import { useLanguage } from "@/components/app-shell";
-import translations from "@/lib/translations";
+import { existingTranslation } from "@/lib/translations";
 
 export default function ThankYouPage() {
   const { lang } = useLanguage();
-  const text = translations[lang];
+  const text = existingTranslation(lang);
 
   return (
     <main className="flex min-h-[65vh] items-center justify-center px-4 py-16">

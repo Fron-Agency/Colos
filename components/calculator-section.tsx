@@ -11,8 +11,9 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { useLeadSubmission } from "@/hooks/use-lead-submission";
 import { useLanguage } from "@/components/app-shell";
-import translations from "@/lib/translations";
+import { existingTranslation } from "@/lib/translations";
 import { localizedHref } from "@/lib/localized-routes";
 
 type LocationData = {
@@ -61,6 +62,13 @@ type PremiumApiResult = {
 type PremiumCategory = "HAM" | "HMO" | "BASE" | "TELMED";
 type ModelSelection = "STANDARD" | "HAUSARZT" | "HMO" | "TELMED";
 
+const submitError = { fr: 'Envoi impossible. Veuillez réessayer.', de: 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.', en: 'Unable to send your request. Please try again.', it: 'Invio non riuscito. Riprovi.' };
+const lookupErrors = {
+  fr: ['Les localités ne sont pas disponibles.', 'Impossible de charger les caisses maladie.', 'Impossible de charger les primes.'],
+  en: ['Locations are unavailable.', 'Unable to load insurers.', 'Unable to load premiums.'],
+  de: ['Die Ortsliste ist nicht verfügbar.', 'Die Krankenkassen konnten nicht geladen werden.', 'Die Prämien konnten nicht geladen werden.'],
+  it: ['Località non disponibili.', 'Impossibile caricare le casse malati.', 'Impossibile caricare i premi.'],
+};
 const FRANCHISE_OPTIONS = [300, 500, 1000, 1500, 2000, 2500];
 const CHILD_FRANCHISE_OPTIONS = [0, 100, 200, 300, 400, 500, 600];
 const PREMIUMS_PER_PAGE = 10;
@@ -178,7 +186,8 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 export default function CalculatorSection() {
   const { lang } = useLanguage();
-  const text = translations[lang].calculatorWizard;
+  const submitLead = useLeadSubmission();
+  const text = existingTranslation(lang).calculatorWizard;
   const router = useRouter();
 
   const [step, setStep] = useState(0);
@@ -249,11 +258,9 @@ export default function CalculatorSection() {
       .then((data) => {
         if (active) setLocationData(data);
       })
-      .catch((error: unknown) => {
+      .catch(() => {
         if (active) {
-          setApiError(
-            error instanceof Error ? error.message : "Unable to load locations."
-          );
+          setApiError(lookupErrors[lang][0]);
         }
       });
 
@@ -263,7 +270,7 @@ export default function CalculatorSection() {
         cancelAnimationFrame(animationFrame.current);
       }
     };
-  }, []);
+  }, [lang]);
 
   const locationResults = useMemo(() => {
     if (!locationData || postcode.length < 2) return [];
@@ -310,15 +317,13 @@ export default function CalculatorSection() {
       }
 
       setInsurers(data.insurers);
-    } catch (error: unknown) {
+    } catch {
       setInsurers([]);
-      setApiError(
-        error instanceof Error ? error.message : "Unable to load insurers."
-      );
+      setApiError(lookupErrors[lang][1]);
     } finally {
       setInsurersLoading(false);
     }
-  }, []);
+  }, [lang]);
 
   const fetchPremiums = useCallback(
     async (selectedFranchise = franchise) => {
@@ -366,12 +371,12 @@ export default function CalculatorSection() {
           selectedInsurerByCategory(data.results!.rows, category, insurerName)
         );
         const basePrice =
-          selectedRows[categories.indexOf("BASE")]?.monthly_premium_value ?? 350;
+          selectedRows[categories.indexOf("BASE")]?.monthly_premium_value ?? null;
         const prices = selectedRows
           .map((row) => row?.monthly_premium_value)
           .filter((value): value is number => Number.isFinite(value));
 
-        if (prices.length > 0) {
+        if (basePrice !== null && prices.length > 0) {
           const bestPrice = Math.min(...prices);
           const yearlySavings =
             Math.round(((basePrice - bestPrice) * 12) / 10) * 10;
@@ -379,16 +384,14 @@ export default function CalculatorSection() {
         } else {
           animateSavings(0);
         }
-      } catch (error: unknown) {
+      } catch {
         setPremiums(null);
-        setApiError(
-          error instanceof Error ? error.message : "Unable to load premiums."
-        );
+        setApiError(lookupErrors[lang][2]);
       } finally {
         setPremiumsLoading(false);
       }
     },
-    [animateSavings, birthYear, franchise, insurer, insurers, locationId]
+    [animateSavings, birthYear, franchise, insurer, insurers, locationId, lang]
   );
 
   const age = Number(birthYear)
@@ -512,10 +515,7 @@ export default function CalculatorSection() {
     setApiError(null);
 
     try {
-      const response = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await submitLead("/api/quote", {
           postcode,
           town,
           locationId,
@@ -534,19 +534,11 @@ export default function CalculatorSection() {
             yearOfBirth: birthYear,
             householdSize: "1",
           },
-        }),
-      });
-
-      const data = (await response.json()) as { error?: string };
-      if (!response.ok) {
-        throw new Error(data.error || "Unable to submit your request.");
-      }
+      }, "basic-health");
 
       router.push(localizedHref("/thank-you", lang));
-    } catch (error: unknown) {
-      setApiError(
-        error instanceof Error ? error.message : "Unable to submit your request."
-      );
+    } catch {
+      setApiError(submitError[lang]);
     } finally {
       setIsSubmitting(false);
     }
@@ -560,9 +552,9 @@ export default function CalculatorSection() {
       <div className="mx-auto w-full max-w-[1600px]">
         <header className="border-b border-border pb-5">
           <div className="flex items-center justify-between gap-4">
-              <span style={{ fontSize: 16, fontWeight: 650, color: "#1C1B2E" }}>
+              <h1 style={{ fontSize: 16, fontWeight: 650, color: "#1C1B2E" }}>
                 {text.title}
-              </span>
+              </h1>
               <span style={{ fontSize: 12, fontWeight: 500, color: "#6E6B80" }}>
                 {text.stepCounter
                   .replace("{step}", String(step + 1))

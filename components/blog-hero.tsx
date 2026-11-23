@@ -1,11 +1,11 @@
 'use client'
 
-import translations from '@/lib/translations'
+import { existingTranslation } from '@/lib/translations'
 import { useLanguage } from './app-shell'
 
 export function BlogHero() {
   const { lang } = useLanguage()
-  const t = translations[lang].blog
+  const t = existingTranslation(lang).blog
 
   return (
     <div className="max-w-4xl mx-auto px-6 pt-36 pb-8 text-center">
