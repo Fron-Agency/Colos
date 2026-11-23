@@ -1,5 +1,6 @@
 import { guides } from './advice-content'
 import { serviceSummaries } from './service-summaries'
+import { landings } from '../content/landing/manifest'
 
 export const origin = 'https://colos.ch'
 export const languages = ['fr', 'de', 'it', 'en'] as const
@@ -10,6 +11,10 @@ export type Variant = {
   description: string
   published: boolean
   aliases: string[]
+  // Short name for breadcrumbs and link text (defaults to title).
+  label?: string
+  // Last meaningful content change, used as sitemap lastmod.
+  updated?: string
 }
 export type Page = {
   id: string
@@ -392,6 +397,35 @@ for (const guide of guides) {
     indexable: true,
     variants,
   })
+}
+
+// Structured SEO landing pages (content/landing). Only `published` variants are served and indexed.
+for (const landing of landings) {
+  const variants: Page['variants'] = {}
+  for (const lang of languages) {
+    const meta = landing.variants[lang]
+    if (meta)
+      variants[lang] = {
+        path: meta.path,
+        title: meta.title,
+        description: meta.description,
+        label: meta.label,
+        updated: meta.updated,
+        aliases: [],
+        published: meta.status === 'published',
+      }
+  }
+  pages.push({
+    id: landing.id,
+    internal: '/advice/' + landing.id,
+    category: landing.category,
+    indexable: true,
+    variants,
+  })
+}
+
+export function pageById(id: string) {
+  return pages.find((page) => page.id === id)
 }
 
 export function isLanguage(value: unknown): value is Language {
