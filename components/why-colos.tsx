@@ -1,4 +1,5 @@
 import translations, { Language } from '@/lib/translations'
+import { homeAnchors } from '@/lib/home-anchors'
 
 export function WhyCOLOS({ lang }: { lang: Language }) {
   const locale = translations[lang].whyColos
@@ -39,7 +40,7 @@ export function WhyCOLOS({ lang }: { lang: Language }) {
             <p className="text-muted-foreground leading-relaxed max-w-sm">
               {locale.description}
             </p>
-            <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold border-b border-accent hover:text-accent transition-colors">
+            <a href={'#' + homeAnchors[lang].form} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold border-b border-accent hover:text-accent transition-colors">
               {locale.cta}
               <span aria-hidden="true">→</span>
             </a>

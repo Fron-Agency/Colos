@@ -219,6 +219,9 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
       <Footer part="contact" form={body.form} category={page.category} />
       <div className="bg-gradient-to-br from-[#3D006E] via-[#662984] to-[#503361] text-white">
         <div className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+          {body.after?.map((section) => (
+            <ContentSection key={section.h2} section={section} lang={lang} formId={formId} />
+          ))}
           <section className="py-10">
             <h2 className="mb-4 font-serif text-3xl leading-tight md:text-4xl">{body.faq.h2}</h2>
             {body.faq.items.map(([question, answer]) => (

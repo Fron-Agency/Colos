@@ -14,18 +14,23 @@ export async function requestLanguage() {
   return isLanguage(lang) ? lang : 'fr'
 }
 
-export async function localizedMetadata(internal: string): Promise<Metadata> {
+// `copy` overrides the registry title/description, e.g. for long-form editorial
+// copy shown on an existing service page.
+export async function localizedMetadata(
+  internal: string,
+  copy?: { title?: string; description?: string },
+): Promise<Metadata> {
   const page = pageFor(internal)
   const lang = await requestLanguage()
   const variant = page && available(page, lang)
   if (!page || !variant) return { robots: { index: false } }
-  const title = /\bCOLOS\b/.test(variant.title)
-    ? variant.title
-    : variant.title + ' | COLOS SA'
+  const base = copy?.title ?? variant.title
+  const title = /\bCOLOS\b/.test(base) ? base : base + ' | COLOS SA'
+  const description = copy?.description ?? variant.description
   const url = origin + variant.path
   return {
     title,
-    description: variant.description,
+    description,
     robots: {
       index: page.indexable && variant.published && !previewDrafts,
       follow: page.indexable && !previewDrafts,
@@ -41,13 +46,13 @@ export async function localizedMetadata(internal: string): Promise<Metadata> {
       siteName: 'COLOS SA',
       locale: lang + '_CH',
       title,
-      description: variant.description,
+      description,
       url,
     },
     twitter: {
       card: 'summary_large_image',
       title,
-      description: variant.description,
+      description,
     },
   }
 }

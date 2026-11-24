@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { CalendarCheck, UserCheck, FileCheck, Handshake } from 'lucide-react'
 import translations, { Language } from '@/lib/translations'
+import { homeAnchors } from '@/lib/home-anchors'
 
 const stepIcons = [CalendarCheck, UserCheck, FileCheck, Handshake]
 
@@ -31,7 +32,7 @@ export default function HowItWorks({ lang } : { lang: Language }) {
               {locale.detail}
             </p>
             <a
-              href="#contact"
+              href={'#' + homeAnchors[lang].form}
               className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground border-b border-accent pb-0.5 hover:text-accent transition-colors"
             >
               {locale.cta}

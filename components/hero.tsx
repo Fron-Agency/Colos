@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from '@/components/localized-link'
 import { ArrowRight } from 'lucide-react'
 import translations, { Language } from '@/lib/translations'
+import { homeAnchors } from '@/lib/home-anchors'
 
 
 interface HeroSectionProps {
@@ -58,7 +59,7 @@ export function Hero({ lang } : HeroSectionProps) {
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="#contact"
+              href={'#' + homeAnchors[lang].form}
               className="inline-flex items-center gap-2.5 px-7 py-4 brand-gradient text-white text-sm font-bold tracking-wide hover:opacity-90 transition-opacity"
             >
               {locale.secondaryCta}
@@ -71,7 +72,7 @@ export function Hero({ lang } : HeroSectionProps) {
               {locale.startComparision}
             </Link>
             <a
-              href="#approche"
+              href={'#' + homeAnchors[lang].explore}
               className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/30 text-white text-sm font-medium hover:border-white/60 hover:bg-white/5 transition-colors"
             >
               {locale.primaryCta}

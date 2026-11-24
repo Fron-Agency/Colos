@@ -402,11 +402,11 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
     },
     hero: {
       broker: 'Courtier en assurances · Suisse',
-      titlePrefix: 'Vos assurances,',
-      titleHighlight: 'expliquées',
-      titleSuffix: 'clairement.',
-      description: 'Vous souhaitez comparer une assurance, revoir vos contrats ou trouver une couverture adaptée à votre situation ? COLOS SA vous accompagne dans l’examen de vos besoins en assurance maladie, voiture, habitation, vie et prévoyance.',
-      primaryCta: 'En savoir plus',
+      titlePrefix: 'Courtier en assurances en Suisse :',
+      titleHighlight: 'parlons',
+      titleSuffix: 'de vos besoins.',
+      description: 'Une prime qui augmente. Un nouveau véhicule. Un déménagement. Une famille qui s’agrandit. Nos besoins changent, mais nos contrats d’assurance ne suivent pas toujours. COLOS SA vous accompagne dans l’examen de vos assurances en Suisse. Pas besoin de tout connaître avant de poser votre question.',
+      primaryCta: 'Découvrir nos assurances',
       secondaryCta: 'Demander un conseil',
       startComparision: 'Commencer la comparaison',
       stats: [
@@ -549,67 +549,49 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
     },
     howItWorks: {
       eyebrow: 'Notre approche',
-      title: 'D’abord vos besoins. Ensuite les options.',
-      description: 'Une bonne assurance ne se résume pas à une prime mensuelle. Les franchises, garanties, exclusions et modalités du contrat comptent aussi.',
-      detail: 'La première étape consiste à comprendre ce que vous cherchez. Que vous ayez déjà un contrat ou que vous envisagiez une nouvelle couverture, vous pouvez nous décrire votre situation et demander un échange.',
-      cta: 'Parler à un conseiller',
+      title: 'Une question sur vos assurances ? Commençons par là.',
+      description: 'Un courtier en assurances peut vous accompagner dans l’analyse de vos besoins et dans l’examen de différentes solutions. Cela ne signifie pas que chaque courtier compare automatiquement toutes les compagnies du marché suisse : vous pouvez demander quels assureurs sont pris en considération, comment la comparaison est réalisée et comment l’intermédiaire est rémunéré.',
+      detail: 'Et si votre assurance actuelle vous convient déjà ? Il n’est pas nécessaire de changer de contrat simplement parce qu’une autre offre existe. Votre objectif reste le même : choisir une assurance que vous comprenez et qui répond à vos besoins.',
+      cta: 'Faire le point sur mes assurances',
       imageAlt: 'Entretien de conseil en assurances',
       photoTitle: 'Un échange personnalisé',
       photoDescription: 'Pour mieux comprendre vos options',
       steps: [
         {
           number: '01',
-          title: 'Votre demande',
-          description: 'Choisissez le domaine qui vous intéresse, puis indiquez vos coordonnées. Vous pouvez aussi décrire votre situation en quelques mots.',
+          title: '« Je paie trop cher. »',
+          description: 'Votre assurance maladie, voiture ou ménage coûte davantage qu’avant. Vous aimeriez savoir si vos garanties restent adaptées et s’il existe d’autres possibilités à examiner.',
         },
         {
           number: '02',
-          title: 'Un échange adapté à vos besoins',
-          description: 'L’équipe COLOS prend contact avec vous afin de comprendre votre demande, votre couverture actuelle et les points à examiner.',
+          title: '« Je ne comprends pas exactement ce que couvre mon contrat. »',
+          description: 'Franchise, exclusions, plafonds, délais de résiliation : les conditions d’assurance ne sont pas toujours faciles à lire. Nous pouvons discuter des points que vous souhaitez clarifier.',
         },
         {
           number: '03',
-          title: 'Les éléments à comparer',
-          description: 'Selon l’assurance concernée, les primes, franchises, prestations, exclusions et conditions peuvent être examinées avant toute décision.',
+          title: '« Ma situation a changé. »',
+          description: 'Vous déménagez, achetez une voiture, accueillez un enfant ou commencez une nouvelle étape professionnelle. C’est parfois le bon moment pour revoir certaines couvertures.',
         },
         {
           number: '04',
-          title: 'Vous décidez de la suite',
-          description: 'Vous pouvez prendre connaissance des options qui vous sont présentées. Le simple envoi du formulaire n’entraîne aucun changement de contrat.',
+          title: '« J’ai reçu une offre, mais j’hésite. »',
+          description: 'Le prix vous semble intéressant. Pourtant, vous voulez savoir ce qui est réellement compris avant de décider. Une offre mérite d’être examinée au-delà de sa prime.',
         },
       ],
     },
     insurerLogos: {
       tagline: 'Acteurs du marché suisse de l’assurance présentés à titre informatif',
       eyebrow: 'Les assurances',
-      title: 'Pour quel type d’assurance souhaitez-vous un conseil ?',
-      description: 'Découvrez les domaines présentés par COLOS et choisissez celui qui correspond à votre demande. Vous pouvez aussi décrire plusieurs besoins dans le formulaire.',
+      title: 'Trouvez l’assurance qui vous intéresse',
+      description: 'Vous n’avez pas besoin de tout comparer. Commencez par le sujet qui vous concerne aujourd’hui.',
       linkLabel: 'Découvrir',
-      cta: 'Faire une demande de conseil',
+      cta: 'Poser ma question à COLOS',
       coverageTypes: [
         {
           id: 'basic-health',
-          label: 'Assurance maladie de base',
-          sub: 'LAMal / KVG',
+          label: 'Assurance maladie',
+          sub: 'LAMal et complémentaires',
           href: '/services/assurance-sante',
-        },
-        {
-          id: 'supplementary-health',
-          label: 'Assurance complémentaire',
-          sub: 'LCA / VVG',
-          href: '/services/assurance-sante',
-        },
-        {
-          id: 'life',
-          label: 'Assurance vie et prévoyance',
-          sub: '2e et 3e piliers',
-          href: '/services/assurance-vie',
-        },
-        {
-          id: 'home',
-          label: 'Assurance habitation',
-          sub: 'RC et ménage',
-          href: '/services/assurance-habitation',
         },
         {
           id: 'car',
@@ -618,38 +600,61 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           href: '/services/assurance-voiture',
         },
         {
+          id: 'home',
+          label: 'Assurance ménage et responsabilité civile',
+          sub: 'Biens et tiers',
+          href: '/services/assurance-habitation',
+        },
+        {
+          id: 'life',
+          label: 'Assurance vie et prévoyance',
+          sub: '3e pilier',
+          href: '/services/assurance-vie',
+        },
+        {
+          id: 'legal-protection',
+          label: 'Protection juridique',
+          sub: 'Travail, bail, circulation',
+          href: '/services/assurance-protection-juridique',
+        },
+        {
           id: 'travel',
           label: 'Assurance voyage',
-          sub: 'Assistance',
+          sub: 'Annulation et assistance',
           href: '/services/assurance-voyage',
         },
       ],
     },
     whyColos: {
       eyebrow: 'Pourquoi COLOS',
-      title: 'Un conseil qui commence par votre situation.',
-      description: 'Expliquez vos attentes à COLOS pour examiner les garanties, les coûts et les conditions qui comptent pour vous.',
-      cta: 'Poser une question à COLOS',
+      title: 'Ce qui compte vraiment dans un comparatif d’assurances',
+      description: 'Une prime plus basse ne signifie pas forcément une meilleure assurance. Avant de changer de contrat, posez-vous ces questions. Un bon comparatif consiste à comprendre ces différences, pas seulement à trouver le montant le plus bas.',
+      cta: 'Discuter de mes contrats',
       values: [
         {
           number: '01',
-          title: 'Une démarche personnelle',
-          body: 'Vous expliquez ce dont vous avez besoin, sans devoir choisir vous-même une formule avant le premier contact.',
+          title: 'Quels risques sont réellement couverts ?',
+          body: 'Deux produits qui portent le même nom peuvent offrir des prestations différentes.',
         },
         {
           number: '02',
-          title: 'Au-delà du montant des primes',
-          body: 'Les garanties, franchises, exclusions et conditions sont aussi importantes que le prix affiché.',
+          title: 'Quelle somme reste à ma charge ?',
+          body: 'Une franchise ou un autre montant de participation peut faire une grande différence lors d’un sinistre.',
         },
         {
           number: '03',
-          title: 'Des informations transparentes',
-          body: 'Les modalités de l’accompagnement et les éventuels frais doivent pouvoir être clarifiés avant une décision.',
+          title: 'Quelles situations sont exclues ?',
+          body: 'Une assurance peut couvrir certains événements, mais prévoir des exclusions ou des plafonds particuliers.',
         },
         {
           number: '04',
-          title: 'Une demande sans engagement de souscription',
-          body: 'Prendre contact ne résilie aucun contrat et ne déclenche pas automatiquement une adhésion.',
+          title: 'Puis-je modifier ou résilier mon contrat ?',
+          body: 'Les délais et les conséquences d’une résiliation varient selon le type d’assurance.',
+        },
+        {
+          number: '05',
+          title: 'Ai-je déjà une couverture similaire ?',
+          body: 'Certains risques peuvent être partiellement assurés par un autre contrat ou une prestation existante.',
         },
       ],
       metrics: [
@@ -729,8 +734,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
     },
     trustSection: {
       eyebrow: 'Confiance et transparence',
-      title: 'Des informations que vous pouvez vérifier.',
-      description: 'Avant de transmettre vos coordonnées, découvrez qui traite votre demande et comment se déroule la prise de contact.',
+      title: 'COLOS SA : un interlocuteur en Suisse',
+      description: 'Pour demander un conseil en assurance, il est important de savoir à quelle entreprise vous transmettez vos informations. COLOS SA publie ses coordonnées et ses informations légales, dont le numéro FINMA F01459929. Pour un rendez-vous dans les locaux, contactez l’équipe au préalable.',
       cards: [
         {
           title: 'Une société enregistrée en Suisse',
@@ -754,14 +759,50 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
     },
     faqSection: {
       eyebrow: 'Questions fréquentes',
-      title: 'Tout savoir avant de nous contacter.',
+      title: 'Questions fréquentes avant de contacter un courtier',
       description: 'Des réponses concrètes aux questions que l’on se pose avant de demander un conseil en assurances en Suisse.',
-      footerText: 'Votre question ne figure pas ici ? Décrivez votre besoin, et notre équipe pourra vous contacter.',
-      footerCta: 'Envoyer ma demande',
+      footerText: 'Vous n’avez pas besoin de décider aujourd’hui. Si vous souhaitez comprendre une garantie, examiner une prime ou vous renseigner sur une nouvelle couverture, envoyez votre demande à COLOS. L’envoi du formulaire est une simple prise de contact.',
+      footerCta: 'Demander un conseil en assurances',
       items: [
         {
-          question: 'Que fait un courtier en assurances en Suisse ?',
-          answer: 'Un courtier en assurances vous accompagne dans l’analyse de vos besoins et l’examen des solutions d’assurance disponibles. Il peut vous aider à comprendre les garanties, les franchises, les limites de couverture et les conditions contractuelles avant votre décision.',
+          question: 'Pourquoi faire appel à un courtier en assurances en Suisse ?',
+          answer: 'Un courtier peut vous aider à identifier les questions importantes concernant vos assurances, à comprendre les différences entre certaines couvertures et à examiner les solutions accessibles selon votre situation. Il peut être utile lorsque plusieurs contrats ou conditions doivent être étudiés.',
+        },
+        {
+          question: 'Quelle est la différence entre un courtier indépendant et un agent d’assurance ?',
+          answer: 'Un agent lié représente une ou plusieurs entreprises dans le cadre de ses relations de distribution. Un intermédiaire non lié agit sans le même type de rattachement. Son statut, ses relations avec les assureurs et ses modalités de rémunération doivent pouvoir être clarifiés. Pour une entreprise donnée, il convient de vérifier les informations déclarées et les données du registre applicable.',
+        },
+        {
+          question: 'Les conseils d’un courtier sont-ils gratuits ?',
+          answer: 'Les modalités dépendent du service et du mode de rémunération. Certains intermédiaires sont rémunérés par des assureurs, tandis que d’autres prestations peuvent entraîner des honoraires. Demandez une explication des éventuels frais et de la rémunération avant de vous engager.',
+        },
+        {
+          question: 'Un courtier peut-il comparer toutes les assurances suisses ?',
+          answer: 'Pas nécessairement. Le nombre de compagnies et de produits examinés dépend notamment des relations de distribution, du service proposé et de votre situation. Il est utile de demander sur quel périmètre porte la comparaison.',
+        },
+        {
+          question: 'Dois-je changer d’assurance si je contacte COLOS ?',
+          answer: 'Non. Vous pouvez transmettre une demande pour comprendre votre couverture ou discuter de différentes possibilités. Une prise de contact ne résilie pas un contrat et ne vous oblige pas à en souscrire un nouveau.',
+        },
+        {
+          question: 'Puis-je demander un conseil pour plusieurs assurances ?',
+          answer: 'Oui. Vous pouvez mentionner plusieurs sujets dans votre message. Par exemple, une assurance maladie, une assurance voiture et une responsabilité civile privée. L’équipe pourra préciser le périmètre de votre demande lors du contact.',
+        },
+        {
+          question: 'Dois-je envoyer mes contrats dès le premier message ?',
+          answer: 'Non. Vous pouvez commencer par indiquer le type d’assurance et votre question. Si des documents sont nécessaires par la suite, il convient d’utiliser un moyen de transmission adapté à leur confidentialité.',
+        },
+        {
+          question: 'Peut-on obtenir un devis immédiatement ?',
+          answer: 'Le formulaire COLOS ne calcule pas automatiquement un devis. Une éventuelle offre peut nécessiter des renseignements complémentaires et dépend des produits disponibles ainsi que des conditions de souscription.',
+        },
+        {
+          question: 'Comment savoir si mes données sont utilisées correctement ?',
+          answer: 'Avant l’envoi, consultez la politique de confidentialité afin de connaître les informations collectées, leur utilisation et les modalités de contact. Vous pouvez également contacter COLOS pour obtenir des précisions.',
+          link: {
+            label: 'Politique de confidentialité',
+            href: '/privacy',
+          },
         },
         {
           question: 'Comment demander un conseil à COLOS ?',
@@ -778,18 +819,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
         {
           question: 'Puis-je demander une analyse de mes contrats actuels ?',
           answer: 'Oui. Vous pouvez expliquer les assurances dont vous disposez et les points que vous souhaitez vérifier : montant des primes, garanties, franchises, exclusions ou échéances. COLOS pourra vous indiquer les informations nécessaires à l’examen de votre dossier.',
-        },
-        {
-          question: 'Le formulaire permet-il d’obtenir un devis instantané ?',
-          answer: 'Non. Ce formulaire est une demande de contact destinée à un conseiller. Il ne calcule pas automatiquement un tarif définitif et ne garantit pas qu’une offre sera disponible immédiatement.',
-        },
-        {
-          question: 'Ma demande m’engage-t-elle à changer ou à souscrire une assurance ?',
-          answer: 'Non. Remplir le formulaire ne modifie aucun contrat existant et ne souscrit aucune nouvelle assurance. Toute démarche contractuelle éventuelle fait l’objet d’un processus distinct.',
-        },
-        {
-          question: 'Les services de COLOS sont-ils payants ?',
-          answer: 'Les éventuels frais et modalités de rémunération dépendent du service proposé. Demandez à l’équipe COLOS de vous préciser les conditions applicables avant de donner suite à une recommandation.',
         },
         {
           question: 'Quelle différence existe-t-il entre l’assurance de base LAMal et les complémentaires ?',
@@ -820,16 +849,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           answer: 'Ces deux domaines figurent parmi les services présentés sur le site COLOS. Vous pouvez les sélectionner dans votre demande ou les préciser dans votre message.',
         },
         {
-          question: 'Puis-je faire une demande pour plusieurs assurances ?',
-          answer: 'Oui. Dans votre message, indiquez les domaines que vous souhaitez examiner. L’équipe pourra clarifier la portée de votre demande lors de la prise de contact.',
-        },
-        {
           question: 'Je viens d’arriver en Suisse : puis-je vous contacter ?',
           answer: 'Oui. Indiquez dans votre message que vous êtes nouvellement arrivé et précisez les assurances sur lesquelles vous souhaitez être renseigné. Les obligations et délais applicables dépendent de votre situation.',
-        },
-        {
-          question: 'Quelles informations dois-je préparer avant un échange ?',
-          answer: 'Pour une première prise de contact, votre type d’assurance, votre lieu de résidence et vos coordonnées suffisent généralement pour expliquer votre besoin. Si des documents supplémentaires sont nécessaires, l’équipe pourra vous les demander par un moyen approprié. Ne transmettez pas de données médicales sensibles dans le formulaire général.',
         },
         {
           question: 'Comment puis-je vérifier les informations légales de COLOS ?',
@@ -837,14 +858,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           link: {
             label: 'Mentions légales',
             href: '/impressum',
-          },
-        },
-        {
-          question: 'Comment mes informations personnelles sont-elles utilisées ?',
-          answer: 'Les données fournies servent à traiter votre demande de contact. Pour connaître les détails des traitements, les destinataires éventuels et vos droits, consultez la politique de confidentialité de COLOS avant d’envoyer le formulaire.',
-          link: {
-            label: 'Politique de confidentialité',
-            href: '/privacy',
           },
         },
       ],
@@ -2157,8 +2170,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       titlePrefix: 'Ihre Versicherungen,',
       titleHighlight: 'verständlich',
       titleSuffix: 'erklärt.',
-      description: 'Sie möchten Versicherungen vergleichen, bestehende Verträge prüfen oder eine passende Deckung finden? COLOS SA hilft Ihnen, Ihren Bedarf bei Kranken-, Auto-, Hausrat- und Lebensversicherungen sowie in der Vorsorge zu klären.',
-      primaryCta: 'Mehr erfahren',
+      description: 'Zu viele Versicherungen, zu wenig Überblick? Vielleicht bezahlen Sie für Leistungen, die Sie nicht brauchen. Vielleicht fehlt eine wichtige Deckung. COLOS SA ist Ihr Ansprechpartner für Versicherungsfragen in der Schweiz: Wir helfen Ihnen, Ihre Bedürfnisse zu klären, bestehende Verträge besser zu verstehen und mögliche Versicherungslösungen zu besprechen.',
+      primaryCta: 'Versicherungsbereiche entdecken',
       secondaryCta: 'Beratung anfragen',
       startComparision: 'Vergleich starten',
       stats: [
@@ -2301,67 +2314,49 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
     },
     howItWorks: {
       eyebrow: 'Unser Ansatz',
-      title: 'Zuerst Ihre Bedürfnisse. Dann die Möglichkeiten.',
-      description: 'Bei einer Versicherung kommt es auf mehr an als auf die monatliche Prämie. Auch Franchisen, Leistungen, Ausschlüsse und Vertragsbedingungen zählen.',
-      detail: 'Zuerst klären wir, was Sie suchen. Ob Sie bereits einen Vertrag haben oder eine neue Deckung prüfen möchten, schildern Sie uns Ihre Situation und fragen Sie ein Gespräch an.',
-      cta: 'Mit einer Beratungsperson sprechen',
+      title: 'Wie läuft eine Versicherungsanfrage bei COLOS ab?',
+      description: 'Sie müssen sich nicht bereits für eine Versicherung entschieden haben, bevor Sie COLOS kontaktieren. Vielleicht möchten Sie eine bestehende Police prüfen, eine neue Versicherung abschliessen oder einfach verstehen, welche Möglichkeiten bestehen. Der erste Schritt ist eine kurze Kontaktanfrage.',
+      detail: 'Ein Versicherungsbroker stellt den Versicherungsschutz normalerweise nicht selbst bereit. Er unterstützt Sie dabei, Versicherungsbedürfnisse zu klären, Angebote zu prüfen und Unterschiede zwischen Vertragsbedingungen besser zu verstehen. Welche Versicherer und Produkte tatsächlich geprüft werden können, hängt vom jeweiligen Vermittlungsangebot ab.',
+      cta: 'Meine Versicherungsfragen besprechen',
       imageAlt: 'Gespräch zur Versicherungsberatung',
       photoTitle: 'Ein persönliches Gespräch',
       photoDescription: 'Damit Sie Ihre Möglichkeiten besser verstehen',
       steps: [
         {
           number: '01',
-          title: 'Ihre Anfrage',
-          description: 'Wählen Sie den Versicherungsbereich und geben Sie Ihre Kontaktdaten an. Sie können Ihre Situation auch kurz beschreiben.',
+          title: 'Beschreiben Sie Ihre Situation',
+          description: 'Wählen Sie den Versicherungsbereich, der Sie interessiert. Wenn Sie bereits eine Police besitzen, können Sie dies im Nachrichtenfeld erwähnen. Vertrauliche Dokumente oder detaillierte Gesundheitsdaten sind beim ersten Kontakt nicht nötig.',
         },
         {
           number: '02',
-          title: 'Ein Gespräch Über Ihren Bedarf',
-          description: 'Das COLOS-Team meldet sich, um Ihre Anfrage, Ihre aktuelle Deckung und die offenen Fragen zu verstehen.',
+          title: 'COLOS erhält Ihre Anfrage',
+          description: 'Je nach Anliegen kann eine zuständige Person mit Ihnen Kontakt aufnehmen und klären, welche Informationen für die weitere Prüfung erforderlich sind. Eine Anfrage ist noch keine Offerte und kein Vertragsabschluss.',
         },
         {
           number: '03',
-          title: 'Was Sie vergleichen können',
-          description: 'Je nach Versicherung können Sie vor Ihrer Entscheidung Prämien, Franchisen, Leistungen, Ausschlüsse und Bedingungen prüfen.',
+          title: 'Besprechen Sie Ihre Möglichkeiten',
+          description: 'Welche Risiken möchten Sie versichern? Welche Deckungen bestehen bereits? Welche Ausschlüsse oder Selbstbehalte gelten, und was ist bei einem möglichen Wechsel zu beachten?',
         },
         {
           number: '04',
-          title: 'Sie entscheiden Über das weitere Vorgehen',
-          description: 'Nehmen Sie sich Zeit, um die Möglichkeiten zu prüfen. Das Absenden des Formulars ändert keinen Vertrag.',
+          title: 'Entscheiden Sie informiert',
+          description: 'Bevor Sie einen neuen Vertrag abschliessen oder eine bestehende Police kündigen, sollten Sie die wichtigsten Bedingungen verstehen. Sie entscheiden selbst, ob und wie Sie weiter vorgehen.',
         },
       ],
     },
     insurerLogos: {
       tagline: 'Schweizer Versicherer zur Orientierung',
       eyebrow: 'Versicherungen',
-      title: 'Zu welcher Versicherung wünschen Sie eine Beratung?',
-      description: 'Entdecken Sie die Versicherungsbereiche von COLOS. Im Formular können Sie auch mehrere Anliegen angeben.',
+      title: 'Welche Versicherung beschäftigt Sie gerade?',
+      description: 'Sie müssen nicht alle Ihre Versicherungen gleichzeitig überprüfen. Wählen Sie einfach das Thema, bei dem Sie Unterstützung möchten.',
       linkLabel: 'Entdecken',
-      cta: 'Beratung anfragen',
+      cta: 'Mein Versicherungsthema besprechen',
       coverageTypes: [
         {
           id: 'basic-health',
-          label: 'Obligatorische Krankenversicherung',
-          sub: 'KVG / LAMal',
+          label: 'Krankenkasse und Zusatzversicherung',
+          sub: 'KVG / VVG',
           href: '/services/assurance-sante',
-        },
-        {
-          id: 'supplementary-health',
-          label: 'Krankenzusatzversicherung',
-          sub: 'VVG / LCA',
-          href: '/services/assurance-sante',
-        },
-        {
-          id: 'life',
-          label: 'Lebensversicherung und Vorsorge',
-          sub: '2. und 3. Säule',
-          href: '/services/assurance-vie',
-        },
-        {
-          id: 'home',
-          label: 'Hausratversicherung',
-          sub: 'Privathaftpflicht und Hausrat',
-          href: '/services/assurance-habitation',
         },
         {
           id: 'car',
@@ -2370,38 +2365,61 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           href: '/services/assurance-voiture',
         },
         {
+          id: 'home',
+          label: 'Hausrat und Privathaftpflicht',
+          sub: 'Eigene Sachen und Dritte',
+          href: '/services/assurance-habitation',
+        },
+        {
+          id: 'life',
+          label: 'Lebensversicherung und Vorsorge',
+          sub: 'Risikoschutz und Säule 3',
+          href: '/services/assurance-vie',
+        },
+        {
+          id: 'legal-protection',
+          label: 'Rechtsschutzversicherung',
+          sub: 'Privat und Verkehr',
+          href: '/services/assurance-protection-juridique',
+        },
+        {
           id: 'travel',
           label: 'Reiseversicherung',
-          sub: 'Assistance',
+          sub: 'Annullierung und Assistance',
           href: '/services/assurance-voyage',
         },
       ],
     },
     whyColos: {
       eyebrow: 'Warum COLOS',
-      title: 'Beratung, die bei Ihrer Situation ansetzt.',
-      description: 'Schildern Sie uns, was Ihnen wichtig ist. Gemeinsam können wir die relevanten Leistungen, Kosten und Bedingungen prüfen.',
-      cta: 'COLOS eine Frage stellen',
+      title: 'Versicherungen vergleichen: Der günstigste Preis ist nicht alles',
+      description: 'Eine Versicherung wird häufig über die Prämie beurteilt. Der Preis ist wichtig, zeigt aber nur einen Teil des Bildes. Welche Versicherung die bessere Wahl ist, hängt davon ab, welches Risiko Sie versichern möchten und welche Kosten Sie im Schadenfall selbst tragen könnten.',
+      cta: 'Meine aktuellen Verträge besprechen',
       values: [
         {
           number: '01',
-          title: 'Persönliche Beratung',
-          body: 'Sie erklären, was Sie brauchen. Vor dem ersten Kontakt müssen Sie sich noch für kein Versicherungsangebot entscheiden.',
+          title: 'Was ist versichert?',
+          body: 'Sind die Risiken eingeschlossen, die für Sie wichtig sind?',
         },
         {
           number: '02',
-          title: 'Mehr als die Prämie',
-          body: 'Leistungen, Franchisen, Ausschlüsse und Vertragsbedingungen sind genauso wichtig wie der Preis.',
+          title: 'Was ist ausgeschlossen?',
+          body: 'Bei welchen Situationen zahlt der Versicherer nicht?',
         },
         {
           number: '03',
-          title: 'Klare Informationen',
-          body: 'Klären Sie vor Ihrer Entscheidung, wie die Beratung abläuft und welche Kosten anfallen können.',
+          title: 'Wie hoch ist Ihr Selbstbehalt?',
+          body: 'Welchen Teil eines Schadens müssen Sie selbst bezahlen?',
         },
         {
           number: '04',
-          title: 'Eine unverbindliche Anfrage',
-          body: 'Mit einer Kontaktanfrage kündigen Sie keinen Vertrag und schliessen keine Versicherung ab.',
+          title: 'Welche Grenzen gelten?',
+          body: 'Gibt es Höchstbeträge, Wartefristen oder besondere Bedingungen?',
+        },
+        {
+          number: '05',
+          title: 'Wie flexibel ist der Vertrag?',
+          body: 'Wann können Sie kündigen oder die Leistungen anpassen?',
         },
       ],
       metrics: [
@@ -2481,8 +2499,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
     },
     trustSection: {
       eyebrow: 'Vertrauen und Transparenz',
-      title: 'Angaben, die Sie überprüfen können.',
-      description: 'Informieren Sie sich vor dem Absenden, wer Ihre Anfrage bearbeitet und wie die Kontaktaufnahme abläuft.',
+      title: 'Transparenz bei Versicherungsberatung und Vermittlung',
+      description: 'Wenn Sie einen Versicherungsbroker kontaktieren, sollten Sie nachvollziehen können, welche Dienstleistungen angeboten werden und welche Möglichkeiten tatsächlich geprüft werden können. Ob für Ihre Anfrage Kosten entstehen und wie eine allfällige Vermittlung vergütet wird, sollte vor einem verbindlichen Auftrag transparent erklärt werden.',
       cards: [
         {
           title: 'Ein registriertes Schweizer Unternehmen',
@@ -2506,38 +2524,86 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
     },
     faqSection: {
       eyebrow: 'Häufige Fragen',
-      title: 'Was Sie vor der Kontaktaufnahme wissen möchten',
+      title: 'Häufige Fragen zu Versicherungsbrokern in der Schweiz',
       description: 'Antworten auf häufige Fragen zur Versicherungsberatung in der Schweiz.',
-      footerText: 'Haben Sie eine andere Frage? Schildern Sie Ihr Anliegen, damit sich unser Team bei Ihnen melden kann.',
-      footerCta: 'Anfrage senden',
+      footerText: 'Ob Sie Ihre Krankenkasse prüfen, eine Autoversicherung anfragen oder bestehende Verträge besser verstehen möchten: Der erste Schritt muss nicht kompliziert sein. Ein Versicherungswechsel ist nicht zwingend notwendig, nur weil Sie eine Beratung anfragen.',
+      footerCta: 'Jetzt Versicherungsberatung anfragen',
       items: [
         {
-          question: 'Was macht ein Versicherungsmakler in der Schweiz?',
-          answer: 'Ein Versicherungsmakler hilft Ihnen, Ihren Bedarf zu klären und verfügbare Versicherungen zu prüfen. Vor Ihrer Entscheidung kann er Ihnen Leistungen, Franchisen, Deckungsgrenzen und Vertragsbedingungen erklären.',
+          question: 'Was ist ein Versicherungsbroker?',
+          answer: 'Ein Versicherungsbroker unterstützt Kundinnen und Kunden bei der Einordnung ihrer Versicherungsbedürfnisse und bei der Prüfung möglicher Versicherungslösungen. Er ist nicht selbst der Versicherer, der die vereinbarten Risiken übernimmt.',
         },
         {
-          question: 'Wie frage ich eine Beratung bei COLOS an?',
-          answer: 'Geben Sie im Formular Ihre Kontaktdaten und die gewünschte Versicherungsart an. Das COLOS-Team kann sich dann bei Ihnen melden, um Ihre Anfrage und die nächsten Schritte zu besprechen.',
+          question: 'Was ist der Unterschied zwischen einem Versicherungsbroker und einem Versicherungsagenten?',
+          answer: 'Ein Versicherungsagent vermittelt grundsätzlich im Rahmen seiner Beziehung zu einem oder mehreren Versicherungsunternehmen. Bei einem Broker beziehungsweise ungebundenen Versicherungsvermittler bestehen andere Anforderungen an die Art der Vermittlung. Lassen Sie sich erklären, welche Versicherer vertreten oder berücksichtigt werden und welche Vermittlungsbeziehungen bestehen.',
+        },
+        {
+          question: 'Lohnt sich eine Versicherungsberatung?',
+          answer: 'Eine Beratung kann besonders dann hilfreich sein, wenn Sie mehrere Policen haben, Vertragsbedingungen nicht verstehen oder sich Ihre persönliche Situation verändert hat. Sie kann auch helfen, Fragen für einen Vergleich oder einen möglichen Wechsel vorzubereiten.',
+        },
+        {
+          question: 'Muss ich meine Versicherung wechseln, wenn ich einen Broker kontaktiere?',
+          answer: 'Nein. Sie können eine Kontaktanfrage stellen, ohne bestehende Verträge zu kündigen oder eine neue Versicherung abzuschliessen.',
+        },
+        {
+          question: 'Kann ein Versicherungsbroker meine Krankenkasse wechseln?',
+          answer: 'Ein Broker kann je nach angebotener Dienstleistung beim Verständnis der Wechselmöglichkeiten und bei administrativen Fragen unterstützen. Welche konkreten Schritte COLOS in Ihrem Fall übernehmen kann, muss im Beratungsgespräch geklärt werden. Das Kontaktformular selbst bewirkt keinen Krankenkassenwechsel.',
+          link: {
+            label: 'Krankenkasse wechseln',
+            href: '/advice/switch-health',
+          },
+        },
+        {
+          question: 'Kann ich mehrere Versicherungen gleichzeitig überprüfen lassen?',
+          answer: 'Ja. Sie können in Ihrer Anfrage mehrere Versicherungskategorien nennen. So kann das Team erkennen, welche Themen Sie besprechen möchten.',
+        },
+        {
+          question: 'Ist die günstigste Versicherung automatisch die beste?',
+          answer: 'Nein. Neben der Prämie sind die versicherten Leistungen, Franchisen, Ausschlüsse und Vertragsbedingungen entscheidend. Der günstigste Preis kann mit einem höheren finanziellen Risiko verbunden sein.',
+        },
+        {
+          question: 'Werden wirklich alle Schweizer Versicherungen verglichen?',
+          answer: 'Das kann nicht pauschal zugesichert werden. Der Umfang hängt von den angebotenen Dienstleistungen und den tatsächlich zugänglichen Versicherungsprodukten ab. Fragen Sie bei Bedarf nach, welche Anbieter berücksichtigt werden.',
+        },
+        {
+          question: 'Ist eine Anfrage bei COLOS unverbindlich?',
+          answer: 'Das Absenden des Kontaktformulars ist eine Kontaktanfrage und kein Versicherungsabschluss. Die Bedingungen einer späteren Dienstleistung oder Vermittlung sollten vor einem verbindlichen Auftrag geklärt werden.',
+        },
+        {
+          question: 'Muss ich meine Policen bereits beim ersten Kontakt hochladen?',
+          answer: 'Nein. Beschreiben Sie zunächst Ihre Frage oder die Art der Versicherung. Falls später Unterlagen erforderlich sind, kann ein geeigneter Übermittlungsweg vereinbart werden.',
+        },
+        {
+          question: 'Kann ich eine Lebensversicherung einfach durch eine günstigere ersetzen?',
+          answer: 'Ein solcher Wechsel sollte sorgfältig geprüft werden. Bei Lebensversicherungen können insbesondere Rückkaufswerte, Gesundheitsprüfungen und langfristige Vertragsbedingungen relevant sein. Eine niedrigere neue Prämie allein reicht nicht als Entscheidungsgrundlage.',
+        },
+        {
+          question: 'Was muss ich beim Wechsel einer Krankenzusatzversicherung beachten?',
+          answer: 'Freiwillige Zusatzversicherungen können Gesundheitsprüfungen und besondere Aufnahmebedingungen vorsehen. Kündigen Sie eine bestehende Zusatzversicherung nicht vorschnell, bevor die Bedingungen einer neuen Deckung und eine allfällige Aufnahme geklärt sind.',
+        },
+        {
+          question: 'Erhalte ich direkt nach dem Formular eine Versicherungsofferte?',
+          answer: 'Nein. Das Formular übermittelt Ihre Anfrage. Für eine konkrete Offerte können weitere Angaben und eine individuelle Prüfung notwendig sein.',
+        },
+        {
+          question: 'Kann ich COLOS auch kontaktieren, wenn ich noch keine Versicherung ausgewählt habe?',
+          answer: 'Ja. Sie können Ihre Situation schildern und fragen, welche Punkte vor einer Entscheidung wichtig sind.',
+        },
+        {
+          question: 'Wo finde ich weitere Informationen zu COLOS?',
+          answer: 'Auf der Kontaktseite, der Seite «Über uns» und in den rechtlichen Informationen finden Sie die veröffentlichten Unternehmensangaben.',
+          link: {
+            label: 'Impressum',
+            href: '/impressum',
+          },
         },
         {
           question: 'Was passiert nach dem Absenden des Formulars?',
           answer: 'Ihre Anfrage geht an COLOS. Das Team kann Sie kontaktieren, um Ihre Situation besser zu verstehen. Mit dem Absenden schliessen Sie keine Versicherung ab.',
         },
         {
-          question: 'Muss ich bereits einen Versicherer ausgewählt haben?',
-          answer: 'Sie können beschreiben, was Sie suchen oder welche bestehende Deckung Sie prüfen möchten. Für eine Kontaktanfrage brauchen Sie noch keinen Versicherer auszuwählen.',
-        },
-        {
           question: 'Kann ich meine bestehenden Verträge prüfen lassen?',
           answer: 'Ja. Beschreiben Sie Ihre bestehenden Versicherungen und die Punkte, die Sie prüfen möchten, etwa Prämien, Leistungen, Franchisen, Ausschlüsse oder Kündigungstermine. COLOS kann Ihnen sagen, welche Informationen dafür nötig sind.',
-        },
-        {
-          question: 'Erhalte ich Über das Formular sofort eine Offerte?',
-          answer: 'Das Formular leitet Ihre Kontaktanfrage an eine Beratungsperson weiter. Es berechnet keine endgültige Prämie und garantiert keine sofortige Offerte.',
-        },
-        {
-          question: 'Verpflichte ich mich, eine Versicherung zu wechseln oder abzuschliessen?',
-          answer: 'Das Absenden ändert keine bestehenden Verträge und schliesst keine neue Versicherung ab. Allfällige Vertragsschritte erfolgen separat.',
         },
         {
           question: 'Sind die Dienstleistungen von COLOS kostenpflichtig?',
@@ -2557,7 +2623,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
         },
         {
           question: 'Kann ich bei COLOS Autoversicherungen vergleichen?',
-          answer: 'Sie können mit uns Über Motorfahrzeughaftpflicht, Teilkasko und Vollkasko sprechen. Welche Leistungen und Deckungsgrenzen relevant sind, hängt von Ihrem Fahrzeug und Ihrer Situation ab.',
+          answer: 'Sie können mit uns über Motorfahrzeughaftpflicht, Teilkasko und Vollkasko sprechen. Welche Leistungen und Deckungsgrenzen relevant sind, hängt von Ihrem Fahrzeug und Ihrer Situation ab.',
         },
         {
           question: 'Was ist der Unterschied zwischen Hausrat- und Privathaftpflichtversicherung?',
@@ -2572,28 +2638,12 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           answer: 'Beide gehören zu den aufgeführten Dienstleistungen. Wählen Sie die entsprechende Kategorie im Formular oder erwähnen Sie sie in Ihrer Nachricht.',
         },
         {
-          question: 'Kann ich mehrere Versicherungen in einer Anfrage angeben?',
-          answer: 'Ja. Nennen Sie in Ihrer Nachricht die Versicherungen, die Sie prüfen möchten. Das Team kann beim ersten Kontakt den Umfang Ihrer Anfrage mit Ihnen klären.',
-        },
-        {
           question: 'Ich bin neu in der Schweiz. Kann ich mich an COLOS wenden?',
           answer: 'Ja. Erwähnen Sie Ihren Zuzug und geben Sie an, zu welchen Versicherungen Sie Fragen haben. Die geltenden Pflichten und Fristen hängen von Ihrer Situation ab.',
         },
         {
-          question: 'Welche Informationen sollte ich für das erste Gespräch bereithalten?',
-          answer: 'Für den Einstieg reichen meist die Versicherungsart, Ihr Wohnort und Ihre Kontaktdaten. Weitere Unterlagen kann das Team auf geeignetem Weg anfordern. Bitte geben Sie in diesem Formular keine sensiblen Gesundheitsdaten an.',
-        },
-        {
-          question: 'Wie überprüfe ich die rechtlichen Angaben von COLOS?',
-          answer: 'Im Impressum finden Sie die Firmenangaben, die UID und die von COLOS angegebene FINMA-Nummer. Sie können die Angaben in den offiziellen Registern prüfen. Ein Registereintrag garantiert weder Einsparungen noch ein bestimmtes Ergebnis.',
-          link: {
-            label: 'Impressum',
-            href: '/impressum',
-          },
-        },
-        {
           question: 'Wie werden meine personenbezogenen Daten verwendet?',
-          answer: 'Ihre Angaben dienen der Bearbeitung Ihrer Kontaktanfrage. In der Datenschutzerklärung von COLOS erfahren Sie mehr Über die Verarbeitung, mögliche Empfänger und Ihre Rechte.',
+          answer: 'Ihre Angaben dienen der Bearbeitung Ihrer Kontaktanfrage. In der Datenschutzerklärung von COLOS erfahren Sie mehr über die Verarbeitung, mögliche Empfänger und Ihre Rechte.',
           link: {
             label: 'Datenschutzerklärung',
             href: '/privacy',
@@ -2602,8 +2652,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       ],
     },
     footerSection: {
-      heading: 'Sprechen wir Über Ihre Versicherungen.',
-      description: 'Sie möchten Informationen, einen bestehenden Vertrag prüfen lassen oder passende Möglichkeiten kennenlernen? Senden Sie uns Ihre Anfrage Über das Formular.',
+      heading: 'Sprechen wir über Ihre Versicherungen.',
+      description: 'Sie möchten Informationen, einen bestehenden Vertrag prüfen lassen oder passende Möglichkeiten kennenlernen? Senden Sie uns Ihre Anfrage über das Formular.',
       phoneLabel: 'Telefon',
       emailLabel: 'E-Mail',
       officeLabel: 'Büro',

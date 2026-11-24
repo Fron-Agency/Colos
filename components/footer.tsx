@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from '@/components/localized-link'
 import { MapPin, Phone, Mail, PaperclipIcon, CheckCircle } from 'lucide-react'
 import translations, { Language } from '@/lib/translations'
+import { homeAnchors } from '@/lib/home-anchors'
 import { useLanguage } from './app-shell'
 import type { LeadForm } from '@/content/landing/types'
 
@@ -25,6 +26,13 @@ const extraFields: Record<Language, { postcode: string; choose: string }> = {
   it: { postcode: 'NPA (facoltativo)', choose: 'Selezioni (facoltativo)' },
 }
 
+const privateLiability: Record<Language, string> = {
+  fr: 'Responsabilité civile privée',
+  de: 'Privathaftpflicht',
+  en: 'Personal liability',
+  it: 'Responsabilità civile privata',
+}
+
 function insuranceOptions(lang: Language) {
   const { insurerLogos, services, footerSection } = translations[lang]
   return [
@@ -32,7 +40,7 @@ function insuranceOptions(lang: Language) {
     ...services.items
       .filter(({ id }) => id === 'juridique' || id === 'animaux')
       .map(({ id, title }) => ({ id, label: title })),
-    ...(lang === 'de' ? [{ id: 'private-liability', label: 'Privathaftpflicht' }] : []),
+    { id: 'private-liability', label: privateLiability[lang] },
     { id: 'other', label: footerSection.otherInsurance },
   ]
 }
@@ -100,7 +108,7 @@ export function Footer({
 
   const contactBand = (
       <div
-        id={part === 'contact' ? leadForm?.id ?? 'contact' : undefined}
+        id={part === 'contact' ? leadForm?.id ?? 'contact' : homeAnchors[lang].form === 'contact' ? undefined : homeAnchors[lang].form}
         className="scroll-mt-24 border-b border-white/10 bg-foreground text-white"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">

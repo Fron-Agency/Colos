@@ -34,9 +34,17 @@ const paths = [
   ['/blog', '/de/blog', '/en/blog'],
   ['/confidentialite', '/de/datenschutz', '/en/privacy'],
   ['/mentions-legales', '/de/impressum', '/en/legal-notice'],
-  // Structured landing pages. null = language edition not yet published.
+  // Structured landing pages. null = language edition not published (draft or none).
   ['/changer-caisse-maladie', '/de/krankenkasse-wechseln', null],
+  ['/courtier-assurance-lausanne', null, null],
+  [null, '/de/autoversicherung-wechseln', null],
+  [null, '/de/privathaftpflichtversicherung', null],
+  [null, '/de/krankenkassenofferte', null],
+  ['/devis-assurance-voyage', null, null],
+  ['/devis-assurance-auto', null, null],
 ]
+// Landing pages have no Italian edition, so the review-mode switcher offers no `it`.
+const landingGroups = new Set(paths.slice(8))
 const services = [
   [
     'assurance-sante',
@@ -125,8 +133,17 @@ const index = new Set(
     .map((_, e) => xml(e).text())
     .get(),
 )
-assert.equal(index.size, 47)
-for (const path of ['/changer-caisse-maladie', '/de/krankenkasse-wechseln'])
+assert.equal(index.size, 53)
+for (const path of [
+  '/changer-caisse-maladie',
+  '/de/krankenkasse-wechseln',
+  '/courtier-assurance-lausanne',
+  '/de/autoversicherung-wechseln',
+  '/de/privathaftpflichtversicherung',
+  '/de/krankenkassenofferte',
+  '/devis-assurance-voyage',
+  '/devis-assurance-auto',
+])
   assert(
     xml('url')
       .toArray()
@@ -153,9 +170,18 @@ const drafts = [
   '/it/protezione-dei-dati',
   '/it/note-legali',
   ...services.map((row) => '/it/' + row[5]),
-  '/de/autoversicherung-wechseln',
-  '/de/privathaftpflichtversicherung',
-  '/courtier-assurance-lausanne',
+  // Generated translations awaiting editorial review (never published, never in the sitemap).
+  '/en/switch-health-insurance',
+  '/changer-assurance-voiture',
+  '/en/switch-car-insurance',
+  '/assurance-responsabilite-civile',
+  '/en/personal-liability-insurance',
+  '/offre-assurance-maladie',
+  '/en/health-insurance-quote',
+  '/de/reiseversicherung-offerte',
+  '/en/travel-insurance-quote',
+  '/de/autoversicherung-offerte',
+  '/en/car-insurance-quote',
 ]
 if (review) drafts.forEach((p) => known.add(p))
 let links = 0
@@ -212,10 +238,21 @@ for (const group of paths) {
       $('select[aria-label] option[value=it]').length > 0,
       review &&
         drafts.includes('/it/') &&
+        !landingGroups.has(group) &&
         !['/calculateur', '/blog', '/a-propos'].includes(group[0]),
       path + ' switcher',
     )
   }
+}
+// FR-01 / DE-01 conversion anchors: the homepage CTAs reach the existing form.
+for (const [path, anchor] of [
+  ['/', '#demande-conseil'],
+  ['/de/', '#beratung-anfragen'],
+  ['/en/', '#contact'],
+]) {
+  const $ = load((await get(path)).body)
+  assert.equal($(anchor).find('form').length, 1, path + ' form anchor')
+  assert($('a[href="' + anchor + '"]').length >= 3, path + ' CTAs')
 }
 for (const path of ['/merci', '/en/thank-you', '/de/danke']) {
   const r = await get(path)
@@ -243,7 +280,10 @@ for (const path of drafts) {
         ? 'it-CH'
         : path.startsWith('/de/')
           ? 'de-CH'
-          : 'fr-CH',
+          : path.startsWith('/en/')
+            ? 'en-CH'
+            : 'fr-CH',
+      path,
     )
     assert.equal($('h1').length, 1, path)
     assert.match($('meta[name=robots]').attr('content'), /noindex/)
@@ -255,10 +295,9 @@ for (const path of [
   '/services/unknown',
   '/en/services/assurance-voiture',
   '/advice/switch-health',
-  '/de/krankenkassenofferte',
-  '/en/switch-health-insurance',
-  '/devis-assurance-auto',
-  '/devis-assurance-voyage',
+  '/advice/car-quote',
+  '/de/lausanne',
+  '/en/courtier-assurance-lausanne',
 ])
   assert.equal((await get(path)).status, 404, path)
 assert.equal((await get('/dp/sample')).status, 410)

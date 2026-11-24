@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/localized-link'
 import translations, { Language } from '@/lib/translations'
+import { homeAnchors } from '@/lib/home-anchors'
 
 function AnimaliaLogo() {
   return (
@@ -77,7 +78,7 @@ export function InsuranceCoverage({ lang }: { lang: Language }) {
   const locale = translations[lang].insurerLogos
 
   return (
-    <section id="assurances" className="scroll-mt-20 py-24 lg:py-28 bg-foreground text-white">
+    <section id={homeAnchors[lang].coverage} className="scroll-mt-20 py-24 lg:py-28 bg-foreground text-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <span className="rule-brand mb-5" aria-hidden="true" />
         <p className="text-xs font-semibold tracking-widest uppercase text-white/75 mb-4">{locale.eyebrow}</p>
@@ -102,7 +103,7 @@ export function InsuranceCoverage({ lang }: { lang: Language }) {
             </Link>
           ))}
         </div>
-        <a href="#contact" className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 brand-gradient text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+        <a href={'#' + homeAnchors[lang].form} className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 brand-gradient text-white text-sm font-semibold hover:opacity-90 transition-opacity">
           {locale.cta} <span aria-hidden="true">→</span>
         </a>
       </div>

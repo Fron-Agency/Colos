@@ -28,9 +28,11 @@ export type LeadForm = {
 export type LandingBody = {
   h1: string
   intro: Block[]
-  // Sections rendered before the inquiry form, then after it (FAQ comes after the form).
+  // Sections rendered before the inquiry form.
   sections: Section[]
   form: LeadForm
+  // Optional sections between the form and the FAQ (when the document places the form mid-page).
+  after?: Section[]
   faq: { h2: string; items: [question: string, answer: string[]][] }
   closing: Section
   more: { h2: string; links: [label: string, target: string][] }

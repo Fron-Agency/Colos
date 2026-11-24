@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react'
 import translations, { type Language, type Translation } from '@/lib/translations'
 import { localizedHref } from '@/lib/localized-routes'
+import { homeAnchors } from '@/lib/home-anchors'
 
 export function FAQ({ lang }: { lang: Language }) {
   const locale: Translation['faqSection'] = translations[lang].faqSection
@@ -42,7 +43,7 @@ export function FAQ({ lang }: { lang: Language }) {
           <div className="mt-8">
             <p className="text-muted-foreground text-sm mb-5">{locale.footerText}</p>
             <a
-              href="#contact"
+              href={'#' + homeAnchors[lang].form}
               className="inline-flex items-center gap-2 px-6 py-3.5 border border-foreground text-foreground text-sm font-semibold hover:bg-foreground hover:text-background transition-colors"
             >
               {locale.footerCta}

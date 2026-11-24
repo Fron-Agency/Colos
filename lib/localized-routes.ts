@@ -1,4 +1,3 @@
-import { guides } from './advice-content'
 import { serviceSummaries } from './service-summaries'
 import { landings } from '../content/landing/manifest'
 
@@ -43,17 +42,24 @@ export const pages: Page[] = [
     internal: '/',
     indexable: true,
     variants: {
-      fr: variant(
-        '/',
-        'Courtier en assurances en Suisse',
-        'COLOS SA vous accompagne pour comparer vos assurances maladie, voiture, ménage et prévoyance en Suisse.',
-      ),
-      de: variant(
-        '/de/',
-        'Versicherungsbroker in der Schweiz',
-        'Besprechen Sie Ihre Versicherungen mit COLOS SA. Wir vergleichen Deckungen für Krankenkasse, Auto, Hausrat und Vorsorge.',
-        '/de',
-      ),
+      // FR-01 / DE-01 SEO titles and meta descriptions. `label` keeps breadcrumbs short.
+      fr: {
+        ...variant(
+          '/',
+          'Courtier en assurances en Suisse – Conseil | COLOS SA',
+          'Besoin d’un courtier en assurances en Suisse ? COLOS SA vous aide à examiner vos contrats et vos garanties. Demandez un conseil personnalisé.',
+        ),
+        label: 'Courtier en assurances en Suisse',
+      },
+      de: {
+        ...variant(
+          '/de/',
+          'Versicherungsbroker Schweiz – Beratung & Vergleich | COLOS',
+          'Versicherungen in der Schweiz prüfen: Krankenkasse, Auto, Hausrat, Haftpflicht und Vorsorge. Fragen Sie COLOS für eine persönliche Beratung an.',
+          '/de',
+        ),
+        label: 'Versicherungsbroker in der Schweiz',
+      },
       it: draft(
         '/it/',
         'Broker assicurativo in Svizzera',
@@ -381,21 +387,6 @@ for (const [
       en: variant('/en/' + english, ...copy.en, '/en/insurance/' + oldEnglish),
       it: draft('/it/' + italian, ...copy.it),
     },
-  })
-}
-
-for (const guide of guides) {
-  const variants: Page['variants'] = {}
-  for (const lang of languages) {
-    const data = guide.editions[lang]
-    if (data) variants[lang] = draft(data.path, data.title, data.description)
-  }
-  pages.push({
-    id: guide.id,
-    internal: '/advice/' + guide.id,
-    category: guide.category,
-    indexable: true,
-    variants,
   })
 }
 
