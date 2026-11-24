@@ -79,16 +79,6 @@ export function Hero({ lang } : HeroSectionProps) {
             </a>
           </div>
         </div>
-        
-        {/* Stats bar */}
-        <div className="flex flex-wrap items-center gap-8 mt-16 pt-8 border-t border-white/15">
-          {locale.stats.map(({ value, label }) => (
-            <div key={label}>
-              <p className="font-serif text-3xl text-white font-semibold">{value}</p>
-              <p className="text-white/50 text-xs tracking-wide mt-0.5">{label}</p>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Scroll indicator */}

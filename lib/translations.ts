@@ -24,7 +24,6 @@ export type Translation = {
     description: string
     primaryCta: string
     secondaryCta: string
-    stats: Array<{ value: string; label: string }>
     startComparision: string
     scrollIndicator: string
   }
@@ -409,20 +408,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       primaryCta: 'Découvrir nos assurances',
       secondaryCta: 'Demander un conseil',
       startComparision: 'Commencer la comparaison',
-      stats: [
-        {
-          value: '7',
-          label: 'Domaines d’assurance',
-        },
-        {
-          value: '2',
-          label: 'Implantations en Suisse',
-        },
-        {
-          value: 'COLOS SA',
-          label: 'Société basée en Suisse',
-        },
-      ],
       scrollIndicator: 'Défiler',
     },
     calculator: {
@@ -1301,20 +1286,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       primaryCta: 'Learn more',
       secondaryCta: 'Ask for advice',
       startComparision: 'Start comparing',
-      stats: [
-        {
-          value: '7',
-          label: 'Types of insurance',
-        },
-        {
-          value: '2',
-          label: 'Locations in Switzerland',
-        },
-        {
-          value: 'COLOS SA',
-          label: 'Based in Switzerland',
-        },
-      ],
       scrollIndicator: 'Scroll',
     },
     calculator: {
@@ -2174,20 +2145,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       primaryCta: 'Versicherungsbereiche entdecken',
       secondaryCta: 'Beratung anfragen',
       startComparision: 'Vergleich starten',
-      stats: [
-        {
-          value: '7',
-          label: 'Versicherungsbereiche',
-        },
-        {
-          value: '2',
-          label: 'Standorte in der Schweiz',
-        },
-        {
-          value: 'COLOS SA',
-          label: 'Unternehmen mit Sitz in der Schweiz',
-        },
-      ],
       scrollIndicator: 'Scrollen',
     },
     calculator: {
