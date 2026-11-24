@@ -856,7 +856,11 @@ export default function CalculatorSection() {
                       key={person.id}
                       label={
                         persons.length > 1
-                          ? `${text.step3.franchiseLabel} — ${personTitle(person, index)} (${person.birthYear})`
+                          ? `${text.step3.franchiseLabel} — ${personTitle(person, index)} (${person.birthYear})${
+                              isChild(Number(person.birthYear))
+                                ? ` · ${household.childTariff}`
+                                : ""
+                            }`
                           : text.step3.franchiseLabel
                       }
                     >
