@@ -17,11 +17,12 @@ const isDev = process.env.NODE_ENV === 'development'
 
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://static.cloudflareinsights.com;
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' blob: data:;
-  font-src 'self';
-  connect-src 'self' https://cloudflareinsights.com;
+  script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://static.cloudflareinsights.com https://www.googletagmanager.com https://tagmanager.google.com;
+  style-src 'self' 'unsafe-inline' https://tagmanager.google.com https://fonts.googleapis.com;
+  img-src 'self' blob: data: https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com;
+  font-src 'self' https://fonts.gstatic.com;
+  connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;
+  frame-src https://www.googletagmanager.com;
   object-src 'none';
   base-uri 'self';
   form-action 'self';
