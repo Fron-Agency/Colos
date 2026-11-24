@@ -49,7 +49,6 @@ export const italian = {
     primaryCta: 'Come funziona',
     secondaryCta: 'Richieda una consulenza',
     startComparision: 'Confronta i premi',
-    stats: [{ value: 'COLOS SA', label: 'Società con sede in Svizzera' }],
     scrollIndicator: 'Scorri',
   },
   howItWorks: {
