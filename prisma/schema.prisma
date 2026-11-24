@@ -64,9 +64,43 @@ model Quote {
   accidentIncluded Boolean
   selectedTariff   String
 
+  // Household members compared in this request (the contact person included).
+  persons QuotePerson[]
+
   // Metadata
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum PersonRelation {
+  SELF
+  PARTNER
+  CHILD
+  PARENT
+  SIBLING
+  OTHER
+}
+
+// One insured person of a household quote request.
+model QuotePerson {
+  id      Int   @id @default(autoincrement())
+  quoteId Int
+  quote   Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+
+  position         Int // order in the form, 0 = first person
+  relation         PersonRelation
+  firstName        String?
+  yearOfBirth      Int
+  franchise        Int
+  accidentIncluded Boolean
+  // Monthly premium of the chosen offer for this person, when known.
+  monthlyPremium   Float?
+  // Whether this person continues with the insurance request.
+  continues        Boolean @default(true)
+
+  createdAt DateTime @default(now())
+
+  @@index([quoteId])
 }
 
 // ---------------------------------------------------------------------------

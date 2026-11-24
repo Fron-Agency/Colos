@@ -1,7 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ShieldCheck,
+  UserPlus,
+  X,
+} from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -15,6 +21,20 @@ import { useLeadSubmission } from "@/hooks/use-lead-submission";
 import { useLanguage } from "@/components/app-shell";
 import { existingTranslation } from "@/lib/translations";
 import { localizedHref } from "@/lib/localized-routes";
+import {
+  ADULT_FRANCHISES,
+  CHILD_FRANCHISES,
+  MAX_PERSONS,
+  PERSON_RELATIONS,
+  combineHousehold,
+  franchiseOptions,
+  householdText,
+  isChild,
+  validBirthYear,
+  type HouseholdPerson,
+  type HouseholdRow,
+  type PersonRelation,
+} from "@/lib/household";
 
 type LocationData = {
   index: Record<string, string[]>;
@@ -53,13 +73,13 @@ type PremiumRow = {
   yearly_total_value: number;
 };
 
-type PremiumApiResult = {
-  rows: PremiumRow[];
-  cheapest: PremiumRow | null;
-  count: number;
+type OfferRow = HouseholdRow<PremiumRow>;
+
+type HouseholdPremiums = {
+  rows: OfferRow[];
+  cheapest: OfferRow | null;
 };
 
-type PremiumCategory = "HAM" | "HMO" | "BASE" | "TELMED";
 type ModelSelection = "STANDARD" | "HAUSARZT" | "HMO" | "TELMED";
 
 const submitError = { fr: 'Envoi impossible. Veuillez réessayer.', de: 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.', en: 'Unable to send your request. Please try again.', it: 'Invio non riuscito. Riprovi.' };
@@ -69,8 +89,6 @@ const lookupErrors = {
   de: ['Die Ortsliste ist nicht verfügbar.', 'Die Krankenkassen konnten nicht geladen werden.', 'Die Prämien konnten nicht geladen werden.'],
   it: ['Località non disponibili.', 'Impossibile caricare le casse malati.', 'Impossibile caricare i premi.'],
 };
-const FRANCHISE_OPTIONS = [300, 500, 1000, 1500, 2000, 2500];
-const CHILD_FRANCHISE_OPTIONS = [0, 100, 200, 300, 400, 500, 600];
 const PREMIUMS_PER_PAGE = 10;
 const SOURCE_MODELS: SourceModel[] = [
   "BASE",
@@ -102,25 +120,6 @@ function formatCHF(value: number): string {
   }).format(value);
 }
 
-function formatSavings(value: number): string {
-  return new Intl.NumberFormat("de-CH", {
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
-function classifyPremiumCategory(row: PremiumRow): PremiumCategory {
-  switch (row.source_model) {
-    case "BASE":
-      return "BASE";
-    case "HAM":
-      return "HAM";
-    case "HMO":
-      return "HMO";
-    default:
-      return "TELMED";
-  }
-}
-
 function modelSelectionForRow(row: PremiumRow): ModelSelection {
   switch (row.source_model) {
     case "BASE":
@@ -134,35 +133,27 @@ function modelSelectionForRow(row: PremiumRow): ModelSelection {
   }
 }
 
-function cheapestByCategory(
-  rows: PremiumRow[],
-  category: PremiumCategory
-): PremiumRow | null {
-  return rows.reduce<PremiumRow | null>((cheapest, row) => {
-    if (classifyPremiumCategory(row) !== category) return cheapest;
-    if (
-      !cheapest ||
-      row.monthly_premium_value < cheapest.monthly_premium_value
-    ) {
-      return row;
-    }
-    return cheapest;
-  }, null);
+function newPerson(
+  id: string,
+  relation: PersonRelation,
+  birthYear = ""
+): HouseholdPerson {
+  return {
+    id,
+    relation,
+    firstName: "",
+    birthYear,
+    franchise: relation === "CHILD" ? 0 : 300,
+    accident: relation === "CHILD",
+    continues: true,
+  };
 }
 
-function selectedInsurerByCategory(
-  rows: PremiumRow[],
-  category: PremiumCategory,
-  insurerName: string
-): PremiumRow | null {
-  const selected = rows.find(
-    (row) =>
-      classifyPremiumCategory(row) === category &&
-      row.insurer.trim().toLocaleLowerCase() ===
-        insurerName.trim().toLocaleLowerCase()
-  );
-
-  return selected ?? cheapestByCategory(rows, category);
+// Until the birth year is complete, the relationship decides the tariff.
+function personFranchiseOptions(person: HouseholdPerson): number[] {
+  const yob = Number(person.birthYear);
+  if (validBirthYear(yob)) return franchiseOptions(yob);
+  return person.relation === "CHILD" ? CHILD_FRANCHISES : ADULT_FRANCHISES;
 }
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
@@ -188,62 +179,39 @@ export default function CalculatorSection() {
   const { lang } = useLanguage();
   const submitLead = useLeadSubmission();
   const text = existingTranslation(lang).calculatorWizard;
+  const household = householdText[lang === "it" ? "en" : lang];
   const router = useRouter();
 
   const [step, setStep] = useState(0);
   const [postcode, setPostcode] = useState("");
   const [locationId, setLocationId] = useState("");
   const [town, setTown] = useState("");
-  const [birthYear, setBirthYear] = useState("");
+  const [persons, setPersons] = useState<HouseholdPerson[]>([
+    newPerson("p0", "SELF"),
+  ]);
   const [insurer, setInsurer] = useState("");
   const [locationData, setLocationData] = useState<LocationData | null>(null);
   const [showLocationDropdown, setShowLocationDropdown] = useState(false);
   const [insurers, setInsurers] = useState<Array<{ value: string; name: string }>>([]);
   const [insurersLoading, setInsurersLoading] = useState(false);
   const [model, setModel] = useState<ModelSelection | null>(null);
-  const [franchise, setFranchise] = useState(300);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [premiums, setPremiums] = useState<PremiumApiResult | null>(null);
+  const [premiums, setPremiums] = useState<HouseholdPremiums | null>(null);
   const [premiumPage, setPremiumPage] = useState(0);
-  const [premiumDetails, setPremiumDetails] = useState<PremiumRow | null>(null);
+  const [premiumDetails, setPremiumDetails] = useState<OfferRow | null>(null);
   const [isCheapestSelection, setIsCheapestSelection] = useState(false);
   const [premiumsLoading, setPremiumsLoading] = useState(false);
-  const [savingsDisplay, setSavingsDisplay] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
-  const animationFrame = useRef<number | null>(null);
-  const displayedSavings = useRef(0);
+  const nextPersonId = useRef(1);
+  // Per-person premium rows keyed by the exact /api/premiums query.
+  const premiumCache = useRef(new Map<string, PremiumRow[]>());
+  const premiumRequest = useRef(0);
   const totalSteps = 3;
-
-  const animateSavings = useCallback((target: number) => {
-    if (animationFrame.current !== null) {
-      cancelAnimationFrame(animationFrame.current);
-    }
-
-    const start = displayedSavings.current;
-    const startedAt = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - startedAt) / 700);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const value = Math.round(start + (target - start) * eased);
-
-      displayedSavings.current = value;
-      setSavingsDisplay(value);
-
-      if (progress < 1) {
-        animationFrame.current = requestAnimationFrame(tick);
-      } else {
-        animationFrame.current = null;
-      }
-    };
-
-    animationFrame.current = requestAnimationFrame(tick);
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -266,9 +234,6 @@ export default function CalculatorSection() {
 
     return () => {
       active = false;
-      if (animationFrame.current !== null) {
-        cancelAnimationFrame(animationFrame.current);
-      }
     };
   }, [lang]);
 
@@ -325,10 +290,47 @@ export default function CalculatorSection() {
     }
   }, [lang]);
 
+  const fetchPersonPremiums = useCallback(
+    async (person: HouseholdPerson): Promise<PremiumRow[]> => {
+      const params = new URLSearchParams({
+        location_id: locationId,
+        insurer,
+        yob: person.birthYear,
+        franchise: String(person.franchise),
+        coverage: person.accident ? "1" : "0",
+      });
+      SOURCE_MODELS.forEach((sourceModel) =>
+        params.append("models[]", sourceModel)
+      );
+      const query = params.toString();
+      const cached = premiumCache.current.get(query);
+      if (cached) return cached;
+
+      const response = await fetch(`/api/premiums?${query}`);
+      const data = (await response.json()) as {
+        results?: { rows: PremiumRow[] };
+        error?: string;
+        message?: string;
+      };
+
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Unable to load premiums.");
+      }
+      if (!data.results || !Array.isArray(data.results.rows)) {
+        throw new Error("The premium response was invalid.");
+      }
+
+      premiumCache.current.set(query, data.results.rows);
+      return data.results.rows;
+    },
+    [insurer, locationId]
+  );
+
   const fetchPremiums = useCallback(
-    async (selectedFranchise = franchise) => {
+    async (list: HouseholdPerson[]) => {
       if (!locationId || !insurer) return;
 
+      const request = ++premiumRequest.current;
       setPremiumsLoading(true);
       setApiError(null);
       setPremiumPage(0);
@@ -337,84 +339,66 @@ export default function CalculatorSection() {
       setModel(null);
 
       try {
-        const params = new URLSearchParams({
-          location_id: locationId,
-          insurer,
-          yob: birthYear,
-          franchise: String(selectedFranchise),
-          coverage: "0",
-        });
-        SOURCE_MODELS.forEach((sourceModel) =>
-          params.append("models[]", sourceModel)
-        );
+        const perPerson = await Promise.all(list.map(fetchPersonPremiums));
+        if (request !== premiumRequest.current) return;
 
-        const response = await fetch(`/api/premiums?${params.toString()}`);
-        const data = (await response.json()) as {
-          results?: PremiumApiResult;
-          error?: string;
-          message?: string;
-        };
-
-        if (!response.ok) {
-          throw new Error(data.message || data.error || "Unable to load premiums.");
-        }
-        if (!data.results || !Array.isArray(data.results.rows)) {
-          throw new Error("The premium response was invalid.");
-        }
-
-        setPremiums(data.results);
-
-        const insurerName =
-          insurers.find((item) => item.value === insurer)?.name ?? insurer;
-        const categories: PremiumCategory[] = ["HAM", "HMO", "BASE", "TELMED"];
-        const selectedRows = categories.map((category) =>
-          selectedInsurerByCategory(data.results!.rows, category, insurerName)
-        );
-        const basePrice =
-          selectedRows[categories.indexOf("BASE")]?.monthly_premium_value ?? null;
-        const prices = selectedRows
-          .map((row) => row?.monthly_premium_value)
-          .filter((value): value is number => Number.isFinite(value));
-
-        if (basePrice !== null && prices.length > 0) {
-          const bestPrice = Math.min(...prices);
-          const yearlySavings =
-            Math.round(((basePrice - bestPrice) * 12) / 10) * 10;
-          animateSavings(Math.max(0, yearlySavings));
-        } else {
-          animateSavings(0);
-        }
+        const rows = combineHousehold(perPerson);
+        setPremiums({ rows, cheapest: rows[0] ?? null });
       } catch {
+        if (request !== premiumRequest.current) return;
         setPremiums(null);
         setApiError(lookupErrors[lang][2]);
       } finally {
-        setPremiumsLoading(false);
+        if (request === premiumRequest.current) setPremiumsLoading(false);
       }
     },
-    [animateSavings, birthYear, franchise, insurer, insurers, locationId, lang]
+    [fetchPersonPremiums, insurer, locationId, lang]
   );
 
-  const age = Number(birthYear)
-    ? new Date().getFullYear() - Number(birthYear)
-    : 30;
-  const franchiseOptions =
-    age <= 18 ? CHILD_FRANCHISE_OPTIONS : FRANCHISE_OPTIONS;
+  const updatePerson = (id: string, patch: Partial<HouseholdPerson>) => {
+    setPersons((current) =>
+      current.map((person) => {
+        if (person.id !== id) return person;
+        const updated = { ...person, ...patch };
+        const options = personFranchiseOptions(updated);
+        if (!options.includes(updated.franchise)) {
+          updated.franchise = options[0];
+        }
+        return updated;
+      })
+    );
+    setPremiums(null);
+  };
+
+  const addPerson = () => {
+    if (persons.length >= MAX_PERSONS) return;
+    const relation: PersonRelation = persons.some(
+      (person) => person.relation === "PARTNER"
+    )
+      ? "CHILD"
+      : "PARTNER";
+    setPersons((current) => [
+      ...current,
+      newPerson(`p${nextPersonId.current++}`, relation),
+    ]);
+    setPremiums(null);
+  };
+
+  const removePerson = (id: string) => {
+    setPersons((current) =>
+      current.length > 1 ? current.filter((person) => person.id !== id) : current
+    );
+    setPremiums(null);
+  };
+
+  const personTitle = (person: HouseholdPerson, index: number) =>
+    person.firstName.trim() ||
+    (persons.length > 1
+      ? `${household.person.replace("{n}", String(index + 1))} · ${household.relations[person.relation]}`
+      : household.person.replace("{n}", String(index + 1)));
+
   const insurerName = insurers.find((item) => item.value === insurer)?.name ?? "";
 
-  const selectedRows = {
-    HAM: premiums
-      ? selectedInsurerByCategory(premiums.rows, "HAM", insurerName)
-      : null,
-    HMO: premiums
-      ? selectedInsurerByCategory(premiums.rows, "HMO", insurerName)
-      : null,
-    BASE: premiums
-      ? selectedInsurerByCategory(premiums.rows, "BASE", insurerName)
-      : null,
-    TELMED: premiums
-      ? selectedInsurerByCategory(premiums.rows, "TELMED", insurerName)
-      : null,
-  };
   const premiumRows = premiums?.rows ?? [];
   const premiumPageCount = Math.ceil(
     premiumRows.length / PREMIUMS_PER_PAGE
@@ -424,66 +408,51 @@ export default function CalculatorSection() {
     (premiumPage + 1) * PREMIUMS_PER_PAGE
   );
 
-  const year = Number(birthYear);
+  const continuing = persons
+    .map((person, index) => ({ person, index }))
+    .filter(({ person }) => person.continues);
+  const continuingMonthly = premiumDetails
+    ? continuing.reduce(
+        (total, { index }) =>
+          total + (premiumDetails.perPerson[index]?.monthly_premium_value ?? 0),
+        0
+      )
+    : 0;
+
   const canContinue =
     postcode.length >= 4 &&
     Boolean(locationId) &&
-    year >= 1900 &&
-    year <= new Date().getFullYear() &&
-    Boolean(insurer);
+    Boolean(insurer) &&
+    persons.every((person) => validBirthYear(Number(person.birthYear)));
   const canSubmit =
     firstName.trim().length > 0 &&
     lastName.trim().length > 0 &&
     phone.trim().length > 0 &&
-    /.+@.+\..+/.test(email);
+    /.+@.+\..+/.test(email) &&
+    continuing.length > 0;
 
-  const modelDefinitions: Array<{
-    key: ModelSelection;
-    category: PremiumCategory;
-    label: string;
-    description: string;
-  }> = [
-    {
-      key: "HAUSARZT",
-      category: "HAM",
-      label: text.step2.modelHausarzt,
-      description: text.step2.modelHausarztDesc,
-    },
-    {
-      key: "STANDARD",
-      category: "BASE",
-      label: text.step2.modelStandard,
-      description: text.step2.modelStandardDesc,
-    },
-    {
-      key: "HMO",
-      category: "HMO",
-      label: text.step2.modelHmo,
-      description: text.step2.modelHmoDesc,
-    },
-    {
-      key: "TELMED",
-      category: "TELMED",
-      label: text.step2.modelTelmed,
-      description: text.step2.modelTelmedDesc,
-    },
-  ];
-
-  const selectedModelDefinition = modelDefinitions.find(
-    (definition) => definition.key === model
-  );
-  const selectedPriceRow =
-    premiumDetails ??
-    (selectedModelDefinition
-      ? selectedRows[selectedModelDefinition.category]
-      : null);
+  const modelLabels: Record<ModelSelection, string> = {
+    HAUSARZT: text.step2.modelHausarzt,
+    STANDARD: text.step2.modelStandard,
+    HMO: text.step2.modelHmo,
+    TELMED: text.step2.modelTelmed,
+  };
+  const selectedModelLabel = model ? modelLabels[model] : "";
 
   const goToStepTwo = () => {
     if (canContinue) {
       setApiError(null);
       setStep(1);
-      void fetchPremiums(franchise);
+      void fetchPremiums(persons);
     }
+  };
+
+  const changeFranchise = (id: string, franchise: number) => {
+    const updated = persons.map((person) =>
+      person.id === id ? { ...person, franchise } : person
+    );
+    setPersons(updated);
+    void fetchPremiums(updated);
   };
 
   const handleFindCheapest = () => {
@@ -496,7 +465,7 @@ export default function CalculatorSection() {
     setApiError(null);
   };
 
-  const handleSelectPremium = (row: PremiumRow) => {
+  const handleSelectPremium = (row: OfferRow) => {
     setPremiumDetails(row);
     setModel(modelSelectionForRow(row));
     setIsCheapestSelection(false);
@@ -514,6 +483,9 @@ export default function CalculatorSection() {
     setIsSubmitting(true);
     setApiError(null);
 
+    const main = continuing[0].person;
+    const age = new Date().getFullYear() - Number(main.birthYear);
+
     try {
       await submitLead("/api/quote", {
           postcode,
@@ -522,17 +494,27 @@ export default function CalculatorSection() {
           currentInsurer:
             premiumDetails?.insurer ?? (insurerName || insurer),
           ageGroup: age <= 25 ? "18-25" : "26+",
-          yearOfBirth: birthYear,
-          franchise,
-          accidentIncluded: false,
+          yearOfBirth: main.birthYear,
+          franchise: main.franchise,
+          accidentIncluded: main.accident,
           selectedTariff: model,
+          persons: persons.map((person, index) => ({
+            relation: person.relation,
+            firstName: person.firstName.trim(),
+            yearOfBirth: Number(person.birthYear),
+            franchise: person.franchise,
+            accidentIncluded: person.accident,
+            monthlyPremium:
+              premiumDetails?.perPerson[index]?.monthly_premium_value ?? null,
+            continues: person.continues,
+          })),
           contact: {
             name: firstName,
             surname: lastName,
             email,
             phone,
-            yearOfBirth: birthYear,
-            householdSize: "1",
+            yearOfBirth: persons[0].birthYear,
+            householdSize: String(continuing.length),
           },
       }, "basic-health");
 
@@ -543,6 +525,13 @@ export default function CalculatorSection() {
       setIsSubmitting(false);
     }
   };
+
+  const toggleButton = (active: boolean) =>
+    `flex-1 px-3 py-2.5 text-sm font-semibold transition-colors ${
+      active
+        ? "bg-primary/10 text-primary"
+        : "bg-card text-muted-foreground hover:bg-secondary"
+    }`;
 
   return (
     <section
@@ -581,7 +570,7 @@ export default function CalculatorSection() {
                   {text.step0.subtext}
                 </p>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <Field label={text.step0.postcodeLabel}>
                     <div className="relative">
                       <input
@@ -649,20 +638,6 @@ export default function CalculatorSection() {
                     </div>
                   </Field>
 
-                  <Field label={text.step1.birthYearLabel}>
-                    <input
-                      value={birthYear}
-                      onChange={(event) =>
-                        setBirthYear(
-                          event.target.value.replace(/[^0-9]/g, "").slice(0, 4)
-                        )
-                      }
-                      inputMode="numeric"
-                      placeholder={text.step1.birthYearPlaceholder}
-                      style={inputStyle}
-                    />
-                  </Field>
-
                   <Field label={text.step2.insurerLabel}>
                     {insurersLoading ? (
                       <p className="text-sm text-muted-foreground">
@@ -688,6 +663,154 @@ export default function CalculatorSection() {
                     )}
                   </Field>
                 </div>
+
+                <section className="mt-8">
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {household.personsHeading}
+                  </h3>
+                  <p className="mb-4 text-sm text-muted-foreground">
+                    {household.personsSubtext}
+                  </p>
+
+                  <div className="space-y-3">
+                    {persons.map((person, index) => {
+                      const yob = Number(person.birthYear);
+                      const child =
+                        validBirthYear(yob) && isChild(yob);
+                      return (
+                        <div
+                          key={person.id}
+                          className="rounded-lg border border-border bg-card p-4"
+                        >
+                          <div className="mb-3 flex items-center justify-between gap-3">
+                            <p className="text-sm font-semibold text-primary">
+                              {household.person.replace("{n}", String(index + 1))}
+                              {child && (
+                                <span className="ml-2 rounded-sm bg-secondary px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                                  {household.childTariff}
+                                </span>
+                              )}
+                            </p>
+                            {persons.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => removePerson(person.id)}
+                                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-destructive"
+                              >
+                                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                {household.removePerson}
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                            <Field label={household.relationLabel}>
+                              <select
+                                value={person.relation}
+                                onChange={(event) =>
+                                  updatePerson(person.id, {
+                                    relation: event.target.value as PersonRelation,
+                                  })
+                                }
+                                style={inputStyle}
+                              >
+                                {PERSON_RELATIONS.map((relation) => (
+                                  <option key={relation} value={relation}>
+                                    {household.relations[relation]}
+                                  </option>
+                                ))}
+                              </select>
+                            </Field>
+                            <Field label={household.firstNameLabel}>
+                              <input
+                                value={person.firstName}
+                                maxLength={60}
+                                onChange={(event) =>
+                                  updatePerson(person.id, {
+                                    firstName: event.target.value,
+                                  })
+                                }
+                                placeholder={household.firstNamePlaceholder}
+                                style={inputStyle}
+                              />
+                            </Field>
+                            <Field label={text.step1.birthYearLabel}>
+                              <input
+                                value={person.birthYear}
+                                onChange={(event) =>
+                                  updatePerson(person.id, {
+                                    birthYear: event.target.value
+                                      .replace(/[^0-9]/g, "")
+                                      .slice(0, 4),
+                                  })
+                                }
+                                inputMode="numeric"
+                                placeholder={text.step1.birthYearPlaceholder}
+                                style={inputStyle}
+                              />
+                            </Field>
+                            <Field label={household.franchiseLabel}>
+                              <select
+                                value={person.franchise}
+                                onChange={(event) =>
+                                  updatePerson(person.id, {
+                                    franchise: Number(event.target.value),
+                                  })
+                                }
+                                style={inputStyle}
+                              >
+                                {personFranchiseOptions(person).map((option) => (
+                                  <option key={option} value={option}>
+                                    CHF {option}
+                                  </option>
+                                ))}
+                              </select>
+                            </Field>
+                            <Field label={household.accidentLabel}>
+                              <div className="flex overflow-hidden rounded-[5px] border border-[#E2DDD8]">
+                                <button
+                                  type="button"
+                                  aria-pressed={person.accident}
+                                  onClick={() =>
+                                    updatePerson(person.id, { accident: true })
+                                  }
+                                  className={toggleButton(person.accident)}
+                                >
+                                  {household.yes}
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-pressed={!person.accident}
+                                  onClick={() =>
+                                    updatePerson(person.id, { accident: false })
+                                  }
+                                  className={`border-l border-[#E2DDD8] ${toggleButton(!person.accident)}`}
+                                >
+                                  {household.no}
+                                </button>
+                              </div>
+                            </Field>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {persons.length < MAX_PERSONS ? (
+                    <button
+                      type="button"
+                      onClick={addPerson}
+                      className="mt-3 inline-flex items-center gap-2 rounded-md border border-dashed border-primary/50 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+                    >
+                      <UserPlus className="h-4 w-4" aria-hidden="true" />
+                      {household.addPerson}
+                    </button>
+                  ) : (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      {household.maxPersons.replace("{n}", String(MAX_PERSONS))}
+                    </p>
+                  )}
+                </section>
 
                 {apiError && (
                   <p role="alert" className="mt-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
@@ -727,27 +850,47 @@ export default function CalculatorSection() {
                   {postcode} {town.replace(/^\d+\s*/, "")}
                 </p>
 
-                <Field label={text.step3.franchiseLabel}>
-                  <div className="grid grid-cols-3 gap-1 sm:grid-cols-6 sm:gap-2">
-                    {franchiseOptions.map((option) => (
-                      <button
-                        key={option}
-                        type="button"
-                        onClick={() => {
-                          setFranchise(option);
-                          void fetchPremiums(option);
-                        }}
-                        className={`w-full min-w-0 border-b-2 px-1 py-2.5 text-[13px] font-semibold transition-colors sm:px-2 sm:text-sm ${
-                          franchise === option
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-transparent text-muted-foreground hover:border-accent/40 hover:bg-secondary"
+                <div className="space-y-4">
+                  {persons.map((person, index) => (
+                    <Field
+                      key={person.id}
+                      label={
+                        persons.length > 1
+                          ? `${text.step3.franchiseLabel} — ${personTitle(person, index)} (${person.birthYear})`
+                          : text.step3.franchiseLabel
+                      }
+                    >
+                      <div
+                        className={`grid grid-cols-3 gap-1 sm:gap-2 ${
+                          personFranchiseOptions(person).length > 6
+                            ? "sm:grid-cols-7"
+                            : "sm:grid-cols-6"
                         }`}
                       >
-                        CHF {option}
-                      </button>
-                    ))}
-                  </div>
-                </Field>
+                        {personFranchiseOptions(person).map((option) => (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => changeFranchise(person.id, option)}
+                            className={`w-full min-w-0 border-b-2 px-1 py-2.5 text-[13px] font-semibold transition-colors sm:px-2 sm:text-sm ${
+                              person.franchise === option
+                                ? "border-primary bg-primary/10 text-primary"
+                                : "border-transparent text-muted-foreground hover:border-accent/40 hover:bg-secondary"
+                            }`}
+                          >
+                            CHF {option}
+                          </button>
+                        ))}
+                      </div>
+                    </Field>
+                  ))}
+                </div>
+
+                {premiumsLoading && (
+                  <p className="mt-6 text-sm text-muted-foreground" role="status">
+                    {text.step3.loadingPremiums}
+                  </p>
+                )}
 
                 {premiumDetails && (
                   <div className="brand-gradient mt-6 w-full rounded-xl p-4 text-white shadow-md sm:max-w-sm">
@@ -759,9 +902,9 @@ export default function CalculatorSection() {
                     <p className="mt-2 break-words text-base font-semibold leading-snug">
                       {premiumDetails.insurer} — {premiumDetails.model}
                     </p>
-                    {selectedModelDefinition?.label && (
+                    {selectedModelLabel && (
                       <p className="mt-0.5 text-xs text-white/70">
-                        {selectedModelDefinition.label}
+                        {selectedModelLabel}
                       </p>
                     )}
                     <p className="mt-3 flex items-baseline gap-1.5">
@@ -772,6 +915,23 @@ export default function CalculatorSection() {
                         {text.perMonth}
                       </span>
                     </p>
+                    {persons.length > 1 && (
+                      <div className="mt-3 border-t border-white/25 pt-2">
+                        <p className="text-[11px] font-semibold uppercase text-white/70">
+                          {household.breakdown}
+                        </p>
+                        <ul className="mt-1 space-y-0.5 text-xs">
+                          {persons.map((person, index) => (
+                            <li key={person.id} className="flex justify-between gap-3">
+                              <span className="truncate">{personTitle(person, index)}</span>
+                              <span className="tabular-nums">
+                                CHF {formatCHF(premiumDetails.perPerson[index]?.monthly_premium_value ?? 0)}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <button
                       type="button"
                       onClick={() => setStep(2)}
@@ -783,6 +943,12 @@ export default function CalculatorSection() {
                   </div>
                 )}
 
+                {premiums && !premiumsLoading && premiumRows.length === 0 && (
+                  <p className="mt-6 rounded-md border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
+                    {household.noCommonOffers}
+                  </p>
+                )}
+
                 {premiums && !premiumsLoading && premiumRows.length > 0 && (
                   <section className="mt-8">
                     <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
@@ -790,6 +956,11 @@ export default function CalculatorSection() {
                         <h3 className="text-lg font-semibold text-foreground">
                           {text.step2.resultsHeading}
                         </h3>
+                        {persons.length > 1 && (
+                          <p className="text-sm font-medium text-primary">
+                            {household.householdTotal.replace("{n}", String(persons.length))}
+                          </p>
+                        )}
                         <p className="text-xs text-muted-foreground">
                           {premiumRows.length} {text.step2.rowsCount}
                         </p>
@@ -939,23 +1110,78 @@ export default function CalculatorSection() {
                   </button>
                 </div>
 
-                {selectedModelDefinition && selectedPriceRow && (
+                {selectedModelLabel && premiumDetails && (
                   <div className="mb-5 flex items-center justify-between border-y border-border py-4">
                     <div>
                       <p className="text-sm font-semibold text-primary">
-                        {selectedModelDefinition.label}
+                        {selectedModelLabel}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {selectedPriceRow.insurer} — {selectedPriceRow.model}
+                        {premiumDetails.insurer} — {premiumDetails.model}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="text-lg font-bold text-foreground">
-                        CHF {formatCHF(selectedPriceRow.monthly_premium_value)}
+                        CHF {formatCHF(continuingMonthly)}
                       </p>
-                      <p className="text-xs text-muted-foreground">{text.perMonth}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {persons.length > 1 ? `${household.continuingTotal} · ` : ""}
+                        {text.perMonth}
+                      </p>
                     </div>
                   </div>
+                )}
+
+                {persons.length > 1 && (
+                  <fieldset className="mb-5">
+                    <legend className="text-sm font-semibold text-foreground">
+                      {household.continueHeading}
+                    </legend>
+                    <p className="mb-3 text-xs text-muted-foreground">
+                      {household.continueHint}
+                    </p>
+                    <div className="divide-y divide-border rounded-lg border border-border bg-card">
+                      {persons.map((person, index) => (
+                        <label
+                          key={person.id}
+                          className="flex cursor-pointer items-center gap-3 px-4 py-3"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={person.continues}
+                            onChange={(event) =>
+                              setPersons((current) =>
+                                current.map((item) =>
+                                  item.id === person.id
+                                    ? { ...item, continues: event.target.checked }
+                                    : item
+                                )
+                              )
+                            }
+                            className="h-4 w-4 shrink-0 accent-primary"
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-medium text-foreground">
+                              {personTitle(person, index)}
+                            </span>
+                            <span className="block text-xs text-muted-foreground">
+                              {household.relations[person.relation]} · {person.birthYear} · CHF {person.franchise}
+                            </span>
+                          </span>
+                          {premiumDetails && (
+                            <span className="text-sm tabular-nums text-foreground">
+                              CHF {formatCHF(premiumDetails.perPerson[index]?.monthly_premium_value ?? 0)}
+                            </span>
+                          )}
+                        </label>
+                      ))}
+                    </div>
+                    {continuing.length === 0 && (
+                      <p role="alert" className="mt-2 text-xs text-destructive">
+                        {household.continueRequired}
+                      </p>
+                    )}
+                  </fieldset>
                 )}
 
                 <div className="mb-4">

@@ -5,7 +5,11 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-const adapter = new PrismaPg(process.env.PRISMA_DATABASE_URL!);
+// The pg adapter needs a direct postgres:// URL. PRISMA_DATABASE_URL is a
+// prisma+postgres:// Accelerate URL, which only the Prisma CLI can use.
+const adapter = new PrismaPg(
+  process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? ""
+);
 
 export const prisma = globalForPrisma.prisma ?? new PrismaClient({ adapter });
 

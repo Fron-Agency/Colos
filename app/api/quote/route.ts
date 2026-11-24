@@ -2,11 +2,128 @@ import { leadDetails, escapeHtml, attributionHtml, recordLead } from "../../../l
 import { validateOrigin } from "../../../lib/api-sec";
 import { prisma } from "../../../lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "../../generated/prisma/client";
+import {
+  ADULT_FRANCHISES,
+  CHILD_FRANCHISES,
+  MAX_PERSONS,
+  PERSON_RELATIONS,
+  isChild,
+  validBirthYear,
+  type PersonRelation,
+} from "../../../lib/household";
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const dynamic = "force-dynamic";
+
+type QuotePersonInput = {
+  relation: PersonRelation;
+  firstName: string | null;
+  yearOfBirth: number;
+  franchise: number;
+  accidentIncluded: boolean;
+  monthlyPremium: number | null;
+  continues: boolean;
+};
+
+// Returns null when the list is malformed. A missing list means a single-person request.
+function parsePersons(raw: unknown): QuotePersonInput[] | null | undefined {
+  if (raw === undefined) return undefined;
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_PERSONS) return null;
+  const persons: QuotePersonInput[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") return null;
+    const person = item as Record<string, unknown>;
+    const relation = person.relation as PersonRelation;
+    const yearOfBirth = Number(person.yearOfBirth);
+    const franchise = Number(person.franchise);
+    const firstName =
+      typeof person.firstName === "string" ? person.firstName.trim().slice(0, 60) : "";
+    const monthlyPremium =
+      typeof person.monthlyPremium === "number" && Number.isFinite(person.monthlyPremium)
+        ? person.monthlyPremium
+        : null;
+    if (
+      !PERSON_RELATIONS.includes(relation) ||
+      !validBirthYear(yearOfBirth) ||
+      !(isChild(yearOfBirth) ? CHILD_FRANCHISES : ADULT_FRANCHISES).includes(franchise) ||
+      typeof person.accidentIncluded !== "boolean" ||
+      typeof person.continues !== "boolean"
+    ) {
+      return null;
+    }
+    persons.push({
+      relation,
+      firstName: firstName || null,
+      yearOfBirth,
+      franchise,
+      accidentIncluded: person.accidentIncluded,
+      monthlyPremium,
+      continues: person.continues,
+    });
+  }
+  return persons.some((person) => person.continues) ? persons : null;
+}
+
+const RELATION_LABELS: Record<PersonRelation, string> = {
+  SELF: "Main person",
+  PARTNER: "Spouse / partner",
+  CHILD: "Child",
+  PARENT: "Mother / father",
+  SIBLING: "Brother / sister",
+  OTHER: "Other",
+};
+
+const chf = (value: number) =>
+  `CHF ${new Intl.NumberFormat("de-CH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value)}`;
+
+// Inline styles: several mail clients drop the <style> block.
+function personsHtml(persons: QuotePersonInput[] | undefined) {
+  if (!persons) return "";
+  const continuing = persons.filter((person) => person.continues);
+  const cell = "padding:8px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;";
+  const head = `${cell}background:#f8f9fa;color:#2c3e50;font-size:12px;`;
+  const rows = persons
+    .map((person, index) => {
+      const muted = person.continues ? "" : "color:#9aa0a6;";
+      return `
+                <tr>
+                  <td style="${cell}${muted}">${index + 1}</td>
+                  <td style="${cell}${muted}"><strong>${escapeHtml(person.firstName || "—")}</strong><br><span style="font-size:12px;">${escapeHtml(RELATION_LABELS[person.relation])}</span></td>
+                  <td style="${cell}${muted}">${escapeHtml(person.yearOfBirth)}${isChild(person.yearOfBirth) ? '<br><span style="font-size:12px;">child tariff</span>' : ""}</td>
+                  <td style="${cell}${muted}">CHF ${escapeHtml(person.franchise)}</td>
+                  <td style="${cell}${muted}">${person.accidentIncluded ? "Yes" : "No"}</td>
+                  <td style="${cell}${muted}white-space:nowrap;">${person.monthlyPremium === null ? "—" : escapeHtml(chf(person.monthlyPremium))}</td>
+                  <td style="${cell}${person.continues ? "color:#1e8e3e;" : "color:#9aa0a6;"}"><strong>${person.continues ? "Yes" : "No"}</strong></td>
+                </tr>`;
+    })
+    .join("");
+  const total = continuing.every((person) => person.monthlyPremium !== null)
+    ? continuing.reduce((sum, person) => sum + (person.monthlyPremium ?? 0), 0)
+    : null;
+  return `
+            <div class="section">
+              <h3>Persons to insure — ${continuing.length} of ${persons.length} continue with the request</h3>
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <tr>
+                  <th style="${head}">#</th>
+                  <th style="${head}">Person</th>
+                  <th style="${head}">Born</th>
+                  <th style="${head}">Franchise</th>
+                  <th style="${head}">Accident</th>
+                  <th style="${head}">Monthly</th>
+                  <th style="${head}">Continues</th>
+                </tr>
+                ${rows}
+              </table>
+              ${total === null ? "" : `<p style="margin:10px 0 0;text-align:right;"><strong>Monthly total for persons who continue: ${escapeHtml(chf(total))}</strong></p>`}
+            </div>`;
+}
 
 export async function POST(request: Request) {
   // Validate origin
@@ -26,6 +143,13 @@ export async function POST(request: Request) {
       selectedTariff,
       contact,
     } = body;
+    const persons = parsePersons(body.persons);
+    if (persons === null) {
+      return NextResponse.json(
+        { error: "Invalid persons list" },
+        { status: 400 }
+      );
+    }
 
     // Basic validation
     if (
@@ -139,7 +263,9 @@ export async function POST(request: Request) {
                 <li><strong>Household Size:</strong> ${escapeHtml(contact.householdSize)}</li>
               </ul>
             </div>
-            
+
+            ${personsHtml(persons)}
+
             <div class="section">
               <h3>Quote Details</h3>
               <ul class="info-list">
@@ -163,32 +289,54 @@ export async function POST(request: Request) {
       </html>
     `;
 
-    // Persist the quote request
-    await prisma.quote.createMany({
-      skipDuplicates: true,
-      data: {
-        leadId: details.lead_id,
-        name: `${contact.name} ${contact.surname}`,
-        email: contact.email || "",
-        phone: contact.phone,
-        postcode,
-        town,
-        locationId,
-        currentInsurer,
-        yearOfBirth,
-        franchise: franchise ?? 2500,
-        accidentIncluded: accidentIncluded !== false,
-        selectedTariff,
-      },
-    });
-    
+    // Persist the quote request with its persons. A retried submission
+    // (same leadId) is stored once.
+    try {
+      await prisma.quote.create({
+        data: {
+          leadId: details.lead_id,
+          name: `${contact.name} ${contact.surname}`,
+          email: contact.email || "",
+          phone: contact.phone,
+          postcode,
+          town,
+          locationId,
+          currentInsurer,
+          yearOfBirth,
+          franchise: franchise ?? 2500,
+          accidentIncluded: accidentIncluded !== false,
+          selectedTariff,
+          ...(persons
+            ? {
+                persons: {
+                  create: persons.map((person, position) => ({
+                    position,
+                    ...person,
+                  })),
+                },
+              }
+            : {}),
+        },
+      });
+    } catch (error) {
+      if (
+        !(error instanceof Prisma.PrismaClientKnownRequestError) ||
+        error.code !== "P2002"
+      ) {
+        throw error;
+      }
+    }
 
     // Send email using Resend
     const { data, error } = await resend.emails.send({
       from:
         process.env.RESEND_FROM_EMAIL || "Quote System <onboarding@resend.dev>",
       to: [process.env.ADMIN_EMAIL || "admin@yourdomain.com"],
-      subject: `New Quote Request from ${contact.name} ${contact.surname} on Colos.ch`,
+      subject: `New Quote Request from ${contact.name} ${contact.surname}${
+        persons && persons.length > 1
+          ? ` (${persons.filter((person) => person.continues).length} of ${persons.length} persons)`
+          : ""
+      } on Colos.ch`,
       html: emailHtml,
       replyTo:
         contact.email || process.env.ADMIN_EMAIL || "admin@yourdomain.com",
