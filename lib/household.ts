@@ -157,6 +157,9 @@ export const householdText: Record<
     continueHint: string
     continueRequired: string
     continuingTotal: string
+    sourceNote: string
+    sourceLink: string
+    sourceUrl: string
   }
 > = {
   fr: {
@@ -192,6 +195,10 @@ export const householdText: Record<
       'Cochez les personnes qui poursuivent la demande d’assurance (au moins une).',
     continueRequired: 'Sélectionnez au moins une personne.',
     continuingTotal: 'Total des personnes sélectionnées',
+    sourceNote:
+      'Primes de l’assurance de base publiées sur Priminfo (OFSP) pour votre profil. Montants indicatifs : seule l’offre de l’assureur fait foi.',
+    sourceLink: 'Priminfo (OFSP)',
+    sourceUrl: 'https://www.priminfo.admin.ch/fr/praemien',
   },
   de: {
     personsHeading: 'Zu versichernde Personen',
@@ -226,6 +233,10 @@ export const householdText: Record<
       'Wählen Sie die Personen, die mit der Versicherungsanfrage weitermachen (mindestens eine).',
     continueRequired: 'Bitte wählen Sie mindestens eine Person.',
     continuingTotal: 'Total der ausgewählten Personen',
+    sourceNote:
+      'Prämien der Grundversicherung gemäss Priminfo (BAG) für Ihr Profil. Unverbindliche Beträge: massgebend ist die Offerte des Versicherers.',
+    sourceLink: 'Priminfo (BAG)',
+    sourceUrl: 'https://www.priminfo.admin.ch/de/praemien',
   },
   en: {
     personsHeading: 'People to insure',
@@ -259,5 +270,9 @@ export const householdText: Record<
       'Tick the people who continue with the insurance request (at least one).',
     continueRequired: 'Please select at least one person.',
     continuingTotal: 'Total for the selected people',
+    sourceNote:
+      'Basic health insurance premiums published on Priminfo (FOPH) for your profile. Indicative amounts: only the insurer’s offer is binding.',
+    sourceLink: 'Priminfo (FOPH)',
+    sourceUrl: 'https://www.priminfo.admin.ch/en/praemien',
   },
 }

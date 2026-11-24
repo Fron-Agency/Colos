@@ -9,6 +9,7 @@ import translations, { Language } from '@/lib/translations'
 import { homeAnchors } from '@/lib/home-anchors'
 import { useLanguage } from './app-shell'
 import type { LeadForm } from '@/content/landing/types'
+import { defaultIntent, healthIntentOptions } from '@/lib/health-intents'
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
@@ -26,24 +27,8 @@ const extraFields: Record<Language, { postcode: string; choose: string }> = {
   it: { postcode: 'NPA (facoltativo)', choose: 'Selezioni (facoltativo)' },
 }
 
-const privateLiability: Record<Language, string> = {
-  fr: 'Responsabilité civile privée',
-  de: 'Privathaftpflicht',
-  en: 'Personal liability',
-  it: 'Responsabilità civile privata',
-}
-
-function insuranceOptions(lang: Language) {
-  const { insurerLogos, services, footerSection } = translations[lang]
-  return [
-    ...insurerLogos.coverageTypes.map(({ id, label }) => ({ id, label })),
-    ...services.items
-      .filter(({ id }) => id === 'juridique' || id === 'animaux')
-      .map(({ id, title }) => ({ id, label: title })),
-    { id: 'private-liability', label: privateLiability[lang] },
-    { id: 'other', label: footerSection.otherInsurance },
-  ]
-}
+// Health-only enquiry intents (no other insurance lines are offered).
+const insuranceOptions = healthIntentOptions
 
 // `part="contact"` renders only the inquiry band (placed mid-page on SEO landing pages, with the
 // page's own form copy and anchor), `part="links"` only the site footer below it.
@@ -75,7 +60,7 @@ export function Footer({
     [locale.linkCategories.company]: locale.companyLinks,
     [locale.linkCategories.legal]: locale.legalLinks,
   }
-  const [form, setForm] = useState({ ...initialForm, insurance: category })
+  const [form, setForm] = useState({ ...initialForm, insurance: defaultIntent(category) as string })
   const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error'>('idle')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -99,7 +84,7 @@ export function Footer({
           message.trim(),
         ].filter(Boolean).join('\n\n'),
       }, insurance)
-      setForm({ ...initialForm, insurance: category })
+      setForm({ ...initialForm, insurance: defaultIntent(category) as string })
       setStatus('sent')
     } catch {
       setStatus('error')
