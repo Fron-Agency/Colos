@@ -971,6 +971,15 @@ export default function CalculatorSection() {
                         <p className="mt-1 text-xs text-muted-foreground">
                           {text.step2.selectAnyOption}
                         </p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {household.sourceNote}{" "}
+                          <a
+                            href={household.sourceUrl}
+                            className="underline underline-offset-2 hover:text-primary"
+                          >
+                            {household.sourceLink}
+                          </a>
+                        </p>
                       </div>
                       <button
                         type="button"

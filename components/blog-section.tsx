@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { Clock } from 'lucide-react'
+import { ArrowRight, Clock } from 'lucide-react'
+import Link from '@/components/localized-link'
 import { existingTranslation } from '@/lib/translations'
 import { useLanguage } from './app-shell'
 
@@ -43,7 +44,7 @@ export function BlogSection() {
           {t.posts.map((post, index) => (
             <article
               key={post.id}
-              className="group bg-card rounded-3xl border border-border"
+              className="group relative bg-card rounded-3xl border border-border"
             >
               {/* Thumbnail */}
               <div className="h-56 rounded-t-3xl relative overflow-hidden">
@@ -62,20 +63,29 @@ export function BlogSection() {
 
               {/* Content */}
               <div className="p-6 flex flex-col gap-3 flex-1">
-                <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                  <span>{post.date}</span>
-                  <span className="w-1 h-1 rounded-full bg-muted-foreground/50" />
-                  <Clock className="w-3 h-3" />
-                  <span>{post.readTime} {t.readTimeSuffix}</span>
-                </div>
+                {post.date && post.readTime && (
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                    <span>{post.date}</span>
+                    <span className="w-1 h-1 rounded-full bg-muted-foreground/50" />
+                    <Clock className="w-3 h-3" />
+                    <span>{post.readTime} {t.readTimeSuffix}</span>
+                  </div>
+                )}
 
                 <h3 className="font-semibold text-foreground text-base leading-snug group-hover:text-primary transition-colors">
-                  {post.title}
+                  <Link href={post.href} className="after:absolute after:inset-0">
+                    {post.title}
+                  </Link>
                 </h3>
 
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                   {post.excerpt}
                 </p>
+
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  {t.readArticle}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </span>
 
 
               </div>

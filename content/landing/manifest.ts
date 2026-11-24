@@ -54,17 +54,18 @@ export const landings: {
   },
   {
     id: 'lausanne',
-    category: 'other',
+    category: 'basic-health',
     variants: {
       fr: {
+        // URL kept until a slug change is approved (spec §5: GSC/backlinks review first).
         path: '/courtier-assurance-lausanne',
-        title: 'Courtier en assurances Lausanne & Renens | COLOS',
+        title: 'Conseil en assurance maladie près de Lausanne | COLOS',
         description:
-          'Vous cherchez un courtier en assurances près de Lausanne ? COLOS SA vous accompagne depuis Renens. Présentez vos besoins et demandez un conseil personnalisé.',
-        label: 'Courtier en assurances à Lausanne',
+          'Assurance maladie près de Lausanne : primes 2027, franchise, modèle de soins et changement de caisse. COLOS SA vous conseille depuis son bureau de Renens.',
+        label: 'Conseil en assurance maladie près de Lausanne',
         status: 'published',
         origin: 'source',
-        document: 'FR-02',
+        document: 'FR-02 (health-only revision)',
         updated: '2026-11-24',
       },
     },

@@ -9,9 +9,9 @@ import { origin as siteUrl } from '@/lib/localized-routes'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'COLOS — Courtier en Assurances en Suisse',
+  title: 'COLOS — Conseil en assurance maladie en Suisse',
   description:
-    'COLOS vous accompagne dans le choix de votre assurance maladie en Suisse avec un conseil personnalisé et une rencontre humaine. Prenez rendez-vous aujourd\'hui.',
+    'COLOS vous accompagne dans le choix de votre assurance maladie en Suisse : primes, franchise, modèle de soins et changement de caisse.',
   icons: {
     icon: [
       { url: '/lo.svg', type: 'image/svg+xml' },
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   authors: [{ name: 'COLOS SA' }],
   openGraph: {
-    title: 'COLOS — Votre Courtier en Assurances Suisse',
-    description: 'Un conseil humain et personnalisé pour votre assurance en Suisse.',
+    title: 'COLOS — Conseil en assurance maladie en Suisse',
+    description: 'Un conseil personnalisé pour votre assurance maladie en Suisse.',
     type: 'website',
     locale: 'fr_CH',
     siteName: 'COLOS',
@@ -48,7 +48,7 @@ const organizationSchema = {
   },
   image: `${siteUrl}/opengraph-image`,
   description:
-    "COLOS SA est un courtier en assurances indépendant, enregistré auprès de la FINMA (F01459929). Spécialiste des assurances santé, vie, voiture, habitation, voyage et juridique en Suisse.",
+    "COLOS SA conseille ses clients sur l'assurance maladie en Suisse : assurance de base (LAMal), primes, franchises, modèles de soins et changement de caisse.",
   address: {
     '@type': 'PostalAddress',
     streetAddress: '',
@@ -91,7 +91,7 @@ const websiteSchema = {
   '@id': `${siteUrl}/#website`,
   url: siteUrl,
   name: 'COLOS SA',
-  description: "Courtier en assurances en Suisse — comparez et souscrivez facilement.",
+  description: "Conseil en assurance maladie en Suisse : primes, franchise, modèle de soins et changement de caisse.",
   publisher: { '@id': `${siteUrl}/#organization` },
   inLanguage: ['fr-CH', 'en-CH', 'de-CH'],
 }

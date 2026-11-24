@@ -64,7 +64,7 @@ const labels = {
   ],
 }
 const related: Record<string, string[]> = {
-  health: ['switch-health', 'calculator', 'travel'],
+  health: ['switch-health', 'calculator', 'lausanne'],
   'switch-health': ['health', 'calculator'],
   car: ['switch-car', 'legal-protection'],
   'switch-car': ['car', 'legal-protection'],
@@ -74,7 +74,7 @@ const related: Record<string, string[]> = {
   'legal-protection': ['car', 'household'],
   travel: ['health', 'car'],
   pets: ['household', 'legal-protection'],
-  lausanne: ['health', 'household', 'car'],
+  lausanne: ['health', 'switch-health', 'calculator'],
 }
 
 export function InsuranceArticle({

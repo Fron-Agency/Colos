@@ -1,26 +1,54 @@
 import { Footer } from '@/components/footer'
-import { SavingsCalculator } from '@/components/savings-calculator'
 import { ServicesHero } from '@/components/services-hero'
 import Link from 'next/link'
-import { available, pages } from '@/lib/localized-routes'
+import { available, pageFor, pages } from '@/lib/localized-routes'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
 
 export function generateMetadata() {
   return localizedMetadata('/services')
 }
 
+// Health-insurance hub: only health topics are listed. Pages for other insurance lines
+// stay reachable by URL until their retirement is approved, but are not linked here.
+const premiumSource = {
+  fr: {
+    heading: 'Primes 2027 de l’assurance de base',
+    body: 'Notre calculateur reprend les primes publiées sur Priminfo, le comparateur officiel de l’Office fédéral de la santé publique (OFSP). Les montants restent indicatifs : seule l’offre de l’assureur fait foi.',
+    calculator: 'Comparer les primes',
+    official: 'Consulter Priminfo (OFSP)',
+    href: 'https://www.priminfo.admin.ch/fr/praemien',
+  },
+  de: {
+    heading: 'Prämien 2027 der Grundversicherung',
+    body: 'Unser Prämienrechner übernimmt die auf Priminfo veröffentlichten Prämien, dem offiziellen Vergleich des Bundesamts für Gesundheit (BAG). Die Beträge sind unverbindlich; massgebend ist die Offerte des Versicherers.',
+    calculator: 'Prämien prüfen',
+    official: 'Priminfo (BAG) öffnen',
+    href: 'https://www.priminfo.admin.ch/de/praemien',
+  },
+  en: {
+    heading: '2027 basic health insurance premiums',
+    body: 'Our calculator uses the premiums published on Priminfo, the official comparison of the Federal Office of Public Health (FOPH). Amounts are indicative; only the insurer’s offer is binding.',
+    calculator: 'Explore premium options',
+    official: 'Open Priminfo (FOPH)',
+    href: 'https://www.priminfo.admin.ch/en/praemien',
+  },
+}
+
 export default async function Services() {
   const lang = await requestLanguage()
-  const services = pages
+  const calculator = available(pageFor('/calculator')!, lang)
+  const topics = pages
     .filter(
       (page) =>
-        page.internal.startsWith('/services/') ||
-        page.internal.startsWith('/advice/'),
+        page.category === 'basic-health' &&
+        (page.internal.startsWith('/services/') ||
+          page.internal.startsWith('/advice/')),
     )
     .flatMap((page) => {
       const variant = available(page, lang)
       return variant ? [variant] : []
     })
+  const source = lang === 'it' ? undefined : premiumSource[lang]
 
   return (
     <main
@@ -33,19 +61,40 @@ export default async function Services() {
       <ServicesHero />
       <div className="py-24">
         <ul className="mx-auto grid max-w-6xl gap-4 px-6 pb-12 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((v) => (
+          {[...topics, ...(calculator ? [calculator] : [])].map((v) => (
             <li key={v.path}>
               <Link
                 href={v.path}
                 className="block h-full rounded-xl bg-white p-6 text-foreground"
               >
-                <h2 className="font-serif text-2xl">{v.title}</h2>
+                <h2 className="font-serif text-2xl">{v.label ?? v.title}</h2>
                 <p className="mt-3">{v.description}</p>
               </Link>
             </li>
           ))}
         </ul>
-        {lang !== 'it' && <SavingsCalculator />}
+        {source && calculator && (
+          <section className="mx-auto max-w-6xl px-6">
+            <div className="rounded-xl bg-white p-8 text-foreground">
+              <h2 className="font-serif text-2xl">{source.heading}</h2>
+              <p className="mt-3 max-w-3xl">{source.body}</p>
+              <div className="mt-6 flex flex-wrap gap-4">
+                <Link
+                  href={calculator.path}
+                  className="brand-gradient px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
+                >
+                  {source.calculator}
+                </Link>
+                <a
+                  href={source.href}
+                  className="border border-foreground/20 px-6 py-3 text-sm font-medium hover:border-foreground/50"
+                >
+                  {source.official}
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
       </div>
       <Footer />
     </main>
