@@ -1,6 +1,6 @@
 import { previewDrafts } from '@/lib/localized-routes'
 
-export const GTM_ID = 'GTM-5WP6LD5B'
+export const GTM_ID = 'GTM-PR3MCWS3'
 
 // Production only, and never in SEO review builds (editorial previews must not pollute analytics).
 export const gtmEnabled = process.env.NODE_ENV === 'production' && !previewDrafts
