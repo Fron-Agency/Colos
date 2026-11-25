@@ -1,6 +1,11 @@
-import type { LandingMeta } from './types'
+import type { LandingMeta, LandingStatus } from './types'
 
 type Lang = 'fr' | 'de' | 'it' | 'en'
+
+// Publication switch for the five health landing groups (15 pages: newcomers, newborn,
+// franchise, family, models). Set to 'published' only after owner, legal, editorial and
+// translation approval; all three languages of every group then go live together.
+export const healthLandingStatus: LandingStatus = 'draft'
 
 // Metadata only. This file is shared with client code (routing, language switcher),
 // so page bodies live in separate files loaded by the server page.
@@ -109,6 +114,221 @@ export const landings: {
         document: 'DE-09',
         updated: '2026-11-24',
         reviewBy: '2026-12-01',
+      },
+    },
+  },
+  {
+    // COLOS 5-page package: one logical page, three localized drafts published together.
+    id: 'health-newcomers',
+    category: 'new_to_switzerland',
+    variants: {
+      fr: {
+        path: '/assurance-maladie-nouveaux-arrivants',
+        title: 'Assurance maladie nouveaux arrivants en Suisse | COLOS',
+        description:
+          'Vous venez vivre en Suisse ? Comprenez vos obligations LAMal, les délais et les options de caisse-maladie. Préparez votre demande de conseil COLOS.',
+        label: 'Assurance-maladie pour les nouveaux arrivants',
+        status: healthLandingStatus,
+        origin: 'source',
+        document: 'COLOS-5P FR-1/5 newcomers',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      de: {
+        path: '/de/krankenkasse-neuzuzueger',
+        title: 'Krankenkasse für Neuzuzüger in der Schweiz | COLOS',
+        description:
+          'Neu in der Schweiz? Erfahren Sie, wann Sie eine Krankenkasse benötigen, welche Fristen gelten und wie Sie Ihre Grundversicherung vergleichen.',
+        label: 'Krankenkasse für Neuzuzüger',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-1/5 newcomers',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      en: {
+        path: '/en/health-insurance-newcomers-switzerland',
+        title: 'Health Insurance for Newcomers to Switzerland | COLOS',
+        description:
+          'Moving to Switzerland? Learn about compulsory health cover, enrolment deadlines, costs and options before requesting tailored guidance.',
+        label: 'Health insurance for newcomers',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-1/5 newcomers',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+    },
+  },
+  {
+    // COLOS 5-page package: one logical page, three localized drafts published together.
+    id: 'health-newborn',
+    category: 'family_children',
+    variants: {
+      fr: {
+        path: '/assurance-maladie-bebe',
+        title: 'Assurance maladie bébé en Suisse : démarches | COLOS',
+        description:
+          'Préparez l’assurance-maladie de votre bébé en Suisse : inscription, délai de 3 mois, franchise enfant et primes. Demandez un conseil à COLOS.',
+        label: 'Assurance-maladie pour bébé',
+        status: healthLandingStatus,
+        origin: 'source',
+        document: 'COLOS-5P FR-2/5 newborn',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      de: {
+        path: '/de/krankenkasse-baby',
+        title: 'Krankenkasse fürs Baby in der Schweiz | COLOS',
+        description:
+          'Wann muss Ihr Baby versichert sein? Erfahren Sie, was vor und nach der Geburt für Grundversicherung, Fristen und Kinderprämien wichtig ist.',
+        label: 'Krankenkasse fürs Baby',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-2/5 newborn',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      en: {
+        path: '/en/baby-health-insurance-switzerland',
+        title: 'Baby Health Insurance in Switzerland | COLOS',
+        description:
+          'Preparing for a baby in Switzerland? Understand newborn health insurance, enrolment deadlines and how to review available basic cover.',
+        label: 'Baby health insurance',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-2/5 newborn',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+    },
+  },
+  {
+    // COLOS 5-page package: one logical page, three localized drafts published together.
+    id: 'health-franchise',
+    category: 'franchise_model',
+    variants: {
+      fr: {
+        path: '/franchise-assurance-maladie',
+        title: 'Franchise assurance maladie : CHF 300 ou 2’500 ? | COLOS',
+        description:
+          'Franchise CHF 300 ou 2’500 en Suisse ? Comparez prime, quote-part et risque de frais médicaux avec des exemples clairs. Demandez conseil à COLOS.',
+        label: 'Franchise d’assurance-maladie',
+        status: healthLandingStatus,
+        origin: 'source',
+        document: 'COLOS-5P FR-3/5 franchise',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      de: {
+        path: '/de/krankenkasse-franchise-vergleichen',
+        title: 'Krankenkasse Franchise 300 oder 2500? | COLOS',
+        description:
+          'Welche Franchise ist für Sie sinnvoll? Vergleichen Sie Prämie, Selbstbehalt und mögliche Jahreskosten statt nur den Monatsbetrag.',
+        label: 'Franchise vergleichen',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-3/5 franchise',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      en: {
+        path: '/en/swiss-health-insurance-deductible',
+        title: 'Swiss Health Insurance Deductible: 300 vs 2500 | COLOS',
+        description:
+          'Compare a CHF 300 and CHF 2,500 deductible using total annual costs, cost sharing and realistic scenarios before choosing Swiss basic cover.',
+        label: 'Health insurance deductible',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-3/5 franchise',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+    },
+  },
+  {
+    // COLOS 5-page package: one logical page, three localized drafts published together.
+    id: 'health-family',
+    category: 'family_children',
+    variants: {
+      fr: {
+        path: '/assurance-maladie-famille',
+        title: 'Assurance maladie famille en Suisse | COLOS',
+        description:
+          'Comparez les assurances-maladie des parents et des enfants : primes, franchises, modèles et choix adaptés à chaque membre du foyer.',
+        label: 'Assurance-maladie pour la famille',
+        status: healthLandingStatus,
+        origin: 'source',
+        document: 'COLOS-5P FR-4/5 family',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      de: {
+        path: '/de/krankenkasse-familie',
+        title: 'Krankenkasse für Familien in der Schweiz | COLOS',
+        description:
+          'Vergleichen Sie die Grundversicherung für Eltern und Kinder: Prämien, Franchisen, Modelle und die Bedürfnisse der ganzen Familie.',
+        label: 'Krankenkasse für Familien',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-4/5 family',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      en: {
+        path: '/en/family-health-insurance-switzerland',
+        title: 'Family Health Insurance in Switzerland | COLOS',
+        description:
+          'Compare Swiss compulsory health insurance for parents and children, with practical guidance on premiums, deductibles and care models.',
+        label: 'Family health insurance',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-4/5 family',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+    },
+  },
+  {
+    // COLOS 5-page package: one logical page, three localized drafts published together.
+    id: 'health-models',
+    category: 'franchise_model',
+    variants: {
+      fr: {
+        path: '/modeles-assurance-maladie',
+        title: 'Modèles assurance maladie : HMO, Telmed, 2027 | COLOS',
+        description:
+          'Modèle standard, médecin de famille, HMO, télémédecine ou pharmacie ? Comprenez les règles et catégories 2027 pour mieux choisir votre LAMal.',
+        label: 'Modèles d’assurance-maladie',
+        status: healthLandingStatus,
+        origin: 'source',
+        document: 'COLOS-5P FR-5/5 models',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      de: {
+        path: '/de/krankenkassenmodelle-vergleichen',
+        title: 'Krankenkassenmodelle vergleichen: HMO & Co. | COLOS',
+        description:
+          'Hausarzt, HMO, Telmed oder Apothekenmodell? Verstehen Sie die Regeln und Modellkategorien für 2027, bevor Sie Ihre Kasse wählen.',
+        label: 'Krankenkassenmodelle',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-5/5 models',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
+      },
+      en: {
+        path: '/en/swiss-health-insurance-models',
+        title: 'Swiss Health Insurance Models Explained | COLOS',
+        description:
+          'Standard, family doctor, HMO, telemedicine or pharmacy model? Compare the care pathways and conditions of Swiss basic health insurance.',
+        label: 'Health insurance models',
+        status: healthLandingStatus,
+        origin: 'translation',
+        document: 'COLOS-5P FR-5/5 models',
+        updated: '2026-11-25',
+        reviewBy: '2027-09-30',
       },
     },
   },

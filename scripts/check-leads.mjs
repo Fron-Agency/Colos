@@ -192,6 +192,30 @@ try {
     ).rowCount,
     1,
   )
+  // Health landing pages (run against a build where they are published):
+  // every page's lead is accepted and attributed to its page id and locale.
+  if (process.env.SEO_CHECK_LANDINGS === '1') {
+    const landings = [
+      ['health-newcomers', 'new_to_switzerland', ['/assurance-maladie-nouveaux-arrivants', '/de/krankenkasse-neuzuzueger', '/en/health-insurance-newcomers-switzerland']],
+      ['health-newborn', 'family_children', ['/assurance-maladie-bebe', '/de/krankenkasse-baby', '/en/baby-health-insurance-switzerland']],
+      ['health-franchise', 'franchise_model', ['/franchise-assurance-maladie', '/de/krankenkasse-franchise-vergleichen', '/en/swiss-health-insurance-deductible']],
+      ['health-family', 'family_children', ['/assurance-maladie-famille', '/de/krankenkasse-familie', '/en/family-health-insurance-switzerland']],
+      ['health-models', 'franchise_model', ['/modeles-assurance-maladie', '/de/krankenkassenmodelle-vergleichen', '/en/swiss-health-insurance-models']],
+    ]
+    for (const [pageId, intent, paths] of landings)
+      for (const [i, path] of paths.entries()) {
+        const body = { ...contact, attribution: { ...attrib(path, intent), landing_page: path } }
+        const r = await post('/api/contact', body)
+        assert.equal(r.status, 200, path)
+        const row = (await pool.query('SELECT * FROM "LeadConversion" WHERE "leadId"=$1', [body.attribution.lead_id])).rows[0]
+        assert.equal(row.pageId, pageId, path)
+        assert.equal(row.locale, ['fr', 'de', 'en'][i] + '-CH', path)
+        assert.equal(row.landingPage, path, path)
+        const email = messages.get('contact/' + body.attribution.lead_id)
+        assert(email.html.includes(intent) && email.html.includes(pageId), path)
+      }
+    console.log('15 health landing pages: leads accepted and attributed to page id, locale and intent.')
+  }
   console.log(
     'Contact and calculator passed validation, refusal, delivery, failure, retry, attribution and conversion deduplication checks.',
   )
