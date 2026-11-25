@@ -59,7 +59,7 @@ Achten Sie schliesslich auf Vergleiche, die für ein früheres Jahr erstellt wur
 
 ## Eine Beratungsanfrage für Ihren Zuzug vorbereiten
 Sie können COLOS kontaktieren, wenn Sie Unterstützung bei Ihrer Krankenversicherung in der Schweiz wünschen. Das Formular unten fragt nur nach Ihrem Anliegen, einer Kontaktmöglichkeit und – falls Sie möchten – Ihrer Postleitzahl. Es verlangt weder Diagnosen noch eine AHV-Nummer noch eine Kopie Ihrer Bewilligung.
-Im Gespräch klären wir, ob es um die Grundversicherung, einen Prämienvergleich, einen neuen Haushalt oder eine besondere Situation geht. Fragen Sie vor einer verbindlichen Beauftragung, welche Versicherer und Produkte berücksichtigt werden und wie COLOS vergütet wird. Das Absenden des Formulars löst keinen Versicherungsabschluss aus.
+Im Gespräch klären wir, ob es um die Grundversicherung, einen Prämienvergleich, einen neuen Haushalt oder eine besondere Situation geht. Fragen Sie vor einer verbindlichen Beauftragung, welche Versicherer und Produkte berücksichtigt werden. Das Absenden des Formulars löst keinen Versicherungsabschluss aus.
 > Beratung bei COLOS anfragen
 `),
   form: {

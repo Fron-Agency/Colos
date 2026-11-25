@@ -64,7 +64,14 @@ const labels = {
   ],
 }
 const related: Record<string, string[]> = {
-  health: ['switch-health', 'calculator', 'lausanne'],
+  health: [
+    'switch-health',
+    'calculator',
+    'health-newcomers',
+    'health-franchise',
+    'health-models',
+    'lausanne',
+  ],
   'switch-health': ['health', 'calculator'],
   lausanne: ['health', 'switch-health', 'calculator'],
 }

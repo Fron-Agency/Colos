@@ -456,7 +456,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           id: 'family_children',
           label: 'Familles et enfants',
           sub: 'Primes de tout le foyer',
-          href: '/calculator',
+          href: '/advice/health-family',
         },
         {
           id: 'local',
@@ -997,7 +997,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           id: 'family_children',
           label: 'Families and children',
           sub: 'Premiums for the whole household',
-          href: '/calculator',
+          href: '/advice/health-family',
         },
         {
           id: 'general_health_question',
@@ -1530,7 +1530,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           id: 'family_children',
           label: 'Familien und Kinder',
           sub: 'Prämien für den ganzen Haushalt',
-          href: '/calculator',
+          href: '/advice/health-family',
         },
         {
           id: 'health_quote',

@@ -52,8 +52,8 @@ Si vous êtes attaché à un cabinet précis, vérifiez les conditions du modèl
 Cette page se concentre sur la franchise. Les différences entre modèles sont expliquées dans notre guide des [modèles d’assurance-maladie](page:health-models), les principes généraux sur notre page [assurance-maladie en Suisse](page:health) et les primes de votre région dans le [calculateur](page:calculator).
 
 ## Peut-on changer de franchise chaque année ?
-En règle générale, une franchise peut être adaptée pour la nouvelle année civile selon les conditions et délais en vigueur. La modification doit être demandée à l’assureur selon les modalités applicables. Le calendrier d’une adaptation de franchise n’est pas nécessairement identique à celui d’un changement de caisse : il faut donc vérifier séparément la date limite correspondant à l’opération recherchée.
-Pour les démarches concernant 2027, consultez les indications officielles et les documents de votre assureur plutôt que de vous fier à une date copiée d’une ancienne page. Les informations deviennent rapidement périmées après la période de renouvellement.
+Les règles dépendent du sens du changement. Pour passer à une franchise **plus basse** (ou à la franchise ordinaire) au 1er janvier, vous devez en informer votre caisse **par écrit au plus tard le dernier jour ouvrable de novembre** ; ce changement est possible indépendamment de votre état de santé. Une franchise **plus élevée** peut être choisie pour le début d’une année civile ; il est recommandé d’en avertir la caisse par écrit **au plus tard à la mi-décembre**. Source : [FAQ officielle de Priminfo](https://www.priminfo.admin.ch/fr/faq).
+Le passage à une franchise plus élevée n’est possible qu’au début d’une année civile, même si vous changez d’assureur en cours d’année. Le calendrier d’une adaptation de franchise n’est pas celui d’un changement de caisse : vérifiez chaque année les délais dans les documents de votre assureur.
 Si vous prévoyez de modifier votre franchise, demandez une confirmation écrite du montant et de la date d’effet. Si votre situation change, vérifiez si le modèle de soins et la couverture accident sont également adaptés. Un changement demandé par e-mail ou formulaire n’est pas accompli tant que les conditions et confirmations appropriées ne sont pas réunies.
 
 ## Réduire ses primes sans se tromper de calcul
@@ -99,7 +99,7 @@ C’est généralement 10 % de certains frais de soins couverts au-delà de la f
 ### Dois-je payer la franchise même si je ne consulte aucun médecin ?
 Non. La prime reste due, mais la franchise correspond à votre participation à des frais de soins couverts ; sans frais concernés, il n’y a pas de franchise à payer au titre de ces soins.
 ### Puis-je changer de franchise sans changer de caisse ?
-En principe, oui, dans les conditions et délais applicables à l’année suivante. Confirmez les modalités auprès de votre assureur et conservez une confirmation écrite.
+Oui. Pour une franchise plus basse au 1er janvier, informez votre caisse par écrit au plus tard le dernier jour ouvrable de novembre. Une franchise plus élevée peut être choisie pour le début de l’année ; prévenez la caisse par écrit au plus tard à la mi-décembre. Conservez la confirmation écrite.
 ### Les enfants choisissent-ils aussi entre CHF 300 et CHF 2’500 ?
 Non. Les franchises pour enfants suivent d’autres montants : CHF 0 ordinaire et options jusqu’à CHF 600. Notre guide sur l’assurance-maladie bébé explique les particularités des nouveau-nés.
 ### Une franchise plus élevée modifie-t-elle les prestations obligatoires ?

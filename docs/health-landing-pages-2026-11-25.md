@@ -1,7 +1,7 @@
 # COLOS.ch — 5 health landing groups × FR/DE/EN (15 pages): release report
 
 Branch `seo/health-landing-pages`, created from `main` at `fa82aba` (PR #8, health-only cleanup + 410s). Changes are uncommitted.
-**Status: all 15 pages are DRAFT.** They return 404 in production and are absent from the sitemap, hreflang and internal links. Nothing is deployed.
+**Status (25 Nov 2026, release): PUBLISHED** with owner authorization. `healthLandingStatus = 'published'`. See §8.
 
 ## 1. Page map (15 URLs)
 
@@ -121,3 +121,31 @@ Needs owner, legal or editorial confirmation before publication:
   - `content/landing/bodies.ts` (15 entries)
   - `app/services/page.tsx` (hub lists all health categories)
   - `scripts/check-leads.mjs` (15-page lead E2E)
+
+## 8. Release 25 Nov 2026: resolved items and changes
+
+Resolved before publication (FR/DE/EN):
+- **2027 model categories:** verified on Priminfo ("Assurance de base"). PRAXIS = doctor's practice first; TEL_DIG = telephone/app/online medical centre first; PHARM = pharmacy first; FLEX = choice between several contact points (e.g. family doctor or telemedicine centre). The existing descriptions match; no change.
+- **Deductible-change deadlines:** verified in the Priminfo FAQ and now stated on the three deductible pages (section and FAQ).
+  - Lowering takes effect at year end, with written notice by the last working day of November.
+  - Raising is possible only at the start of a calendar year; written notice is recommended by mid-December.
+  - The rule is stated, not a calendar date, so the text does not expire.
+- **Family discounts:** the text now says some insurers *may* grant reductions for children, that their existence, conditions and amount depend on the insurer and the rules, and that no family discount is guaranteed.
+- **Supplementary insurance:** remains neutral and educational. No page states that COLOS sells it, and supplementary is not offered as a form intent.
+- **COLOS compensation:** "ask how COLOS is paid" was removed from the newcomers and models pages (FR/DE/EN). No commission, payment-method or free-service claim appears on the 15 pages.
+  - Out of scope, unchanged: the existing published pages (`/services/assurance-sante` FR/DE body, `/de/krankenkassenofferte` FR draft, Lausanne) keep their neutral "remuneration should be clarified before any commitment" sentence from the approved health-only spec.
+
+Internal links added (same-language, only to published pages):
+- **Homepage card** "Familles et enfants / Familien und Kinder / Families and children" now links to the family page (was the calculator).
+- **Service pages:** `/services/assurance-sante` and `/en/health-insurance` related topics gain newcomers, deductible and models; `/de/krankenversicherung` "Weitere Informationen" gains the same three.
+- **Hub:** `/assurances`, `/de/versicherungen` and `/en/insurance` list all five topics automatically.
+- **Result:** every new page has 3–5 inbound same-language links, so none is an orphan.
+
+Pre-deploy test results (local production build with production host headers):
+- `next build`, `tsc --noEmit`, `eslint .`: PASS.
+- `landing-wordcount.ts`: 15/15 PASS (1,664–2,236 words, 10 FAQs each).
+- `check-landing-seo.mjs published`: 151/151 PASS.
+- `SEO_CHECK_LANDINGS=1 check-leads.mjs`: PASS (15 pages + existing contact/calculator suite).
+- Calculator: `/api/premiums` returned 26 live Priminfo rows; `/calculateur`, `/de/praemienrechner` and `/en/calculator` return 200.
+- Mixed-language scan of the 15 files: no foreign-language text (only the German article "des" matched).
+- **Not executed:** browser screenshots at 375 px or desktop, keyboard and hydration console checks (no browser driver available). The language review is my own (AI) review, not independent human proofreading.

@@ -55,7 +55,7 @@ In some cases you can ask your current insurer to switch you to a different mode
 If you are also thinking of switching insurer, the cancellation deadlines and the new enrolment have to be checked separately; COLOS can explain the steps.
 
 ## How can COLOS help?
-COLOS can discuss the settings of your basic insurance with you: place of residence, deductible, wanting to keep a particular practitioner, preference for a practice, pharmacy or remote first consultation, and help with comparing options. Ask the team which insurers and products are considered and how COLOS is paid.
+COLOS can discuss the settings of your basic insurance with you: place of residence, deductible, wanting to keep a particular practitioner, preference for a practice, pharmacy or remote first consultation, and help with comparing options. Ask the team which insurers and products are considered.
 The form below does not ask for any diagnosis or detailed medical information. General preferences are enough to direct your request: current model, postcode, preferred type of first consultation and contact details. A request for information is neither an automatic enrolment nor a guarantee of a lower premium.
 > Request advice on insurance models
 `),

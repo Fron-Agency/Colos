@@ -51,8 +51,8 @@ If you want to keep a particular practice, check the model's conditions before c
 This guide focuses on the deductible. The differences between models are explained in our guide to [Swiss health insurance models](page:health-models), the general principles on our [Swiss health insurance](page:health) page, and the premiums for your region in the [calculator](page:calculator).
 
 ## Can I change my deductible every year?
-As a rule, your deductible can be adjusted for the new calendar year, subject to the conditions and deadlines in force. The change must be requested from your insurer in the required way. The timing for changing your deductible is not necessarily the same as for switching insurer, so check the deadline for each step separately.
-For changes taking effect in 2027, rely on official information and your insurer's documents rather than a date copied from an old web page. This kind of information quickly goes out of date after the renewal period.
+The rules depend on the direction of the change. To move to a **lower** deductible (or the standard deductible) from 1 January, you must notify your insurer **in writing by the last working day of November**; this change is possible regardless of your health. A **higher** deductible can be chosen from the start of a calendar year; it is recommended to notify your insurer in writing **by mid-December at the latest**. Source: [Priminfo FAQ](https://www.priminfo.admin.ch/en/faq).
+A higher deductible can only take effect at the start of a calendar year, even if you change insurer during the year. The deadlines for changing your deductible are not the same as for switching insurer, so check them each year in your insurer's documents.
 If you plan to change your deductible, ask for written confirmation of the amount and the effective date. If your situation changes, check whether your care model and accident cover should also be adjusted. A change requested by email or form is not complete until the conditions are met and you have confirmation.
 
 ## Lowering your premium without miscalculating
@@ -98,7 +98,7 @@ Generally 10% of certain covered treatment costs above the deductible, within le
 ### Do I pay the deductible if I never see a doctor?
 No. The premium is always due, but the deductible is your share of covered treatment costs; if there are no such costs, there is no deductible to pay for them.
 ### Can I change my deductible without changing insurer?
-In principle yes, under the conditions and deadlines that apply for the following year. Confirm the process with your insurer and keep the written confirmation.
+Yes. For a lower deductible from 1 January, notify your insurer in writing by the last working day of November. A higher deductible can be chosen from the start of the year; notify your insurer in writing by mid-December at the latest. Keep the written confirmation.
 ### Do children also choose between CHF 300 and CHF 2,500?
 No. Children have different amounts: CHF 0 as standard and optional deductibles up to CHF 600. Our page on baby health insurance explains what applies to newborns.
 ### Does a higher deductible change the statutory benefits?

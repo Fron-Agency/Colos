@@ -5,7 +5,7 @@ type Lang = 'fr' | 'de' | 'it' | 'en'
 // Publication switch for the five health landing groups (15 pages: newcomers, newborn,
 // franchise, family, models). Set to 'published' only after owner, legal, editorial and
 // translation approval; all three languages of every group then go live together.
-export const healthLandingStatus: LandingStatus = 'draft'
+export const healthLandingStatus: LandingStatus = 'published'
 
 // Metadata only. This file is shared with client code (routing, language switcher),
 // so page bodies live in separate files loaded by the server page.

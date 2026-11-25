@@ -59,7 +59,7 @@ Finally, be careful with comparisons written for a previous year. Premiums, and 
 
 ## Preparing a request for advice about your move
 You can contact COLOS if you would like help with your Swiss health insurance. The form below only asks what your request is about, a way to contact you and, if you wish, your postcode. It does not ask for medical diagnoses, an AHV/AVS social security number or a copy of your permit.
-The conversation helps clarify whether your question concerns basic insurance, a premium comparison, a new household or a special situation. Before committing to anything, ask the team which insurers and products are considered and how COLOS is paid. Submitting the form does not take out any insurance.
+The conversation helps clarify whether your question concerns basic insurance, a premium comparison, a new household or a special situation. Before committing to anything, ask the team which insurers and products are considered. Submitting the form does not take out any insurance.
 > Ask COLOS for advice
 `),
   form: {

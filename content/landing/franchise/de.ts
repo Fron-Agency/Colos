@@ -51,8 +51,8 @@ Hängen Sie an einer bestimmten Praxis, prüfen Sie die Modellbedingungen, bevor
 Diese Seite konzentriert sich auf die Franchise. Die Unterschiede der Modelle erklärt unser Ratgeber [Krankenkassenmodelle](page:health-models), die allgemeinen Grundsätze die Seite [Krankenkassenberatung](page:health) und die Prämien in Ihrer Region der [Prämienrechner](page:calculator).
 
 ## Kann ich die Franchise jedes Jahr ändern?
-In der Regel lässt sich die Franchise auf das neue Kalenderjahr anpassen, nach den geltenden Bedingungen und Fristen. Die Änderung muss beim Versicherer nach dessen Vorgaben beantragt werden. Die Fristen für eine Franchiseänderung sind nicht unbedingt dieselben wie für einen Kassenwechsel: Prüfen Sie den Termin für den jeweiligen Schritt separat.
-Für Änderungen auf 2027 verlassen Sie sich auf die offiziellen Angaben und die Unterlagen Ihrer Krankenkasse, nicht auf ein Datum von einer veralteten Seite. Solche Angaben veralten nach der Erneuerungsperiode rasch.
+Die Regeln hängen von der Richtung der Änderung ab. Für eine **tiefere** Franchise (oder die ordentliche Franchise) auf den 1. Januar müssen Sie Ihre Krankenkasse **bis spätestens am letzten Arbeitstag im November schriftlich** informieren; dieser Wechsel ist unabhängig vom Gesundheitszustand möglich. Eine **höhere** Franchise können Sie auf Beginn eines Kalenderjahres wählen; es wird empfohlen, die Kasse **spätestens Mitte Dezember** schriftlich zu benachrichtigen. Quelle: [Priminfo-FAQ](https://www.priminfo.admin.ch/de/faq).
+Eine höhere Franchise ist nur auf Beginn eines Kalenderjahres möglich, auch wenn Sie während des Jahres die Krankenkasse wechseln. Die Fristen für eine Franchiseänderung sind nicht dieselben wie für einen Kassenwechsel: Prüfen Sie sie jedes Jahr in den Unterlagen Ihrer Krankenkasse.
 Planen Sie eine Änderung der Franchise, verlangen Sie eine schriftliche Bestätigung von Betrag und Gültigkeitsdatum. Ändert sich Ihre Situation, prüfen Sie, ob Versicherungsmodell und Unfalldeckung ebenfalls angepasst werden sollten. Eine Änderung per E-Mail oder Formular ist erst erledigt, wenn die Bedingungen erfüllt und die Bestätigungen vorhanden sind.
 
 ## Prämien senken, ohne sich zu verrechnen
@@ -98,7 +98,7 @@ In der Regel 10 % bestimmter gedeckter Behandlungskosten über der Franchise, in
 ### Muss ich die Franchise auch bezahlen, wenn ich nie zum Arzt gehe?
 Nein. Die Prämie ist immer geschuldet, die Franchise ist aber Ihre Beteiligung an gedeckten Behandlungskosten; ohne solche Kosten fällt dafür keine Franchise an.
 ### Kann ich die Franchise ändern, ohne die Krankenkasse zu wechseln?
-Grundsätzlich ja, nach den Bedingungen und Fristen für das folgende Jahr. Klären Sie das Vorgehen mit Ihrem Versicherer und bewahren Sie die schriftliche Bestätigung auf.
+Ja. Für eine tiefere Franchise auf den 1. Januar informieren Sie Ihre Krankenkasse bis spätestens am letzten Arbeitstag im November schriftlich. Eine höhere Franchise können Sie auf Beginn des Jahres wählen; benachrichtigen Sie die Kasse spätestens Mitte Dezember schriftlich. Bewahren Sie die Bestätigung auf.
 ### Wählen auch Kinder zwischen CHF 300 und CHF 2’500?
 Nein. Für Kinder gelten andere Beträge: CHF 0 als ordentliche Franchise und Wahlfranchisen bis CHF 600. Unsere Seite zur Krankenkasse fürs Baby erklärt die Besonderheiten bei Neugeborenen.
 ### Ändert eine höhere Franchise die gesetzlichen Leistungen?

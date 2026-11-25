@@ -55,7 +55,7 @@ In manchen Fällen können Sie bei Ihrer bisherigen Krankenkasse ein anderes Mod
 Möchten Sie zugleich die Krankenkasse wechseln, sind Kündigungsfristen und neue Anmeldung separat zu prüfen. Unser Ratgeber [Krankenkasse wechseln](page:switch-health) erklärt das Vorgehen.
 
 ## Wie kann COLOS Sie unterstützen?
-COLOS bietet ein Gespräch über die Einstellungen Ihrer Grundversicherung an: Wohnort, Franchise, Wunsch, eine bestimmte Praxis zu behalten, Vorliebe für Praxis, Apotheke oder digitale Erstberatung sowie Unterstützung beim Vergleich. Fragen Sie das Team, welche Versicherer und Produkte berücksichtigt werden und wie COLOS vergütet wird.
+COLOS bietet ein Gespräch über die Einstellungen Ihrer Grundversicherung an: Wohnort, Franchise, Wunsch, eine bestimmte Praxis zu behalten, Vorliebe für Praxis, Apotheke oder digitale Erstberatung sowie Unterstützung beim Vergleich. Fragen Sie das Team, welche Versicherer und Produkte berücksichtigt werden.
 Das Formular unten fragt weder nach Diagnosen noch nach detaillierten medizinischen Angaben. Allgemeine Vorlieben genügen: aktuelles Modell, Postleitzahl, bevorzugte Art der ersten Konsultation und Kontaktangaben. Eine Anfrage ist weder ein automatischer Beitritt noch eine Garantie für eine tiefere Prämie.
 > Beratung zu den Modellen anfragen
 `),

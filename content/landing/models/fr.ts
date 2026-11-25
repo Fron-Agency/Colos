@@ -56,7 +56,7 @@ Dans certains cas, on peut demander à modifier son modèle au sein de son assur
 Si vous envisagez aussi de changer de caisse, la démarche requiert une lecture séparée des délais de résiliation et de l’affiliation suivante. Notre guide pour [changer de caisse-maladie](page:switch-health) explique la procédure.
 
 ## Quel rôle peut jouer COLOS ?
-COLOS peut proposer un échange sur les paramètres de votre assurance de base : domicile, franchise, souhait de conserver un praticien, préférence pour le cabinet, la pharmacie ou une première consultation à distance, et besoin d’un conseil sur la comparaison. Demandez à l’équipe quels assureurs et produits sont pris en considération et comment COLOS est rémunérée.
+COLOS peut proposer un échange sur les paramètres de votre assurance de base : domicile, franchise, souhait de conserver un praticien, préférence pour le cabinet, la pharmacie ou une première consultation à distance, et besoin d’un conseil sur la comparaison. Demandez à l’équipe quels assureurs et produits sont pris en considération.
 Le formulaire ci-dessous ne vous demande aucun diagnostic ni information médicale détaillée. Des préférences générales suffisent pour orienter la demande : modèle actuel, code postal, type de consultation privilégié et coordonnées. Une demande de renseignements n’est ni une adhésion automatique ni une garantie de réduction de prime.
 > Demander une consultation sur les modèles
 `),

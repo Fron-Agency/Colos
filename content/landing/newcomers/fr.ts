@@ -59,7 +59,7 @@ Enfin, attention aux comparaisons rédigées pour une année antérieure. Les pr
 
 ## Préparer une demande de conseil adaptée à votre installation
 Vous pouvez contacter COLOS si vous avez besoin d’aide pour formuler votre demande d’assurance-maladie en Suisse. Le formulaire ci-dessous vous demande seulement l’objet de votre demande, un moyen de contact et, si vous le souhaitez, votre code postal. Il ne vous demande ni diagnostic médical, ni numéro AVS, ni copie de permis.
-Le contact sert à déterminer si votre demande concerne l’assurance de base, une comparaison de prime, un nouveau ménage ou une situation particulière à clarifier. Demandez à l’équipe quels assureurs et produits sont pris en considération et comment COLOS est rémunérée, avant tout engagement. L’envoi du formulaire ne déclenche aucune souscription automatique.
+Le contact sert à déterminer si votre demande concerne l’assurance de base, une comparaison de prime, un nouveau ménage ou une situation particulière à clarifier. Avant tout engagement, demandez à l’équipe quels assureurs et produits sont pris en considération. L’envoi du formulaire ne déclenche aucune souscription automatique.
 > Demander un conseil à COLOS
 `),
   form: {
