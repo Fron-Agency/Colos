@@ -1,4 +1,5 @@
-// Release checks for the 15 health landing pages (5 groups x FR/DE/EN) and site-wide SEO
+// Release checks for the 15 health landing pages (5 groups x FR/DE/EN), the 22 reinstated
+// insurance-line URLs (car, life, household, liability, legal protection, travel, pets) and site-wide SEO
 // invariants, against a running production build (`next start`).
 //
 //   node scripts/check-landing-seo.mjs <port> draft      # default build: drafts must stay hidden
@@ -22,8 +23,9 @@ const groups = {
 const langs = ['fr', 'de', 'en']
 const newUrls = Object.values(groups).flat()
 const kept = ['/', '/de/', '/en/', '/calculateur', '/de/praemienrechner', '/en/calculator', '/a-propos', '/de/ueber-uns', '/en/about', '/assurances', '/de/versicherungen', '/en/insurance', '/contact', '/de/kontakt', '/en/contact', '/blog', '/de/blog', '/en/blog', '/confidentialite', '/de/datenschutz', '/en/privacy', '/mentions-legales', '/de/impressum', '/en/legal-notice', '/services/assurance-sante', '/de/krankenversicherung', '/en/health-insurance', '/changer-caisse-maladie', '/de/krankenkasse-wechseln', '/courtier-assurance-lausanne', '/de/krankenkassenofferte']
-const retired = ['/services/assurance-voiture', '/de/autoversicherung', '/en/car-insurance', '/de/autoversicherung-wechseln', '/devis-assurance-auto', '/services/assurance-voyage', '/de/reiseversicherung', '/en/travel-insurance', '/devis-assurance-voyage', '/services/assurance-vie', '/de/lebensversicherung', '/en/life-insurance', '/services/assurance-habitation', '/de/hausratversicherung', '/en/household-insurance', '/services/assurance-protection-juridique', '/de/rechtsschutzversicherung', '/en/legal-protection-insurance', '/services/assurance-animaux', '/de/tierversicherung', '/en/pet-insurance', '/de/privathaftpflichtversicherung']
-const healthIntents = ['basic_health', 'premium_review', 'franchise_model', 'switch_health', 'family_children', 'new_to_switzerland', 'general_health_question']
+// All insurance lines were reinstated on 25 Nov 2026: these 22 URLs answer 200 again (they returned 410 before).
+const restored = ['/services/assurance-voiture', '/de/autoversicherung', '/en/car-insurance', '/de/autoversicherung-wechseln', '/devis-assurance-auto', '/services/assurance-voyage', '/de/reiseversicherung', '/en/travel-insurance', '/devis-assurance-voyage', '/services/assurance-vie', '/de/lebensversicherung', '/en/life-insurance', '/services/assurance-habitation', '/de/hausratversicherung', '/en/household-insurance', '/services/assurance-protection-juridique', '/de/rechtsschutzversicherung', '/en/legal-protection-insurance', '/services/assurance-animaux', '/de/tierversicherung', '/en/pet-insurance', '/de/privathaftpflichtversicherung']
+const leadIntents = ['basic_health', 'supplementary_health', 'premium_review', 'franchise_model', 'switch_health', 'family_children', 'new_to_switzerland', 'car', 'household', 'liability', 'life_pension', 'legal_protection', 'travel', 'pets', 'general_health_question']
 
 const get = (path) =>
   new Promise((resolve, reject) => {
@@ -63,22 +65,17 @@ const sitemapUrls = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =
 const dupes = sitemapUrls.filter((u, i) => sitemapUrls.indexOf(u) !== i)
 check('sitemap has no duplicate URLs', dupes.length === 0, dupes.join(' '))
 check('sitemap contains the 31 retained URLs', kept.every((u) => sitemapUrls.includes(u)), kept.filter((u) => !sitemapUrls.includes(u)).join(' '))
-check('sitemap contains no retired URL', !retired.some((u) => sitemapUrls.includes(u)))
+check('sitemap contains the 22 reinstated URLs', restored.every((u) => sitemapUrls.includes(u)), restored.filter((u) => !sitemapUrls.includes(u)).join(' '))
 const expectedNew = mode === 'published'
 check(`sitemap ${expectedNew ? 'contains' : 'excludes'} the 15 new URLs`, newUrls.every((u) => sitemapUrls.includes(u) === expectedNew), newUrls.filter((u) => sitemapUrls.includes(u) !== expectedNew).join(' '))
-check('sitemap size', sitemapUrls.length === (expectedNew ? 46 : 31), String(sitemapUrls.length))
-
-for (const path of retired) {
-  const r = await get(path)
-  check(`410 ${path}`, r.status === 410 && !r.headers.location, String(r.status))
-}
+check('sitemap size', sitemapUrls.length === (expectedNew ? 68 : 53), String(sitemapUrls.length))
 
 const pages = {}
-for (const path of [...kept, ...newUrls]) {
+for (const path of [...kept, ...restored, ...newUrls]) {
   const r = await get(path)
   pages[path] = { status: r.status, headers: r.headers, ...(r.status === 200 ? parse(r.body) : {}) }
 }
-for (const path of kept) {
+for (const path of [...kept, ...restored]) {
   const p = pages[path]
   check(`retained ${path}: 200, self-canonical, 1 H1${mode === 'review' ? '' : ', indexable'}`, p.status === 200 && p.canonicals?.length === 1 && p.canonicals[0] === path && p.h1 === 1 && (mode === 'review' || (!p.headers['x-robots-tag'] && p.robots === 'index, follow')), `${p.status} ${p.canonicals} h1=${p.h1} ${p.headers['x-robots-tag'] ?? ''}`)
 }
@@ -96,7 +93,7 @@ for (const [id, urls] of Object.entries(groups))
     const base = p.status === 200 && p.lang === `${lang}-CH` && p.h1 === 1 && canonicalOk
     check(`${id}/${lang} 200, lang=${lang}-CH, 1 H1, ${mode === 'review' ? 'no canonical (draft)' : 'self-canonical'}`, base, `${p.status} ${p.lang} h1=${p.h1} ${p.canonicals}`)
     check(`${id}/${lang} title/description present and branded`, /COLOS/.test(p.title) && p.description.length > 80, p.title)
-    check(`${id}/${lang} health-only lead form`, p.intents?.length === healthIntents.length && p.intents.every((v) => healthIntents.includes(v)), (p.intents ?? []).join(','))
+    check(`${id}/${lang} lead form offers every insurance line`, p.intents?.length === leadIntents.length && p.intents.every((v) => leadIntents.includes(v)), (p.intents ?? []).join(','))
     if (mode === 'review') {
       check(`${id}/${lang} preview is noindex (header + meta)`, /noindex/.test(p.headers['x-robots-tag'] ?? '') && /noindex/.test(p.robots), `${p.headers['x-robots-tag'] ?? 'none'} / ${p.robots}`)
       check(`${id}/${lang} draft has no hreflang`, Object.keys(p.hreflang).length === 0, JSON.stringify(p.hreflang))
@@ -107,6 +104,11 @@ for (const [id, urls] of Object.entries(groups))
       check(`${id}/${lang} language switcher offers 3 languages`, p.langButtons === 3, String(p.langButtons))
     }
   })
+
+for (const path of restored) {
+  const p = pages[path]
+  check(`reinstated ${path} lead form offers every insurance line`, p.intents?.length === leadIntents.length, (p.intents ?? []).join(','))
+}
 
 // Titles and descriptions must be unique across every page checked.
 const live = Object.entries(pages).filter(([, p]) => p.status === 200)

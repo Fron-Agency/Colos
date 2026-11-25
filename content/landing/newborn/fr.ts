@@ -37,7 +37,7 @@ Un modèle avec premier point de contact imposé peut offrir une prime différen
 ### 4. La gestion administrative de la famille
 Le nombre de personnes assurées, la réception des factures et le suivi des documents comptent pour des parents déjà occupés. Demandez comment recevoir les confirmations, gérer les remboursements et trouver un interlocuteur. La facilité d’utilisation d’une application ou d’un portail ne remplace pas la comparaison des conditions contractuelles.
 ### 5. Les assurances complémentaires de santé, séparément
-Une complémentaire peut concerner certaines prestations au-delà de l’assurance de base, selon le contrat. Elle est facultative et soumise à ses propres règles. Demandez à COLOS si votre question entre dans son champ de conseil. Ne résiliez jamais une complémentaire existante et ne présumez jamais qu’une nouvelle sera acceptée avant confirmation écrite.
+Une complémentaire peut concerner certaines prestations au-delà de l’assurance de base, selon le contrat. Elle est facultative et soumise à ses propres règles. COLOS peut vous aider à comparer les complémentaires possibles pour votre enfant. Ne résiliez jamais une complémentaire existante et ne présumez jamais qu’une nouvelle sera acceptée avant confirmation écrite.
 
 ## Avant la naissance : checklist de préparation
 Commencez par déterminer le domicile prévu de l’enfant. Les parents peuvent ensuite comparer les primes pour un profil de bébé auprès des caisses proposant une couverture dans leur région, choisir une franchise et examiner les modèles. Demandez quelles informations peuvent être enregistrées avant l’accouchement et quelles pièces devront être transmises ensuite.

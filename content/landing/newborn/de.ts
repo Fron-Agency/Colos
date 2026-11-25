@@ -37,7 +37,7 @@ Ein Modell mit vorgegebener erster Anlaufstelle kann eine andere Prämie haben. 
 ### 4. Die Administration der Familie
 Die Anzahl versicherter Personen, die Rechnungen und die Ablage der Dokumente sind für beschäftigte Eltern wichtig. Fragen Sie, wie Sie Bestätigungen erhalten, Rückerstattungen abwickeln und eine Ansprechperson erreichen. Eine bequeme App oder ein Kundenportal ersetzt aber nicht den Vergleich der Vertragsbedingungen.
 ### 5. Zusatzversicherungen separat prüfen
-Eine Zusatzversicherung kann je nach Vertrag Leistungen über die Grundversicherung hinaus abdecken. Sie ist freiwillig und folgt eigenen Regeln. Fragen Sie COLOS, ob Ihre Frage in den Beratungsbereich fällt. Kündigen Sie nie eine bestehende Zusatzversicherung und gehen Sie nie davon aus, dass eine neue angenommen wird, bevor eine schriftliche Bestätigung vorliegt.
+Eine Zusatzversicherung kann je nach Vertrag Leistungen über die Grundversicherung hinaus abdecken. Sie ist freiwillig und folgt eigenen Regeln. COLOS kann Ihnen helfen, mögliche Zusatzversicherungen für Ihr Kind zu vergleichen. Kündigen Sie nie eine bestehende Zusatzversicherung und gehen Sie nie davon aus, dass eine neue angenommen wird, bevor eine schriftliche Bestätigung vorliegt.
 
 ## Vor der Geburt: Checkliste zur Vorbereitung
 Bestimmen Sie zuerst den vorgesehenen Wohnort des Kindes. Danach können die Eltern die Prämien für ein Baby bei Krankenkassen vergleichen, die in ihrer Region tätig sind, eine Franchise wählen und die Modelle prüfen. Fragen Sie, welche Angaben vor der Geburt erfasst werden können und welche Unterlagen danach nötig sind.

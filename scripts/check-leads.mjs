@@ -118,16 +118,33 @@ try {
     referralSource: 'Friend',
     attribution: attrib('/de/kontakt', 'switch_health'),
   }
-  // Health-only: requests for other insurance lines are refused before any email or write.
+  // Unknown categories are refused before any email or write.
   assert.equal(
     (
       await post('/api/contact', {
         ...contact,
-        attribution: attrib('/de/kontakt', 'car'),
+        attribution: attrib('/de/kontakt', 'banana'),
       })
     ).status,
     400,
   )
+  // Every reinstated insurance line (form only, no calculator) is accepted and carries its intent.
+  for (const [intent, path] of [
+    ['car', '/de/autoversicherung'],
+    ['household', '/services/assurance-habitation'],
+    ['liability', '/de/privathaftpflichtversicherung'],
+    ['life_pension', '/en/life-insurance'],
+    ['legal_protection', '/services/assurance-protection-juridique'],
+    ['travel', '/devis-assurance-voyage'],
+    ['pets', '/de/tierversicherung'],
+    ['supplementary_health', '/services/assurance-sante'],
+  ]) {
+    const body = { ...contact, attribution: { ...attrib(path, intent), landing_page: path } }
+    const r = await post('/api/contact', body)
+    assert.equal(r.status, 200, intent)
+    const email = messages.get('contact/' + body.attribution.lead_id)
+    assert(email.html.includes(intent), intent)
+  }
   const quote = {
     postcode: '1000',
     town: 'Lausanne',

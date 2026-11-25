@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'COLOS SA — Conseil en assurance maladie en Suisse'
+export const alt = 'COLOS SA — Courtier en assurances en Suisse'
 export const size = {
   width: 1200,
   height: 630,
@@ -58,7 +58,7 @@ export default function Image() {
             maxWidth: 920,
           }}
         >
-          Conseil en assurance maladie en Suisse
+          Vos assurances en Suisse, expliquées simplement
         </div>
 
         <div
@@ -70,7 +70,7 @@ export default function Image() {
             maxWidth: 820,
           }}
         >
-          Primes, franchise, modèle de soins et changement de caisse
+          Maladie, voiture, ménage, prévoyance, voyage et plus
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 56 }}>

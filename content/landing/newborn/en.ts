@@ -37,7 +37,7 @@ A model with a set first point of contact may have a different premium. But you 
 ### 4. Your family's administration
 The number of insured people, how invoices arrive and how documents are tracked all matter for busy parents. Ask how you receive confirmations, handle reimbursements and reach a contact person. A convenient app or customer portal does not replace comparing the contract conditions.
 ### 5. Supplementary health insurance, separately
-Supplementary cover may include some benefits beyond basic insurance, depending on the contract. It is optional and has its own rules. Ask COLOS whether your question falls within its advisory scope. Never cancel an existing supplementary policy, and never assume a new one will be accepted, before you have written confirmation.
+Supplementary cover may include some benefits beyond basic insurance, depending on the contract. It is optional and has its own rules. COLOS can help you compare possible supplementary cover for your child. Never cancel an existing supplementary policy, and never assume a new one will be accepted, before you have written confirmation.
 
 ## Before the birth: a preparation checklist
 Start by deciding where the child will live. You can then compare premiums for a baby's profile with insurers operating in your region, choose a deductible and review the models. Ask which details can be recorded before the birth and which documents will be needed afterwards.

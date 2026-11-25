@@ -170,7 +170,7 @@ export const italian = {
     phoneLabel: 'Telefono',
     emailLabel: 'E-mail',
     officeLabel: 'Sedi',
-    officeValue: 'Sede · Evionnaz',
+    officeValue: 'Sede · Route du Simplon 51, 1902 Evionnaz',
     officeSalesValue: 'Ufficio vendite · Rue de Lausanne 75, 1020 Renens',
     formLabel: 'Richiesta di contatto',
     formDescription: 'Scelga il tema e indichi come possiamo raggiungerla.',
@@ -224,7 +224,8 @@ export const italian = {
       {
         heading: 'Titolare del trattamento',
         body: [
-          'COLOS SA, 1902 Evionnaz, Svizzera. Per domande sui dati personali può scrivere a info@colos.ch.',
+          'COLOS SA, società anonima, Route du Simplon 51, 1902 Evionnaz, Svizzera. Per domande sui dati personali può scrivere a info@colos.ch.',
+          'Iscritta nel registro di commercio del Cantone del Vallese · IDI CHE-298.621.528 · CH-ID CH-621-3010303-5. Estratto ufficiale: https://vb.chregister.ch/cr-portal/auszug/auszug.xhtml?uid=CHE-298.621.528',
         ],
       },
       {
@@ -252,7 +253,7 @@ export const italian = {
     title: 'Note legali',
     subtitle: 'Informazioni sulla società',
     siteOwnerHeading: 'Responsabile del sito',
-    hqLabel: 'Sede sociale · 1902 Evionnaz',
+    hqLabel: 'Sede sociale · Route du Simplon 51, 1902 Evionnaz',
     salesOfficeLabel: 'Ufficio vendite · Rue de Lausanne 75, 1020 Renens',
     countryLabel: 'Svizzera',
     contactHeading: 'Contatti',
