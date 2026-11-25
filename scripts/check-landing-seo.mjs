@@ -4,10 +4,12 @@
 //   node scripts/check-landing-seo.mjs <port> draft      # default build: drafts must stay hidden
 //   node scripts/check-landing-seo.mjs <port> review     # NEXT_PUBLIC_SEO_REVIEW=1 build: preview
 //   node scripts/check-landing-seo.mjs <port> published  # after the group is published
+//   node scripts/check-landing-seo.mjs https://colos.ch published   # live production site
 //
 // Requests carry Host: colos.ch and X-Forwarded-Proto: https so the proxy behaves as in
 // production. Exits 1 on any failure.
 import http from 'node:http'
+import https from 'node:https'
 
 const [port = '3124', mode = 'draft'] = process.argv.slice(2)
 const groups = {
@@ -25,7 +27,11 @@ const healthIntents = ['basic_health', 'premium_review', 'franchise_model', 'swi
 
 const get = (path) =>
   new Promise((resolve, reject) => {
-    const req = http.request({ host: 'localhost', port, path: encodeURI(path), headers: { host: 'colos.ch', 'x-forwarded-proto': 'https', 'user-agent': 'colos-seo-check' } }, (res) => {
+    const live = port.startsWith('https://')
+    const options = live
+      ? { host: new URL(port).host, path: encodeURI(path), headers: { 'user-agent': 'colos-seo-check' } }
+      : { host: 'localhost', port, path: encodeURI(path), headers: { host: 'colos.ch', 'x-forwarded-proto': 'https', 'user-agent': 'colos-seo-check' } }
+    const req = (live ? https : http).request(options, (res) => {
       let body = ''
       res.setEncoding('utf8')
       res.on('data', (c) => (body += c))
@@ -36,7 +42,8 @@ const get = (path) =>
   })
 const rel = (url) => (url ?? '').replace(/^https:\/\/colos\.ch/, '') || '/'
 const parse = (html) => ({
-  lang: (html.match(/<html lang="([^"]+)"/) ?? [])[1],
+  // Vercel adds attributes (e.g. data-dpl-id) before `lang` on <html>.
+  lang: (html.match(/<html[^>]*\slang="([^"]+)"/) ?? [])[1],
   title: (html.match(/<title>([^<]*)<\/title>/) ?? [])[1] ?? '',
   description: (html.match(/<meta name="description" content="([^"]*)"/) ?? [])[1] ?? '',
   robots: (html.match(/<meta name="robots" content="([^"]*)"/) ?? [])[1] ?? '',
