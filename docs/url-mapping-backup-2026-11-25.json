@@ -1,0 +1,934 @@
+{
+  "exportedAt": "2026-11-24T23:49:39.514Z",
+  "commit": "524aaf4",
+  "note": "Route registry before retiring the 22 non-health URLs (HTTP 410).",
+  "rows": [
+    {
+      "id": "home",
+      "internal": "/",
+      "category": "",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/",
+      "published": true,
+      "aliases": [],
+      "title": "Comparer son assurance maladie en Suisse | COLOS"
+    },
+    {
+      "id": "home",
+      "internal": "/",
+      "category": "",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/",
+      "published": true,
+      "aliases": [
+        "/de"
+      ],
+      "title": "Krankenkassenberatung Schweiz | COLOS"
+    },
+    {
+      "id": "home",
+      "internal": "/",
+      "category": "",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/",
+      "published": false,
+      "aliases": [],
+      "title": "Consulenza sull’assicurazione malattia in Svizzera"
+    },
+    {
+      "id": "home",
+      "internal": "/",
+      "category": "",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/",
+      "published": true,
+      "aliases": [
+        "/en"
+      ],
+      "title": "Swiss Health Insurance Advice & Comparison | COLOS"
+    },
+    {
+      "id": "calculator",
+      "internal": "/calculator",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/calculateur",
+      "published": true,
+      "aliases": [
+        "/calculator"
+      ],
+      "title": "Calculateur de primes maladie"
+    },
+    {
+      "id": "calculator",
+      "internal": "/calculator",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/praemienrechner",
+      "published": true,
+      "aliases": [],
+      "title": "Prämienrechner für die Krankenkasse"
+    },
+    {
+      "id": "calculator",
+      "internal": "/calculator",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/calculator",
+      "published": true,
+      "aliases": [],
+      "title": "Swiss health insurance premium calculator"
+    },
+    {
+      "id": "about",
+      "internal": "/about",
+      "category": "",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/a-propos",
+      "published": true,
+      "aliases": [
+        "/about"
+      ],
+      "title": "À propos de COLOS SA"
+    },
+    {
+      "id": "about",
+      "internal": "/about",
+      "category": "",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/ueber-uns",
+      "published": true,
+      "aliases": [],
+      "title": "Über COLOS SA"
+    },
+    {
+      "id": "about",
+      "internal": "/about",
+      "category": "",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/about",
+      "published": true,
+      "aliases": [],
+      "title": "About COLOS SA"
+    },
+    {
+      "id": "services",
+      "internal": "/services",
+      "category": "",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/assurances",
+      "published": true,
+      "aliases": [
+        "/services"
+      ],
+      "title": "Assurance maladie en Suisse : les thèmes clés"
+    },
+    {
+      "id": "services",
+      "internal": "/services",
+      "category": "",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/versicherungen",
+      "published": true,
+      "aliases": [],
+      "title": "Krankenversicherung in der Schweiz: die wichtigsten Themen"
+    },
+    {
+      "id": "services",
+      "internal": "/services",
+      "category": "",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazioni",
+      "published": false,
+      "aliases": [],
+      "title": "Assicurazione malattia in Svizzera"
+    },
+    {
+      "id": "services",
+      "internal": "/services",
+      "category": "",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/insurance",
+      "published": true,
+      "aliases": [],
+      "title": "Swiss health insurance topics"
+    },
+    {
+      "id": "contact",
+      "internal": "/contact",
+      "category": "",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/contact",
+      "published": true,
+      "aliases": [],
+      "title": "Contacter COLOS SA"
+    },
+    {
+      "id": "contact",
+      "internal": "/contact",
+      "category": "",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/kontakt",
+      "published": true,
+      "aliases": [],
+      "title": "Kontakt zur Krankenkassenberatung"
+    },
+    {
+      "id": "contact",
+      "internal": "/contact",
+      "category": "",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/contatti",
+      "published": false,
+      "aliases": [],
+      "title": "Contatti e consulenza sull’assicurazione malattia"
+    },
+    {
+      "id": "contact",
+      "internal": "/contact",
+      "category": "",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/contact",
+      "published": true,
+      "aliases": [],
+      "title": "Contact our health insurance advisers"
+    },
+    {
+      "id": "blog",
+      "internal": "/blog",
+      "category": "",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/blog",
+      "published": true,
+      "aliases": [],
+      "title": "Guides sur l’assurance maladie"
+    },
+    {
+      "id": "blog",
+      "internal": "/blog",
+      "category": "",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/blog",
+      "published": true,
+      "aliases": [],
+      "title": "Ratgeber zur Krankenversicherung"
+    },
+    {
+      "id": "blog",
+      "internal": "/blog",
+      "category": "",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/blog",
+      "published": true,
+      "aliases": [],
+      "title": "Health insurance guides"
+    },
+    {
+      "id": "privacy",
+      "internal": "/privacy",
+      "category": "",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/confidentialite",
+      "published": true,
+      "aliases": [
+        "/privacy"
+      ],
+      "title": "Politique de confidentialité"
+    },
+    {
+      "id": "privacy",
+      "internal": "/privacy",
+      "category": "",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/datenschutz",
+      "published": true,
+      "aliases": [],
+      "title": "Datenschutzerklärung"
+    },
+    {
+      "id": "privacy",
+      "internal": "/privacy",
+      "category": "",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/protezione-dei-dati",
+      "published": false,
+      "aliases": [],
+      "title": "Protezione dei dati"
+    },
+    {
+      "id": "privacy",
+      "internal": "/privacy",
+      "category": "",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/privacy",
+      "published": true,
+      "aliases": [],
+      "title": "Privacy policy"
+    },
+    {
+      "id": "legal",
+      "internal": "/impressum",
+      "category": "",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/mentions-legales",
+      "published": true,
+      "aliases": [
+        "/impressum"
+      ],
+      "title": "Mentions légales"
+    },
+    {
+      "id": "legal",
+      "internal": "/impressum",
+      "category": "",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/impressum",
+      "published": true,
+      "aliases": [],
+      "title": "Impressum"
+    },
+    {
+      "id": "legal",
+      "internal": "/impressum",
+      "category": "",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/note-legali",
+      "published": false,
+      "aliases": [],
+      "title": "Note legali"
+    },
+    {
+      "id": "legal",
+      "internal": "/impressum",
+      "category": "",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/legal-notice",
+      "published": true,
+      "aliases": [],
+      "title": "Legal notice"
+    },
+    {
+      "id": "confirmation",
+      "internal": "/thank-you",
+      "category": "",
+      "indexable": false,
+      "lang": "fr",
+      "path": "/merci",
+      "published": true,
+      "aliases": [
+        "/thank-you"
+      ],
+      "title": "Demande transmise"
+    },
+    {
+      "id": "confirmation",
+      "internal": "/thank-you",
+      "category": "",
+      "indexable": false,
+      "lang": "de",
+      "path": "/de/danke",
+      "published": true,
+      "aliases": [],
+      "title": "Anfrage übermittelt"
+    },
+    {
+      "id": "confirmation",
+      "internal": "/thank-you",
+      "category": "",
+      "indexable": false,
+      "lang": "en",
+      "path": "/en/thank-you",
+      "published": true,
+      "aliases": [],
+      "title": "Request received"
+    },
+    {
+      "id": "health",
+      "internal": "/services/assurance-sante",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/services/assurance-sante",
+      "published": true,
+      "aliases": [
+        "/assurances/assurance-sante"
+      ],
+      "title": "Assurance maladie en Suisse"
+    },
+    {
+      "id": "health",
+      "internal": "/services/assurance-sante",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/krankenversicherung",
+      "published": true,
+      "aliases": [
+        "/de/versicherungen/krankenversicherung"
+      ],
+      "title": "Krankenversicherung in der Schweiz vergleichen"
+    },
+    {
+      "id": "health",
+      "internal": "/services/assurance-sante",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazione-malattia",
+      "published": false,
+      "aliases": [],
+      "title": "Assicurazione malattia in Svizzera"
+    },
+    {
+      "id": "health",
+      "internal": "/services/assurance-sante",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/health-insurance",
+      "published": true,
+      "aliases": [
+        "/en/insurance/health-insurance"
+      ],
+      "title": "Health insurance in Switzerland"
+    },
+    {
+      "id": "life",
+      "internal": "/services/assurance-vie",
+      "category": "life",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/services/assurance-vie",
+      "published": true,
+      "aliases": [
+        "/assurances/assurance-vie"
+      ],
+      "title": "Comparer les assurances vie en Suisse"
+    },
+    {
+      "id": "life",
+      "internal": "/services/assurance-vie",
+      "category": "life",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/lebensversicherung",
+      "published": true,
+      "aliases": [
+        "/de/versicherungen/lebensversicherung"
+      ],
+      "title": "Lebensversicherungen vergleichen"
+    },
+    {
+      "id": "life",
+      "internal": "/services/assurance-vie",
+      "category": "life",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazione-vita",
+      "published": false,
+      "aliases": [],
+      "title": "Confrontare le assicurazioni vita"
+    },
+    {
+      "id": "life",
+      "internal": "/services/assurance-vie",
+      "category": "life",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/life-insurance",
+      "published": true,
+      "aliases": [
+        "/en/insurance/life-insurance"
+      ],
+      "title": "Compare Swiss life insurance"
+    },
+    {
+      "id": "legal-protection",
+      "internal": "/services/assurance-protection-juridique",
+      "category": "juridique",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/services/assurance-protection-juridique",
+      "published": true,
+      "aliases": [
+        "/assurances/assurance-protection-juridique"
+      ],
+      "title": "Comparer la protection juridique"
+    },
+    {
+      "id": "legal-protection",
+      "internal": "/services/assurance-protection-juridique",
+      "category": "juridique",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/rechtsschutzversicherung",
+      "published": true,
+      "aliases": [
+        "/de/versicherungen/rechtsschutzversicherung"
+      ],
+      "title": "Rechtsschutzversicherungen vergleichen"
+    },
+    {
+      "id": "legal-protection",
+      "internal": "/services/assurance-protection-juridique",
+      "category": "juridique",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazione-protezione-giuridica",
+      "published": false,
+      "aliases": [],
+      "title": "Assicurazione di protezione giuridica"
+    },
+    {
+      "id": "legal-protection",
+      "internal": "/services/assurance-protection-juridique",
+      "category": "juridique",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/legal-protection-insurance",
+      "published": true,
+      "aliases": [
+        "/en/insurance/legal-protection-insurance"
+      ],
+      "title": "Compare legal protection insurance"
+    },
+    {
+      "id": "household",
+      "internal": "/services/assurance-habitation",
+      "category": "home",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/services/assurance-habitation",
+      "published": true,
+      "aliases": [
+        "/assurances/assurance-habitation"
+      ],
+      "title": "Assurance ménage et habitation"
+    },
+    {
+      "id": "household",
+      "internal": "/services/assurance-habitation",
+      "category": "home",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/hausratversicherung",
+      "published": true,
+      "aliases": [
+        "/de/versicherungen/haushaltsversicherung"
+      ],
+      "title": "Hausratversicherungen vergleichen"
+    },
+    {
+      "id": "household",
+      "internal": "/services/assurance-habitation",
+      "category": "home",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazione-economia-domestica",
+      "published": false,
+      "aliases": [],
+      "title": "Assicurazione economia domestica"
+    },
+    {
+      "id": "household",
+      "internal": "/services/assurance-habitation",
+      "category": "home",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/household-insurance",
+      "published": true,
+      "aliases": [
+        "/en/insurance/home-insurance"
+      ],
+      "title": "Compare household contents insurance"
+    },
+    {
+      "id": "travel",
+      "internal": "/services/assurance-voyage",
+      "category": "travel",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/services/assurance-voyage",
+      "published": true,
+      "aliases": [
+        "/assurances/assurance-voyage"
+      ],
+      "title": "Assurance voyage en Suisse"
+    },
+    {
+      "id": "travel",
+      "internal": "/services/assurance-voyage",
+      "category": "travel",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/reiseversicherung",
+      "published": true,
+      "aliases": [
+        "/de/versicherungen/reiseversicherung"
+      ],
+      "title": "Reiseversicherungen vergleichen"
+    },
+    {
+      "id": "travel",
+      "internal": "/services/assurance-voyage",
+      "category": "travel",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazione-viaggio",
+      "published": false,
+      "aliases": [],
+      "title": "Confrontare le assicurazioni viaggio"
+    },
+    {
+      "id": "travel",
+      "internal": "/services/assurance-voyage",
+      "category": "travel",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/travel-insurance",
+      "published": true,
+      "aliases": [
+        "/en/insurance/travel-insurance"
+      ],
+      "title": "Compare travel insurance"
+    },
+    {
+      "id": "pets",
+      "internal": "/services/assurance-animaux",
+      "category": "animaux",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/services/assurance-animaux",
+      "published": true,
+      "aliases": [
+        "/assurances/assurance-animaux"
+      ],
+      "title": "Assurance pour chiens et chats"
+    },
+    {
+      "id": "pets",
+      "internal": "/services/assurance-animaux",
+      "category": "animaux",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/tierversicherung",
+      "published": true,
+      "aliases": [
+        "/de/versicherungen/tierversicherung"
+      ],
+      "title": "Tierversicherung für Hunde und Katzen"
+    },
+    {
+      "id": "pets",
+      "internal": "/services/assurance-animaux",
+      "category": "animaux",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazione-animali",
+      "published": false,
+      "aliases": [],
+      "title": "Assicurazione per cani e gatti"
+    },
+    {
+      "id": "pets",
+      "internal": "/services/assurance-animaux",
+      "category": "animaux",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/pet-insurance",
+      "published": true,
+      "aliases": [
+        "/en/insurance/pet-insurance"
+      ],
+      "title": "Pet insurance for dogs and cats"
+    },
+    {
+      "id": "car",
+      "internal": "/services/assurance-voiture",
+      "category": "car",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/services/assurance-voiture",
+      "published": true,
+      "aliases": [
+        "/assurances/assurance-voiture"
+      ],
+      "title": "Assurance voiture en Suisse"
+    },
+    {
+      "id": "car",
+      "internal": "/services/assurance-voiture",
+      "category": "car",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/autoversicherung",
+      "published": true,
+      "aliases": [
+        "/de/versicherungen/autoversicherung"
+      ],
+      "title": "Autoversicherungen in der Schweiz vergleichen"
+    },
+    {
+      "id": "car",
+      "internal": "/services/assurance-voiture",
+      "category": "car",
+      "indexable": true,
+      "lang": "it",
+      "path": "/it/assicurazione-auto",
+      "published": false,
+      "aliases": [],
+      "title": "Assicurazione auto in Svizzera"
+    },
+    {
+      "id": "car",
+      "internal": "/services/assurance-voiture",
+      "category": "car",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/car-insurance",
+      "published": true,
+      "aliases": [
+        "/en/insurance/car-insurance"
+      ],
+      "title": "Compare car insurance in Switzerland"
+    },
+    {
+      "id": "switch-health",
+      "internal": "/advice/switch-health",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/changer-caisse-maladie",
+      "published": true,
+      "aliases": [],
+      "title": "Changer de caisse maladie en 2027 : Guide | COLOS"
+    },
+    {
+      "id": "switch-health",
+      "internal": "/advice/switch-health",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/krankenkasse-wechseln",
+      "published": true,
+      "aliases": [],
+      "title": "Krankenkasse wechseln 2027: Fristen & Anleitung | COLOS"
+    },
+    {
+      "id": "switch-health",
+      "internal": "/advice/switch-health",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/switch-health-insurance",
+      "published": false,
+      "aliases": [],
+      "title": "Switching health insurance in 2027: deadlines & guide | COLOS"
+    },
+    {
+      "id": "lausanne",
+      "internal": "/advice/lausanne",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/courtier-assurance-lausanne",
+      "published": true,
+      "aliases": [],
+      "title": "Conseil en assurance maladie près de Lausanne | COLOS"
+    },
+    {
+      "id": "switch-car",
+      "internal": "/advice/switch-car",
+      "category": "car",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/changer-assurance-voiture",
+      "published": false,
+      "aliases": [],
+      "title": "Changer d’assurance voiture en Suisse : délais et conseils | COLOS"
+    },
+    {
+      "id": "switch-car",
+      "internal": "/advice/switch-car",
+      "category": "car",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/autoversicherung-wechseln",
+      "published": true,
+      "aliases": [],
+      "title": "Autoversicherung wechseln Schweiz: Fristen & Tipps | COLOS"
+    },
+    {
+      "id": "switch-car",
+      "internal": "/advice/switch-car",
+      "category": "car",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/switch-car-insurance",
+      "published": false,
+      "aliases": [],
+      "title": "Switching car insurance in Switzerland: deadlines & tips | COLOS"
+    },
+    {
+      "id": "liability",
+      "internal": "/advice/liability",
+      "category": "private-liability",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/assurance-responsabilite-civile",
+      "published": false,
+      "aliases": [],
+      "title": "Comparer l’assurance responsabilité civile privée | COLOS"
+    },
+    {
+      "id": "liability",
+      "internal": "/advice/liability",
+      "category": "private-liability",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/privathaftpflichtversicherung",
+      "published": true,
+      "aliases": [],
+      "title": "Privathaftpflichtversicherung vergleichen | COLOS"
+    },
+    {
+      "id": "liability",
+      "internal": "/advice/liability",
+      "category": "private-liability",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/personal-liability-insurance",
+      "published": false,
+      "aliases": [],
+      "title": "Compare personal liability insurance in Switzerland | COLOS"
+    },
+    {
+      "id": "health-quote",
+      "internal": "/advice/health-quote",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/offre-assurance-maladie",
+      "published": false,
+      "aliases": [],
+      "title": "Demander une offre d’assurance maladie en Suisse | COLOS"
+    },
+    {
+      "id": "health-quote",
+      "internal": "/advice/health-quote",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/krankenkassenofferte",
+      "published": true,
+      "aliases": [],
+      "title": "Krankenkassenofferte anfragen in der Schweiz | COLOS"
+    },
+    {
+      "id": "health-quote",
+      "internal": "/advice/health-quote",
+      "category": "basic-health",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/health-insurance-quote",
+      "published": false,
+      "aliases": [],
+      "title": "Request a health insurance quote in Switzerland | COLOS"
+    },
+    {
+      "id": "car-quote",
+      "internal": "/advice/car-quote",
+      "category": "car",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/devis-assurance-auto",
+      "published": true,
+      "aliases": [],
+      "title": "Devis assurance auto en Suisse | COLOS"
+    },
+    {
+      "id": "car-quote",
+      "internal": "/advice/car-quote",
+      "category": "car",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/autoversicherung-offerte",
+      "published": false,
+      "aliases": [],
+      "title": "Autoversicherung Offerte anfragen in der Schweiz | COLOS"
+    },
+    {
+      "id": "car-quote",
+      "internal": "/advice/car-quote",
+      "category": "car",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/car-insurance-quote",
+      "published": false,
+      "aliases": [],
+      "title": "Car insurance quote in Switzerland | COLOS"
+    },
+    {
+      "id": "travel-quote",
+      "internal": "/advice/travel-quote",
+      "category": "travel",
+      "indexable": true,
+      "lang": "fr",
+      "path": "/devis-assurance-voyage",
+      "published": true,
+      "aliases": [],
+      "title": "Devis assurance voyage en Suisse | COLOS"
+    },
+    {
+      "id": "travel-quote",
+      "internal": "/advice/travel-quote",
+      "category": "travel",
+      "indexable": true,
+      "lang": "de",
+      "path": "/de/reiseversicherung-offerte",
+      "published": false,
+      "aliases": [],
+      "title": "Reiseversicherung: Offerte anfragen in der Schweiz | COLOS"
+    },
+    {
+      "id": "travel-quote",
+      "internal": "/advice/travel-quote",
+      "category": "travel",
+      "indexable": true,
+      "lang": "en",
+      "path": "/en/travel-insurance-quote",
+      "published": false,
+      "aliases": [],
+      "title": "Travel insurance quote in Switzerland | COLOS"
+    }
+  ]
+}

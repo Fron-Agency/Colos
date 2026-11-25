@@ -49,7 +49,9 @@ export function leadDetails(raw: unknown, fallback: 'calculator' | 'contact') {
     page_url: origin + current.variant.path,
     locale: current.lang + '-CH',
     insurance_category:
-      field('insurance_category') || current.page.category || 'other',
+      field('insurance_category') ||
+      current.page.category ||
+      'general_health_question',
     utm_source: campaign.utm_source,
     utm_medium: campaign.utm_medium,
     utm_campaign: campaign.utm_campaign,

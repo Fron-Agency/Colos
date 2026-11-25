@@ -1,28 +1,17 @@
 import type { Translation } from './translations'
 
+// Unpublished Italian draft: health insurance only (review before any launch).
 const serviceLinks = [
   { label: 'Assicurazione malattia', href: '/services/assurance-sante' },
-  { label: 'Assicurazione vita', href: '/services/assurance-vie' },
-  { label: 'Economia domestica', href: '/services/assurance-habitation' },
-  { label: 'Assicurazione auto', href: '/services/assurance-voiture' },
-  { label: 'Assicurazione viaggio', href: '/services/assurance-voyage' },
-  {
-    label: 'Protezione giuridica',
-    href: '/services/assurance-protection-juridique',
-  },
-  { label: 'Assicurazione animali', href: '/services/assurance-animaux' },
+  { label: 'Calcolatore dei premi', href: '/calculator' },
 ]
 const legalLinks = [
   { label: 'Protezione dei dati', href: '/privacy' },
   { label: 'Note legali', href: '/impressum' },
 ]
 const coverage = [
-  ['basic-health', 'Assicurazione di base', 'LAMal', 0],
-  ['supplementary-health', 'Assicurazione complementare', 'LCA', 0],
-  ['life', 'Vita e previdenza', 'Protezione finanziaria', 1],
-  ['home', 'Economia domestica', 'Mobilia', 2],
-  ['car', 'Assicurazione auto', 'RC e casco', 3],
-  ['travel', 'Assicurazione viaggio', 'Annullamento e assistenza', 4],
+  ['basic_health', 'Assicurazione di base (LAMal)', 'Prestazioni e modelli', 0],
+  ['premium_review', 'Premi e franchigie', 'Premi 2027', 1],
 ] as const
 
 export const italian = {
@@ -40,12 +29,12 @@ export const italian = {
     closeMenu: 'Chiudi menu',
   },
   hero: {
-    broker: 'Broker assicurativo · Svizzera',
-    titlePrefix: 'Le sue assicurazioni,',
-    titleHighlight: 'spiegate con chiarezza.',
+    broker: 'Assicurazione malattia · Svizzera',
+    titlePrefix: 'Assicurazione malattia in Svizzera:',
+    titleHighlight: 'capire le sue opzioni.',
     titleSuffix: '',
     description:
-      'Un trasloco, un’auto nuova o un cambiamento in famiglia possono modificare il suo fabbisogno assicurativo. COLOS SA la aiuta a leggere le polizze e a confrontare le coperture disponibili.',
+      'Premio 2027, franchigia, modello di cura o cambio di cassa malati? COLOS SA la aiuta a chiarire la sua situazione. Una richiesta di consulenza non conclude alcun contratto.',
     primaryCta: 'Come funziona',
     secondaryCta: 'Richieda una consulenza',
     startComparision: 'Confronta i premi',
@@ -89,7 +78,7 @@ export const italian = {
     ],
   },
   insurerLogos: {
-    tagline: 'Assicuratori sul mercato svizzero',
+    tagline: 'Casse malati svizzere citate a titolo informativo',
     eyebrow: 'Ambiti di consulenza',
     title: 'Quale copertura sta cercando?',
     description:
@@ -167,29 +156,7 @@ export const italian = {
       },
     ],
   },
-  services: {
-    headerLabel: 'Servizi',
-    title: 'Le nostre assicurazioni',
-    subtitle: 'Coperture in Svizzera',
-    description: 'Esamini i rami assicurativi e i criteri da valutare.',
-    readMore: 'Approfondisca',
-    contactCardTitle: 'Consulenza',
-    contactButton: 'Contatti COLOS',
-    items: [
-      {
-        id: 'juridique',
-        title: 'Protezione giuridica',
-        description: 'Assistenza in caso di controversie',
-        href: serviceLinks[5].href,
-      },
-      {
-        id: 'animaux',
-        title: 'Assicurazione animali',
-        description: 'Spese veterinarie',
-        href: serviceLinks[6].href,
-      },
-    ],
-  },
+
   servicesPage: {
     heroTitlePrefix: 'Le nostre',
     heroTitleHighlight: 'assicurazioni',
