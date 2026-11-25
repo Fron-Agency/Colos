@@ -119,6 +119,10 @@ The 22 retirement candidates still return 200 and remain in the sitemap/hreflang
 6. **Draft translations**: FR/EN long-form health service bodies and EN switch guide remain unpublished until reviewed.
 7. **Italian**: `lib/italian.ts` and `it` drafts still contain general-insurance copy. They are unpublished; rewrite before any Italian launch.
 
+## Update 25 Nov 2026
+
+The 22 out-of-scope URLs were approved for retirement with HTTP 410. See `docs/health-only-release-2026-11-25.md` for the implementation, tests and the Phase 5 keyword map.
+
 ## Deployment / rollback
 
 Merge this branch as one deploy ("shared health-only messaging"). Retirements ship separately after approval.

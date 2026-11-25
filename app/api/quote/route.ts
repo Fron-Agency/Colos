@@ -1,5 +1,6 @@
 import { leadDetails, escapeHtml, attributionHtml, recordLead } from "../../../lib/lead-receipt";
 import { validateOrigin } from "../../../lib/api-sec";
+import { isHealthCategory } from "../../../lib/health-intents";
 import { prisma } from "../../../lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "../../generated/prisma/client";
@@ -194,6 +195,13 @@ export async function POST(request: Request) {
     }
 
     const details = leadDetails(body.attribution, "calculator");
+    // COLOS only handles health insurance: reject other product categories.
+    if (!isHealthCategory(details.insurance_category)) {
+      return NextResponse.json(
+        { error: "Unsupported insurance category" },
+        { status: 400 }
+      );
+    }
     // Prepare email content as HTML string
     const emailHtml = `
       <html>

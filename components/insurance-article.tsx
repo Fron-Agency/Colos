@@ -66,14 +66,6 @@ const labels = {
 const related: Record<string, string[]> = {
   health: ['switch-health', 'calculator', 'lausanne'],
   'switch-health': ['health', 'calculator'],
-  car: ['switch-car', 'legal-protection'],
-  'switch-car': ['car', 'legal-protection'],
-  life: ['health', 'household'],
-  household: ['liability', 'legal-protection'],
-  liability: ['household', 'legal-protection'],
-  'legal-protection': ['car', 'household'],
-  travel: ['health', 'car'],
-  pets: ['household', 'legal-protection'],
   lausanne: ['health', 'switch-health', 'calculator'],
 }
 
@@ -155,7 +147,7 @@ export function InsuranceArticle({
               href="#contact"
               className="inline-block rounded-full bg-white px-6 py-3 font-semibold text-[#3D006E]"
             >
-              {['car', 'travel'].includes(page.id) ? t[9] : t[5]}
+              {t[5]}
             </a>
           </header>
           <div className="grid gap-6 md:grid-cols-2">

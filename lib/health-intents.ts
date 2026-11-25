@@ -58,6 +58,15 @@ export function healthIntentOptions(lang: Language) {
   return healthIntents.map((id) => ({ id, label: labels[lang][id] }))
 }
 
+// Lead categories accepted by the APIs: the form intents plus the calculator's
+// `basic-health`. Anything else (car, travel, life, …) is rejected server-side.
+export function isHealthCategory(category: string) {
+  return (
+    category === 'basic-health' ||
+    (healthIntents as readonly string[]).includes(category)
+  )
+}
+
 // Page categories from the route registry → default form intent.
 export function defaultIntent(category: string): HealthIntent | '' {
   if ((healthIntents as readonly string[]).includes(category))

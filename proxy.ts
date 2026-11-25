@@ -4,6 +4,7 @@ import {
   origin,
   previewDrafts,
 } from './lib/localized-routes'
+import { isRetired } from './lib/retired-routes'
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
@@ -23,6 +24,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(target, 308)
   }
 
+  // Approved retirement of non-health insurance pages: a real 410 (no redirect, no 200 page).
+  if (isRetired(path)) return gone(path)
+
   if (path === '/dp' || path.startsWith('/dp/'))
     return new NextResponse(null, {
       status: 410,
@@ -38,6 +42,21 @@ export function proxy(request: NextRequest) {
   if (!productionHost || previewDrafts || (route && !route.page.indexable))
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   return response
+}
+
+const goneCopy = {
+  fr: ['Page supprimée', 'COLOS conseille uniquement en assurance maladie. Cette page n’existe plus.', 'Assurance maladie', '/services/assurance-sante'],
+  de: ['Seite entfernt', 'COLOS berät ausschliesslich zur Krankenversicherung. Diese Seite existiert nicht mehr.', 'Krankenversicherung', '/de/krankenversicherung'],
+  en: ['Page removed', 'COLOS advises on health insurance only. This page no longer exists.', 'Health insurance', '/en/health-insurance'],
+}
+
+function gone(path: string) {
+  const lang = path.startsWith('/de/') ? 'de' : path.startsWith('/en/') ? 'en' : 'fr'
+  const [title, text, label, href] = goneCopy[lang]
+  return new NextResponse(
+    `<!doctype html><html lang="${lang}-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | COLOS</title></head><body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.6"><h1>${title}</h1><p>${text}</p><p><a href="${href}">${label}</a> · <a href="/">colos.ch</a></p></body></html>`,
+    { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+  )
 }
 
 export const config = { matcher: ['/((?!_next/).*)'] }

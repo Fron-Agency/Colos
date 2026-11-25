@@ -46,7 +46,7 @@ export const pages: Page[] = [
       fr: {
         ...variant(
           '/',
-          'Comparer son assurance maladie en Suisse | COLOS',
+          'Assurance maladie en Suisse – conseil personnalisé | COLOS',
           'Assurance maladie en Suisse : primes 2027, franchise, modèle de soins et changement de caisse. Envoyez une demande de conseil à COLOS SA.',
         ),
         label: 'Assurance maladie en Suisse',
@@ -54,7 +54,7 @@ export const pages: Page[] = [
       de: {
         ...variant(
           '/de/',
-          'Krankenkassenberatung Schweiz | COLOS',
+          'Krankenversicherung Schweiz – persönliche Beratung | COLOS',
           'Krankenkasse in der Schweiz prüfen: Prämien 2027, Franchise, Modelle und Wechsel. Persönliche Anfrage bei COLOS.',
           '/de',
         ),
@@ -68,7 +68,7 @@ export const pages: Page[] = [
       en: {
         ...variant(
           '/en/',
-          'Swiss Health Insurance Advice & Comparison | COLOS',
+          'Swiss Health Insurance – Personal Advice | COLOS',
           'Understand Swiss basic health insurance, deductibles and provider-switch rules. Send a health-insurance consultation request to COLOS.',
           '/en',
         ),
@@ -84,18 +84,18 @@ export const pages: Page[] = [
     variants: {
       fr: variant(
         '/calculateur',
-        'Calculateur de primes maladie',
+        'Calculateur de primes d’assurance maladie 2027',
         'Comparez les primes de l’assurance de base selon votre lieu de résidence, votre année de naissance et votre franchise.',
         '/calculator',
       ),
       de: variant(
         '/de/praemienrechner',
-        'Prämienrechner für die Krankenkasse',
+        'Prämienrechner Krankenkasse 2027',
         'Vergleichen Sie die Grundversicherungsprämien für Ihren Wohnort und Ihre Franchise und fordern Sie eine persönliche Offerte an.',
       ),
       en: variant(
         '/en/calculator',
-        'Swiss health insurance premium calculator',
+        'Swiss health insurance premium calculator 2027',
         'Compare basic health insurance premiums by municipality, year of birth and deductible, then request an offer.',
       ),
     },
@@ -130,13 +130,13 @@ export const pages: Page[] = [
     variants: {
       fr: variant(
         '/assurances',
-        'Assurance maladie en Suisse : les thèmes clés',
+        'Nos services en assurance maladie',
         'Assurance de base LAMal, primes 2027, franchise, modèles de soins et changement de caisse : choisissez le sujet qui vous concerne.',
         '/services',
       ),
       de: variant(
         '/de/versicherungen',
-        'Krankenversicherung in der Schweiz: die wichtigsten Themen',
+        'Unsere Dienstleistungen zur Krankenversicherung',
         'Grundversicherung (KVG), Prämien 2027, Franchise, Versicherungsmodelle und Kassenwechsel: Wählen Sie Ihr Thema.',
       ),
       it: draft(
@@ -146,7 +146,7 @@ export const pages: Page[] = [
       ),
       en: variant(
         '/en/insurance',
-        'Swiss health insurance topics',
+        'Our health insurance services',
         'Basic health insurance (KVG/LAMal), 2027 premiums, deductibles, care models and switching insurer: choose your topic.',
       ),
     },
@@ -291,6 +291,8 @@ type ServiceRow = [
   oldGerman: string,
   oldEnglish: string,
 ]
+// Only health insurance is offered. The former life, legal-protection, household,
+// travel, pet and car rows were retired with HTTP 410 (see lib/retired-routes.ts).
 const services: ServiceRow[] = [
   [
     'health',
@@ -301,66 +303,6 @@ const services: ServiceRow[] = [
     'health-insurance',
     'krankenversicherung',
     'health-insurance',
-  ],
-  [
-    'life',
-    'life',
-    'assurance-vie',
-    'lebensversicherung',
-    'assicurazione-vita',
-    'life-insurance',
-    'lebensversicherung',
-    'life-insurance',
-  ],
-  [
-    'legal-protection',
-    'juridique',
-    'assurance-protection-juridique',
-    'rechtsschutzversicherung',
-    'assicurazione-protezione-giuridica',
-    'legal-protection-insurance',
-    'rechtsschutzversicherung',
-    'legal-protection-insurance',
-  ],
-  [
-    'household',
-    'home',
-    'assurance-habitation',
-    'hausratversicherung',
-    'assicurazione-economia-domestica',
-    'household-insurance',
-    'haushaltsversicherung',
-    'home-insurance',
-  ],
-  [
-    'travel',
-    'travel',
-    'assurance-voyage',
-    'reiseversicherung',
-    'assicurazione-viaggio',
-    'travel-insurance',
-    'reiseversicherung',
-    'travel-insurance',
-  ],
-  [
-    'pets',
-    'animaux',
-    'assurance-animaux',
-    'tierversicherung',
-    'assicurazione-animali',
-    'pet-insurance',
-    'tierversicherung',
-    'pet-insurance',
-  ],
-  [
-    'car',
-    'car',
-    'assurance-voiture',
-    'autoversicherung',
-    'assicurazione-auto',
-    'car-insurance',
-    'autoversicherung',
-    'car-insurance',
   ],
 ]
 for (const [

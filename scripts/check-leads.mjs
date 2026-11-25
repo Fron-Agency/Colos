@@ -116,8 +116,18 @@ try {
     phone: '0000000000',
     message: 'Fixture message',
     referralSource: 'Friend',
-    attribution: attrib('/de/kontakt', 'car'),
+    attribution: attrib('/de/kontakt', 'switch_health'),
   }
+  // Health-only: requests for other insurance lines are refused before any email or write.
+  assert.equal(
+    (
+      await post('/api/contact', {
+        ...contact,
+        attribution: attrib('/de/kontakt', 'car'),
+      })
+    ).status,
+    400,
+  )
   const quote = {
     postcode: '1000',
     town: 'Lausanne',
