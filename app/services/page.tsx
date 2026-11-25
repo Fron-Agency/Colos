@@ -3,14 +3,14 @@ import { ServicesHero } from '@/components/services-hero'
 import Link from 'next/link'
 import { available, pageFor, pages } from '@/lib/localized-routes'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
-import { isHealthCategory } from '@/lib/health-intents'
+import { defaultIntent } from '@/lib/health-intents'
 
 export function generateMetadata() {
   return localizedMetadata('/services')
 }
 
-// Health-insurance hub: only health topics are listed. Pages for other insurance lines
-// stay reachable by URL until their retirement is approved, but are not linked here.
+// Insurance hub: every insurance line with a service or advice page is listed. Health insurance
+// has the premium calculator (Priminfo block below); the other lines use the request form.
 const premiumSource = {
   fr: {
     heading: 'Primes 2027 de l’assurance de base',
@@ -41,7 +41,7 @@ export default async function Services() {
   const topics = pages
     .filter(
       (page) =>
-        isHealthCategory(page.category ?? '') &&
+        defaultIntent(page.category ?? '') !== '' &&
         (page.internal.startsWith('/services/') ||
           page.internal.startsWith('/advice/')),
     )

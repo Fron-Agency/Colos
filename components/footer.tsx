@@ -9,7 +9,7 @@ import translations, { Language } from '@/lib/translations'
 import { homeAnchors } from '@/lib/home-anchors'
 import { useLanguage } from './app-shell'
 import type { LeadForm } from '@/content/landing/types'
-import { defaultIntent, healthIntentOptions } from '@/lib/health-intents'
+import { defaultIntent, healthIntentOptions, intentGroups, intentQuestions } from '@/lib/health-intents'
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
@@ -20,14 +20,13 @@ const langLabels: Record<Language, string> = {
 
 const initialForm = { firstName: '', email: '', phone: '', insurance: '', referralSource: '', message: '', postcode: '', topic: '' }
 const fieldClass = 'w-full bg-white/5 border border-white/20 text-white placeholder:text-white/50 text-sm px-4 py-3 focus:outline-none focus:border-[#C4356A] transition-colors'
-const extraFields: Record<Language, { postcode: string; choose: string }> = {
-  fr: { postcode: 'Code postal (facultatif)', choose: 'Sélectionnez (facultatif)' },
-  de: { postcode: 'Postleitzahl (optional)', choose: 'Bitte wählen (optional)' },
-  en: { postcode: 'Postcode (optional)', choose: 'Please select (optional)' },
-  it: { postcode: 'NPA (facoltativo)', choose: 'Selezioni (facoltativo)' },
+const extraFields: Record<Language, { postcode: string; choose: string; optional: string; year: string }> = {
+  fr: { postcode: 'Code postal (facultatif)', choose: 'Sélectionnez (facultatif)', optional: 'facultatif', year: 'AAAA' },
+  de: { postcode: 'Postleitzahl (optional)', choose: 'Bitte wählen (optional)', optional: 'optional', year: 'JJJJ' },
+  en: { postcode: 'Postcode (optional)', choose: 'Please select (optional)', optional: 'optional', year: 'YYYY' },
+  it: { postcode: 'NPA (facoltativo)', choose: 'Selezioni (facoltativo)', optional: 'facoltativo', year: 'AAAA' },
 }
 
-// Health-only enquiry intents (no other insurance lines are offered).
 const insuranceOptions = healthIntentOptions
 
 // `part="contact"` renders only the inquiry band (placed mid-page on SEO landing pages, with the
@@ -62,6 +61,9 @@ export function Footer({
   }
   const [form, setForm] = useState({ ...initialForm, insurance: defaultIntent(category) as string })
   const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error'>('idle')
+  // Answers to the line-specific questions: option index (as string) or a year.
+  const [answers, setAnswers] = useState<Record<string, string>>({})
+  const questions = intentQuestions(form.insurance, lang)
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -72,12 +74,19 @@ export function Footer({
     // Include the selection in the existing contact email's message field.
     const categoryLabel = insuranceOptions('fr').find(option => option.id === insurance)?.label ?? selectedInsurance.label
     const insuranceSummary = `${translations.fr.footerSection.insuranceLabel} : ${categoryLabel}`
+    // Line-specific answers, written with the French labels used by the team.
+    const details = intentQuestions(insurance, 'fr').flatMap((q) => {
+      const value = answers[q.id]
+      if (!value) return []
+      return [`${q.label} : ${q.options ? q.options[Number(value)] : value}`]
+    })
     setStatus('pending')
     try {
       await submitLead('/api/contact', {
         ...contact,
         message: [
           insuranceSummary,
+          ...details,
           topic && `Demande : ${topic}`,
           postcode.trim() && `Code postal : ${postcode.trim()}`,
           leadForm && `Formulaire : ${leadForm.id}`,
@@ -85,6 +94,7 @@ export function Footer({
         ].filter(Boolean).join('\n\n'),
       }, insurance)
       setForm({ ...initialForm, insurance: defaultIntent(category) as string })
+      setAnswers({})
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -191,15 +201,57 @@ export function Footer({
                     name="insurance"
                     value={form.insurance}
                     required
-                    onChange={(event) => setForm({ ...form, insurance: event.target.value })}
+                    onChange={(event) => {
+                      setForm({ ...form, insurance: event.target.value })
+                      setAnswers({})
+                    }}
                     className={fieldClass}
                   >
                     <option value="" className="bg-foreground">{locale.insurancePlaceholder}</option>
-                    {insuranceOptions(lang).map(({ id, label }) => (
-                      <option key={id} value={id} className="bg-foreground">{label}</option>
+                    {intentGroups(lang).map((group) => (
+                      <optgroup key={group.label} label={group.label} className="bg-foreground">
+                        {group.options.map(({ id, label }) => (
+                          <option key={id} value={id} className="bg-foreground">{label}</option>
+                        ))}
+                      </optgroup>
                     ))}
                   </select>
                 </div>
+                {questions.length > 0 && (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {questions.map((q) => (
+                      <div key={q.id} className="flex flex-col gap-1.5">
+                        <label htmlFor={`contact-q-${q.id}`} className="text-xs text-white/75">
+                          {q.label} <span className="text-white/50">({extra.optional})</span>
+                        </label>
+                        {q.options ? (
+                          <select
+                            id={`contact-q-${q.id}`}
+                            value={answers[q.id] ?? ''}
+                            onChange={(event) => setAnswers({ ...answers, [q.id]: event.target.value })}
+                            className={fieldClass}
+                          >
+                            <option value="" className="bg-foreground">{extra.choose}</option>
+                            {q.options.map((option, index) => (
+                              <option key={option} value={String(index)} className="bg-foreground">{option}</option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input
+                            id={`contact-q-${q.id}`}
+                            inputMode="numeric"
+                            pattern="(19|20)[0-9]{2}"
+                            maxLength={4}
+                            placeholder={extra.year}
+                            value={answers[q.id] ?? ''}
+                            onChange={(event) => setAnswers({ ...answers, [q.id]: event.target.value.replace(/[^0-9]/g, '') })}
+                            className={fieldClass}
+                          />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {leadForm && leadForm.topics.length > 0 && (
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="contact-topic" className="text-xs text-white/75">

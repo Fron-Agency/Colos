@@ -73,6 +73,14 @@ const related: Record<string, string[]> = {
     'lausanne',
   ],
   'switch-health': ['health', 'calculator'],
+  car: ['switch-car', 'car-quote', 'legal-protection'],
+  'switch-car': ['car', 'car-quote'],
+  life: ['health', 'household'],
+  household: ['liability', 'legal-protection'],
+  liability: ['household', 'legal-protection'],
+  'legal-protection': ['car', 'household'],
+  travel: ['travel-quote', 'health'],
+  pets: ['household', 'liability'],
   lausanne: ['health', 'switch-health', 'calculator'],
 }
 
@@ -154,7 +162,7 @@ export function InsuranceArticle({
               href="#contact"
               className="inline-block rounded-full bg-white px-6 py-3 font-semibold text-[#3D006E]"
             >
-              {t[5]}
+              {['car', 'travel'].includes(page.id) ? t[9] : t[5]}
             </a>
           </header>
           <div className="grid gap-6 md:grid-cols-2">

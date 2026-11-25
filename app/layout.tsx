@@ -9,9 +9,9 @@ import { origin as siteUrl } from '@/lib/localized-routes'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'COLOS — Conseil en assurance maladie en Suisse',
+  title: 'COLOS — Courtier en assurances en Suisse',
   description:
-    'COLOS vous accompagne dans le choix de votre assurance maladie en Suisse : primes, franchise, modèle de soins et changement de caisse.',
+    'COLOS SA vous conseille sur vos assurances en Suisse : assurance maladie avec calculateur de primes, voiture, ménage, responsabilité civile, prévoyance, protection juridique, voyage et animaux.',
   icons: {
     icon: [
       { url: '/lo.svg', type: 'image/svg+xml' },
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   authors: [{ name: 'COLOS SA' }],
   openGraph: {
-    title: 'COLOS — Conseil en assurance maladie en Suisse',
-    description: 'Un conseil personnalisé pour votre assurance maladie en Suisse.',
+    title: 'COLOS — Courtier en assurances en Suisse',
+    description: 'Un conseil personnalisé pour vos assurances en Suisse : maladie, voiture, ménage, prévoyance et plus.',
     type: 'website',
     locale: 'fr_CH',
     siteName: 'COLOS',
@@ -48,10 +48,10 @@ const organizationSchema = {
   },
   image: `${siteUrl}/opengraph-image`,
   description:
-    "COLOS SA conseille ses clients sur l'assurance maladie en Suisse : assurance de base (LAMal), primes, franchises, modèles de soins et changement de caisse.",
+    "COLOS SA, courtier en assurances en Suisse : assurance maladie (LAMal et complémentaires), assurance voiture, ménage et responsabilité civile, vie et prévoyance (3e pilier), protection juridique, voyage et animaux.",
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '',
+    streetAddress: 'Route du Simplon 51',
     addressLocality: 'Evionnaz',
     postalCode: '1902',
     addressCountry: 'CH',
@@ -91,7 +91,7 @@ const websiteSchema = {
   '@id': `${siteUrl}/#website`,
   url: siteUrl,
   name: 'COLOS SA',
-  description: "Conseil en assurance maladie en Suisse : primes, franchise, modèle de soins et changement de caisse.",
+  description: "Conseil et courtage en assurances en Suisse : assurance maladie, véhicule, ménage, prévoyance, protection juridique, voyage et animaux.",
   publisher: { '@id': `${siteUrl}/#organization` },
   inLanguage: ['fr-CH', 'en-CH', 'de-CH'],
 }

@@ -1,6 +1,6 @@
 import { leadDetails, escapeHtml, attributionHtml, recordLead } from '@/lib/lead-receipt'
 import { validateOrigin } from '@/lib/api-sec'
-import { isHealthCategory } from '@/lib/health-intents'
+import { isSupportedCategory } from '@/lib/health-intents'
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
 
     const details = leadDetails(body.attribution, 'contact')
     // COLOS only handles health insurance: reject other product categories.
-    if (!isHealthCategory(details.insurance_category)) {
+    if (!isSupportedCategory(details.insurance_category)) {
       return NextResponse.json({ error: 'Unsupported insurance category' }, { status: 400 })
     }
     const { error } = await resend.emails.send({
