@@ -1,8 +1,16 @@
 import { Resend } from "resend"
+import type { NextRequest } from "next/server"
+import { validateOrigin } from "@/lib/api-sec"
+import { escapeHtml } from "@/lib/lead-receipt"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-export async function POST(req: Request) {
+// Legacy endpoint (no longer called by the site). Same origin check as /api/contact so it
+// cannot be used to send emails from outside colos.ch; the country filter applies in proxy.ts.
+export async function POST(req: NextRequest) {
+  if (!validateOrigin(req)) {
+    return Response.json({ error: "Unauthorized" }, { status: 403 })
+  }
   try {
     const {
       email,
@@ -16,11 +24,11 @@ export async function POST(req: Request) {
       html: `
         <h2>New Calculator Lead From colos.ch Website</h2>
 
-        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
 
         ${
           email
-            ? `<p><strong>Email:</strong> ${email}</p>`
+            ? `<p><strong>Email:</strong> ${escapeHtml(email)}</p>`
             : ""
         }
       `,

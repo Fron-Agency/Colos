@@ -35,9 +35,14 @@ export function useLeadSubmission() {
           attribution: submissionContext(category, id, at),
         }),
       })
-      const result = await response.json()
+      const result = await response.json().catch(() => ({}))
+      // 'region_not_supported' (country filter in proxy.ts) lets the form show a specific message.
       if (!response.ok || result.success !== true)
-        throw new Error('Submission failed')
+        throw new Error(
+          result.error === 'region_not_supported'
+            ? 'region_not_supported'
+            : 'Submission failed',
+        )
       attempt.current = null
       // Conversion signal for Tag Manager (GA4 "generate_lead"). No contact details.
       pushDataLayer({

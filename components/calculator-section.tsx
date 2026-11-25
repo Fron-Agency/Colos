@@ -18,6 +18,7 @@ import {
   type ReactNode,
 } from "react";
 import { useLeadSubmission } from "@/hooks/use-lead-submission";
+import { regionBlockedMessage } from "@/lib/lead-geo";
 import { useLanguage } from "@/components/app-shell";
 import { existingTranslation } from "@/lib/translations";
 import { localizedHref } from "@/lib/localized-routes";
@@ -519,8 +520,12 @@ export default function CalculatorSection() {
       }, "basic-health");
 
       router.push(localizedHref("/thank-you", lang));
-    } catch {
-      setApiError(submitError[lang]);
+    } catch (err) {
+      setApiError(
+        err instanceof Error && err.message === "region_not_supported"
+          ? regionBlockedMessage[lang]
+          : submitError[lang],
+      );
     } finally {
       setIsSubmitting(false);
     }

@@ -10,6 +10,7 @@ import { homeAnchors } from '@/lib/home-anchors'
 import { useLanguage } from './app-shell'
 import type { LeadForm } from '@/content/landing/types'
 import { defaultIntent, healthIntentOptions, intentGroups, intentQuestions } from '@/lib/health-intents'
+import { regionBlockedMessage } from '@/lib/lead-geo'
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
@@ -60,7 +61,7 @@ export function Footer({
     [locale.linkCategories.legal]: locale.legalLinks,
   }
   const [form, setForm] = useState({ ...initialForm, insurance: defaultIntent(category) as string })
-  const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error' | 'region'>('idle')
   // Answers to the line-specific questions: option index (as string) or a year.
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const questions = intentQuestions(form.insurance, lang)
@@ -96,8 +97,8 @@ export function Footer({
       setForm({ ...initialForm, insurance: defaultIntent(category) as string })
       setAnswers({})
       setStatus('sent')
-    } catch {
-      setStatus('error')
+    } catch (err) {
+      setStatus(err instanceof Error && err.message === 'region_not_supported' ? 'region' : 'error')
     }
   }
 
@@ -180,9 +181,9 @@ export function Footer({
                   </div>
                 </div>
               )}
-              {status === 'error' && (
+              {(status === 'error' || status === 'region') && (
                 <p role="alert" className="mb-6 border border-red-200 bg-red-50 p-4 text-sm text-red-900">
-                  {locale.errorMessage}
+                  {status === 'region' ? regionBlockedMessage[lang] : locale.errorMessage}
                 </p>
               )}
               <form onInvalid={event => {

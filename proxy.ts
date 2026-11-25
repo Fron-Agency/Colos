@@ -5,6 +5,7 @@ import {
   previewDrafts,
 } from './lib/localized-routes'
 import { isRetired } from './lib/retired-routes'
+import { isLeadCountryAllowed, leadCountry, leadEndpoints } from './lib/lead-geo'
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
@@ -22,6 +23,15 @@ export function proxy(request: NextRequest) {
     target.pathname = route?.variant.path ?? path
     target.search = url.search
     return NextResponse.redirect(target, 308)
+  }
+
+  // Leads are accepted only from Switzerland and nearby countries (see lib/lead-geo.ts).
+  if (request.method === 'POST' && leadEndpoints.includes(path)) {
+    const country = leadCountry(request.headers)
+    if (!isLeadCountryAllowed(country)) {
+      console.warn('[lead-geo] blocked lead submission', { country, path })
+      return NextResponse.json({ error: 'region_not_supported' }, { status: 403 })
+    }
   }
 
   // Approved retirement of non-health insurance pages: a real 410 (no redirect, no 200 page).

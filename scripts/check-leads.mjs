@@ -118,6 +118,27 @@ try {
     referralSource: 'Friend',
     attribution: attrib('/de/kontakt', 'switch_health'),
   }
+  // Country filter (proxy.ts + lib/lead-geo.ts): leads from outside Switzerland and nearby
+  // countries are refused before any email or database write; allowed countries go through.
+  const fromCountry = (path, body, country) =>
+    fetch(base + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', origin: base, 'x-vercel-ip-country': country },
+      body: JSON.stringify(body),
+    })
+  for (const [path, country] of [['/api/contact', 'JP'], ['/api/quote', 'NG'], ['/api/lead-contact', 'US']]) {
+    const body = { ...contact, attribution: attrib('/contact', 'car') }
+    const r = await fromCountry(path, body, country)
+    assert.equal(r.status, 403, path + ' ' + country)
+    assert.equal((await r.json()).error, 'region_not_supported')
+    assert.equal(messages.has('contact/' + body.attribution.lead_id), false)
+    assert.equal((await pool.query('SELECT 1 FROM "LeadConversion" WHERE "leadId"=$1', [body.attribution.lead_id])).rowCount, 0)
+  }
+  for (const country of ['CH', 'fr', 'XK']) {
+    const body = { ...contact, attribution: attrib('/contact', 'car') }
+    assert.equal((await fromCountry('/api/contact', body, country)).status, 200, country)
+  }
+  assert.equal((await fetch(base + '/', { headers: { 'x-vercel-ip-country': 'JP' } })).status, 200, 'pages stay public')
   // Unknown categories are refused before any email or write.
   assert.equal(
     (
