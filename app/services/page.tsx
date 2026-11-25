@@ -3,6 +3,7 @@ import { ServicesHero } from '@/components/services-hero'
 import Link from 'next/link'
 import { available, pageFor, pages } from '@/lib/localized-routes'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
+import { isHealthCategory } from '@/lib/health-intents'
 
 export function generateMetadata() {
   return localizedMetadata('/services')
@@ -40,7 +41,7 @@ export default async function Services() {
   const topics = pages
     .filter(
       (page) =>
-        page.category === 'basic-health' &&
+        isHealthCategory(page.category ?? '') &&
         (page.internal.startsWith('/services/') ||
           page.internal.startsWith('/advice/')),
     )
