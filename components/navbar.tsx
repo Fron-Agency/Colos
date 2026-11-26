@@ -8,6 +8,8 @@ import { Menu, X, Phone } from 'lucide-react'
 import translations, { Language, Translation } from '@/lib/translations'
 
 interface NavbarProps {
+  calculatorPage: boolean
+  hasEnquiry: boolean
   choices: Language[]
   lang: Language
   onLanguageChange: (lang: Language) => void
@@ -22,8 +24,10 @@ const navLinks = (locale: Translation['navigation']) => [
   { label: locale.contact, href: '/contact' },
 ]
 
-export function Navbar({ lang, choices, onLanguageChange } : NavbarProps) {
+export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnquiry } : NavbarProps) {
   const locale = translations[lang].navigation
+  const action = calculatorPage ? '#calculator' : hasEnquiry ? '#enquiry-form' : '/contact'
+  const actionLabel = calculatorPage ? locale.calculator : { fr: 'Demander conseil', de: 'Beratung anfragen', en: 'Request advice' }[lang]
   const navItems = navLinks(locale).filter(({ href }) => {
     const page = pageFor(href)
     return page && available(page, lang)
@@ -105,14 +109,15 @@ export function Navbar({ lang, choices, onLanguageChange } : NavbarProps) {
           </a>
 
           <Link
-            href="/calculator"
+            href={action}
+            data-lead-cta={calculatorPage ? 'calculator' : 'consultation'}
             className={`hidden xl:inline-block whitespace-nowrap px-5 py-2.5 text-[13px] font-semibold tracking-[0.12em] rounded-full transition-all ${
               scrolled
                 ? 'bg-[#3B0A66] text-white shadow-[0_10px_25px_rgba(59,10,102,0.25)] hover:opacity-90'
                 : 'bg-white/90 text-slate-900 shadow-[0_10px_25px_rgba(255,255,255,0.2)] hover:bg-white'
             }`}
           >
-            {locale.startComparison}
+            {actionLabel}
           </Link>
           <button
             type="button"
@@ -145,11 +150,12 @@ export function Navbar({ lang, choices, onLanguageChange } : NavbarProps) {
             ))}
           </ul>
           <Link
-            href="/calculator"
+            href={action}
+            data-lead-cta={calculatorPage ? 'calculator' : 'consultation'}
             onClick={() => setOpen(false)}
             className="block w-full text-center py-3.5 rounded-full bg-white text-slate-900 text-sm font-semibold shadow-[0_10px_25px_rgba(255,255,255,0.2)]"
           >
-            {locale.startComparison}
+            {actionLabel}
           </Link>
         </div>
       )}

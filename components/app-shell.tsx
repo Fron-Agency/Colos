@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import type { Language } from '@/lib/translations'
 import { available, languages, matchLocalizedPath } from '@/lib/localized-routes'
 import { captureEntrance } from '@/lib/lead-attribution'
+import { trackAcquisition } from '@/lib/gtm'
 import { Navbar } from './navbar'
 
 interface LanguageContextValue {
@@ -43,12 +44,19 @@ export default function AppShell({ children, initialLanguage }: { children: Reac
 
   useEffect(() => {
     captureEntrance()
+    const trackClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element && event.target.closest('[data-lead-cta]')
+      const kind = target && target.getAttribute('data-lead-cta')
+      if (kind === 'calculator' || kind === 'consultation') trackAcquisition('enquiry_cta', kind, current?.page.category)
+    }
+    document.addEventListener('click', trackClick)
     document.documentElement.lang = lang + '-CH'
-  }, [lang, pathname])
+    return () => document.removeEventListener('click', trackClick)
+  }, [lang, pathname, current?.page.category])
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, choices }}>
-      <Navbar choices={choices} lang={lang} onLanguageChange={setLang} />
+      <Navbar calculatorPage={current?.page.id === 'calculator'} hasEnquiry={!!current && ['home', 'service', 'guide', 'quote', 'local', 'hub', 'contact'].includes(current.page.pageType)} choices={choices} lang={lang} onLanguageChange={setLang} />
       {children}
     </LanguageContext.Provider>
   )

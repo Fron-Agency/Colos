@@ -1,16 +1,21 @@
 import type { Metadata } from 'next'
-import Link from '@/components/localized-link'
+import Link from 'next/link'
+import { requestLanguage } from '@/lib/request-language'
+
+// The 404 renders in the language of the requested path prefix (set by proxy.ts).
+const copy = {
+  fr: ['Cette page n’existe pas.', 'Retour à l’accueil', '/'],
+  de: ['Diese Seite existiert nicht.', 'Zur Startseite', '/de/'],
+  en: ['This page does not exist.', 'Back to the homepage', '/en/'],
+} as const
 
 export const metadata: Metadata = {
-  title: 'Page non trouvée — COLOS SA',
-  description: 'Cette page n\'existe pas.',
-  robots: {
-    index: false,
-    follow: false,
-  },
+  title: '404 — COLOS SA',
+  robots: { index: false, follow: false },
 }
 
-export default function NotFound() {
+export default async function NotFound() {
+  const [text, back, home] = copy[await requestLanguage()]
   return (
     <main
       className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
@@ -20,12 +25,12 @@ export default function NotFound() {
       }}
     >
       <h1 className="font-serif text-6xl font-bold text-white mb-4">404</h1>
-      <p className="text-white/80 text-xl mb-8">Cette page n&apos;existe pas.</p>
+      <p className="text-white/80 text-xl mb-8">{text}</p>
       <Link
-        href="/"
+        href={home}
         className="bg-white text-[#3D006E] font-semibold px-8 py-3 rounded-full hover:bg-purple-50 transition-colors"
       >
-        Retour à l&apos;accueil
+        {back}
       </Link>
     </main>
   )

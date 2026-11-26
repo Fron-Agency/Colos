@@ -147,6 +147,9 @@ model UserSession {
 model LeadConversion {
   leadId      String   @id
   source      String
+  insuranceLine String?
+  requestKind   String?
+  qualifiedAt   DateTime?
   landingPage String
   pageId      String
   locale      String

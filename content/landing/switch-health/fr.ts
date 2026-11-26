@@ -11,22 +11,23 @@ const body: LandingBody = {
       p: 'Bonne nouvelle : vous pouvez changer de caisse maladie sans perdre les prestations obligatoires prévues par la LAMal. Mais il faut respecter les délais et quelques étapes importantes.',
     },
     {
-      p: '**Pour changer de caisse maladie au 1er janvier 2027, votre résiliation doit parvenir à votre assureur actuel au plus tard le 30 novembre 2026.**',
+      p: '**Pour changer de caisse maladie au 1er janvier, votre résiliation doit parvenir à votre assureur actuel au plus tard le 30 novembre.**',
     },
     {
       p: 'Vous ne savez pas quelle caisse choisir, comment résilier ou quoi faire avec votre assurance complémentaire ? Retrouvez les réponses ci-dessous.',
     },
     { cta: 'Je souhaite changer de caisse maladie' },
+    { note: "Vérifiez les délais de réception et les exceptions auprès de l’[OFSP](https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes)." },
     {
       note: "Vous pouvez demander conseil à COLOS, mais n'attendez pas une réponse pour respecter le délai légal de résiliation.",
     },
   ],
   sections: [
     {
-      h2: 'Changer de caisse maladie en 2027 : les 4 étapes',
+      h2: 'Changer de caisse maladie : les 4 étapes',
       blocks: [
         { p: "Le changement d'assurance de base est plus simple qu'il n'y paraît." },
-        { h3: 'Étape 1 — Comparez les primes 2027' },
+        { h3: 'Étape 1 — Comparez les primes' },
         {
           p: 'Avant de choisir une nouvelle caisse, comparez les offres correspondant à votre domicile et à votre situation.',
         },
@@ -61,7 +62,7 @@ const body: LandingBody = {
           p: "Envoyez votre résiliation suffisamment tôt pour qu'elle soit reçue avant la date limite.",
         },
         {
-          p: 'Pour un changement au 1er janvier 2027, le délai est fixé au **lundi 30 novembre 2026**.',
+          p: 'Pour un changement au 1er janvier, le délai est fixé au **30 novembre**.',
         },
         {
           p: "Un courrier recommandé ou A Plus permet de conserver une preuve de l'envoi et de la distribution.",
@@ -102,7 +103,7 @@ const body: LandingBody = {
             '',
             'Madame, Monsieur,',
             '',
-            'Par la présente, je vous informe de ma décision de résilier mon assurance obligatoire des soins (LAMal) auprès de votre caisse avec effet au 31 décembre 2026.',
+            'Par la présente, je vous informe de ma décision de résilier mon assurance obligatoire des soins (LAMal) auprès de votre caisse avec effet au 31 décembre [année].',
             '',
             'Cette résiliation concerne exclusivement mon assurance de base. Je souhaite conserver mes éventuelles assurances complémentaires auprès de votre compagnie.',
             '',
@@ -115,7 +116,7 @@ const body: LandingBody = {
           ],
         },
         {
-          p: "Ce modèle concerne un changement au 1er janvier 2027. Adaptez les dates si vous l'utilisez pour une autre année.",
+          p: "Ce modèle concerne un changement au 1er janvier. Adaptez les dates si vous l'utilisez pour une autre année.",
         },
         {
           p: 'Envoyez votre lettre à l\'adresse de résiliation communiquée par votre assureur. Vérifiez aussi si votre caisse accepte une résiliation par son portail ou par un autre canal écrit.',
@@ -230,7 +231,7 @@ const body: LandingBody = {
     topicLabel: 'Votre situation',
     topics: [
       'Je souhaite changer de caisse maladie',
-      'Je veux comparer les primes 2027',
+      'Je veux comparer les primes',
       'Je souhaite réduire ma prime actuelle',
       "J'ai des questions sur ma complémentaire",
       'Je ne sais pas quelle franchise choisir',
@@ -245,9 +246,9 @@ const body: LandingBody = {
     h2: 'Questions fréquentes sur le changement de caisse maladie',
     items: [
       [
-        "Jusqu'à quand peut-on changer de caisse maladie pour 2027 ?",
+        "Jusqu'à quand peut-on changer de caisse maladie ?",
         [
-          "Pour changer l'assurance de base au 1er janvier 2027, votre résiliation doit parvenir à votre caisse actuelle au plus tard le 30 novembre 2026.",
+          "Pour changer l'assurance de base au 1er janvier, votre résiliation doit parvenir à votre caisse actuelle au plus tard le 30 novembre.",
           'Il ne suffit pas de poster la lettre ce jour-là.',
         ],
       ],
@@ -353,7 +354,7 @@ const body: LandingBody = {
       },
       { cta: 'Demander un conseil à COLOS' },
       {
-        note: "Attention : si vous souhaitez changer d'assureur au 1er janvier 2027, envoyez votre résiliation dans les délais indépendamment de votre demande de conseil.",
+        note: "Attention : si vous souhaitez changer d'assureur au 1er janvier, envoyez votre résiliation dans les délais indépendamment de votre demande de conseil.",
       },
     ],
   },

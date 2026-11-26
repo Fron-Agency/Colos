@@ -17,6 +17,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { trackAcquisition } from "@/lib/gtm";
 import { useLeadSubmission } from "@/hooks/use-lead-submission";
 import { regionBlockedMessage } from "@/lib/lead-geo";
 import { useLanguage } from "@/components/app-shell";
@@ -88,7 +89,6 @@ const lookupErrors = {
   fr: ['Les localités ne sont pas disponibles.', 'Impossible de charger les caisses maladie.', 'Impossible de charger les primes.'],
   en: ['Locations are unavailable.', 'Unable to load insurers.', 'Unable to load premiums.'],
   de: ['Die Ortsliste ist nicht verfügbar.', 'Die Krankenkassen konnten nicht geladen werden.', 'Die Prämien konnten nicht geladen werden.'],
-  it: ['Località non disponibili.', 'Impossibile caricare le casse malati.', 'Impossibile caricare i premi.'],
 };
 const PREMIUMS_PER_PAGE = 10;
 const SOURCE_MODELS: SourceModel[] = [
@@ -180,7 +180,7 @@ export default function CalculatorSection() {
   const { lang } = useLanguage();
   const submitLead = useLeadSubmission();
   const text = existingTranslation(lang).calculatorWizard;
-  const household = householdText[lang === "it" ? "en" : lang];
+  const household = householdText[lang];
   const router = useRouter();
 
   const [step, setStep] = useState(0);
@@ -208,6 +208,8 @@ export default function CalculatorSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
+  const started = useRef(false);
+  const completed = useRef(false);
   const nextPersonId = useRef(1);
   // Per-person premium rows keyed by the exact /api/premiums query.
   const premiumCache = useRef(new Map<string, PremiumRow[]>());
@@ -344,6 +346,10 @@ export default function CalculatorSection() {
         if (request !== premiumRequest.current) return;
 
         const rows = combineHousehold(perPerson);
+        if (rows.length && !completed.current) {
+          completed.current = true;
+          trackAcquisition('calculator_complete', 'calculator');
+        }
         setPremiums({ rows, cheapest: rows[0] ?? null });
       } catch {
         if (request !== premiumRequest.current) return;
@@ -541,7 +547,12 @@ export default function CalculatorSection() {
   return (
     <section
       id="calculator"
-      className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-8 sm:py-14 lg:px-12"
+      onChange={() => {
+        if (started.current) return;
+        started.current = true;
+        trackAcquisition('enquiry_start', 'calculator');
+      }}
+      className="min-h-screen scroll-mt-20 bg-background px-4 pb-10 pt-28 text-foreground sm:px-8 sm:pb-14 lg:px-12"
     >
       <div className="mx-auto w-full max-w-[1600px]">
         <header className="border-b border-border pb-5">

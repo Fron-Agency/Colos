@@ -3,21 +3,22 @@ import type { LandingBody } from '../types'
 // Source: DE-07 «krankenkasse wechseln» (supplied editorial document, de-CH).
 // Approved edit: links to the French health page now point to the German equivalent.
 const body: LandingBody = {
-  h1: 'Krankenkasse wechseln 2027: So gehen Sie richtig vor',
+  h1: 'Krankenkasse wechseln: So gehen Sie richtig vor',
   intro: [
     {
-      p: 'Ihre Krankenkasse wird 2027 teurer? Oder Sie möchten herausfinden, ob eine andere Grundversicherung besser zu Ihrem Budget und Ihrem Alltag passt?',
+      p: 'Ihre Krankenkasse wird teurer? Oder Sie möchten herausfinden, ob eine andere Grundversicherung besser zu Ihrem Budget und Ihrem Alltag passt?',
     },
     {
       p: 'Ein Krankenkassenwechsel in der Schweiz muss nicht kompliziert sein. Wichtig ist, dass Sie die Angebote richtig vergleichen, Ihre bisherige Versicherung fristgerecht kündigen und sich bei der neuen Kasse anmelden.',
     },
     {
-      p: '**Für einen Wechsel auf den 1. Januar 2027 muss Ihre Kündigung spätestens am 30. November 2026 bei der bisherigen Krankenkasse eintreffen.**',
+      p: '**Für einen Wechsel auf den 1. Januar muss Ihre Kündigung spätestens am 30. November bei der bisherigen Krankenkasse eintreffen.**',
     },
     {
       p: 'Sie sind unsicher, welche Krankenkasse Sie wählen sollen? COLOS SA unterstützt Sie dabei, Ihre Möglichkeiten zu besprechen.',
     },
     { cta: 'Krankenkassenwechsel prüfen lassen' },
+    { note: "Prüfen Sie die Fristen für den Eingang der Kündigung beim [BAG](https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen)." },
     {
       note: 'Eine Anfrage bei COLOS ist keine Kündigung und kein Versicherungsabschluss. Bitte beachten Sie die gesetzliche Frist unabhängig von Ihrer Beratungsanfrage.',
     },
@@ -31,7 +32,7 @@ const body: LandingBody = {
         },
         {
           ul: [
-            'Wie hoch ist Ihre neue monatliche Prämie für 2027?',
+            'Wie hoch ist Ihre neue monatliche Prämie?',
             'Möchten Sie Ihre bisherige Franchise behalten?',
             'Ist Ihnen die freie Arztwahl wichtig?',
             'Haben Sie eine Zusatzversicherung, die Sie behalten möchten?',
@@ -49,7 +50,7 @@ const body: LandingBody = {
     {
       h2: 'Krankenkasse wechseln in 4 Schritten',
       blocks: [
-        { h3: '1. Krankenkassenprämien für 2027 vergleichen' },
+        { h3: '1. Krankenkassenprämien vergleichen' },
         {
           p: 'Beginnen Sie mit Ihrer aktuellen Prämie und prüfen Sie, welche Angebote an Ihrem Wohnort verfügbar sind.',
         },
@@ -76,7 +77,7 @@ const body: LandingBody = {
         { p: 'Die Anmeldung und die Kündigung sollten Sie zeitnah koordinieren.' },
         { h3: '3. Bisherige Grundversicherung kündigen' },
         {
-          p: 'Ihre schriftliche Kündigung muss für den Wechsel per 1. Januar 2027 spätestens am 30. November 2026 bei Ihrem bisherigen Versicherer eintreffen.',
+          p: 'Ihre schriftliche Kündigung muss für den Wechsel per 1. Januar spätestens am 30. November bei Ihrem bisherigen Versicherer eintreffen.',
         },
         {
           p: 'Massgebend ist der Eingang bei der Krankenkasse, nicht der Poststempel.',
@@ -101,7 +102,7 @@ const body: LandingBody = {
       h2: 'Krankenkasse kündigen: Vorlage für Ihren Brief',
       blocks: [
         {
-          p: 'Sie möchten Ihre obligatorische Grundversicherung zum 31. Dezember 2026 kündigen?',
+          p: 'Sie möchten Ihre obligatorische Grundversicherung zum Jahresende kündigen?',
         },
         {
           p: 'Sie können den folgenden Text anpassen und für Ihre Kündigung verwenden.',
@@ -118,11 +119,11 @@ const body: LandingBody = {
             '',
             '[Ort und Datum]',
             '',
-            'Betreff: Kündigung der obligatorischen Grundversicherung per 31. Dezember 2026',
+            'Betreff: Kündigung der obligatorischen Grundversicherung per 31. Dezember [Jahr]',
             '',
             'Sehr geehrte Damen und Herren',
             '',
-            'Hiermit kündige ich meine obligatorische Krankenpflegeversicherung (Grundversicherung nach KVG) bei Ihrer Krankenkasse fristgerecht per 31. Dezember 2026.',
+            'Hiermit kündige ich meine obligatorische Krankenpflegeversicherung (Grundversicherung nach KVG) bei Ihrer Krankenkasse fristgerecht per 31. Dezember [Jahr].',
             '',
             'Diese Kündigung betrifft ausschliesslich meine Grundversicherung. Allfällige Zusatzversicherungen sollen unverändert bestehen bleiben.',
             '',
@@ -249,7 +250,7 @@ const body: LandingBody = {
       'Hinterlassen Sie Ihre Kontaktdaten und beschreiben Sie Ihr Anliegen. COLOS kann sich mit Ihnen in Verbindung setzen.',
     topicLabel: 'Ihr Anliegen',
     topics: [
-      'Krankenkasse für 2027 wechseln',
+      'Krankenkasse wechseln',
       'Prämien vergleichen',
       'Franchise oder Modell überprüfen',
       'Zusatzversicherung behalten oder prüfen',
@@ -263,12 +264,12 @@ const body: LandingBody = {
     ],
   },
   faq: {
-    h2: 'Häufige Fragen zum Krankenkassenwechsel 2027',
+    h2: 'Häufige Fragen zum Krankenkassenwechsel',
     items: [
       [
-        'Bis wann kann ich die Krankenkasse für 2027 wechseln?',
+        'Bis wann kann ich die Krankenkasse wechseln?',
         [
-          'Für den regulären Wechsel der obligatorischen Grundversicherung per 1. Januar 2027 muss Ihre Kündigung spätestens am 30. November 2026 beim bisherigen Versicherer eintreffen.',
+          'Für den regulären Wechsel der obligatorischen Grundversicherung per 1. Januar muss Ihre Kündigung spätestens am 30. November beim bisherigen Versicherer eintreffen.',
           'Es gilt das Eingangsdatum, nicht der Poststempel.',
         ],
       ],
@@ -348,10 +349,10 @@ const body: LandingBody = {
         ],
       ],
       [
-        'Wann muss ich meine Franchise für 2027 ändern?',
+        'Wann muss ich meine Franchise ändern?',
         [
           'Die Fristen für eine Franchiseänderung sind nicht mit der Kündigungsfrist gleichzusetzen.',
-          'Gemäss BAG muss eine gewünschte tiefere Franchise bis zum 30. November 2026 mitgeteilt werden. Eine höhere Franchise kann für 2027 bis zum 31. Dezember 2026 schriftlich beantragt werden.',
+          'Eine tiefere Franchise muss bis zum 30. November schriftlich gemeldet werden. Für eine höhere Franchise empfiehlt das BAG eine Meldung bis Mitte Dezember.',
         ],
       ],
       [

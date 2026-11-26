@@ -2,7 +2,6 @@ import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
 // DRAFT TRANSLATION (fr-CH) of DE-06 « krankenkassenberatung ». Not published until reviewed.
-// Time-sensitive: premium year 2027, the 5.0 % figure (to verify) and the 30 November 2026 deadline.
 const body: LandingBody = {
   h1: 'Conseil en assurance maladie en Suisse : qu’est-ce qui vous convient ?',
   intro: md(`
@@ -14,15 +13,14 @@ COLOS SA vous aide à comprendre votre situation et à discuter des changements 
 ~ Une brève demande de contact plutôt qu'un questionnaire compliqué. La demande n'entraîne aucune souscription.
 `),
   sections: sections(`
-## Primes d'assurance maladie 2027 : le bon moment pour vérifier
-Les primes moyennes d'assurance maladie en Suisse augmentent de 5,0 % en 2027.
+## Primes d'assurance maladie : les critères de comparaison
 L'évolution de votre propre prime dépend toutefois notamment de votre domicile, de votre caisse maladie, de votre âge, de votre modèle d'assurance et de votre franchise.
 Une comparaison peut donc valoir la peine.
-### Important : 30 novembre 2026
-Si vous souhaitez changer d'assurance de base au 1er janvier 2027, votre résiliation doit parvenir à votre caisse maladie actuelle au plus tard le **30 novembre 2026**.
+### Réception de la résiliation au 30 novembre
+Si vous souhaitez changer d'assurance de base au 1er janvier, votre résiliation doit parvenir à votre caisse maladie actuelle au plus tard le **30 novembre**.
 C'est la date de réception par l'assureur qui compte, pas le cachet de la poste.
 N'attendez pas un rendez-vous de conseil pour envoyer une résiliation nécessaire. Inscrivez-vous à temps auprès de la nouvelle caisse et clarifiez les démarches applicables directement avec les assureurs. Les différentes étapes sont expliquées dans notre guide [Changer de caisse maladie](page:switch-health).
-> Discuter des possibilités de changement pour 2027
+> Discuter des possibilités de changement
 
 ## Que souhaitez-vous changer dans votre assurance maladie ?
 Il ne s'agit pas toujours de tout changer. Une petite adaptation peut déjà être judicieuse.
@@ -127,11 +125,11 @@ Les assureurs et produits pouvant être examinés dans le cas concret, ainsi que
   faq: {
     h2: 'Questions fréquentes sur l’assurance maladie en Suisse',
     items: faq(`
-### Quelle caisse maladie est la moins chère en 2027 ?
+### Quelle caisse maladie est la moins chère ?
 Cela dépend de votre domicile, de votre âge, de votre franchise et de votre modèle d'assurance.
 Il n'existe donc pas une seule caisse maladie la moins chère pour toute la Suisse. Pour une comparaison pertinente, tenez compte de vos données personnelles.
-### Puis-je encore changer de caisse maladie pour 2027 ?
-Pour un changement ordinaire de l'assurance de base au 1er janvier 2027, votre résiliation doit parvenir à votre assureur actuel au plus tard le 30 novembre 2026.
+### Puis-je encore changer de caisse maladie ?
+Pour un changement ordinaire de l'assurance de base au 1er janvier, votre résiliation doit parvenir à votre assureur actuel au plus tard le 30 novembre.
 Inscrivez-vous en même temps auprès d'une nouvelle caisse maladie. Vérifiez les conditions à temps.
 ### Puis-je changer de caisse maladie malgré une maladie ?
 Oui. Dans l'assurance obligatoire des soins, une caisse maladie ne peut pas vous refuser en raison de votre état de santé.
@@ -180,7 +178,7 @@ Découvrez quelles questions clarifier avant de prendre une décision.
   more: {
     h2: 'Plus d’informations',
     links: [
-      ['Changer de caisse maladie en 2027', 'page:switch-health'],
+      ['Changer de caisse maladie', 'page:switch-health'],
       ['Demander une offre d’assurance maladie', 'page:health-quote'],
       ['Calculateur de primes', 'page:calculator'],
       ['Toutes nos assurances', 'page:services'],

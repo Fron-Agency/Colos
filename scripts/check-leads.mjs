@@ -165,6 +165,9 @@ try {
     assert.equal(r.status, 200, intent)
     const email = messages.get('contact/' + body.attribution.lead_id)
     assert(email.html.includes(intent), intent)
+    const saved = await pool.query('SELECT "insuranceLine", "qualifiedAt" FROM "LeadConversion" WHERE "leadId"=$1', [body.attribution.lead_id])
+    assert.equal(saved.rows[0].insuranceLine, intent === 'supplementary_health' ? 'health' : intent)
+    assert.equal(saved.rows[0].qualifiedAt, null)
   }
   const quote = {
     postcode: '1000',
@@ -184,6 +187,9 @@ try {
     },
     attribution: attrib('/de/praemienrechner', 'basic-health'),
   }
+  const wrongLine = { ...quote, attribution: attrib('/de/praemienrechner', 'car') }
+  assert.equal((await post('/api/quote', wrongLine)).status, 400)
+  assert.equal(messages.has('quote/' + wrongLine.attribution.lead_id), false)
   for (const [path, body] of [
     ['/api/contact', contact],
     ['/api/quote', quote],
@@ -202,6 +208,9 @@ try {
     }
     const rows = await pool.query(query, [body.attribution.lead_id])
     assert.equal(rows.rowCount, 1)
+    assert.equal(rows.rows[0].insuranceLine, 'health')
+    assert.equal(rows.rows[0].requestKind, path === '/api/quote' ? 'calculator_quote' : 'consultation')
+    assert.equal(rows.rows[0].qualifiedAt, null)
     assert.equal(rows.rows[0].source, 'google_business_profile')
     assert.equal(rows.rows[0].locale, 'de-CH')
     const email = messages.get(path.slice(5) + '/' + body.attribution.lead_id)
@@ -239,6 +248,12 @@ try {
       ['health-franchise', 'franchise_model', ['/franchise-assurance-maladie', '/de/krankenkasse-franchise-vergleichen', '/en/swiss-health-insurance-deductible']],
       ['health-family', 'family_children', ['/assurance-maladie-famille', '/de/krankenkasse-familie', '/en/family-health-insurance-switzerland']],
       ['health-models', 'franchise_model', ['/modeles-assurance-maladie', '/de/krankenkassenmodelle-vergleichen', '/en/swiss-health-insurance-models']],
+      // Clusters completed on 2026-11-26 (registry: content/registry/pages).
+      ['switch-health', 'switch_health', ['/changer-caisse-maladie', '/de/krankenkasse-wechseln', '/en/switch-health-insurance']],
+      ['switch-car', 'car', ['/changer-assurance-auto', '/de/autoversicherung-wechseln', '/en/switch-car-insurance']],
+      ['liability', 'liability', ['/assurance-responsabilite-civile-privee', '/de/privathaftpflichtversicherung', '/en/personal-liability-insurance']],
+      ['travel-quote', 'travel', ['/devis-assurance-voyage', '/de/reiseversicherung-offerte', '/en/travel-insurance-quote']],
+      ['lausanne', 'household', ['/courtier-assurance-lausanne', '/de/versicherungsmakler-lausanne', '/en/insurance-broker-lausanne']],
     ]
     for (const [pageId, intent, paths] of landings)
       for (const [i, path] of paths.entries()) {
@@ -252,7 +267,7 @@ try {
         const email = messages.get('contact/' + body.attribution.lead_id)
         assert(email.html.includes(intent) && email.html.includes(pageId), path)
       }
-    console.log('15 health landing pages: leads accepted and attributed to page id, locale and intent.')
+    console.log(`${landings.length * 3} landing pages: leads accepted and attributed to page id, locale and intent.`)
   }
   console.log(
     'Contact and calculator passed validation, refusal, delivery, failure, retry, attribution and conversion deduplication checks.',
@@ -270,6 +285,7 @@ try {
       isMobile: true,
       hasTouch: true,
     })
+    await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort())
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto(
@@ -298,9 +314,17 @@ try {
     await page.locator('#contact-insurance').selectOption('car')
     await page.locator('#contact-name').fill('Browser Fixture')
     await page.locator('#contact-email').fill('browser@example.invalid')
-    await page.locator('#contact-phone').fill('0000000000')
+    // Email and name are sufficient for a consultation.
     await page.locator('form button[type=submit]').click()
     await page.locator('footer [role=status]').waitFor()
+    const funnel = await page.evaluate(() => (window.dataLayer ?? []).filter(item => ['enquiry_start', 'generate_lead'].includes(item.event)))
+    assert.deepEqual(funnel.map(item => item.event), ['enquiry_start', 'generate_lead'])
+    for (const item of funnel) {
+      assert.equal(item.landing_page, '/de/autoversicherung')
+      assert.equal(item.insurance_category, 'car')
+      assert.equal(item.locale, 'en-CH')
+      assert(!JSON.stringify(item).includes('browser@example.invalid'))
+    }
     const sent = [...messages.values()].find((m) =>
       m.html.includes('browser@example.invalid'),
     )
@@ -320,12 +344,26 @@ try {
       ),
       'desktop overflow',
     )
-    if (process.env.SEO_REVIEW === '1') {
-      await page.locator('header select').selectOption('it')
-      await page.waitForURL('**/it/assicurazione-auto')
-      assert.match(await page.locator('h1').innerText(), /Assicurazione auto/)
-      assert.equal(await page.locator('#contact-insurance').inputValue(), 'car')
+    await page.route('**/locations.json', route => route.fulfill({ json: { index: { '1000': ['fixture'] }, names: { fixture: '1000 Testville' } } }))
+    await page.route('**/api/get-insurers', route => route.fulfill({ json: { insurers: [{ value: 'fixture', name: 'Fixture' }] } }))
+    const tariff = {
+      insurer: 'Fixture', model: 'Fixture', source_model: 'BASE', monthly_rebate: '0', yearly_rebate: '0',
+      monthly_premium_value: 1, monthly_total_value: 1, yearly_premium_value: 12, yearly_total_value: 12,
     }
+    await page.route('**/api/premiums?*', route => route.fulfill({ json: { results: { rows: [tariff] } } }))
+    await page.goto(base + '/en/calculator')
+    const calculator = page.locator('#calculator')
+    await calculator.locator('input').first().fill('1000')
+    await calculator.getByRole('button', { name: /Testville/ }).click()
+    await calculator.locator('select').first().selectOption('fixture')
+    await calculator.getByPlaceholder('YYYY').fill('1980')
+    await calculator.getByRole('button', { name: 'Continue', exact: true }).click()
+    await page.waitForFunction(() => window.dataLayer.some(item => item.event === 'calculator_complete'))
+    const results = await page.evaluate(() => window.dataLayer.filter(item =>
+      ['enquiry_start', 'calculator_complete', 'generate_lead'].includes(item.event)))
+    assert.deepEqual(results.map(item => item.event), ['enquiry_start', 'calculator_complete'])
+    assert(results.every(item => item.insurance_category === 'health'))
+    assert(!JSON.stringify(results).includes('1980'))
     assert.deepEqual(errors, [])
     console.log(
       'Browser passed mobile menu, equivalent language switching, category preselection, form submission, first-touch campaign retention and desktop width checks.',

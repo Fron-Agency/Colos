@@ -1,17 +1,16 @@
 import { available, languages, pages } from './lib/localized-routes'
-import { landings } from './content/landing/manifest'
 import type { NextConfig } from 'next'
 
 if (process.env.VERCEL_ENV === 'production' && process.env.NEXT_PUBLIC_SEO_REVIEW === '1') {
   throw new Error('Disable SEO review mode for a production deployment')
 }
 
-// Time-sensitive landing content (premium year, deadlines) must be reviewed before it goes stale.
+// Time-sensitive content (premium year, deadlines) must be reviewed before it goes stale.
 const today = new Date().toISOString().slice(0, 10)
-for (const landing of landings)
-  for (const [lang, meta] of Object.entries(landing.variants))
-    if (meta?.status === 'published' && meta.reviewBy && meta.reviewBy <= today)
-      console.warn(`[content] ${landing.id} (${lang}) ${meta.path} passed its review date ${meta.reviewBy}`)
+for (const page of pages)
+  for (const [lang, v] of Object.entries(page.variants))
+    if (v?.published && v.reviewBy && v.reviewBy <= today)
+      console.warn(`[content] ${page.id} (${lang}) ${v.path} passed its review date ${v.reviewBy}`)
 
 const isDev = process.env.NODE_ENV === 'development'
 

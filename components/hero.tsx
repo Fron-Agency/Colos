@@ -59,7 +59,8 @@ export function Hero({ lang } : HeroSectionProps) {
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={'#' + homeAnchors[lang].form}
+              href="#enquiry-form"
+              data-lead-cta="consultation"
               className="inline-flex items-center gap-2.5 px-7 py-4 brand-gradient text-white text-sm font-bold tracking-wide hover:opacity-90 transition-opacity"
             >
               {locale.secondaryCta}
@@ -67,6 +68,7 @@ export function Hero({ lang } : HeroSectionProps) {
             </a>
             <Link
               href="/calculator"
+              data-lead-cta="calculator"
               className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/30 text-white text-sm font-medium hover:border-white/60 hover:bg-white/5 transition-colors"
             >
               {locale.startComparision}

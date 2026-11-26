@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { prisma } from './prisma'
-import { campaignFields } from './lead-attribution'
-import { matchLocalizedPath, origin } from './localized-routes'
+import { acquisitionSource, campaignFields } from './lead-attribution'
+import { defaultIntent, insuranceLine } from './health-intents'
+import { matchLocalizedPath, origin, pageById } from './localized-routes'
 
 export function leadDetails(raw: unknown, fallback: 'calculator' | 'contact') {
   const input =
@@ -9,28 +10,16 @@ export function leadDetails(raw: unknown, fallback: 'calculator' | 'contact') {
   const field = (name: string) =>
     typeof input[name] === 'string' ? input[name].slice(0, 120) : ''
   const path = field('page_url')
-  const current =
-    matchLocalizedPath(
-      path.startsWith(origin + '/') ? path.slice(origin.length) : '',
-    ) ??
-    matchLocalizedPath(fallback === 'calculator' ? '/calculateur' : '/contact')!
+  const fallbackPage = pageById(fallback)!
+  const current = (path.startsWith(origin + '/') && matchLocalizedPath(path.slice(origin.length))) ||
+    matchLocalizedPath(fallbackPage.variants.fr!.path)!
   const landing = matchLocalizedPath(
     field('landing_page') || current.variant.path,
   )
   const campaign = Object.fromEntries(
     campaignFields.map((key) => [key, field(key)]),
   )
-  const google = campaign.utm_source.toLowerCase() === 'google'
-  let source = 'direct'
-  if (google && /^gbp(?:_|$)/i.test(campaign.utm_campaign))
-    source = 'google_business_profile'
-  else if (google && campaign.utm_medium.toLowerCase() === 'organic')
-    source = 'google_organic'
-  else if (campaign.utm_source) source = 'campaign'
-  else if (/(^|\.)google\.(ch|com|de|fr|it|co\.uk)$/.test(field('referrer')))
-    source = 'google_organic'
-  else if (field('referrer') && field('referrer') !== 'colos.ch')
-    source = 'referral'
+  const source = acquisitionSource(campaign.utm_source, campaign.utm_medium, campaign.utm_campaign, field('referrer'), input.paid_click === true)
 
   const submitted = field('submitted_at')
   const timestamp = Number.isFinite(Date.parse(submitted))
@@ -44,13 +33,14 @@ export function leadDetails(raw: unknown, fallback: 'calculator' | 'contact') {
         ? field('lead_id')
         : randomUUID(),
     lead_source: source,
+    request_kind: fallback === 'calculator' ? 'calculator_quote' : 'consultation',
     landing_page: landing?.variant.path ?? current.variant.path,
     page_id: current.page.id,
     page_url: origin + current.variant.path,
     locale: current.lang + '-CH',
     insurance_category:
       field('insurance_category') ||
-      current.page.category ||
+      defaultIntent(current.page.category ?? '') ||
       'general_health_question',
     utm_source: campaign.utm_source,
     utm_medium: campaign.utm_medium,
@@ -93,6 +83,8 @@ export async function recordLead(details: ReturnType<typeof leadDetails>) {
         source: details.lead_source,
         landingPage: details.landing_page,
         pageId: details.page_id,
+        insuranceLine: insuranceLine(details.insurance_category),
+        requestKind: details.request_kind,
         locale: details.locale,
         campaign: details.utm_campaign,
         submittedAt: new Date(details.submitted_at),

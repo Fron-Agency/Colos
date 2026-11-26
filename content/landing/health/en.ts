@@ -2,7 +2,6 @@ import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
 // DRAFT TRANSLATION (en-CH) of DE-06 « krankenkassenberatung ». Not published until reviewed.
-// Time-sensitive: premium year 2027, the 5.0 % figure (to verify) and the 30 November 2026 deadline.
 const body: LandingBody = {
   h1: 'Health insurance advice in Switzerland: what makes sense for you?',
   intro: md(`
@@ -14,15 +13,14 @@ COLOS SA helps you understand your situation and discuss possible changes.
 ~ A short contact request instead of a complicated questionnaire. The enquiry does not create an insurance contract.
 `),
   sections: sections(`
-## Health insurance premiums 2027: now is the right time to check
-Average health insurance premiums in Switzerland are rising by 5.0% in 2027.
+## Health insurance premiums: what to compare
 How much your own premium changes, however, depends among other things on where you live, your insurer, age, insurance model and deductible.
 A comparison can therefore be worthwhile.
-### Important: 30 November 2026
-If you want to switch basic insurance on 1 January 2027, your cancellation must reach your current health insurer by **30 November 2026** at the latest.
+### Important: 30 November
+If you want to switch basic insurance on 1 January, your cancellation must reach your current health insurer by **30 November** at the latest.
 What counts is the date the insurer receives it, not the postmark.
 Do not wait for an advice appointment before sending a necessary cancellation. Register with the new insurer in good time and clarify the applicable steps directly with the insurers. The individual steps are explained in our guide to [switching health insurance](page:switch-health).
-> Discuss switching options for 2027
+> Discuss switching options
 
 ## What would you like to change about your health insurance?
 It is not always about changing everything. A small adjustment can already make sense.
@@ -127,11 +125,11 @@ Which insurers and products can be considered in your case and how brokerage is 
   faq: {
     h2: 'Frequently asked questions about health insurance in Switzerland',
     items: faq(`
-### Which health insurer is cheapest in 2027?
+### Which health insurer is cheapest?
 That depends on where you live, your age, your deductible and your insurance model.
 So there is no single cheapest health insurer for the whole of Switzerland. For a meaningful comparison, take your personal details into account.
-### Can I still switch health insurer for 2027?
-For a regular switch of basic insurance on 1 January 2027, your cancellation must reach your current insurer by 30 November 2026 at the latest.
+### Can I still switch health insurer?
+For a regular switch of basic insurance on 1 January, your cancellation must reach your current insurer by 30 November at the latest.
 Register with a new health insurer at the same time. Check the requirements in good time.
 ### Can I switch health insurer despite an illness?
 Yes. In compulsory basic insurance, a health insurer may not refuse you because of your state of health.
@@ -180,7 +178,7 @@ Find out which questions you should clarify before deciding.
   more: {
     h2: 'More information',
     links: [
-      ['Switching health insurance for 2027', 'page:switch-health'],
+      ['Switching health insurance', 'page:switch-health'],
       ['Request a health insurance quote', 'page:health-quote'],
       ['Premium calculator', 'page:calculator'],
       ['All insurance services', 'page:services'],

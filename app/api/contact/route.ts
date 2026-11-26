@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     }
 
     const details = leadDetails(body.attribution, 'contact')
-    // COLOS only handles health insurance: reject other product categories.
+    // Accept only the enquiry types offered by the public forms.
     if (!isSupportedCategory(details.insurance_category)) {
       return NextResponse.json({ error: 'Unsupported insurance category' }, { status: 400 })
     }

@@ -40,22 +40,6 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
-    it: {
-      compare:
-        'Le prestazioni dell’assicurazione obbligatoria delle cure secondo la LAMal sono definite dalla legge. Il modello stabilisce anche a chi rivolgersi per primo. Confronti premio e franchigia, verificando che il suo medico sia ammesso nel modello.',
-      prepare:
-        'Porti la polizza con comune di domicilio, franchigia e modello. Per una complementare secondo la LCA esamini prestazioni, riserve e accettazione scritta prima di disdire la copertura attuale.',
-      faq: [
-        [
-          'Posso mantenere la complementare presso un’altra cassa?',
-          'Sì. Base e complementare sono contratti distinti e possono essere gestiti da assicuratori diversi.',
-        ],
-        [
-          'Come verifico la scelta del medico?',
-          'Controlli l’elenco degli studi convenzionati e chieda all’assicuratore una conferma per il modello scelto.',
-        ],
-      ],
-    },
     en: {
       compare:
         'Compulsory basic insurance under the KVG/LAMal covers statutory benefits. Compare premiums, annual deductible and the care model’s first point of contact. Check whether your chosen practice participates in the network.',
@@ -106,22 +90,6 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
-    it: {
-      compare:
-        'La RC auto interviene per le pretese di terzi secondo la polizza. Per il proprio veicolo, distingua la casco parziale, ad esempio per furto o grandine, dalla copertura collisione. Confronti franchigie e indennizzo in caso di danno totale.',
-      prepare:
-        'Prepari licenza di circolazione, anno di prima immatricolazione, uso del veicolo e contratto di leasing. Il consulente può esaminare con lei assistenza stradale, scelta dell’officina e protezione del bonus.',
-      faq: [
-        [
-          'Quando serve l’attestato RC?',
-          'Per immatricolare il veicolo occorre un attestato di assicurazione RC. Concordi con l’assicuratore la data di trasmissione.',
-        ],
-        [
-          'I danni di parcheggio sono inclusi?',
-          'Verifichi se la polizza copre i danni causati da ignoti, quanti eventi ammette e quali limiti applica.',
-        ],
-      ],
-    },
     en: {
       compare:
         'Motor liability covers eligible claims by third parties. For damage to your own vehicle, compare partial casco for events such as theft and hail with additional collision cover. Ask how a total loss would be valued and compare the same deductible.',
@@ -164,18 +132,6 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
-    it: {
-      compare:
-        'Stimi il reddito che mancherebbe alla famiglia in caso di decesso. Una polizza di puro rischio e una soluzione che include risparmio hanno costi e vincoli differenti.',
-      prepare:
-        'Porti il certificato della cassa pensioni e le polizze attuali. Verifichi beneficiari, durata, valore di riscatto e distinzione tra prestazioni garantite e proiezioni.',
-      faq: [
-        [
-          'Cosa succede se interrompo i premi?',
-          'Chieda un calcolo per l’anno in cui pensa di interrompere. Le conseguenze su capitale e copertura dipendono dal contratto.',
-        ],
-      ],
-    },
     en: {
       compare:
         'Estimate the income your dependants would lose and the debts they would need to cover. Compare term life cover with policies combining protection and savings, including fees and flexibility.',
@@ -214,18 +170,6 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
-    it: {
-      compare:
-        'Inventari mobili, vestiti e apparecchi al costo attuale di sostituzione. Verifichi i rischi assicurati e i limiti per gioielli, biciclette e furto semplice fuori casa.',
-      prepare:
-        'Indichi dimensioni dell’abitazione, persone della stessa economia domestica e oggetti di valore. In caso di trasloco verifichi la decorrenza per il nuovo indirizzo.',
-      faq: [
-        [
-          'Sono inclusi i danni causati ad altre persone?',
-          'La mobilia riguarda i suoi beni. Per le pretese di terzi occorre esaminare la responsabilità civile privata.',
-        ],
-      ],
-    },
     en: {
       compare:
         'Inventory furniture, clothing and electronics at today’s replacement cost. Review insured events and sublimits for jewellery, bicycles and theft away from home.',
@@ -261,18 +205,6 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         [
           'Sind schon laufende Streitigkeiten versichert?',
           'Entscheidend sind der Versicherungsbeginn, das auslösende Ereignis und allfällige Wartefristen. Lassen Sie sich vor der Mandatierung die Kostengutsprache bestätigen.',
-        ],
-      ],
-    },
-    it: {
-      compare:
-        'Verifichi quali controversie rientrano nella protezione privata e della circolazione. Confronti territorio, massimali, franchigia e condizioni per la scelta dell’avvocato.',
-      prepare:
-        'Precisi se il tema riguarda locazione, lavoro o circolazione. Se esiste già una controversia, ricostruisca la data dell’evento che l’ha originata.',
-      faq: [
-        [
-          'Una vertenza già iniziata è coperta?',
-          'Contano data dell’evento, inizio della polizza e termini di attesa. Chieda una garanzia scritta prima di conferire un mandato.',
         ],
       ],
     },
@@ -318,18 +250,6 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
-    it: {
-      compare:
-        'L’annullamento riguarda costi già sostenuti prima di una partenza impedita per un motivo assicurato. L’assistenza riguarda gli imprevisti durante il soggiorno. Verifichi Paesi, persone e durata massima.',
-      prepare:
-        'Indichi date, costi non rimborsabili e partecipanti. Confronti le prestazioni della carta di credito per individuare eventuali doppioni.',
-      faq: [
-        [
-          'Quando inizia la copertura annullamento?',
-          'Controlli la data di decorrenza, il termine dalla prenotazione e le esclusioni per eventi già noti.',
-        ],
-      ],
-    },
     en: {
       compare:
         'Cancellation cover addresses eligible prepaid losses before departure. Assistance applies while travelling. Check covered reasons, territories, travelling companions and maximum trip length.',
@@ -365,18 +285,6 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         [
           'Sind Vorerkrankungen mitversichert?',
           'Prüfen Sie die Ausschlüsse und schriftlichen Aufnahmebedingungen für Ihr Tier.',
-        ],
-      ],
-    },
-    it: {
-      compare:
-        'Per cani e gatti distingua spese dovute a infortunio e malattia. Confronti massimale annuo, franchigia e percentuale di rimborso delle fatture veterinarie.',
-      prepare:
-        'Indichi specie, età e prestazioni desiderate. Prima di sostituire una polizza verifichi condizioni di ammissione e termini di attesa.',
-      faq: [
-        [
-          'Le malattie preesistenti sono incluse?',
-          'Controlli esclusioni e riserve nelle condizioni scritte per il suo animale.',
         ],
       ],
     },

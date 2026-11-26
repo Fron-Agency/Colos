@@ -106,6 +106,16 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Blog palette around the readable insurance article cards. */
+.insurance-article-surface {
+  background: linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%);
+  padding: 7rem 1rem 3rem;
+}
+
+.insurance-article-surface + .insurance-article-surface {
+  padding-top: 3rem;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #000000; }

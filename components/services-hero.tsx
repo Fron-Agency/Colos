@@ -15,6 +15,9 @@ export function ServicesHero() {
       <p className="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
         {t.heroSubtitle}
       </p>
+      <a href="#enquiry-form" data-lead-cta="consultation" className="mt-5 inline-block rounded-full bg-white px-6 py-3 font-semibold text-[#3D006E]">
+        {{ fr: "Demander conseil", de: "Beratung anfragen", en: "Request advice" }[lang]}
+      </a>
     </div>
   )
 }

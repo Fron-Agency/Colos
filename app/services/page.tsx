@@ -1,16 +1,33 @@
 import { Footer } from '@/components/footer'
 import { ServicesHero } from '@/components/services-hero'
 import Link from 'next/link'
-import { available, pageFor, pages } from '@/lib/localized-routes'
+import { available, pageFor, pages, type Language, type Page } from '@/lib/localized-routes'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
-import { defaultIntent } from '@/lib/health-intents'
 
 export function generateMetadata() {
   return localizedMetadata('/services')
 }
 
-// Insurance hub: every insurance line with a service or advice page is listed. Health insurance
-// has the premium calculator (Priminfo block below); the other lines use the request form.
+// Insurance hub, generated from the registry: one card per insurance line (pages whose parent is
+// the hub, ordered by `order`), listing that line's guides and quote pages (pages whose parent is
+// the line). Health insurance has the premium calculator; the other lines use the request form.
+const byOrder = (a: Page, b: Page) => (a.order ?? 99) - (b.order ?? 99)
+function hubGroups(lang: Language) {
+  return pages
+    .filter((page) => page.parentId === 'services')
+    .sort(byOrder)
+    .flatMap((group) => {
+      const v = available(group, lang)
+      if (!v) return []
+      const children = pages
+        .filter((child) => child.parentId === group.id)
+        .flatMap((child) => {
+          const c = available(child, lang)
+          return c ? [c] : []
+        })
+      return [{ id: group.id, v, children }]
+    })
+}
 const premiumSource = {
   fr: {
     heading: 'Primes 2027 de l’assurance de base',
@@ -38,18 +55,8 @@ const premiumSource = {
 export default async function Services() {
   const lang = await requestLanguage()
   const calculator = available(pageFor('/calculator')!, lang)
-  const topics = pages
-    .filter(
-      (page) =>
-        defaultIntent(page.category ?? '') !== '' &&
-        (page.internal.startsWith('/services/') ||
-          page.internal.startsWith('/advice/')),
-    )
-    .flatMap((page) => {
-      const variant = available(page, lang)
-      return variant ? [variant] : []
-    })
-  const source = lang === 'it' ? undefined : premiumSource[lang]
+  const groups = hubGroups(lang)
+  const source = premiumSource[lang]
 
   return (
     <main
@@ -62,15 +69,25 @@ export default async function Services() {
       <ServicesHero />
       <div className="py-24">
         <ul className="mx-auto grid max-w-6xl gap-4 px-6 pb-12 sm:grid-cols-2 lg:grid-cols-3">
-          {[...topics, ...(calculator ? [calculator] : [])].map((v) => (
-            <li key={v.path}>
-              <Link
-                href={v.path}
-                className="block h-full rounded-xl bg-white p-6 text-foreground"
-              >
-                <h2 className="font-serif text-2xl">{v.label ?? v.title}</h2>
-                <p className="mt-3">{v.description}</p>
-              </Link>
+          {groups.map(({ id, v, children }) => (
+            <li key={id} className="h-full rounded-xl bg-white p-6 text-foreground">
+              <h2 className="font-serif text-2xl">
+                <Link href={v.path} className="hover:underline">
+                  {v.label ?? v.title}
+                </Link>
+              </h2>
+              <p className="mt-3">{v.description}</p>
+              {children.length > 0 && (
+                <ul className="mt-4 space-y-2 border-t border-foreground/10 pt-4 text-sm">
+                  {children.map((child) => (
+                    <li key={child.path}>
+                      <Link href={child.path} className="underline underline-offset-4">
+                        {child.label ?? child.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
@@ -82,6 +99,7 @@ export default async function Services() {
               <div className="mt-6 flex flex-wrap gap-4">
                 <Link
                   href={calculator.path}
+                  data-lead-cta="calculator"
                   className="brand-gradient px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
                 >
                   {source.calculator}

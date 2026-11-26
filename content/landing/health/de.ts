@@ -2,7 +2,6 @@ import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
 // Source: DE-06 « krankenkassenberatung » (supplied editorial document, de-CH).
-// Time-sensitive: premium year 2027 and the 30 November 2026 deadline.
 const body: LandingBody = {
   h1: 'Krankenkassenberatung in der Schweiz: Was lohnt sich für Sie?',
   intro: md(`
@@ -14,15 +13,14 @@ COLOS SA unterstützt Sie dabei, Ihre Situation zu verstehen und mögliche Ände
 ~ Kurze Kontaktanfrage statt kompliziertem Fragebogen. Die Anfrage löst keinen Versicherungsabschluss aus.
 `),
   sections: sections(`
-## Krankenkassenprämien 2027: Jetzt ist der richtige Zeitpunkt zum Prüfen
-Die durchschnittlichen Krankenkassenprämien in der Schweiz steigen 2027 um 5,0 %.
+## Krankenkassenprämien: Was Ihren Vergleich beeinflusst
 Wie stark sich Ihre eigene Prämie verändert, hängt jedoch unter anderem von Wohnort, Krankenkasse, Alter, Versicherungsmodell und Franchise ab.
 Ein Vergleich kann sich deshalb lohnen.
-### Wichtig: 30. November 2026
-Wenn Sie Ihre Grundversicherung auf den 1. Januar 2027 wechseln möchten, muss die Kündigung spätestens am **30. November 2026** bei Ihrer bisherigen Krankenkasse eintreffen.
+### Wichtig: 30. November
+Wenn Sie Ihre Grundversicherung auf den 1. Januar wechseln möchten, muss die Kündigung spätestens am **30. November** bei Ihrer bisherigen Krankenkasse eintreffen.
 Entscheidend ist der Eingang beim Versicherer, nicht der Poststempel.
 Warten Sie mit einer notwendigen Kündigung nicht auf einen Beratungstermin. Melden Sie sich rechtzeitig bei der neuen Kasse an und klären Sie die geltenden Schritte direkt mit den Versicherern. Die einzelnen Schritte erklärt unser Ratgeber [Krankenkasse wechseln](page:switch-health).
-> Wechselmöglichkeiten für 2027 besprechen
+> Wechselmöglichkeiten besprechen
 
 ## Was möchten Sie an Ihrer Krankenkasse ändern?
 Manchmal geht es nicht darum, alles zu wechseln. Eine kleine Anpassung kann bereits sinnvoll sein.
@@ -127,11 +125,11 @@ Welche Versicherer und Produkte im konkreten Fall geprüft werden können und wi
   faq: {
     h2: 'Häufige Fragen zur Krankenkasse in der Schweiz',
     items: faq(`
-### Welche Krankenkasse ist 2027 am günstigsten?
+### Welche Krankenkasse ist am günstigsten?
 Das hängt von Ihrem Wohnort, Alter, der Franchise und dem Versicherungsmodell ab.
 Eine einzige günstigste Krankenkasse für die ganze Schweiz gibt es deshalb nicht. Für einen aussagekräftigen Vergleich sollten Sie Ihre persönlichen Angaben berücksichtigen.
-### Kann ich meine Krankenkasse 2027 noch wechseln?
-Für einen regulären Wechsel der Grundversicherung per 1. Januar 2027 muss Ihre Kündigung spätestens am 30. November 2026 beim bisherigen Versicherer eintreffen.
+### Kann ich meine Krankenkasse noch wechseln?
+Für einen regulären Wechsel der Grundversicherung per 1. Januar muss Ihre Kündigung spätestens am 30. November beim bisherigen Versicherer eintreffen.
 Melden Sie sich gleichzeitig bei einer neuen Krankenkasse an. Prüfen Sie die Voraussetzungen rechtzeitig.
 ### Kann ich meine Krankenkasse trotz Krankheit wechseln?
 Ja. Eine Krankenkasse darf Sie in der obligatorischen Grundversicherung nicht wegen Ihres Gesundheitszustands ablehnen.
@@ -180,7 +178,7 @@ Finden Sie heraus, welche Fragen Sie vor einer Entscheidung klären sollten.
   more: {
     h2: 'Weitere Informationen',
     links: [
-      ['Krankenkasse wechseln 2027', 'page:switch-health'],
+      ['Krankenkasse wechseln', 'page:switch-health'],
       ['Krankenkassenofferte anfragen', 'page:health-quote'],
       ['Prämienrechner', 'page:calculator'],
       ['Krankenkasse für Neuzuzüger', 'page:health-newcomers'],

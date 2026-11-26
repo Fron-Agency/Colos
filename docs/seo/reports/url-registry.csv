@@ -1,0 +1,85 @@
+page_id,category,page_type,locale,original_url,final_url,publication_status,translation_review,http_status,canonical,hreflang_status,sitemap_status,indexability,action_taken
+about,,company,fr,https://colos.ch/about,https://colos.ch/a-propos,published,legacy,200,https://colos.ch/a-propos,3 languages + x-default,listed,"index,follow",kept
+about,,company,de,,https://colos.ch/de/ueber-uns,published,legacy,200,https://colos.ch/de/ueber-uns,3 languages + x-default,listed,"index,follow",kept
+about,,company,en,,https://colos.ch/en/about,published,legacy,200,https://colos.ch/en/about,3 languages + x-default,listed,"index,follow",kept
+blog,,listing,fr,,https://colos.ch/blog,published,legacy,200,https://colos.ch/blog,3 languages + x-default,listed,"index,follow",kept
+blog,,listing,de,,https://colos.ch/de/blog,published,legacy,200,https://colos.ch/de/blog,3 languages + x-default,listed,"index,follow",kept
+blog,,listing,en,,https://colos.ch/en/blog,published,legacy,200,https://colos.ch/en/blog,3 languages + x-default,listed,"index,follow",kept
+calculator,basic-health,tool,fr,https://colos.ch/calculator,https://colos.ch/calculateur,published,legacy,200,https://colos.ch/calculateur,3 languages + x-default,listed,"index,follow",kept
+calculator,basic-health,tool,de,,https://colos.ch/de/praemienrechner,published,legacy,200,https://colos.ch/de/praemienrechner,3 languages + x-default,listed,"index,follow",kept
+calculator,basic-health,tool,en,,https://colos.ch/en/calculator,published,legacy,200,https://colos.ch/en/calculator,3 languages + x-default,listed,"index,follow",kept
+car,car,service,fr,https://colos.ch/assurances/assurance-voiture,https://colos.ch/services/assurance-voiture,published,legacy,200,https://colos.ch/services/assurance-voiture,3 languages + x-default,listed,"index,follow",kept
+car,car,service,de,https://colos.ch/de/versicherungen/autoversicherung,https://colos.ch/de/autoversicherung,published,legacy,200,https://colos.ch/de/autoversicherung,3 languages + x-default,listed,"index,follow",kept
+car,car,service,en,https://colos.ch/en/insurance/car-insurance,https://colos.ch/en/car-insurance,published,legacy,200,https://colos.ch/en/car-insurance,3 languages + x-default,listed,"index,follow",kept
+car-quote,car,quote,fr,,https://colos.ch/devis-assurance-auto,published,legacy,200,https://colos.ch/devis-assurance-auto,1 languages + x-default,listed,"index,follow",kept
+car-quote,car,quote,de,,https://colos.ch/de/autoversicherung-offerte,draft,none,404 (draft),,n/a,not listed,noindex / not served,held as draft
+car-quote,car,quote,en,,https://colos.ch/en/car-insurance-quote,draft,none,404 (draft),,n/a,not listed,noindex / not served,held as draft
+confirmation,,utility,fr,https://colos.ch/thank-you,https://colos.ch/merci,published,legacy,200,,n/a,not listed,noindex / not served,published (cluster completed)
+confirmation,,utility,de,,https://colos.ch/de/danke,published,legacy,200,,n/a,not listed,noindex / not served,published (cluster completed)
+confirmation,,utility,en,,https://colos.ch/en/thank-you,published,legacy,200,,n/a,not listed,noindex / not served,published (cluster completed)
+contact,,contact,fr,,https://colos.ch/contact,published,legacy,200,https://colos.ch/contact,3 languages + x-default,listed,"index,follow",kept
+contact,,contact,de,,https://colos.ch/de/kontakt,published,legacy,200,https://colos.ch/de/kontakt,3 languages + x-default,listed,"index,follow",kept
+contact,,contact,en,,https://colos.ch/en/contact,published,legacy,200,https://colos.ch/en/contact,3 languages + x-default,listed,"index,follow",kept
+health,basic-health,service,fr,https://colos.ch/assurances/assurance-sante,https://colos.ch/services/assurance-sante,published,legacy,200,https://colos.ch/services/assurance-sante,3 languages + x-default,listed,"index,follow",kept
+health,basic-health,service,de,https://colos.ch/de/versicherungen/krankenversicherung,https://colos.ch/de/krankenversicherung,published,legacy,200,https://colos.ch/de/krankenversicherung,3 languages + x-default,listed,"index,follow",kept
+health,basic-health,service,en,https://colos.ch/en/insurance/health-insurance,https://colos.ch/en/health-insurance,published,legacy,200,https://colos.ch/en/health-insurance,3 languages + x-default,listed,"index,follow",kept
+health-family,family_children,guide,fr,,https://colos.ch/assurance-maladie-famille,published,legacy,200,https://colos.ch/assurance-maladie-famille,3 languages + x-default,listed,"index,follow",kept
+health-family,family_children,guide,de,,https://colos.ch/de/krankenkasse-familie,published,owner,200,https://colos.ch/de/krankenkasse-familie,3 languages + x-default,listed,"index,follow",kept
+health-family,family_children,guide,en,,https://colos.ch/en/family-health-insurance-switzerland,published,owner,200,https://colos.ch/en/family-health-insurance-switzerland,3 languages + x-default,listed,"index,follow",kept
+health-franchise,franchise_model,guide,fr,,https://colos.ch/franchise-assurance-maladie,published,legacy,200,https://colos.ch/franchise-assurance-maladie,3 languages + x-default,listed,"index,follow",kept
+health-franchise,franchise_model,guide,de,,https://colos.ch/de/krankenkasse-franchise-vergleichen,published,owner,200,https://colos.ch/de/krankenkasse-franchise-vergleichen,3 languages + x-default,listed,"index,follow",kept
+health-franchise,franchise_model,guide,en,,https://colos.ch/en/swiss-health-insurance-deductible,published,owner,200,https://colos.ch/en/swiss-health-insurance-deductible,3 languages + x-default,listed,"index,follow",kept
+health-models,franchise_model,guide,fr,,https://colos.ch/modeles-assurance-maladie,published,legacy,200,https://colos.ch/modeles-assurance-maladie,3 languages + x-default,listed,"index,follow",kept
+health-models,franchise_model,guide,de,,https://colos.ch/de/krankenkassenmodelle-vergleichen,published,owner,200,https://colos.ch/de/krankenkassenmodelle-vergleichen,3 languages + x-default,listed,"index,follow",kept
+health-models,franchise_model,guide,en,,https://colos.ch/en/swiss-health-insurance-models,published,owner,200,https://colos.ch/en/swiss-health-insurance-models,3 languages + x-default,listed,"index,follow",kept
+health-newborn,family_children,guide,fr,,https://colos.ch/assurance-maladie-bebe,published,legacy,200,https://colos.ch/assurance-maladie-bebe,3 languages + x-default,listed,"index,follow",kept
+health-newborn,family_children,guide,de,,https://colos.ch/de/krankenkasse-baby,published,owner,200,https://colos.ch/de/krankenkasse-baby,3 languages + x-default,listed,"index,follow",kept
+health-newborn,family_children,guide,en,,https://colos.ch/en/baby-health-insurance-switzerland,published,owner,200,https://colos.ch/en/baby-health-insurance-switzerland,3 languages + x-default,listed,"index,follow",kept
+health-newcomers,new_to_switzerland,guide,fr,,https://colos.ch/assurance-maladie-nouveaux-arrivants,published,legacy,200,https://colos.ch/assurance-maladie-nouveaux-arrivants,3 languages + x-default,listed,"index,follow",kept
+health-newcomers,new_to_switzerland,guide,de,,https://colos.ch/de/krankenkasse-neuzuzueger,published,owner,200,https://colos.ch/de/krankenkasse-neuzuzueger,3 languages + x-default,listed,"index,follow",kept
+health-newcomers,new_to_switzerland,guide,en,,https://colos.ch/en/health-insurance-newcomers-switzerland,published,owner,200,https://colos.ch/en/health-insurance-newcomers-switzerland,3 languages + x-default,listed,"index,follow",kept
+health-quote,premium_review,quote,fr,,https://colos.ch/offre-assurance-maladie,draft,none,404 (draft),,n/a,not listed,noindex / not served,held as draft
+health-quote,premium_review,quote,de,,https://colos.ch/de/krankenkassenofferte,published,legacy,200,https://colos.ch/de/krankenkassenofferte,0 languages + x-default,listed,"index,follow",kept
+health-quote,premium_review,quote,en,,https://colos.ch/en/health-insurance-quote,draft,none,404 (draft),,n/a,not listed,noindex / not served,held as draft
+home,,home,fr,,https://colos.ch,published,legacy,200,https://colos.ch,3 languages + x-default,listed,"index,follow",kept
+home,,home,de,https://colos.ch/de,https://colos.ch/de/,published,legacy,200,https://colos.ch/de/,3 languages + x-default,listed,"index,follow",kept
+home,,home,en,https://colos.ch/en,https://colos.ch/en/,published,legacy,200,https://colos.ch/en/,3 languages + x-default,listed,"index,follow",kept
+household,home,service,fr,https://colos.ch/assurances/assurance-habitation,https://colos.ch/services/assurance-habitation,published,legacy,200,https://colos.ch/services/assurance-habitation,3 languages + x-default,listed,"index,follow",kept
+household,home,service,de,https://colos.ch/de/versicherungen/haushaltsversicherung,https://colos.ch/de/hausratversicherung,published,legacy,200,https://colos.ch/de/hausratversicherung,3 languages + x-default,listed,"index,follow",kept
+household,home,service,en,https://colos.ch/en/insurance/home-insurance,https://colos.ch/en/household-insurance,published,legacy,200,https://colos.ch/en/household-insurance,3 languages + x-default,listed,"index,follow",kept
+lausanne,,local,fr,,https://colos.ch/courtier-assurance-lausanne,published,legacy,200,https://colos.ch/courtier-assurance-lausanne,3 languages + x-default,listed,"index,follow",kept
+lausanne,,local,de,,https://colos.ch/de/versicherungsmakler-lausanne,published,ai,200,https://colos.ch/de/versicherungsmakler-lausanne,3 languages + x-default,listed,"index,follow",published (cluster completed)
+lausanne,,local,en,,https://colos.ch/en/insurance-broker-lausanne,published,ai,200,https://colos.ch/en/insurance-broker-lausanne,3 languages + x-default,listed,"index,follow",published (cluster completed)
+legal,,legal,fr,https://colos.ch/impressum,https://colos.ch/mentions-legales,published,legacy,200,https://colos.ch/mentions-legales,3 languages + x-default,listed,"index,follow",kept
+legal,,legal,de,,https://colos.ch/de/impressum,published,legacy,200,https://colos.ch/de/impressum,3 languages + x-default,listed,"index,follow",kept
+legal,,legal,en,,https://colos.ch/en/legal-notice,published,legacy,200,https://colos.ch/en/legal-notice,3 languages + x-default,listed,"index,follow",kept
+legal-protection,juridique,service,fr,https://colos.ch/assurances/assurance-protection-juridique,https://colos.ch/services/assurance-protection-juridique,published,legacy,200,https://colos.ch/services/assurance-protection-juridique,3 languages + x-default,listed,"index,follow",kept
+legal-protection,juridique,service,de,https://colos.ch/de/versicherungen/rechtsschutzversicherung,https://colos.ch/de/rechtsschutzversicherung,published,legacy,200,https://colos.ch/de/rechtsschutzversicherung,3 languages + x-default,listed,"index,follow",kept
+legal-protection,juridique,service,en,https://colos.ch/en/insurance/legal-protection-insurance,https://colos.ch/en/legal-protection-insurance,published,legacy,200,https://colos.ch/en/legal-protection-insurance,3 languages + x-default,listed,"index,follow",kept
+liability,private-liability,service,fr,,https://colos.ch/assurance-responsabilite-civile-privee,published,ai,200,https://colos.ch/assurance-responsabilite-civile-privee,3 languages + x-default,listed,"index,follow",published (cluster completed)
+liability,private-liability,service,de,,https://colos.ch/de/privathaftpflichtversicherung,published,legacy,200,https://colos.ch/de/privathaftpflichtversicherung,3 languages + x-default,listed,"index,follow",kept
+liability,private-liability,service,en,,https://colos.ch/en/personal-liability-insurance,published,ai,200,https://colos.ch/en/personal-liability-insurance,3 languages + x-default,listed,"index,follow",published (cluster completed)
+life,life,service,fr,https://colos.ch/assurances/assurance-vie,https://colos.ch/services/assurance-vie,published,legacy,200,https://colos.ch/services/assurance-vie,3 languages + x-default,listed,"index,follow",kept
+life,life,service,de,https://colos.ch/de/versicherungen/lebensversicherung,https://colos.ch/de/lebensversicherung,published,legacy,200,https://colos.ch/de/lebensversicherung,3 languages + x-default,listed,"index,follow",kept
+life,life,service,en,https://colos.ch/en/insurance/life-insurance,https://colos.ch/en/life-insurance,published,legacy,200,https://colos.ch/en/life-insurance,3 languages + x-default,listed,"index,follow",kept
+pets,animaux,service,fr,https://colos.ch/assurances/assurance-animaux,https://colos.ch/services/assurance-animaux,published,legacy,200,https://colos.ch/services/assurance-animaux,3 languages + x-default,listed,"index,follow",kept
+pets,animaux,service,de,https://colos.ch/de/versicherungen/tierversicherung,https://colos.ch/de/tierversicherung,published,legacy,200,https://colos.ch/de/tierversicherung,3 languages + x-default,listed,"index,follow",kept
+pets,animaux,service,en,https://colos.ch/en/insurance/pet-insurance,https://colos.ch/en/pet-insurance,published,legacy,200,https://colos.ch/en/pet-insurance,3 languages + x-default,listed,"index,follow",kept
+privacy,,legal,fr,https://colos.ch/privacy,https://colos.ch/confidentialite,published,legacy,200,https://colos.ch/confidentialite,3 languages + x-default,listed,"index,follow",kept
+privacy,,legal,de,,https://colos.ch/de/datenschutz,published,legacy,200,https://colos.ch/de/datenschutz,3 languages + x-default,listed,"index,follow",kept
+privacy,,legal,en,,https://colos.ch/en/privacy,published,legacy,200,https://colos.ch/en/privacy,3 languages + x-default,listed,"index,follow",kept
+services,,hub,fr,https://colos.ch/services,https://colos.ch/assurances,published,legacy,200,https://colos.ch/assurances,3 languages + x-default,listed,"index,follow",kept
+services,,hub,de,,https://colos.ch/de/versicherungen,published,legacy,200,https://colos.ch/de/versicherungen,3 languages + x-default,listed,"index,follow",kept
+services,,hub,en,,https://colos.ch/en/insurance,published,legacy,200,https://colos.ch/en/insurance,3 languages + x-default,listed,"index,follow",kept
+switch-car,car,guide,fr,,https://colos.ch/changer-assurance-auto,published,ai,200,https://colos.ch/changer-assurance-auto,3 languages + x-default,listed,"index,follow",published (cluster completed)
+switch-car,car,guide,de,,https://colos.ch/de/autoversicherung-wechseln,published,legacy,200,https://colos.ch/de/autoversicherung-wechseln,3 languages + x-default,listed,"index,follow",kept
+switch-car,car,guide,en,,https://colos.ch/en/switch-car-insurance,published,ai,200,https://colos.ch/en/switch-car-insurance,3 languages + x-default,listed,"index,follow",published (cluster completed)
+switch-health,switch_health,guide,fr,,https://colos.ch/changer-caisse-maladie,published,legacy,200,https://colos.ch/changer-caisse-maladie,3 languages + x-default,listed,"index,follow",kept
+switch-health,switch_health,guide,de,,https://colos.ch/de/krankenkasse-wechseln,published,legacy,200,https://colos.ch/de/krankenkasse-wechseln,3 languages + x-default,listed,"index,follow",kept
+switch-health,switch_health,guide,en,,https://colos.ch/en/switch-health-insurance,published,ai,200,https://colos.ch/en/switch-health-insurance,3 languages + x-default,listed,"index,follow",published (cluster completed)
+travel,travel,service,fr,https://colos.ch/assurances/assurance-voyage,https://colos.ch/services/assurance-voyage,published,legacy,200,https://colos.ch/services/assurance-voyage,3 languages + x-default,listed,"index,follow",kept
+travel,travel,service,de,https://colos.ch/de/versicherungen/reiseversicherung,https://colos.ch/de/reiseversicherung,published,legacy,200,https://colos.ch/de/reiseversicherung,3 languages + x-default,listed,"index,follow",kept
+travel,travel,service,en,https://colos.ch/en/insurance/travel-insurance,https://colos.ch/en/travel-insurance,published,legacy,200,https://colos.ch/en/travel-insurance,3 languages + x-default,listed,"index,follow",kept
+travel-quote,travel,quote,fr,,https://colos.ch/devis-assurance-voyage,published,legacy,200,https://colos.ch/devis-assurance-voyage,3 languages + x-default,listed,"index,follow",kept
+travel-quote,travel,quote,de,,https://colos.ch/de/reiseversicherung-offerte,published,ai,200,https://colos.ch/de/reiseversicherung-offerte,3 languages + x-default,listed,"index,follow",published (cluster completed)
+travel-quote,travel,quote,en,,https://colos.ch/en/travel-insurance-quote,published,ai,200,https://colos.ch/en/travel-insurance-quote,3 languages + x-default,listed,"index,follow",published (cluster completed)

@@ -5,6 +5,7 @@ import {
   previewDrafts,
 } from './lib/localized-routes'
 import { isRetired } from './lib/retired-routes'
+import { localeOfPath } from './lib/registry'
 import { isLeadCountryAllowed, leadCountry, leadEndpoints } from './lib/lead-geo'
 
 export function proxy(request: NextRequest) {
@@ -34,7 +35,7 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // Approved retirement of non-health insurance pages: a real 410 (no redirect, no 200 page).
+  // Approved retirement of pages: a real 410 (no redirect, no 200 page).
   if (isRetired(path)) return gone(path)
 
   if (path === '/dp' || path.startsWith('/dp/'))
@@ -45,7 +46,8 @@ export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers)
   headers.delete('x-colos-language')
   headers.delete('x-colos-page')
-  headers.set('x-colos-language', route?.lang ?? 'fr')
+  // Unknown paths (404) still render in the language of their prefix.
+  headers.set('x-colos-language', route?.lang ?? localeOfPath(path))
   if (route) headers.set('x-colos-page', route.page.id)
   const options = { request: { headers } }
   const response = NextResponse.next(options)
@@ -55,13 +57,13 @@ export function proxy(request: NextRequest) {
 }
 
 const goneCopy = {
-  fr: ['Page supprimée', 'COLOS conseille uniquement en assurance maladie. Cette page n’existe plus.', 'Assurance maladie', '/services/assurance-sante'],
-  de: ['Seite entfernt', 'COLOS berät ausschliesslich zur Krankenversicherung. Diese Seite existiert nicht mehr.', 'Krankenversicherung', '/de/krankenversicherung'],
-  en: ['Page removed', 'COLOS advises on health insurance only. This page no longer exists.', 'Health insurance', '/en/health-insurance'],
+  fr: ['Page supprimée', 'Cette page n’existe plus. Retrouvez nos assurances sur la page d’aperçu.', 'Nos assurances', '/assurances'],
+  de: ['Seite entfernt', 'Diese Seite existiert nicht mehr. Unsere Versicherungen finden Sie in der Übersicht.', 'Unsere Versicherungen', '/de/versicherungen'],
+  en: ['Page removed', 'This page no longer exists. You will find our insurance lines in the overview.', 'Our insurance', '/en/insurance'],
 }
 
 function gone(path: string) {
-  const lang = path.startsWith('/de/') ? 'de' : path.startsWith('/en/') ? 'en' : 'fr'
+  const lang = localeOfPath(path)
   const [title, text, label, href] = goneCopy[lang]
   return new NextResponse(
     `<!doctype html><html lang="${lang}-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | COLOS</title></head><body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.6"><h1>${title}</h1><p>${text}</p><p><a href="${href}">${label}</a> · <a href="/">colos.ch</a></p></body></html>`,

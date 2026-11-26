@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { submissionContext } from '@/lib/lead-attribution'
-import { pushDataLayer } from '@/lib/gtm'
+import { trackAcquisition } from '@/lib/gtm'
 
 // Keep the key across a failed attempt. Edited requests and subsequent submissions get a new key.
 export function useLeadSubmission() {
@@ -45,12 +45,7 @@ export function useLeadSubmission() {
         )
       attempt.current = null
       // Conversion signal for Tag Manager (GA4 "generate_lead"). No contact details.
-      pushDataLayer({
-        event: 'generate_lead',
-        form_endpoint: url,
-        insurance_category: category || 'other',
-        page_path: window.location.pathname,
-      })
+      trackAcquisition('generate_lead', url === '/api/quote' ? 'calculator' : 'consultation', category)
       return result
     } finally {
       pending.current = false

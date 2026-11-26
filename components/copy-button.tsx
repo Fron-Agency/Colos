@@ -6,7 +6,6 @@ const labels = {
   fr: ['Copier le modèle', 'Modèle copié'],
   de: ['Vorlage kopieren', 'Vorlage kopiert'],
   en: ['Copy template', 'Template copied'],
-  it: ['Copia il modello', 'Modello copiato'],
 } as const
 
 export function CopyButton({ text, lang }: { text: string; lang: keyof typeof labels }) {

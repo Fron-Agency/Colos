@@ -1,10 +1,10 @@
 import { headers } from 'next/headers'
 import type { Metadata } from 'next'
 import {
+  absoluteUrl,
   alternates,
   available,
   isLanguage,
-  origin,
   pageFor,
   previewDrafts,
 } from './localized-routes'
@@ -27,7 +27,7 @@ export async function localizedMetadata(
   const base = copy?.title ?? variant.title
   const title = /\bCOLOS\b/.test(base) ? base : base + ' | COLOS SA'
   const description = copy?.description ?? variant.description
-  const url = origin + variant.path
+  const url = absoluteUrl(variant.path)
   return {
     title,
     description,

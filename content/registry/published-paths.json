@@ -1,0 +1,133 @@
+{
+  "about": {
+    "fr": "/a-propos",
+    "de": "/de/ueber-uns",
+    "en": "/en/about"
+  },
+  "blog": {
+    "fr": "/blog",
+    "de": "/de/blog",
+    "en": "/en/blog"
+  },
+  "calculator": {
+    "fr": "/calculateur",
+    "de": "/de/praemienrechner",
+    "en": "/en/calculator"
+  },
+  "car": {
+    "fr": "/services/assurance-voiture",
+    "de": "/de/autoversicherung",
+    "en": "/en/car-insurance"
+  },
+  "car-quote": {
+    "fr": "/devis-assurance-auto"
+  },
+  "contact": {
+    "fr": "/contact",
+    "de": "/de/kontakt",
+    "en": "/en/contact"
+  },
+  "health": {
+    "fr": "/services/assurance-sante",
+    "de": "/de/krankenversicherung",
+    "en": "/en/health-insurance"
+  },
+  "health-family": {
+    "fr": "/assurance-maladie-famille",
+    "de": "/de/krankenkasse-familie",
+    "en": "/en/family-health-insurance-switzerland"
+  },
+  "health-franchise": {
+    "fr": "/franchise-assurance-maladie",
+    "de": "/de/krankenkasse-franchise-vergleichen",
+    "en": "/en/swiss-health-insurance-deductible"
+  },
+  "health-models": {
+    "fr": "/modeles-assurance-maladie",
+    "de": "/de/krankenkassenmodelle-vergleichen",
+    "en": "/en/swiss-health-insurance-models"
+  },
+  "health-newborn": {
+    "fr": "/assurance-maladie-bebe",
+    "de": "/de/krankenkasse-baby",
+    "en": "/en/baby-health-insurance-switzerland"
+  },
+  "health-newcomers": {
+    "fr": "/assurance-maladie-nouveaux-arrivants",
+    "de": "/de/krankenkasse-neuzuzueger",
+    "en": "/en/health-insurance-newcomers-switzerland"
+  },
+  "health-quote": {
+    "de": "/de/krankenkassenofferte"
+  },
+  "home": {
+    "fr": "/",
+    "de": "/de/",
+    "en": "/en/"
+  },
+  "household": {
+    "fr": "/services/assurance-habitation",
+    "de": "/de/hausratversicherung",
+    "en": "/en/household-insurance"
+  },
+  "lausanne": {
+    "fr": "/courtier-assurance-lausanne",
+    "de": "/de/versicherungsmakler-lausanne",
+    "en": "/en/insurance-broker-lausanne"
+  },
+  "legal": {
+    "fr": "/mentions-legales",
+    "de": "/de/impressum",
+    "en": "/en/legal-notice"
+  },
+  "legal-protection": {
+    "fr": "/services/assurance-protection-juridique",
+    "de": "/de/rechtsschutzversicherung",
+    "en": "/en/legal-protection-insurance"
+  },
+  "liability": {
+    "fr": "/assurance-responsabilite-civile-privee",
+    "de": "/de/privathaftpflichtversicherung",
+    "en": "/en/personal-liability-insurance"
+  },
+  "life": {
+    "fr": "/services/assurance-vie",
+    "de": "/de/lebensversicherung",
+    "en": "/en/life-insurance"
+  },
+  "pets": {
+    "fr": "/services/assurance-animaux",
+    "de": "/de/tierversicherung",
+    "en": "/en/pet-insurance"
+  },
+  "privacy": {
+    "fr": "/confidentialite",
+    "de": "/de/datenschutz",
+    "en": "/en/privacy"
+  },
+  "services": {
+    "fr": "/assurances",
+    "de": "/de/versicherungen",
+    "en": "/en/insurance"
+  },
+  "switch-car": {
+    "fr": "/changer-assurance-auto",
+    "de": "/de/autoversicherung-wechseln",
+    "en": "/en/switch-car-insurance"
+  },
+  "switch-health": {
+    "fr": "/changer-caisse-maladie",
+    "de": "/de/krankenkasse-wechseln",
+    "en": "/en/switch-health-insurance"
+  },
+  "travel": {
+    "fr": "/services/assurance-voyage",
+    "de": "/de/reiseversicherung",
+    "en": "/en/travel-insurance"
+  },
+  "travel-quote": {
+    "fr": "/devis-assurance-voyage",
+    "de": "/de/reiseversicherung-offerte",
+    "en": "/en/travel-insurance-quote"
+  }
+}

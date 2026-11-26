@@ -41,7 +41,7 @@ const intro = {
 export default async function About() {
   const lang = await requestLanguage()
   const copy = pageFor('/about')!.variants[lang]!
-  const text = lang === 'it' ? undefined : intro[lang]
+  const text = intro[lang]
   return (
     <main
       className="min-h-screen"

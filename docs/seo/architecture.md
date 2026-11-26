@@ -1,0 +1,73 @@
+# SEO architecture
+
+COLOS SA is a Swiss insurance broker covering health, car, household, private liability, life and pension, legal protection, travel and pet insurance. The health premium calculator is one conversion tool for health insurance only. Every other line uses the request form, which asks a few questions per line.
+
+## Languages and URLs
+
+| Language | Locale | Prefix | Example |
+|---|---|---|---|
+| French (default) | fr-CH | none | `https://colos.ch/changer-caisse-maladie` |
+| German | de-CH | `/de/` | `https://colos.ch/de/krankenkasse-wechseln` |
+| English | en-CH | `/en/` | `https://colos.ch/en/switch-health-insurance` |
+
+- There are exactly three languages. Italian was removed on 2026-11-26.
+- There is no `/fr/` edition. Legacy `/fr/...` paths redirect (308) to the unprefixed path.
+- The canonical origin is `https://colos.ch`: HTTPS, no www.
+- Slugs are localized and do not need matching folder structures.
+- Trailing slashes are used only for the locale roots `/de/` and `/en/`; every other path has none.
+- The URL decides the language. `proxy.ts` resolves it and passes it to the server as `x-colos-language`.
+  - No cookies, localStorage, browser language or geolocation are used.
+  - Nobody is redirected away from the language they requested.
+
+## The page registry (single source of truth)
+
+```
+content/registry/
+  types.ts                 PageDefinition, LocalizedPage, PageSeo
+  pages/<page-id>.ts       one file per page concept: `page` (routing/metadata) + `seo` (keyword ownership)
+  index.ts                 GENERATED: client-safe list of `page` exports
+  seo-index.ts             GENERATED: script-only list of `seo` exports
+  published-paths.json     lock of published paths (slug stability)
+content/landing/
+  <folder>/<fr|de|en>.ts   long-form bodies (LandingBody)
+  index.ts                 GENERATED: bodies keyed '<folder>/<locale>'
+```
+
+Everything below is derived from the registry, through `lib/registry.ts` (pure helpers) and `lib/localized-routes.ts` (the app API):
+
+| Output | Where |
+|---|---|
+| Public path → internal route (rewrites) | `next.config.ts` |
+| Aliases → 308, language header, noindex for drafts | `proxy.ts` |
+| Canonical, hreflang (fr-CH/de-CH/en-CH + x-default = FR), robots, OG | `lib/request-language.ts` → `localizedMetadata()` |
+| Sitemap | `app/sitemap.ts` → `sitemapEntries()` |
+| Language switcher (exact equivalent page, unavailable languages not offered) | `components/app-shell.tsx` |
+| Breadcrumbs (home › hub › parent › page) | `breadcrumbTrail()` |
+| Related links | `relatedIds` → `relatedLinks()` |
+| Insurance hub, grouped by line | `app/services/page.tsx` |
+| Footer service links | `components/footer.tsx` → `pageType: 'service'` by `order` |
+| Long-form body | `lib/landing.ts` → `landingBody()` |
+
+Page IDs are stable and must never be renamed: lead analytics store them (`LeadConversion.pageId`). Some repo IDs differ from the names used in the brief: `health-newborn` (brief: health-baby), `health-franchise` (brief: health-deductible), `legal` (brief: legal-notice) and `services` (brief: insurance-hub).
+
+## Publication model
+
+- **Status:**
+  - `status: 'published'` serves the variant, makes it indexable and adds it to the sitemap and hreflang.
+  - `draft` variants return 404 in production.
+  - In SEO review mode (`NEXT_PUBLIC_SEO_REVIEW=1`, forbidden on Vercel production), drafts render with noindex.
+- **Translation review:** `translationReview` is `none`, `ai`, `owner` or `legacy`.
+  - A published translation with `none` is blocked.
+  - `ai` produces an owner-sign-off warning.
+- **Complete clusters:** a concept publishes in all three languages together. An exception needs a documented `partialCluster` reason; today only the two held quote pages have one.
+- **Slug stability:** `published-paths.json` locks every published path.
+  - Changing a published slug fails validation.
+  - An approved migration keeps the old path in `aliases` (308) and runs `npm run seo:validate -- --update-lock`.
+
+## Redirects and status codes
+
+- `http://` → `https://` (308) is handled in `proxy.ts`.
+- `www.colos.ch` → apex (308) is also in `proxy.ts`, but it only works once a DNS record exists for www. On 2026-11-25 it returned NXDOMAIN, so this is an external action.
+- Aliases redirect with one 308 hop. There are no chains.
+- Unknown paths, internal `/advice/*` routes, drafts and `/it/` return a real 404. The 404 page is noindex and uses the language of the path prefix.
+- `lib/retired-routes.ts` returns 410 for retired URLs. It is currently empty.

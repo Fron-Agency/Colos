@@ -2,21 +2,21 @@ import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
 // DRAFT TRANSLATION (en-CH) of DE-07 « krankenkasse wechseln ». Not published until reviewed.
-// Time-sensitive: 30 November 2026 deadline for a switch on 1 January 2027.
 const body: LandingBody = {
-  h1: 'Switching health insurance for 2027: how to do it right',
+  h1: 'Switching health insurance: how to do it right',
   intro: md(`
-Is your health insurance getting more expensive in 2027? Or would you like to find out whether another basic insurance plan suits your budget and everyday life better?
+Is your health insurance getting more expensive? Or would you like to find out whether another basic insurance plan suits your budget and everyday life better?
 Switching health insurers in Switzerland does not have to be complicated. What matters is that you compare the offers properly, cancel your current insurance on time and register with the new insurer.
-**To switch on 1 January 2027, your cancellation must reach your current health insurer by 30 November 2026 at the latest.**
+**To switch on 1 January, your cancellation must reach your current health insurer by 30 November at the latest.**
 Not sure which health insurer to choose? COLOS SA can help you discuss your options.
 > Have my switch reviewed
+~ Check receipt deadlines and exceptions with the [FOPH](https://www.bag.admin.ch/en/premiums-and-costs-answers-to-frequently-asked-questions).
 ~ An enquiry to COLOS is neither a cancellation nor a new insurance contract. Please respect the legal deadline regardless of your enquiry.
 `),
   sections: sections(`
 ## Switching health insurer: what to know first
 Before you decide on another health insurer, check these four questions:
-- How high is your new monthly premium for 2027?
+- How high is your new monthly premium?
 - Do you want to keep your current deductible (franchise)?
 - Is a free choice of doctor important to you?
 - Do you have supplementary insurance that you want to keep?
@@ -25,7 +25,7 @@ So you do not automatically have to switch to the cheapest insurer.
 Your insurance should also suit you when you need medical care.
 
 ## Switching health insurer in 4 steps
-### 1. Compare health insurance premiums for 2027
+### 1. Compare health insurance premiums
 Start with your current premium and check which offers are available where you live.
 The official [Priminfo premium calculator](https://www.priminfo.admin.ch/en/praemien) shows the premiums approved by the federal government.
 Make sure you select the correct postcode, age group, deductible and accident cover.
@@ -37,7 +37,7 @@ In compulsory basic insurance, insurers must accept everyone subject to compulso
 No health check is required for basic insurance.
 Coordinate your registration and your cancellation closely.
 ### 3. Cancel your current basic insurance
-To switch on 1 January 2027, your written cancellation must reach your current insurer by 30 November 2026 at the latest.
+To switch on 1 January, your written cancellation must reach your current insurer by 30 November at the latest.
 What counts is the date the health insurer receives it, not the postmark.
 Use a delivery method with proof of delivery and keep the confirmation.
 ### 4. Have the switch confirmed
@@ -47,7 +47,7 @@ The switch only takes effect once the legal requirements are met.
 > I'd like to discuss my switching options
 
 ## Cancelling health insurance: a template letter
-Do you want to cancel your compulsory basic insurance with effect from 31 December 2026?
+Do you want to cancel your compulsory basic insurance with effect from the end of the calendar year?
 You can adapt the text below and use it for your cancellation. Cancellation letters to Swiss insurers are normally written in the language of your region or of your insurer.
 \`\`\`
 [First name Last name]
@@ -60,11 +60,11 @@ You can adapt the text below and use it for your cancellation. Cancellation lett
 
 [Place and date]
 
-Subject: Cancellation of compulsory basic health insurance with effect from 31 December 2026
+Subject: Cancellation of compulsory basic health insurance with effect from 31 December [year]
 
 Dear Sir or Madam,
 
-I hereby cancel my compulsory health insurance (basic insurance under the Health Insurance Act, KVG/LAMal) with your company with effect from 31 December 2026, in accordance with the notice period.
+I hereby cancel my compulsory health insurance (basic insurance under the Health Insurance Act, KVG/LAMal) with your company with effect from 31 December [year], in accordance with the notice period.
 
 This cancellation concerns only my basic insurance. Any supplementary insurance is to remain unchanged.
 
@@ -131,7 +131,7 @@ Cancelling too early can leave you with an unwanted gap in cover.
     description: 'Leave your contact details and describe your request. COLOS may then get in touch with you.',
     topicLabel: 'Your request',
     topics: [
-      'Switch health insurer for 2027',
+      'Switch health insurer',
       'Compare premiums',
       'Review deductible or model',
       'Keep or review supplementary insurance',
@@ -145,10 +145,10 @@ Cancelling too early can leave you with an unwanted gap in cover.
     ],
   },
   faq: {
-    h2: 'Frequently asked questions about switching health insurer for 2027',
+    h2: 'Frequently asked questions about switching health insurer',
     items: faq(`
-### Until when can I switch health insurer for 2027?
-For a regular switch of compulsory basic insurance on 1 January 2027, your cancellation must reach your current insurer by 30 November 2026 at the latest.
+### Until when can I switch health insurer?
+For a regular switch of compulsory basic insurance on 1 January, your cancellation must reach your current insurer by 30 November at the latest.
 The date of receipt counts, not the postmark.
 ### What happens if I miss the deadline?
 If your cancellation arrives late, a regular switch on 1 January is normally no longer possible.
@@ -185,9 +185,9 @@ No flat-rate saving can be promised to everyone.
 ### Can I switch my children's health insurance separately?
 Yes. Family members can in principle be insured with different health insurers.
 It can therefore make sense to compare offers for adults and children separately.
-### When do I have to change my deductible for 2027?
+### When do I have to change my deductible?
 The deadlines for changing your deductible are not the same as the cancellation deadline.
-According to the Federal Office of Public Health, a lower deductible must be requested by 30 November 2026. A higher deductible for 2027 can be requested in writing until 31 December 2026.
+Notify your insurer in writing by 30 November to lower your deductible. To raise it, the FOPH recommends contacting your insurer by mid-December.
 ### Should I cancel first or register with the new insurer first?
 Both should be done promptly.
 The official recommendation is to cancel your current basic insurance on time and register with the new health insurer at the same time.

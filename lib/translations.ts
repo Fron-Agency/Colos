@@ -1,4 +1,3 @@
-﻿import { italian } from './italian'
 import type { Language } from './localized-routes'
 export { languages, type Language } from './localized-routes'
 
@@ -212,7 +211,6 @@ export type Translation = {
     sentTitle: string
     sentDescription: string
     linkCategories: { services: string; company: string; legal: string }
-    serviceLinks: Array<{ label: string; href: string }>
     companyLinks: Array<{ label: string; href: string }>
     legalLinks: Array<{ label: string; href: string }>
     brandDescription: string
@@ -270,7 +268,7 @@ export type Translation = {
   }
 }
 
-const translations: Record<Exclude<Language, 'it'>, Translation> = {
+const translations: Record<Language, Translation> = {
   fr: {
     navigation: {
       home: 'ACCUEIL',
@@ -586,8 +584,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           answer: 'Choisissez l’assurance dans le formulaire et répondez à quelques questions (par exemple le type de véhicule ou de logement). COLOS vous recontacte : aucune prime n’est calculée automatiquement pour ces assurances.',
         },
         {
-          question: 'Quelle est la date limite pour changer de caisse maladie pour 2027 ?',
-          answer: 'Pour un changement au 1er janvier 2027, votre assureur actuel doit recevoir la résiliation au plus tard le 30 novembre 2026. Vérifiez les règles officielles de Priminfo et n’attendez pas la réponse à une demande de conseil.',
+          question: 'Quelle est la date limite pour changer de caisse maladie ?',
+          answer: 'Pour un changement au 1er janvier, votre assureur actuel doit recevoir la résiliation au plus tard le 30 novembre. Vérifiez les règles officielles de Priminfo et n’attendez pas la réponse à une demande de conseil.',
           link: {
             label: 'Consulter la FAQ Priminfo (OFSP)',
             href: 'https://www.priminfo.admin.ch/fr/faq',
@@ -637,32 +635,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       sentTitle: 'Message reçu',
       sentDescription: 'Notre équipe pourra vous contacter au sujet de votre demande.',
       linkCategories: { services: 'Services', company: 'Entreprise', legal: 'Légal' },
-      serviceLinks: [
-        {
-          label: 'Assurance maladie',
-          href: '/services/assurance-sante',
-        },
-        {
-          label: 'Calculateur de primes',
-          href: '/calculator',
-        },
-        {
-          label: 'Assurance voiture',
-          href: '/services/assurance-voiture',
-        },
-        {
-          label: 'Assurance ménage',
-          href: '/services/assurance-habitation',
-        },
-        {
-          label: 'Vie et prévoyance',
-          href: '/services/assurance-vie',
-        },
-        {
-          label: 'Assurance voyage',
-          href: '/services/assurance-voyage',
-        },
-      ],
       companyLinks: [
         { label: 'À propos', href: '/about' },
         { label: 'Blog', href: '/blog' },
@@ -708,8 +680,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       posts: [
         {
           id: 1,
-          title: 'Changer de caisse maladie pour 2027',
-          excerpt: 'Délai de réception au 30 novembre 2026, lettre de résiliation, règles du 1er juillet et assurances complémentaires : le guide étape par étape.',
+          title: 'Changer de caisse maladie',
+          excerpt: 'Délai de réception au 30 novembre, lettre de résiliation, règles du 1er juillet et assurances complémentaires : le guide étape par étape.',
           image: '/images/blog-family.webp',
           date: '',
           category: 'Changement de caisse',
@@ -1164,8 +1136,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           answer: 'Choose the insurance in the form and answer a few questions, such as your vehicle or home type. COLOS will get back to you; no premium is calculated automatically for these types of insurance.',
         },
         {
-          question: 'What is the deadline to switch health insurer for 2027?',
-          answer: 'For a switch effective 1 January 2027, your current insurer must receive cancellation by 30 November 2026. Do not delay official action while waiting for advice.',
+          question: 'What is the deadline to switch health insurer?',
+          answer: 'For a switch effective 1 January, your current insurer must receive cancellation by 30 November. Do not delay official action while waiting for advice.',
           link: {
             label: 'Read the Priminfo FAQ (FOPH)',
             href: 'https://www.priminfo.admin.ch/en/faq',
@@ -1215,32 +1187,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       sentTitle: 'Message received',
       sentDescription: 'Our team can get in touch about your request.',
       linkCategories: { services: 'Services', company: 'Company', legal: 'Legal' },
-      serviceLinks: [
-        {
-          label: 'Health insurance',
-          href: '/services/assurance-sante',
-        },
-        {
-          label: 'Premium calculator',
-          href: '/calculator',
-        },
-        {
-          label: 'Car insurance',
-          href: '/services/assurance-voiture',
-        },
-        {
-          label: 'Household insurance',
-          href: '/services/assurance-habitation',
-        },
-        {
-          label: 'Life and pension',
-          href: '/services/assurance-vie',
-        },
-        {
-          label: 'Travel insurance',
-          href: '/services/assurance-voyage',
-        },
-      ],
       companyLinks: [
         { label: 'About us', href: '/about' },
         { label: 'Blog', href: '/blog' },
@@ -1742,8 +1688,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
           answer: 'Wählen Sie die Versicherung im Formular und beantworten Sie einige Fragen, etwa zu Fahrzeug oder Wohnung. COLOS meldet sich bei Ihnen; für diese Versicherungen wird keine Prämie automatisch berechnet.',
         },
         {
-          question: 'Bis wann muss ich die Krankenkasse für 2027 kündigen?',
-          answer: 'Für den Wechsel per 1. Januar 2027 muss die Kündigung bis zum 30. November 2026 bei der bisherigen Kasse eintreffen. Warten Sie nicht auf ein Beratungsgespräch.',
+          question: 'Bis wann muss ich die Krankenkasse kündigen?',
+          answer: 'Für den Wechsel per 1. Januar muss die Kündigung bis zum 30. November bei der bisherigen Kasse eintreffen. Warten Sie nicht auf ein Beratungsgespräch.',
           link: {
             label: 'FAQ von Priminfo (BAG) lesen',
             href: 'https://www.priminfo.admin.ch/de/faq',
@@ -1793,32 +1739,6 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       sentTitle: 'Nachricht erhalten',
       sentDescription: 'Unser Team kann Sie zu Ihrer Anfrage kontaktieren.',
       linkCategories: { services: 'Dienstleistungen', company: 'Unternehmen', legal: 'Rechtliches' },
-      serviceLinks: [
-        {
-          label: 'Krankenversicherung',
-          href: '/services/assurance-sante',
-        },
-        {
-          label: 'Prämienrechner',
-          href: '/calculator',
-        },
-        {
-          label: 'Autoversicherung',
-          href: '/services/assurance-voiture',
-        },
-        {
-          label: 'Hausratversicherung',
-          href: '/services/assurance-habitation',
-        },
-        {
-          label: 'Leben und Vorsorge',
-          href: '/services/assurance-vie',
-        },
-        {
-          label: 'Reiseversicherung',
-          href: '/services/assurance-voyage',
-        },
-      ],
       companyLinks: [
         { label: 'Über uns', href: '/about' },
         { label: 'Blog', href: '/blog' },
@@ -1864,8 +1784,8 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
       posts: [
         {
           id: 1,
-          title: 'Krankenkasse wechseln für 2027',
-          excerpt: 'Eingang der Kündigung bis 30. November 2026, Musterbrief, Wechsel per 1. Juli und Zusatzversicherungen: der Ratgeber Schritt für Schritt.',
+          title: 'Krankenkasse wechseln',
+          excerpt: 'Eingang der Kündigung bis 30. November, Musterbrief, Wechsel per 1. Juli und Zusatzversicherungen: der Ratgeber Schritt für Schritt.',
           image: '/images/blog-family.webp',
           date: '',
           category: 'Kassenwechsel',
@@ -2007,9 +1927,7 @@ const translations: Record<Exclude<Language, 'it'>, Translation> = {
   },
 }
 
-// Only routes with a prepared dictionary are registered for Italian.
 export function existingTranslation(lang: Language) {
-  if (lang === 'it') throw new Error('This page has no Italian edition')
   return translations[lang]
 }
-export default { ...translations, it: italian }
+export default translations

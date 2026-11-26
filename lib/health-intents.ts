@@ -35,7 +35,7 @@ const labels: Record<'fr' | 'de' | 'en', Labels> = {
   fr: {
     basic_health: 'Assurance maladie de base (LAMal)',
     supplementary_health: 'Assurance complémentaire santé',
-    premium_review: 'Vérifier ma prime maladie 2027',
+    premium_review: 'Vérifier ma prime maladie',
     franchise_model: 'Franchise ou modèle de soins',
     switch_health: 'Changer de caisse maladie',
     family_children: 'Assurance maladie famille et enfants',
@@ -52,7 +52,7 @@ const labels: Record<'fr' | 'de' | 'en', Labels> = {
   de: {
     basic_health: 'Grundversicherung (KVG)',
     supplementary_health: 'Zusatzversicherung',
-    premium_review: 'Krankenkassenprämie 2027 prüfen',
+    premium_review: 'Krankenkassenprämie prüfen',
     franchise_model: 'Franchise oder Versicherungsmodell',
     switch_health: 'Krankenkasse wechseln',
     family_children: 'Krankenkasse für Familie und Kinder',
@@ -69,7 +69,7 @@ const labels: Record<'fr' | 'de' | 'en', Labels> = {
   en: {
     basic_health: 'Basic health insurance (KVG/LAMal)',
     supplementary_health: 'Supplementary health insurance',
-    premium_review: 'Review my 2027 health premium',
+    premium_review: 'Review my health premium',
     franchise_model: 'Deductible or care model',
     switch_health: 'Switch health insurer',
     family_children: 'Family and children health insurance',
@@ -90,7 +90,7 @@ const groupLabels = {
   en: ['Health insurance', 'Other insurance'],
 }
 const pick = <T,>(record: Record<'fr' | 'de' | 'en', T>, lang: Language) =>
-  record[lang === 'it' ? 'en' : lang]
+  record[lang]
 
 export function healthIntentOptions(lang: Language) {
   return leadIntents.map((id) => ({ id, label: pick(labels, lang)[id] }))
@@ -132,6 +132,13 @@ const pageCategoryIntent: Record<string, LeadIntent> = {
 export function defaultIntent(category: string): LeadIntent | '' {
   if ((leadIntents as readonly string[]).includes(category)) return category as LeadIntent
   return pageCategoryIntent[category] ?? ''
+}
+
+// Only these broad product lines leave the form in measurement events.
+export function insuranceLine(category = '') {
+  const intent = defaultIntent(category)
+  if ((healthIntents as readonly string[]).includes(intent)) return 'health'
+  return (otherIntents as readonly string[]).includes(intent) ? intent : 'unspecified'
 }
 
 // Optional line-specific questions (no health data). Answers are appended to the message.

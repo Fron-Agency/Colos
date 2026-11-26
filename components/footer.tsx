@@ -1,7 +1,7 @@
 'use client'
 
 import { useLeadSubmission } from '@/hooks/use-lead-submission'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from '@/components/localized-link'
 import { MapPin, Phone, Mail, PaperclipIcon, CheckCircle } from 'lucide-react'
@@ -10,13 +10,28 @@ import { homeAnchors } from '@/lib/home-anchors'
 import { useLanguage } from './app-shell'
 import type { LeadForm } from '@/content/landing/types'
 import { defaultIntent, healthIntentOptions, intentGroups, intentQuestions } from '@/lib/health-intents'
+import { trackAcquisition } from '@/lib/gtm'
 import { regionBlockedMessage } from '@/lib/lead-geo'
+import { pageById, pages } from '@/lib/localized-routes'
+
+// Footer service links, generated from the registry: every insurance line (pageType 'service',
+// by `order`), with the health premium calculator right after health insurance.
+function serviceLinks(lang: Language) {
+  const lines = pages
+    .filter((page) => page.pageType === 'service')
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+  const calculator = pageById('calculator')
+  const ordered = lines.flatMap((page) => (page.id === 'health' && calculator ? [page, calculator] : [page]))
+  return ordered.flatMap((page) => {
+    const v = page.variants[lang]
+    return v ? [{ label: v.label ?? v.title, href: page.internal }] : []
+  })
+}
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
   en: 'English',
   de: 'Deutsch',
-  it: 'Italiano',
 }
 
 const initialForm = { firstName: '', email: '', phone: '', insurance: '', referralSource: '', message: '', postcode: '', topic: '' }
@@ -25,7 +40,6 @@ const extraFields: Record<Language, { postcode: string; choose: string; optional
   fr: { postcode: 'Code postal (facultatif)', choose: 'Sélectionnez (facultatif)', optional: 'facultatif', year: 'AAAA' },
   de: { postcode: 'Postleitzahl (optional)', choose: 'Bitte wählen (optional)', optional: 'optional', year: 'JJJJ' },
   en: { postcode: 'Postcode (optional)', choose: 'Please select (optional)', optional: 'optional', year: 'YYYY' },
-  it: { postcode: 'NPA (facoltativo)', choose: 'Selezioni (facoltativo)', optional: 'facoltativo', year: 'AAAA' },
 }
 
 const insuranceOptions = healthIntentOptions
@@ -51,12 +65,11 @@ export function Footer({
     fr: ['Veuillez compléter ce champ.', 'Veuillez saisir une adresse e-mail valide.'],
     de: ['Bitte füllen Sie dieses Feld aus.', 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'],
     en: ['Please complete this field.', 'Please enter a valid email address.'],
-    it: ['Compili questo campo.', 'Inserisca un indirizzo e-mail valido.'],
   }[lang]
   const ContactHeading = contactPage ? 'h1' : 'h2'
   const FormHeading = contactPage ? 'h2' : 'h3'
   const footerLinks = {
-    [locale.linkCategories.services]: locale.serviceLinks,
+    [locale.linkCategories.services]: serviceLinks(lang),
     [locale.linkCategories.company]: locale.companyLinks,
     [locale.linkCategories.legal]: locale.legalLinks,
   }
@@ -64,6 +77,7 @@ export function Footer({
   const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error' | 'region'>('idle')
   // Answers to the line-specific questions: option index (as string) or a year.
   const [answers, setAnswers] = useState<Record<string, string>>({})
+  const started = useRef(false)
   const questions = intentQuestions(form.insurance, lang)
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -96,6 +110,7 @@ export function Footer({
       }, insurance)
       setForm({ ...initialForm, insurance: defaultIntent(category) as string })
       setAnswers({})
+      started.current = false
       setStatus('sent')
     } catch (err) {
       setStatus(err instanceof Error && err.message === 'region_not_supported' ? 'region' : 'error')
@@ -104,7 +119,7 @@ export function Footer({
 
   const contactBand = (
       <div
-        id={part === 'contact' ? leadForm?.id ?? 'contact' : homeAnchors[lang].form === 'contact' ? undefined : homeAnchors[lang].form}
+        id={part === 'all' && homeAnchors[lang].form !== 'contact' ? homeAnchors[lang].form : undefined}
         className="scroll-mt-24 border-b border-white/10 bg-foreground text-white"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
@@ -168,9 +183,9 @@ export function Footer({
               </div>
             </div>
 
-            {/* Right: contact form */}
-            <div>
-              <FormHeading className="font-serif text-2xl text-white mb-2">{leadForm?.title ?? locale.formLabel}</FormHeading>
+            {/* The anchor leads directly to the form on mobile. */}
+            <div id={leadForm?.id} className="scroll-mt-24">
+              <FormHeading id="enquiry-form" className="scroll-mt-24 font-serif text-2xl text-white mb-2">{leadForm?.title ?? locale.formLabel}</FormHeading>
               <p className="mb-5 text-sm text-white/75">{leadForm?.description ?? locale.formDescription}</p>
               {status === 'sent' && (
                 <div role="status" className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
@@ -186,7 +201,13 @@ export function Footer({
                   {status === 'region' ? regionBlockedMessage[lang] : locale.errorMessage}
                 </p>
               )}
-              <form onInvalid={event => {
+              <form onChange={(event) => {
+                if (started.current) return
+                started.current = true
+                const field = event.target
+                const intent = field instanceof HTMLSelectElement && field.name === 'insurance' ? field.value : form.insurance
+                trackAcquisition('enquiry_start', 'consultation', intent)
+              }} onInvalid={event => {
                 const field = event.target as HTMLInputElement
                 field.setCustomValidity(field.validity.typeMismatch ? validation[1] : validation[0])
               }} onInput={event => {
@@ -219,7 +240,9 @@ export function Footer({
                   </select>
                 </div>
                 {questions.length > 0 && (
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <details className="rounded border border-white/20 p-3">
+                    <summary className="cursor-pointer text-sm">{{ fr: "Préciser ma demande (facultatif)", de: "Anfrage ergänzen (optional)", en: "Add enquiry details (optional)" }[lang]}</summary>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     {questions.map((q) => (
                       <div key={q.id} className="flex flex-col gap-1.5">
                         <label htmlFor={`contact-q-${q.id}`} className="text-xs text-white/75">
@@ -251,7 +274,8 @@ export function Footer({
                         )}
                       </div>
                     ))}
-                  </div>
+                    </div>
+                  </details>
                 )}
                 {leadForm && leadForm.topics.length > 0 && (
                   <div className="flex flex-col gap-1.5">
@@ -292,7 +316,7 @@ export function Footer({
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="contact-phone" className="text-xs text-white/75">
-                      {locale.phoneFieldLabel}
+                      {locale.phoneFieldLabel.replace(/\s*\*$/, '')} ({extra.optional})
                     </label>
                     <input
                       id="contact-phone"
@@ -300,7 +324,6 @@ export function Footer({
                       type="tel"
                       autoComplete="tel"
                       maxLength={32}
-                      required
                       value={form.phone}
                       onChange={(e) => setForm({...form, phone: e.target.value})}
                       placeholder={locale.phoneFieldPlaceholder}

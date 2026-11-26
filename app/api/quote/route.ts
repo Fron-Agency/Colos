@@ -1,6 +1,6 @@
 import { leadDetails, escapeHtml, attributionHtml, recordLead } from "../../../lib/lead-receipt";
 import { validateOrigin } from "../../../lib/api-sec";
-import { isSupportedCategory } from "../../../lib/health-intents";
+import { defaultIntent } from "../../../lib/health-intents";
 import { prisma } from "../../../lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "../../generated/prisma/client";
@@ -195,8 +195,8 @@ export async function POST(request: Request) {
     }
 
     const details = leadDetails(body.attribution, "calculator");
-    // COLOS only handles health insurance: reject other product categories.
-    if (!isSupportedCategory(details.insurance_category)) {
+    // The premium calculator handles compulsory basic health coverage.
+    if (defaultIntent(details.insurance_category) !== "basic_health") {
       return NextResponse.json(
         { error: "Unsupported insurance category" },
         { status: 400 }

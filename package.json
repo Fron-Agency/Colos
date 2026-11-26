@@ -10,7 +10,15 @@
     "lint": "eslint",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "typecheck": "tsc --noEmit",
+    "registry:index": "jiti scripts/seo/build-index.ts",
+    "seo:validate": "jiti scripts/seo/validate.ts",
+    "seo:test": "jiti scripts/seo/test.ts",
+    "seo:check": "jiti scripts/seo/check-live.ts",
+    "seo:report": "jiti scripts/seo/report.ts",
+    "seo:gsc": "jiti scripts/seo/gsc.ts",
+    "content:plan": "jiti scripts/seo/plan.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
