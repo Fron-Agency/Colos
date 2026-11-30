@@ -122,6 +122,15 @@ test('Organic attribution excludes paid clicks and tagged local listings', () =>
   assert.equal(acquisitionSource('', '', '', 'google.ch.example.net'), 'referral')
 })
 
+test('Paid campaign signals take precedence over organic search and Google Business Profile', () => {
+  for (const medium of ['CPC', 'ppc', 'paid_search', 'display', 'cpm']) {
+    assert.equal(acquisitionSource('Google', medium, 'gbp_renens', 'www.google.ch'), 'paid', medium)
+  }
+  assert.equal(acquisitionSource('google', 'organic', 'gbp_renens', 'www.google.ch', true), 'paid')
+  assert.equal(acquisitionSource('google', 'organic', 'gbp_renens', 'www.google.ch'), 'google_business_profile')
+  assert.equal(acquisitionSource('google', 'organic', '', 'www.google.ch'), 'google_organic')
+})
+
 test('A proposal requires a supported product and a customer journey', () => {
   assert.equal(planProposal({ ...proposal, category: 'unsupported' }, base).outcome, 'MANUAL_REVIEW_REQUIRED')
   assert.equal(planProposal({ ...proposal, business: { ...proposal.business, customerJourney: '' } }, base).outcome, 'MANUAL_REVIEW_REQUIRED')
