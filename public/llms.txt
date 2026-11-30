@@ -1,0 +1,33 @@
+# Colos
+
+> COLOS SA is a Swiss insurance broker that helps individuals and families in Switzerland understand their policies, compare coverage and request advice.
+
+## Main insurance services (French)
+
+- [Assurance maladie](https://colos.ch/services/assurance-sante) — Swiss compulsory basic health insurance (LAMal), benefits and care models.
+- [Assurance voiture](https://colos.ch/services/assurance-voiture) — Motor liability and partial or comprehensive cover for vehicles.
+- [Assurance ménage](https://colos.ch/services/assurance-habitation) — Household contents insurance for personal belongings in the home.
+- [Responsabilité civile privée](https://colos.ch/assurance-responsabilite-civile-privee) — Personal liability for damage or injury caused to others.
+- [Assurance vie et prévoyance](https://colos.ch/services/assurance-vie) — Life insurance, family protection and third-pillar retirement provision.
+- [Protection juridique](https://colos.ch/services/assurance-protection-juridique) — Legal expenses insurance for private and road traffic disputes.
+- [Assurance voyage](https://colos.ch/services/assurance-voyage) — Trip cancellation and assistance cover while travelling.
+- [Assurance animaux](https://colos.ch/services/assurance-animaux) — Insurance for veterinary expenses for dogs and cats.
+
+## Important pages (French)
+
+- [À propos de COLOS SA](https://colos.ch/a-propos) — Company background and approach to insurance advice.
+- [Nos assurances](https://colos.ch/assurances) — Overview of the insurance lines available through Colos.
+- [Calculateur de primes maladie](https://colos.ch/calculateur) — Compare indicative Swiss basic health insurance premiums by location, age, deductible and accident cover.
+- [Contacter Colos](https://colos.ch/contact) — Contact details and enquiry form for insurance advice.
+
+## Official website and language versions
+
+- [Français — accueil](https://colos.ch/) — Official homepage and entry point for the default French edition.
+- [Deutsch — Startseite](https://colos.ch/de/) — German-language homepage, insurance services and advice.
+- [English — homepage](https://colos.ch/en/) — English-language homepage, insurance services and advice.
+
+## Additional resources (French)
+
+- [Assurance maladie pour les nouveaux arrivants](https://colos.ch/assurance-maladie-nouveaux-arrivants) — A guide to arranging health insurance when moving to Switzerland.
+- [Choisir une franchise](https://colos.ch/franchise-assurance-maladie) — How to compare deductible options for basic health insurance.
+- [Mentions légales](https://colos.ch/mentions-legales) — Company identity, registered address and registration details.
