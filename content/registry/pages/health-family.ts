@@ -52,6 +52,19 @@ export const page: PageDefinition = {
       body: "family/en",
       updated: "2026-11-25",
       reviewBy: "2027-09-30"
+    },
+    it: {
+      path: "/it/assicurazione-malattia-famiglia",
+      title: "Assicurazione malattia per la famiglia | COLOS",
+      description: "Confronti le assicurazioni malattia di genitori e figli: premi, franchigie, modelli e scelte adatte a ogni membro della famiglia.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "COLOS-5P FR-4/5 family",
+      body: "family/it",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-30",
+      label: "Assicurazione malattia per la famiglia"
     }
   }
 }
@@ -86,6 +99,12 @@ export const seo: PageSeo = {
       primary: "family health insurance switzerland",
       secondary: [
         "health insurance for children switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione malattia famiglia",
+      secondary: [
+        "assicurazione malattia figli"
       ]
     }
   },

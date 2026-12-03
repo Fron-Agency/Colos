@@ -32,6 +32,15 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/protezione-dei-dati",
+      title: "Informativa sulla protezione dei dati",
+      description: "Come COLOS SA tratta i dati personali trasmessi sul suo sito e nei suoi moduli.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03"
     }
   }
 }
@@ -58,6 +67,10 @@ export const seo: PageSeo = {
     },
     en: {
       primary: "colos privacy policy",
+      secondary: []
+    },
+    it: {
+      primary: "colos protezione dei dati",
       secondary: []
     }
   }

@@ -50,6 +50,13 @@ const premiumSource = {
     official: 'Open Priminfo (FOPH)',
     href: 'https://www.priminfo.admin.ch/en/praemien',
   },
+  it: {
+    heading: 'Premi 2027 dell’assicurazione di base',
+    body: 'Il nostro calcolatore riprende i premi pubblicati su Priminfo, il confronto ufficiale dell’Ufficio federale della sanità pubblica (UFSP). Gli importi sono indicativi: fa fede solo l’offerta dell’assicuratore.',
+    calculator: 'Confrontare i premi',
+    official: 'Consultare Priminfo (UFSP)',
+    href: 'https://www.priminfo.admin.ch/it/praemien',
+  },
 }
 
 export default async function Services() {

@@ -27,7 +27,7 @@ const navLinks = (locale: Translation['navigation']) => [
 export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnquiry } : NavbarProps) {
   const locale = translations[lang].navigation
   const action = calculatorPage ? '#calculator' : hasEnquiry ? '#enquiry-form' : '/contact'
-  const actionLabel = calculatorPage ? locale.calculator : { fr: 'Demander conseil', de: 'Beratung anfragen', en: 'Request advice' }[lang]
+  const actionLabel = calculatorPage ? locale.calculator : { fr: 'Demander conseil', de: 'Beratung anfragen', en: 'Request advice', it: 'Richiedere una consulenza' }[lang]
   const navItems = navLinks(locale).filter(({ href }) => {
     const page = pageFor(href)
     return page && available(page, lang)

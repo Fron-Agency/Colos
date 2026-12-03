@@ -10,7 +10,7 @@ export const page: PageDefinition = {
     "car",
     "switch-car"
   ],
-  partialCluster: "DE/EN remain drafts pending demand and owner review. The existing FR page handles vehicle quote requests and the service page owns cover comparisons.",
+  partialCluster: "DE/EN/IT remain drafts pending demand and owner review. The existing FR page handles vehicle quote requests and the service page owns cover comparisons.",
   indexable: true,
   locales: {
     fr: {
@@ -48,6 +48,18 @@ export const page: PageDefinition = {
       document: "FR-04",
       body: "car-quote/en",
       updated: "2026-11-26"
+    },
+    it: {
+      path: "/it/preventivo-assicurazione-auto",
+      title: "Preventivo assicurazione auto in Svizzera | COLOS",
+      description: "Richieda un preventivo di assicurazione auto in Svizzera. Responsabilità civile, casco parziale o totale: presenti a COLOS il Suo veicolo e le Sue esigenze.",
+      status: "draft",
+      origin: "translation",
+      translationReview: "ai",
+      document: "FR-04",
+      body: "car-quote/it",
+      updated: "2026-12-03",
+      label: "Preventivo assicurazione auto"
     }
   }
 }
@@ -82,6 +94,12 @@ export const seo: PageSeo = {
     en: {
       primary: "car insurance quote switzerland",
       secondary: []
+    },
+    it: {
+      primary: "preventivo assicurazione auto",
+      secondary: [
+        "offerta assicurazione auto"
+      ]
     }
   },
   overlaps: [

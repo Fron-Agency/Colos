@@ -130,7 +130,7 @@ export function combineHousehold<T extends PremiumRowLike>(
   )
 }
 
-type Lang = 'fr' | 'de' | 'en'
+type Lang = 'fr' | 'de' | 'en' | 'it'
 
 export const householdText: Record<
   Lang,
@@ -274,5 +274,42 @@ export const householdText: Record<
       'Basic health insurance premiums published on Priminfo (FOPH) for your profile. Indicative amounts: only the insurer’s offer is binding.',
     sourceLink: 'Priminfo (FOPH)',
     sourceUrl: 'https://www.priminfo.admin.ch/en/praemien',
+  },
+  it: {
+    personsHeading: 'Persone da assicurare',
+    personsSubtext:
+      'Aggiunga il Suo partner, i Suoi figli o i Suoi genitori per confrontare tutta la famiglia.',
+    person: 'Persona {n}',
+    relationLabel: 'Relazione',
+    relations: {
+      SELF: 'Io',
+      PARTNER: 'Coniuge / partner',
+      CHILD: 'Figlio/a',
+      PARENT: 'Madre / padre',
+      SIBLING: 'Fratello / sorella',
+      OTHER: 'Altro',
+    },
+    firstNameLabel: 'Nome (facoltativo)',
+    firstNamePlaceholder: 'p. es. Maria',
+    accidentLabel: 'Copertura infortuni',
+    yes: 'Sì',
+    no: 'No',
+    franchiseLabel: 'Franchigia',
+    childTariff: 'Tariffa per bambini',
+    addPerson: 'Aggiungere un’altra persona',
+    removePerson: 'Rimuovere',
+    maxPersons: 'Al massimo {n} persone.',
+    householdTotal: 'Totale per {n} persone',
+    breakdown: 'Dettaglio per persona',
+    noCommonOffers: 'Nessuna offerta copre tutte le persone con queste impostazioni.',
+    continueHeading: 'Chi desidera ricevere un’offerta?',
+    continueHint:
+      'Selezioni le persone che proseguono con la richiesta d’assicurazione (almeno una).',
+    continueRequired: 'Selezioni almeno una persona.',
+    continuingTotal: 'Totale delle persone selezionate',
+    sourceNote:
+      'Premi dell’assicurazione di base pubblicati su Priminfo (UFSP) per il Suo profilo. Importi indicativi: fa fede solo l’offerta dell’assicuratore.',
+    sourceLink: 'Priminfo (UFSP)',
+    sourceUrl: 'https://www.priminfo.admin.ch/it/praemien',
   },
 }

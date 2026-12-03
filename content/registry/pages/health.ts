@@ -63,6 +63,17 @@ export const page: PageDefinition = {
         "/en/insurance/health-insurance"
       ],
       label: "Health insurance"
+    },
+    it: {
+      path: "/it/assicurazione-malattia",
+      title: "Assicurazione di base LAMal: prestazioni e modelli",
+      description: "Confronti i modelli assicurativi e la franchigia della Sua assicurazione di base. Esamini separatamente le Sue esigenze di assicurazione complementare.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-06",
+      updated: "2026-12-03",
+      label: "Assicurazione malattia"
     }
   }
 }
@@ -102,6 +113,14 @@ export const seo: PageSeo = {
       secondary: [
         "health insurance switzerland",
         "basic health insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "consulenza assicurazione malattia",
+      secondary: [
+        "assicurazione malattia svizzera",
+        "assicurazione di base lamal",
+        "assicurazione complementare"
       ]
     }
   }

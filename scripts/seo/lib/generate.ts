@@ -21,7 +21,7 @@ export function bodyRefs() {
   return readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .flatMap((d) =>
-      ['fr', 'de', 'en'].filter((l) => existsSync(join(dir, d.name, l + '.ts'))).map((l) => `${d.name}/${l}`),
+      ['fr', 'de', 'en', 'it'].filter((l) => existsSync(join(dir, d.name, l + '.ts'))).map((l) => `${d.name}/${l}`),
     )
     .sort()
 }

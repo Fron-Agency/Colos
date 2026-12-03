@@ -51,6 +51,19 @@ export const page: PageDefinition = {
       body: "newcomers/en",
       updated: "2026-11-25",
       reviewBy: "2027-09-30"
+    },
+    it: {
+      path: "/it/assicurazione-malattia-nuovi-arrivati",
+      title: "Cassa malati per nuovi arrivati in Svizzera | COLOS",
+      description: "Si trasferisce in Svizzera? Capisca i Suoi obblighi LAMal, i termini e le opzioni di cassa malati. Prepari la Sua richiesta di consulenza a COLOS.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "COLOS-5P FR-1/5 newcomers",
+      body: "newcomers/it",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-30",
+      label: "Assicurazione malattia per nuovi arrivati"
     }
   }
 }
@@ -87,6 +100,13 @@ export const seo: PageSeo = {
       secondary: [
         "health insurance moving to switzerland",
         "expat health insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "cassa malati nuovi arrivati svizzera",
+      secondary: [
+        "assicurazione malattia trasferimento in svizzera",
+        "lamal termine 3 mesi"
       ]
     }
   },

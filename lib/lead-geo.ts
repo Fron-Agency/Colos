@@ -45,4 +45,5 @@ export const regionBlockedMessage = {
   fr: 'Les demandes en ligne sont acceptées uniquement depuis la Suisse et les pays européens voisins. Si vous êtes à l’étranger ou utilisez un VPN, appelez-nous au +41 21 552 60 22 ou écrivez à info@colos.ch.',
   de: 'Online-Anfragen sind nur aus der Schweiz und den umliegenden europäischen Ländern möglich. Wenn Sie im Ausland sind oder ein VPN nutzen, rufen Sie uns an (+41 21 552 60 22) oder schreiben Sie an info@colos.ch.',
   en: 'Online requests are accepted only from Switzerland and nearby European countries. If you are abroad or using a VPN, call us on +41 21 552 60 22 or email info@colos.ch.',
+  it: 'Le richieste online sono accettate solo dalla Svizzera e dai Paesi europei vicini. Se si trova all’estero o utilizza una VPN, ci chiami al +41 21 552 60 22 o scriva a info@colos.ch.',
 }

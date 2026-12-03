@@ -48,6 +48,16 @@ export const page: PageDefinition = {
         "/en/insurance/travel-insurance"
       ],
       label: "Travel insurance"
+    },
+    it: {
+      path: "/it/assicurazione-viaggio",
+      title: "Assicurazione viaggio in Svizzera",
+      description: "Confronti l’annullamento prima della partenza e l’assistenza sul posto in base alla destinazione, alle prenotazioni e alla durata del viaggio.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03",
+      label: "Assicurazione viaggio"
     }
   }
 }
@@ -84,6 +94,13 @@ export const seo: PageSeo = {
       primary: "travel insurance switzerland",
       secondary: [
         "trip cancellation insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione viaggio",
+      secondary: [
+        "assicurazione annullamento",
+        "assistenza viaggio"
       ]
     }
   }

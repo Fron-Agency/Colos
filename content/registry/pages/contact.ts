@@ -29,6 +29,15 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/contatti",
+      title: "Contattare COLOS SA",
+      description: "Ponga la Sua domanda sulle assicurazioni (malattia, auto, economia domestica, previdenza…) o chiami il nostro team al +41 21 552 60 22.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03"
     }
   }
 }
@@ -57,6 +66,10 @@ export const seo: PageSeo = {
     },
     en: {
       primary: "colos contact",
+      secondary: []
+    },
+    it: {
+      primary: "contatti colos",
       secondary: []
     }
   }

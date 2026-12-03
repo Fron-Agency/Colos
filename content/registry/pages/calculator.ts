@@ -46,6 +46,17 @@ export const page: PageDefinition = {
       reviewBy: "2027-09-01",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/calcolatore-premi",
+      title: "Calcolatore dei premi di cassa malati 2027",
+      description: "Confronti i premi dell’assicurazione di base in base al luogo di domicilio, all’anno di nascita e alla franchigia.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-01",
+      label: "Calcolatore dei premi"
     }
   }
 }
@@ -82,6 +93,13 @@ export const seo: PageSeo = {
       primary: "swiss health insurance premium calculator",
       secondary: [
         "compare health insurance premiums switzerland"
+      ]
+    },
+    it: {
+      primary: "calcolatore premi cassa malati",
+      secondary: [
+        "confronto premi lamal",
+        "premi cassa malati 2027"
       ]
     }
   }

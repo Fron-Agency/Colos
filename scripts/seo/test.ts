@@ -32,6 +32,7 @@ const words: Record<Locale, string> = {
   fr: 'moto scooter permis cylindrée équipement casque vol garage',
   de: 'Motorrad Roller Ausweis Hubraum Ausrüstung Helm Diebstahl Garage',
   en: 'motorcycle scooter licence engine equipment helmet theft garage',
+  it: 'moto scooter licenza cilindrata equipaggiamento casco furto garage',
 }
 const fixtureBody = (lang: Locale): LandingBody => {
   const w = words[lang]
@@ -49,6 +50,7 @@ const kw: Proposal['keywords'] = {
   fr: { primary: 'assurance moto', secondary: ['assurance scooter'] },
   de: { primary: 'Motorradversicherung', secondary: ['Rollerversicherung'] },
   en: { primary: 'motorcycle insurance switzerland', secondary: [] },
+  it: { primary: 'assicurazione moto', secondary: [] },
 }
 const proposal: Proposal = {
   id: 'fixture-motorcycle',
@@ -99,7 +101,7 @@ const fixtureSeo: PageSeo = {
   conversionObjective: 'Car request form',
   geographicScope: 'CH',
   ownership: 'preliminary',
-  keywords: { fr: { primary: kw.fr!.primary, secondary: kw.fr!.secondary! }, de: { primary: kw.de!.primary, secondary: kw.de!.secondary! }, en: { primary: kw.en!.primary, secondary: [] } },
+  keywords: { fr: { primary: kw.fr!.primary, secondary: kw.fr!.secondary! }, de: { primary: kw.de!.primary, secondary: kw.de!.secondary! }, en: { primary: kw.en!.primary, secondary: [] }, it: { primary: kw.it!.primary, secondary: [] } },
 }
 const fixtureBodies = Object.fromEntries(locales.map((l) => [`fixture-motorcycle/${l}`, fixtureBody(l)]))
 
@@ -136,23 +138,23 @@ test('A proposal requires a supported product and a customer journey', () => {
   assert.equal(planProposal({ ...proposal, business: { ...proposal.business, customerJourney: '' } }, base).outcome, 'MANUAL_REVIEW_REQUIRED')
 })
 
-test('A: new distinct page → one ID, 3 slugs, 3 canonicals, reciprocal hreflang, 3 sitemap entries', () => {
+test('A: new distinct page → one ID, 4 slugs, 4 canonicals, reciprocal hreflang, 4 sitemap entries', () => {
   const plan = planProposal(proposal, base)
   assert.equal(plan.outcome, 'CREATE_NEW_PAGE', plan.reasons.join('\n'))
-  assert.deepEqual(plan.paths, { fr: '/assurance-moto', de: '/de/motorradversicherung', en: '/en/motorcycle-insurance-switzerland' })
+  assert.deepEqual(plan.paths, { fr: '/assurance-moto', de: '/de/motorradversicherung', en: '/en/motorcycle-insurance-switzerland', it: '/it/assicurazione-moto' })
   const c = ctxWith({ defs: [fixturePage()], seo: [fixtureSeo], bodies: fixtureBodies })
   assert.deepEqual(codes(c, proposal.id), [])
   const page = toPages(c.defs).find((p) => p.id === proposal.id)!
   const alt = alternatesFor(page)
-  assert.deepEqual(Object.keys(alt).sort(), ['de-CH', 'en-CH', 'fr-CH', 'x-default'])
+  assert.deepEqual(Object.keys(alt).sort(), ['de-CH', 'en-CH', 'fr-CH', 'it-CH', 'x-default'])
   for (const l of locales) assert.equal(alt[l + '-CH'], absoluteUrl(page.variants[l]!.path)) // self canonical = cluster entry
   assert.equal(alt['x-default'], absoluteUrl('/assurance-moto'))
   const urls = sitemapEntries(toPages(c.defs)).map((e) => e.url)
   for (const l of locales) assert(urls.includes(absoluteUrl(page.variants[l]!.path)))
-  assert.equal(urls.length, sitemapEntries(toPages(base.defs)).length + 3)
+  assert.equal(urls.length, sitemapEntries(toPages(base.defs)).length + 4)
   // Localized internal link targets come from the related page ID, per locale.
   const car = c.defs.find((d) => d.id === 'car')!
-  assert.deepEqual(locales.map((l) => car.locales[l]!.path), ['/services/assurance-voiture', '/de/autoversicherung', '/en/car-insurance'])
+  assert.deepEqual(locales.map((l) => car.locales[l]!.path), ['/services/assurance-voiture', '/de/autoversicherung', '/en/car-insurance', '/it/assicurazione-auto'])
 })
 
 test('B: duplicate keyword ownership is rejected', () => {
@@ -170,7 +172,7 @@ test('C: keyword variation of the switching page → update existing / review', 
       ...proposal,
       id: 'krankenkassenwechsel',
       intentGroup: 'health.switch-2027',
-      keywords: { fr: { primary: 'changement de caisse maladie' }, de: { primary: 'Krankenkassenwechsel' }, en: { primary: 'switching health insurance' } },
+      keywords: { fr: { primary: 'changement de caisse maladie' }, de: { primary: 'Krankenkassenwechsel' }, en: { primary: 'switching health insurance' }, it: { primary: 'cambio di cassa malati' } },
     },
     base,
   )

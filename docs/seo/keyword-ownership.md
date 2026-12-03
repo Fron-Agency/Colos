@@ -18,7 +18,7 @@ Translations of the same concept do not compete. Only pages within one locale ar
 | One owner per primary keyword per locale and scope | `DUPLICATE_KEYWORD_OWNER`, error |
 | One owner per intent group and scope | `DUPLICATE_INTENT_OWNER`, error |
 | Every published indexable variant has a primary keyword | `MISSING_PRIMARY_KEYWORD`, error |
-| FR/DE/EN keywords of one concept express the same concept | `CLUSTER_KEYWORD_MISMATCH`, warning |
+| FR/DE/EN/IT keywords of one concept express the same concept | `CLUSTER_KEYWORD_MISMATCH`, warning |
 | Similar primary keywords in one locale (token Jaccard ≥ 0.6) | warning; planner returns `MANUAL_REVIEW_REQUIRED` |
 | Similar body content in the same insurance line (TF-IDF cosine ≥ 0.52 needs review, ≥ 0.62 is high risk), or ≥ 3 near-identical FAQ questions | `POSSIBLE_CANNIBALIZATION` / `OVERLAP_UNRESOLVED`, warning |
 
@@ -34,7 +34,7 @@ Similarity is a review signal, not proof of Google cannibalization. Warnings nev
 |---|---|---|
 | `health-quote` (DE-09) ~ `health` (DE-06) | MERGE_CANDIDATE | FR/EN quote pages held as drafts. DE content cosine 0.57–0.79; repeated FAQs. Needs a decision: sharpen DE-09 into a short "check an offer" page, or 301 it into DE-06. |
 | `health-quote` ~ `calculator` | MANUAL_REVIEW | The calculator's DE meta also invites an "Offerte". |
-| `car-quote` (FR-04) ~ `car` (DE-02) | MERGE_CANDIDATE | DE/EN car quote pages held as drafts. Same sections and FAQs. |
+| `car-quote` (FR-04) ~ `car` (DE-02) | MERGE_CANDIDATE | DE/EN/IT car quote pages held as drafts. Same sections and FAQs. |
 | `travel-quote` ~ `travel` | DISTINCT | The service page is the short overview; the quote page is the trip-based guide. |
 | `switch-car` ~ `car`, `switch-health` ~ `health` | DISTINCT | Switching process, deadlines and letter. |
 | `liability` ~ `household` | DISTINCT | Third-party damage vs own belongings. |

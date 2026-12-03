@@ -55,6 +55,17 @@ export const page: PageDefinition = {
         "/en/insurance/car-insurance"
       ],
       label: "Car insurance"
+    },
+    it: {
+      path: "/it/assicurazione-auto",
+      title: "Assicurazione auto in Svizzera",
+      description: "Confronti la RC auto e le coperture casco in base al valore della Sua auto, al finanziamento e alla franchigia.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-02",
+      updated: "2026-12-03",
+      label: "Assicurazione auto"
     }
   }
 }
@@ -94,6 +105,14 @@ export const seo: PageSeo = {
       secondary: [
         "compare car insurance switzerland",
         "comprehensive car insurance"
+      ]
+    },
+    it: {
+      primary: "assicurazione auto",
+      secondary: [
+        "confrontare assicurazione auto",
+        "casco totale",
+        "casco parziale"
       ]
     }
   }

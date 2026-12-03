@@ -51,6 +51,19 @@ export const page: PageDefinition = {
       body: "franchise/en",
       updated: "2026-11-25",
       reviewBy: "2027-09-30"
+    },
+    it: {
+      path: "/it/franchigia-assicurazione-malattia",
+      title: "Franchigia cassa malati: CHF 300 o 2’500? | COLOS",
+      description: "Franchigia di CHF 300 o 2500 in Svizzera? Confronti premio, aliquota percentuale e rischio di spese mediche con esempi chiari. Chieda consiglio a COLOS.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "COLOS-5P FR-3/5 franchise",
+      body: "franchise/it",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-30",
+      label: "Franchigia dell’assicurazione malattia"
     }
   }
 }
@@ -87,6 +100,13 @@ export const seo: PageSeo = {
       primary: "swiss health insurance deductible",
       secondary: [
         "deductible 300 vs 2500 switzerland"
+      ]
+    },
+    it: {
+      primary: "franchigia cassa malati",
+      secondary: [
+        "franchigia 300 o 2500",
+        "aliquota percentuale cassa malati"
       ]
     }
   }

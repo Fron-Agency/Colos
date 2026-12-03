@@ -10,7 +10,7 @@ export const page: PageDefinition = {
     "health",
     "calculator"
   ],
-  partialCluster: "FR/EN remain drafts pending demand and owner review. The DE page handles personal offer enquiries, while the calculator shows premium results.",
+  partialCluster: "FR/EN/IT remain drafts pending demand and owner review. The DE page handles personal offer enquiries, while the calculator shows premium results.",
   indexable: true,
   locales: {
     fr: {
@@ -51,6 +51,19 @@ export const page: PageDefinition = {
       body: "health-quote/en",
       updated: "2026-11-26",
       reviewBy: "2027-09-01"
+    },
+    it: {
+      path: "/it/offerta-assicurazione-malattia",
+      title: "Richiedere un’offerta di assicurazione malattia | COLOS",
+      description: "Richiedere un’offerta di assicurazione malattia: esaminare l’assicurazione di base o complementare, capire i premi e ottenere una consulenza personalizzata da COLOS.",
+      status: "draft",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-09",
+      body: "health-quote/it",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-01",
+      label: "Offerta di assicurazione malattia"
     }
   }
 }
@@ -86,6 +99,12 @@ export const seo: PageSeo = {
       primary: "health insurance quote switzerland",
       secondary: [
         "swiss health insurance offer"
+      ]
+    },
+    it: {
+      primary: "offerta assicurazione malattia",
+      secondary: [
+        "preventivo cassa malati"
       ]
     }
   },

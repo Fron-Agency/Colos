@@ -143,7 +143,7 @@ for (const p of pages)
       if (r.status !== 308 || to !== v.path) fail(`alias ${a}: ${r.status} -> ${to} (expected 308 -> ${v.path})`)
     }
   }
-for (const path of ['/this-page-does-not-exist', '/de/does-not-exist', '/en/does-not-exist', '/it/', '/advice/health-family', '/de/services/assurance-sante']) {
+for (const path of ['/this-page-does-not-exist', '/de/does-not-exist', '/en/does-not-exist', '/it/does-not-exist', '/advice/health-family', '/de/services/assurance-sante']) {
   const r = await get(path)
   if (r.status !== 404) fail(`${path}: HTTP ${r.status} (expected 404)`)
   else if (path.startsWith('/de/') && !/lang="de-CH"/.test(r.body)) fail(`${path}: 404 page not in German`)

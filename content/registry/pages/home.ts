@@ -38,6 +38,16 @@ export const page: PageDefinition = {
       aliases: [
         "/en"
       ]
+    },
+    it: {
+      path: "/it/",
+      title: "Broker assicurativo in Svizzera: malattia, auto, casa | COLOS",
+      description: "Confronti online i premi malattia 2027 e chieda una consulenza per l’assicurazione auto, economia domestica, RC, 3° pilastro, protezione giuridica, viaggio o animali.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03",
+      label: "Broker assicurativo in Svizzera"
     }
   }
 }
@@ -74,6 +84,12 @@ export const seo: PageSeo = {
       primary: "insurance broker switzerland",
       secondary: [
         "insurance advice switzerland"
+      ]
+    },
+    it: {
+      primary: "broker assicurativo svizzera",
+      secondary: [
+        "consulenza assicurativa"
       ]
     }
   }

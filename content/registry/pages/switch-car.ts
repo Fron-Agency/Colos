@@ -47,6 +47,18 @@ export const page: PageDefinition = {
       document: "DE-10",
       body: "switch-car/en",
       updated: "2026-11-26"
+    },
+    it: {
+      path: "/it/cambiare-assicurazione-auto",
+      title: "Cambiare assicurazione auto in Svizzera | COLOS",
+      description: "Cambiare assicurazione auto in Svizzera: termini di disdetta, aumento del premio, cambio di veicolo e modello di lettera. Esamini le Sue possibilità con COLOS.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-10",
+      body: "switch-car/it",
+      updated: "2026-12-03",
+      label: "Cambiare assicurazione auto"
     }
   }
 }
@@ -83,6 +95,12 @@ export const seo: PageSeo = {
       primary: "switch car insurance switzerland",
       secondary: [
         "cancel car insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "cambiare assicurazione auto",
+      secondary: [
+        "disdire assicurazione auto"
       ]
     }
   },

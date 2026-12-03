@@ -51,6 +51,19 @@ export const page: PageDefinition = {
       body: "models/en",
       updated: "2026-11-25",
       reviewBy: "2027-09-30"
+    },
+    it: {
+      path: "/it/modelli-assicurazione-malattia",
+      title: "Modelli di cassa malati: HMO, Telmed 2027 | COLOS",
+      description: "Modello standard, medico di famiglia, HMO, telemedicina o farmacia? Capisca le regole e le categorie 2027 per scegliere meglio la Sua LAMal.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "COLOS-5P FR-5/5 models",
+      body: "models/it",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-30",
+      label: "Modelli di assicurazione malattia"
     }
   }
 }
@@ -90,6 +103,14 @@ export const seo: PageSeo = {
       secondary: [
         "hmo model switzerland",
         "telmed model switzerland"
+      ]
+    },
+    it: {
+      primary: "modelli cassa malati",
+      secondary: [
+        "modello hmo",
+        "modello telmed",
+        "modello medico di famiglia"
       ]
     }
   }

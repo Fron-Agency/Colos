@@ -32,6 +32,7 @@ const langLabels: Record<Language, string> = {
   fr: 'Français',
   en: 'English',
   de: 'Deutsch',
+  it: 'Italiano',
 }
 
 const initialForm = { firstName: '', email: '', phone: '', insurance: '', referralSource: '', message: '', postcode: '', topic: '' }
@@ -40,6 +41,7 @@ const extraFields: Record<Language, { postcode: string; choose: string; optional
   fr: { postcode: 'Code postal (facultatif)', choose: 'Sélectionnez (facultatif)', optional: 'facultatif', year: 'AAAA' },
   de: { postcode: 'Postleitzahl (optional)', choose: 'Bitte wählen (optional)', optional: 'optional', year: 'JJJJ' },
   en: { postcode: 'Postcode (optional)', choose: 'Please select (optional)', optional: 'optional', year: 'YYYY' },
+  it: { postcode: 'NPA (facoltativo)', choose: 'Selezioni (facoltativo)', optional: 'facoltativo', year: 'AAAA' },
 }
 
 const insuranceOptions = healthIntentOptions
@@ -65,6 +67,7 @@ export function Footer({
     fr: ['Veuillez compléter ce champ.', 'Veuillez saisir une adresse e-mail valide.'],
     de: ['Bitte füllen Sie dieses Feld aus.', 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'],
     en: ['Please complete this field.', 'Please enter a valid email address.'],
+    it: ['Compili questo campo.', 'Inserisca un indirizzo e-mail valido.'],
   }[lang]
   const ContactHeading = contactPage ? 'h1' : 'h2'
   const FormHeading = contactPage ? 'h2' : 'h3'
@@ -241,7 +244,7 @@ export function Footer({
                 </div>
                 {questions.length > 0 && (
                   <details className="rounded border border-white/20 p-3">
-                    <summary className="cursor-pointer text-sm">{{ fr: "Préciser ma demande (facultatif)", de: "Anfrage ergänzen (optional)", en: "Add enquiry details (optional)" }[lang]}</summary>
+                    <summary className="cursor-pointer text-sm">{{ fr: "Préciser ma demande (facultatif)", de: "Anfrage ergänzen (optional)", en: "Add enquiry details (optional)", it: "Precisare la mia richiesta (facoltativo)" }[lang]}</summary>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     {questions.map((q) => (
                       <div key={q.id} className="flex flex-col gap-1.5">

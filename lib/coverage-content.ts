@@ -56,6 +56,22 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
+    it: {
+      compare:
+        'Le prestazioni dell’assicurazione obbligatoria delle cure medico-sanitarie (LAMal) sono stabilite dalla legge. Il modello precisa in particolare chi contattare per primo. Confronti il premio e i costi a Suo carico in base alla franchigia, nonché l’accesso agli studi medici che Le interessano.',
+      prepare:
+        'Prepari il Comune di domicilio, la Sua franchigia e il nome del modello attuale. Per una complementare (LCA) esamini separatamente le prestazioni, le riserve e la conferma di ammissione prima di disdire.',
+      faq: [
+        [
+          'Devo trasferire la complementare insieme all’assicurazione di base?',
+          'Può avere due assicuratori diversi. La disdetta dell’assicurazione di base non disdice la complementare.',
+        ],
+        [
+          'Il medico di famiglia è sempre accettato?',
+          'Chieda se il Suo studio medico fa parte della rete del modello scelto prima di confermare il cambiamento.',
+        ],
+      ],
+    },
   },
   car: {
     fr: {
@@ -106,6 +122,22 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
+    it: {
+      compare:
+        'La RC veicoli a motore copre, nei limiti del contratto, i danni causati a terzi. Per la propria auto, distingua la casco parziale (per esempio furto o grandine) dalla copertura collisione. Le confronti con la stessa franchigia e la stessa base di indennizzo.',
+      prepare:
+        'Per richiedere un preventivo indichi il modello, l’anno della prima messa in circolazione, l’uso e il tipo di finanziamento. In caso di leasing, verifichi le esigenze del locatore prima di scegliere la casco.',
+      faq: [
+        [
+          'Che cosa verificare se cambio auto?',
+          'Chieda la data di decorrenza e l’attestato di assicurazione RC per l’immatricolazione. Si faccia confermare per iscritto che cosa succede al contratto del veicolo sostituito.',
+        ],
+        [
+          'La casco include i danni di parcheggio?',
+          'Verifichi le condizioni relative a un autore sconosciuto, il numero di sinistri coperti e il massimale. Questa prestazione può essere un’opzione.',
+        ],
+      ],
+    },
   },
   life: {
     fr: {
@@ -141,6 +173,18 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         [
           'What is a surrender value?',
           'It is the contractually calculated amount payable on early termination where the policy provides one. Ask for examples from several policy years.',
+        ],
+      ],
+    },
+    it: {
+      compare:
+        'Stimi i redditi da sostituire e gli impegni da coprire in caso di decesso. Un’assicurazione di rischio puro e un contratto che unisce protezione e risparmio non hanno la stessa struttura dei costi né la stessa flessibilità.',
+      prepare:
+        'Elenchi le persone da proteggere, la durata desiderata e le prestazioni già previste dalla Sua cassa pensioni. Chieda i valori di riscatto e distingua gli importi garantiti dalle proiezioni.',
+      faq: [
+        [
+          'Che cosa succede se smetto di pagare i premi?',
+          'Chieda un’illustrazione delle conseguenze in base all’anno di interruzione. La copertura e il valore disponibile dipendono dal contratto.',
         ],
       ],
     },
@@ -182,6 +226,18 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
+    it: {
+      compare:
+        'Faccia l’inventario di mobili, vestiti e apparecchi al prezzo di sostituzione. Verifichi gli eventi assicurati e i limiti parziali per gioielli, biciclette e furto fuori dal domicilio.',
+      prepare:
+        'Indichi il numero di locali, le persone dell’economia domestica e gli oggetti di valore. In caso di trasloco, chieda da quale data il nuovo indirizzo è coperto.',
+      faq: [
+        [
+          'I danni che causo a terzi sono coperti?',
+          'L’assicurazione economia domestica riguarda i Suoi beni. Per le pretese di terzi esamini separatamente la responsabilità civile privata.',
+        ],
+      ],
+    },
   },
   'legal-protection': {
     fr: {
@@ -217,6 +273,18 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         [
           'Can I claim for a dispute that has started?',
           'Eligibility depends on the triggering event, start date and any waiting period. Ask for written cost approval before instructing a lawyer.',
+        ],
+      ],
+    },
+    it: {
+      compare:
+        'Confronti le controversie coperte nella vita privata e nella circolazione. Verifichi validità territoriale, massimali, franchigia e modalità di scelta di un avvocato.',
+      prepare:
+        'Precisi se la questione riguarda il lavoro, la locazione o la strada. Se un conflitto è già sorto, indichi la data del primo evento prima di qualsiasi richiesta di presa a carico.',
+      faq: [
+        [
+          'Una controversia già in corso è assicurata?',
+          'Contano la data dell’evento ed eventuali termini di carenza. Chieda una conferma scritta prima di incaricare un avvocato.',
         ],
       ],
     },
@@ -262,6 +330,22 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         ],
       ],
     },
+    it: {
+      compare:
+        'L’annullamento riguarda le spese sostenute prima di una partenza impedita per un motivo assicurato. L’assistenza interviene durante il soggiorno secondo il contratto. Verifichi le persone, le destinazioni, le durate e i motivi coperti.',
+      prepare:
+        'Per richiedere un’offerta indichi il Paese, le date, l’importo non rimborsabile e le persone da assicurare. Confronti le garanzie della Sua carta di credito prima di sottoscrivere.',
+      faq: [
+        [
+          'Quando occorre organizzare la copertura?',
+          'Verifichi i termini dopo la prenotazione e la data di decorrenza. Un evento già noto può essere escluso.',
+        ],
+        [
+          'Una polizza annuale copre i soggiorni lunghi?',
+          'Controlli la durata massima per viaggio, anche se il contratto è annuale.',
+        ],
+      ],
+    },
   },
   pets: {
     fr: {
@@ -297,6 +381,18 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
         [
           'Are pre-existing conditions covered?',
           'Review exclusions and any specific reservations in the written terms for your animal.',
+        ],
+      ],
+    },
+    it: {
+      compare:
+        'Per un cane o un gatto distingua infortunio e malattia. Confronti massimale annuo, franchigia e quota delle spese veterinarie rimborsata.',
+      prepare:
+        'Indichi la specie, l’età e il tipo di cure desiderato. Chieda le condizioni di ammissione e i termini di attesa prima di interrompere una copertura esistente.',
+      faq: [
+        [
+          'Le malattie preesistenti sono coperte?',
+          'Verifichi le esclusioni e le riserve di ammissione nell’offerta scritta.',
         ],
       ],
     },

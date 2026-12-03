@@ -48,6 +48,16 @@ export const page: PageDefinition = {
         "/en/insurance/pet-insurance"
       ],
       label: "Pet insurance"
+    },
+    it: {
+      path: "/it/assicurazione-animali",
+      title: "Assicurazione per cani e gatti",
+      description: "Confronti la partecipazione alle spese veterinarie, le condizioni di ammissione e le esclusioni per il Suo animale.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03",
+      label: "Assicurazione animali"
     }
   }
 }
@@ -85,6 +95,13 @@ export const seo: PageSeo = {
       secondary: [
         "dog insurance switzerland",
         "cat insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione animali",
+      secondary: [
+        "assicurazione cane",
+        "assicurazione gatto"
       ]
     }
   }

@@ -8,4 +8,5 @@ export const homeAnchors: Record<Language, { form: string; explore: string; cove
   fr: { form: 'demande-conseil', explore: 'nos-assurances', coverage: 'nos-assurances' },
   de: { form: 'beratung-anfragen', explore: 'versicherungen', coverage: 'versicherungen' },
   en: { form: 'contact', explore: 'approche', coverage: 'assurances' },
+  it: { form: 'richiesta-consulenza', explore: 'assicurazioni', coverage: 'assicurazioni' },
 }

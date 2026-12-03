@@ -32,6 +32,15 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/assicurazioni",
+      title: "Le nostre assicurazioni: malattia, auto, casa, previdenza",
+      description: "Assicurazione malattia con calcolatore dei premi 2027; auto, economia domestica, RC privata, 3° pilastro, protezione giuridica, viaggio e animali su richiesta.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03"
     }
   }
 }
@@ -66,6 +75,12 @@ export const seo: PageSeo = {
       primary: "insurance in switzerland",
       secondary: [
         "types of insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazioni svizzera",
+      secondary: [
+        "tipi di assicurazioni"
       ]
     }
   }

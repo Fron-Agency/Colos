@@ -4,18 +4,22 @@ import type { LandingBody } from './types'
 import bCarQuoteDe from './car-quote/de'
 import bCarQuoteEn from './car-quote/en'
 import bCarQuoteFr from './car-quote/fr'
+import bCarQuoteIt from './car-quote/it'
 import bCarDe from './car/de'
 import bCarEn from './car/en'
 import bCarFr from './car/fr'
 import bFamilyDe from './family/de'
 import bFamilyEn from './family/en'
 import bFamilyFr from './family/fr'
+import bFamilyIt from './family/it'
 import bFranchiseDe from './franchise/de'
 import bFranchiseEn from './franchise/en'
 import bFranchiseFr from './franchise/fr'
+import bFranchiseIt from './franchise/it'
 import bHealthQuoteDe from './health-quote/de'
 import bHealthQuoteEn from './health-quote/en'
 import bHealthQuoteFr from './health-quote/fr'
+import bHealthQuoteIt from './health-quote/it'
 import bHealthDe from './health/de'
 import bHealthEn from './health/en'
 import bHealthFr from './health/fr'
@@ -25,50 +29,62 @@ import bHouseholdFr from './household/fr'
 import bLausanneDe from './lausanne/de'
 import bLausanneEn from './lausanne/en'
 import bLausanneFr from './lausanne/fr'
+import bLausanneIt from './lausanne/it'
 import bLegalProtectionDe from './legal-protection/de'
 import bLegalProtectionEn from './legal-protection/en'
 import bLegalProtectionFr from './legal-protection/fr'
 import bLiabilityDe from './liability/de'
 import bLiabilityEn from './liability/en'
 import bLiabilityFr from './liability/fr'
+import bLiabilityIt from './liability/it'
 import bLifeDe from './life/de'
 import bLifeEn from './life/en'
 import bLifeFr from './life/fr'
 import bModelsDe from './models/de'
 import bModelsEn from './models/en'
 import bModelsFr from './models/fr'
+import bModelsIt from './models/it'
 import bNewbornDe from './newborn/de'
 import bNewbornEn from './newborn/en'
 import bNewbornFr from './newborn/fr'
+import bNewbornIt from './newborn/it'
 import bNewcomersDe from './newcomers/de'
 import bNewcomersEn from './newcomers/en'
 import bNewcomersFr from './newcomers/fr'
+import bNewcomersIt from './newcomers/it'
 import bSwitchCarDe from './switch-car/de'
 import bSwitchCarEn from './switch-car/en'
 import bSwitchCarFr from './switch-car/fr'
+import bSwitchCarIt from './switch-car/it'
 import bSwitchHealthDe from './switch-health/de'
 import bSwitchHealthEn from './switch-health/en'
 import bSwitchHealthFr from './switch-health/fr'
+import bSwitchHealthIt from './switch-health/it'
 import bTravelQuoteDe from './travel-quote/de'
 import bTravelQuoteEn from './travel-quote/en'
 import bTravelQuoteFr from './travel-quote/fr'
+import bTravelQuoteIt from './travel-quote/it'
 
 export const bodies: Record<string, LandingBody> = {
   'car-quote/de': bCarQuoteDe,
   'car-quote/en': bCarQuoteEn,
   'car-quote/fr': bCarQuoteFr,
+  'car-quote/it': bCarQuoteIt,
   'car/de': bCarDe,
   'car/en': bCarEn,
   'car/fr': bCarFr,
   'family/de': bFamilyDe,
   'family/en': bFamilyEn,
   'family/fr': bFamilyFr,
+  'family/it': bFamilyIt,
   'franchise/de': bFranchiseDe,
   'franchise/en': bFranchiseEn,
   'franchise/fr': bFranchiseFr,
+  'franchise/it': bFranchiseIt,
   'health-quote/de': bHealthQuoteDe,
   'health-quote/en': bHealthQuoteEn,
   'health-quote/fr': bHealthQuoteFr,
+  'health-quote/it': bHealthQuoteIt,
   'health/de': bHealthDe,
   'health/en': bHealthEn,
   'health/fr': bHealthFr,
@@ -78,31 +94,39 @@ export const bodies: Record<string, LandingBody> = {
   'lausanne/de': bLausanneDe,
   'lausanne/en': bLausanneEn,
   'lausanne/fr': bLausanneFr,
+  'lausanne/it': bLausanneIt,
   'legal-protection/de': bLegalProtectionDe,
   'legal-protection/en': bLegalProtectionEn,
   'legal-protection/fr': bLegalProtectionFr,
   'liability/de': bLiabilityDe,
   'liability/en': bLiabilityEn,
   'liability/fr': bLiabilityFr,
+  'liability/it': bLiabilityIt,
   'life/de': bLifeDe,
   'life/en': bLifeEn,
   'life/fr': bLifeFr,
   'models/de': bModelsDe,
   'models/en': bModelsEn,
   'models/fr': bModelsFr,
+  'models/it': bModelsIt,
   'newborn/de': bNewbornDe,
   'newborn/en': bNewbornEn,
   'newborn/fr': bNewbornFr,
+  'newborn/it': bNewbornIt,
   'newcomers/de': bNewcomersDe,
   'newcomers/en': bNewcomersEn,
   'newcomers/fr': bNewcomersFr,
+  'newcomers/it': bNewcomersIt,
   'switch-car/de': bSwitchCarDe,
   'switch-car/en': bSwitchCarEn,
   'switch-car/fr': bSwitchCarFr,
+  'switch-car/it': bSwitchCarIt,
   'switch-health/de': bSwitchHealthDe,
   'switch-health/en': bSwitchHealthEn,
   'switch-health/fr': bSwitchHealthFr,
+  'switch-health/it': bSwitchHealthIt,
   'travel-quote/de': bTravelQuoteDe,
   'travel-quote/en': bTravelQuoteEn,
   'travel-quote/fr': bTravelQuoteFr,
+  'travel-quote/it': bTravelQuoteIt,
 }

@@ -47,6 +47,18 @@ export const page: PageDefinition = {
       document: "FR-05",
       body: "travel-quote/en",
       updated: "2026-11-26"
+    },
+    it: {
+      path: "/it/preventivo-assicurazione-viaggio",
+      title: "Preventivo assicurazione viaggio in Svizzera | COLOS",
+      description: "Richieda un preventivo di assicurazione viaggio in Svizzera. Annullamento, assistenza, rimpatrio o bagagli: indichi le Sue esigenze a COLOS.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "FR-05",
+      body: "travel-quote/it",
+      updated: "2026-12-03",
+      label: "Preventivo assicurazione viaggio"
     }
   }
 }
@@ -83,6 +95,12 @@ export const seo: PageSeo = {
       primary: "travel insurance quote switzerland",
       secondary: [
         "annual travel insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "preventivo assicurazione viaggio",
+      secondary: [
+        "assicurazione viaggio annuale"
       ]
     }
   },

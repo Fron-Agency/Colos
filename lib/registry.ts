@@ -107,5 +107,6 @@ export function sitemapEntries(pages: readonly Page[]) {
 export function localeOfPath(path: string): Locale {
   if (path === '/de' || path.startsWith('/de/')) return 'de'
   if (path === '/en' || path.startsWith('/en/')) return 'en'
+  if (path === '/it' || path.startsWith('/it/')) return 'it'
   return defaultLocale
 }

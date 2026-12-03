@@ -15,7 +15,7 @@ const sectionText = (s: Section) => [s.h2, ...s.blocks.map(blockText)].join(' ')
 
 let failed = false
 for (const g of groups)
-  for (const lang of ['fr', 'de', 'en']) {
+  for (const lang of ['fr', 'de', 'en', 'it']) {
     const file = `./content/landing/${g}/${lang}.ts`
     const mod = `../content/landing/${g}/${lang}`
     if (!existsSync(file)) { console.log(`${g}/${lang}: MISSING`); failed = true; continue }

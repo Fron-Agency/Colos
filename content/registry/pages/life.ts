@@ -54,6 +54,17 @@ export const page: PageDefinition = {
         "/en/insurance/life-insurance"
       ],
       label: "Life and pension"
+    },
+    it: {
+      path: "/it/assicurazione-vita",
+      title: "Confrontare le assicurazioni vita in Svizzera",
+      description: "Valuti il capitale necessario ai Suoi cari e le differenze tra protezione in caso di decesso e risparmio a lungo termine.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-03",
+      updated: "2026-12-03",
+      label: "Vita e previdenza"
     }
   }
 }
@@ -93,6 +104,14 @@ export const seo: PageSeo = {
       secondary: [
         "pillar 3a",
         "term life insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione vita",
+      secondary: [
+        "3° pilastro",
+        "pilastro 3a",
+        "assicurazione in caso di decesso"
       ]
     }
   }

@@ -29,6 +29,15 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/blog",
+      title: "Guide sulle assicurazioni in Svizzera",
+      description: "Guide COLOS sulle assicurazioni in Svizzera: assicurazione malattia, premi e franchigie, ma anche auto, economia domestica e previdenza.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03"
     }
   }
 }
@@ -57,6 +66,10 @@ export const seo: PageSeo = {
     },
     en: {
       primary: "insurance guides switzerland",
+      secondary: []
+    },
+    it: {
+      primary: "guide assicurazioni svizzera",
       secondary: []
     }
   }

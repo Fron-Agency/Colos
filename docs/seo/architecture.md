@@ -9,12 +9,13 @@ COLOS SA is a Swiss insurance broker covering health, car, household, private li
 | French (default) | fr-CH | none | `https://colos.ch/changer-caisse-maladie` |
 | German | de-CH | `/de/` | `https://colos.ch/de/krankenkasse-wechseln` |
 | English | en-CH | `/en/` | `https://colos.ch/en/switch-health-insurance` |
+| Italian | it-CH | `/it/` | `https://colos.ch/it/cambiare-cassa-malati` |
 
-- There are exactly three languages. Italian was removed on 2026-11-26.
+- There are exactly four languages. Italian was removed on 2026-11-26 and re-added on 2026-12-03 (AI-reviewed translations, owner sign-off pending).
 - There is no `/fr/` edition. Legacy `/fr/...` paths redirect (308) to the unprefixed path.
 - The canonical origin is `https://colos.ch`: HTTPS, no www.
 - Slugs are localized and do not need matching folder structures.
-- Trailing slashes are used only for the locale roots `/de/` and `/en/`; every other path has none.
+- Trailing slashes are used only for the locale roots `/de/`, `/en/` and `/it/`; every other path has none.
 - The URL decides the language. `proxy.ts` resolves it and passes it to the server as `x-colos-language`.
   - No cookies, localStorage, browser language or geolocation are used.
   - Nobody is redirected away from the language they requested.
@@ -59,7 +60,7 @@ Page IDs are stable and must never be renamed: lead analytics store them (`LeadC
 - **Translation review:** `translationReview` is `none`, `ai`, `owner` or `legacy`.
   - A published translation with `none` is blocked.
   - `ai` produces an owner-sign-off warning.
-- **Complete clusters:** a concept publishes in all three languages together. An exception needs a documented `partialCluster` reason; today only the two held quote pages have one.
+- **Complete clusters:** a concept publishes in all four languages together. An exception needs a documented `partialCluster` reason; today only the two held quote pages have one.
 - **Slug stability:** `published-paths.json` locks every published path.
   - Changing a published slug fails validation.
   - An approved migration keeps the old path in `aliases` (308) and runs `npm run seo:validate -- --update-lock`.
@@ -69,5 +70,5 @@ Page IDs are stable and must never be renamed: lead analytics store them (`LeadC
 - `http://` → `https://` (308) is handled in `proxy.ts`.
 - `www.colos.ch` → apex (308) is also in `proxy.ts`, but it only works once a DNS record exists for www. On 2026-11-25 it returned NXDOMAIN, so this is an external action.
 - Aliases redirect with one 308 hop. There are no chains.
-- Unknown paths, internal `/advice/*` routes, drafts and `/it/` return a real 404. The 404 page is noindex and uses the language of the path prefix.
+- Unknown paths, internal `/advice/*` routes, drafts and unknown `/it/...` paths return a real 404. The 404 page is noindex and uses the language of the path prefix.
 - `lib/retired-routes.ts` returns 410 for retired URLs. It is currently empty.

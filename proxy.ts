@@ -60,6 +60,7 @@ const goneCopy = {
   fr: ['Page supprimée', 'Cette page n’existe plus. Retrouvez nos assurances sur la page d’aperçu.', 'Nos assurances', '/assurances'],
   de: ['Seite entfernt', 'Diese Seite existiert nicht mehr. Unsere Versicherungen finden Sie in der Übersicht.', 'Unsere Versicherungen', '/de/versicherungen'],
   en: ['Page removed', 'This page no longer exists. You will find our insurance lines in the overview.', 'Our insurance', '/en/insurance'],
+  it: ['Pagina rimossa', 'Questa pagina non esiste più. Trova le nostre assicurazioni nella panoramica.', 'Le nostre assicurazioni', '/it/assicurazioni'],
 }
 
 function gone(path: string) {

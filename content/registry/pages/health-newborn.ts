@@ -51,6 +51,19 @@ export const page: PageDefinition = {
       body: "newborn/en",
       updated: "2026-11-25",
       reviewBy: "2027-09-30"
+    },
+    it: {
+      path: "/it/assicurazione-malattia-neonato",
+      title: "Assicurazione malattia per neonati in Svizzera | COLOS",
+      description: "Prepari l’assicurazione malattia del Suo bebè in Svizzera: iscrizione, termine di 3 mesi, franchigia per bambini e premi. Chieda una consulenza a COLOS.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "COLOS-5P FR-2/5 newborn",
+      body: "newborn/it",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-30",
+      label: "Assicurazione malattia per neonati"
     }
   }
 }
@@ -85,6 +98,12 @@ export const seo: PageSeo = {
       primary: "baby health insurance switzerland",
       secondary: [
         "newborn health insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione malattia neonato",
+      secondary: [
+        "cassa malati bebè"
       ]
     }
   },

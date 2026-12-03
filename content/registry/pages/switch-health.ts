@@ -51,6 +51,19 @@ export const page: PageDefinition = {
       body: "switch-health/en",
       updated: "2026-11-26",
       reviewBy: "2027-09-01"
+    },
+    it: {
+      path: "/it/cambiare-cassa-malati",
+      title: "Cambiare cassa malati: guida e termini | COLOS",
+      description: "Cambiare cassa malati in Svizzera: termine del 30 novembre, procedura, lettera di disdetta ed errori da evitare. Chieda consiglio a COLOS.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-07 / FR-03",
+      body: "switch-health/it",
+      updated: "2026-12-03",
+      reviewBy: "2027-09-01",
+      label: "Cambiare cassa malati"
     }
   }
 }
@@ -90,6 +103,14 @@ export const seo: PageSeo = {
       secondary: [
         "cancel swiss health insurance",
         "health insurance cancellation deadline switzerland"
+      ]
+    },
+    it: {
+      primary: "cambiare cassa malati",
+      secondary: [
+        "disdire cassa malati",
+        "lettera disdetta cassa malati",
+        "termine cambio cassa malati"
       ]
     }
   },

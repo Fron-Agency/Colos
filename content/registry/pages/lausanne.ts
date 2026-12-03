@@ -50,6 +50,18 @@ export const page: PageDefinition = {
       document: "FR-02 (general brokerage revision 2026-11-25)",
       body: "lausanne/en",
       updated: "2026-11-25"
+    },
+    it: {
+      path: "/it/broker-assicurativo-losanna",
+      title: "Broker assicurativo vicino a Losanna | COLOS",
+      description: "Broker assicurativo nella regione di Losanna: malattia, auto, economia domestica, RC privata, previdenza e altro. COLOS SA La consiglia dal suo ufficio di Renens.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "FR-02 (general brokerage revision 2026-11-25)",
+      body: "lausanne/it",
+      updated: "2026-12-03",
+      label: "Broker assicurativo vicino a Losanna"
     }
   }
 }
@@ -85,6 +97,12 @@ export const seo: PageSeo = {
       primary: "insurance broker lausanne",
       secondary: [
         "insurance advice lausanne"
+      ]
+    },
+    it: {
+      primary: "broker assicurativo losanna",
+      secondary: [
+        "consulenza assicurativa losanna"
       ]
     }
   },

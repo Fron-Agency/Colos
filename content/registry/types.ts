@@ -2,10 +2,10 @@
 // See docs/seo/architecture.md. Routing, canonicals, hreflang, sitemap, breadcrumbs,
 // hub, footer service links and related links are all derived from these records.
 
-export const locales = ['fr', 'de', 'en'] as const
+export const locales = ['fr', 'de', 'en', 'it'] as const
 export type Locale = (typeof locales)[number]
 
-// French is the unprefixed default; German and English live under /de/ and /en/.
+// French is the unprefixed default; German, English and Italian live under /de/, /en/ and /it/.
 export const defaultLocale: Locale = 'fr'
 
 export type SearchIntent =
@@ -37,7 +37,7 @@ export type PageType =
 export type TranslationReview = 'none' | 'ai' | 'owner' | 'legacy'
 
 export interface LocalizedPage {
-  // Public URL path. French has no prefix, German starts with /de/, English with /en/.
+  // Public URL path. French has no prefix, German starts with /de/, English with /en/, Italian with /it/.
   // Never change a published path: the validator compares against published-paths.json.
   path: string
   // Full <title>. " | COLOS SA" is appended unless the title already contains "COLOS".
@@ -80,7 +80,7 @@ export interface PageDefinition {
   order?: number
   // false = never indexed, never in the sitemap or hreflang (e.g. confirmation page).
   indexable: boolean
-  // Default policy: all three locales are published together. A concept may keep an
+  // Default policy: all four locales are published together. A concept may keep an
   // incomplete cluster only with a documented reason (validator otherwise fails).
   partialCluster?: string
   locales: Partial<Record<Locale, LocalizedPage>>

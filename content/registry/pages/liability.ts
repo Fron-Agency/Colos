@@ -49,6 +49,18 @@ export const page: PageDefinition = {
       document: "DE-08",
       body: "liability/en",
       updated: "2026-11-26"
+    },
+    it: {
+      path: "/it/assicurazione-responsabilita-civile-privata",
+      title: "Confrontare la responsabilità civile privata | COLOS",
+      description: "Confrontare la RC privata in Svizzera: danni locativi, costi, famiglie e somme assicurate. Verifichi la Sua protezione e contatti COLOS.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-08",
+      body: "liability/it",
+      updated: "2026-12-03",
+      label: "Responsabilità civile privata"
     }
   }
 }
@@ -85,6 +97,13 @@ export const seo: PageSeo = {
       primary: "personal liability insurance switzerland",
       secondary: [
         "private liability insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione responsabilità civile privata",
+      secondary: [
+        "rc privata",
+        "responsabilità civile privata svizzera"
       ]
     }
   },

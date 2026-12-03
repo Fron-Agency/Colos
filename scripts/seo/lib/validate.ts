@@ -50,8 +50,9 @@ const prefixOk: Record<Locale, (p: string) => boolean> = {
   fr: (p) => !/^\/(de|en|fr|it)(\/|$)/.test(p),
   de: (p) => p === '/de/' || p.startsWith('/de/'),
   en: (p) => p === '/en/' || p.startsWith('/en/'),
+  it: (p) => p === '/it/' || p.startsWith('/it/'),
 }
-const reserved = /^\/(api|_next|advice|dp|it)(\/|$)/
+const reserved = /^\/(api|_next|advice|dp)(\/|$)/
 const pathShape = (p: string) => p === '/' || /^(\/[a-z0-9]+(-[a-z0-9]+)*)+\/?$/.test(p)
 
 export function validate(ctx: Context) {
@@ -85,7 +86,7 @@ export function validate(ctx: Context) {
           if (reserved.test(p) && p !== d.internal) add('error', 'RESERVED_PATH', `${p} uses a reserved route`, d.id, lang)
           const other = internals.get(p)
           if (other && other !== d.id) add('error', 'INTERNAL_COLLISION', `${p} is the internal route of ${other}`, d.id, lang)
-          if (p.endsWith('/') && !['/', '/de/', '/en/'].includes(p))
+          if (p.endsWith('/') && !['/', '/de/', '/en/', '/it/'].includes(p))
             add('error', 'TRAILING_SLASH', `${p}: only locale roots end with a slash`, d.id, lang)
         }
       }
@@ -110,7 +111,7 @@ export function validate(ctx: Context) {
   for (const d of defs) {
     const published = locales.filter((l) => d.locales[l]?.status === 'published')
     if (d.indexable && published.length && published.length < locales.length && !d.partialCluster)
-      add('error', 'INCOMPLETE_CLUSTER', `published in ${published.join('/')} only; publish all three languages together or document partialCluster`, d.id)
+      add('error', 'INCOMPLETE_CLUSTER', `published in ${published.join('/')} only; publish all four languages together or document partialCluster`, d.id)
     if (d.indexable && published.length && !seoById.has(d.id))
       add('error', 'MISSING_KEYWORD_OWNERSHIP', 'indexable page has no seo record', d.id)
     for (const lang of locales) {

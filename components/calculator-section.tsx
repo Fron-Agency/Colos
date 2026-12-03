@@ -84,11 +84,12 @@ type HouseholdPremiums = {
 
 type ModelSelection = "STANDARD" | "HAUSARZT" | "HMO" | "TELMED";
 
-const submitError = { fr: 'Envoi impossible. Veuillez réessayer.', de: 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.', en: 'Unable to send your request. Please try again.', it: 'Invio non riuscito. Riprovi.' };
+const submitError = { fr: 'Envoi impossible. Veuillez réessayer.', de: 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.', en: 'Unable to send your request. Please try again.', it: 'Invio non riuscito. La preghiamo di riprovare.' };
 const lookupErrors = {
   fr: ['Les localités ne sont pas disponibles.', 'Impossible de charger les caisses maladie.', 'Impossible de charger les primes.'],
   en: ['Locations are unavailable.', 'Unable to load insurers.', 'Unable to load premiums.'],
   de: ['Die Ortsliste ist nicht verfügbar.', 'Die Krankenkassen konnten nicht geladen werden.', 'Die Prämien konnten nicht geladen werden.'],
+  it: ['Le località non sono disponibili.', 'Impossibile caricare le casse malati.', 'Impossibile caricare i premi.'],
 };
 const PREMIUMS_PER_PAGE = 10;
 const SOURCE_MODELS: SourceModel[] = [

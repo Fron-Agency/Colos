@@ -32,6 +32,15 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/note-legali",
+      title: "Note legali",
+      description: "Recapiti, identificazione della società e informazioni legali relative al sito di COLOS SA.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03"
     }
   }
 }
@@ -58,6 +67,10 @@ export const seo: PageSeo = {
     },
     en: {
       primary: "colos legal notice",
+      secondary: []
+    },
+    it: {
+      primary: "colos note legali",
       secondary: []
     }
   }

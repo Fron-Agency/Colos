@@ -50,6 +50,19 @@ const labels = {
     'Request a quote',
     'Read the FOPH guidance',
   ],
+  it: [
+    'Home',
+    'Assicurazioni',
+    'Che cosa confrontare',
+    'Preparare la consulenza',
+    'Domande frequenti',
+    'Richiedere una consulenza',
+    'Da consultare anche',
+    'Percorso di navigazione',
+    'Confrontare i premi malattia',
+    'Richiedere un preventivo',
+    'Consultare le indicazioni dell’UFSP',
+  ],
 }
 // Related pages come from the registry (relatedIds in content/registry/pages).
 export function InsuranceArticle({
@@ -119,7 +132,7 @@ export function InsuranceArticle({
             </h1>
             <p className="my-6 text-lg leading-relaxed">{v.description}</p>
             <p className="mb-5 text-muted-foreground">
-              {{ fr: 'Un conseiller de COLOS SA peut examiner votre contrat et discuter des garanties à demander dans une offre.', de: 'COLOS SA bespricht mit Ihnen den bestehenden Vertrag und die Leistungen, die Sie in einer Offerte anfragen möchten.', en: 'A COLOS SA broker can review your existing policy with you and discuss the cover to request in a quote.' }[lang]}
+              {{ fr: 'Un conseiller de COLOS SA peut examiner votre contrat et discuter des garanties à demander dans une offre.', de: 'COLOS SA bespricht mit Ihnen den bestehenden Vertrag und die Leistungen, die Sie in einer Offerte anfragen möchten.', en: 'A COLOS SA broker can review your existing policy with you and discuss the cover to request in a quote.', it: 'Un consulente di COLOS SA può esaminare con Lei il contratto attuale e discutere le garanzie da richiedere in un’offerta.' }[lang]}
             </p>
             <a
               href="#enquiry-form"
@@ -157,7 +170,9 @@ export function InsuranceArticle({
                 href={
                   lang === 'de'
                     ? 'https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen'
-                    : 'https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes'
+                    : lang === 'it'
+                      ? 'https://www.bag.admin.ch/it/premi-e-costi-risposte-a-domande-frequenti'
+                      : 'https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes'
                 }
               >
                 {t[10]}

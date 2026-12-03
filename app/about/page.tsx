@@ -36,6 +36,15 @@ const intro = {
     links: [['Swiss health insurance', '/services/assurance-sante'], ['Explore premium options', '/calculator'], ['All our insurance', '/services'], ['Contact COLOS', '/contact']],
     register: ['Check the FINMA register', 'https://www.finma.ch/en/authorisation/insurance-intermediaries/registersuche/'],
   },
+  it: {
+    paragraphs: [
+      'COLOS SA consiglia privati e famiglie sulle loro assicurazioni in Svizzera. Per l’assicurazione malattia (di base e complementari) un calcolatore permette di confrontare i premi; per l’assicurazione auto, economia domestica e responsabilità civile, vita e previdenza, protezione giuridica, viaggio o animali, una breve richiesta permette di preparare la consulenza.',
+      'COLOS SA è una società anonima iscritta nel registro di commercio del Cantone Vallese (IDI CHE-298.621.528). Ha sede in Route du Simplon 51, 1902 Evionnaz (VS) e un ufficio vendite a Renens (VD), vicino a Losanna. Pubblica il proprio numero di registrazione FINMA F01459929, che può verificare nel registro ufficiale degli intermediari assicurativi.',
+      'Una richiesta di consulenza non disdice né conclude alcun contratto. Gli assicuratori e i prodotti esaminati, nonché qualsiasi remunerazione, vanno chiariti con il team prima di un impegno.',
+    ],
+    links: [['Assicurazione malattia in Svizzera', '/services/assurance-sante'], ['Confrontare i premi', '/calculator'], ['Tutte le nostre assicurazioni', '/services'], ['Contattare COLOS', '/contact']],
+    register: ['Verificare nel registro FINMA', 'https://www.finma.ch/it/autorizzazione/intermediazione-assicurativa/registersuche/'],
+  },
 }
 
 export default async function About() {

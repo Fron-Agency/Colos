@@ -54,6 +54,17 @@ export const page: PageDefinition = {
         "/en/insurance/legal-protection-insurance"
       ],
       label: "Legal protection insurance"
+    },
+    it: {
+      path: "/it/assicurazione-protezione-giuridica",
+      title: "Confrontare la protezione giuridica",
+      description: "Verifichi gli ambiti del diritto assicurati, i termini di carenza e l’assunzione dei costi in caso di controversia.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-05",
+      updated: "2026-12-03",
+      label: "Protezione giuridica"
     }
   }
 }
@@ -90,6 +101,13 @@ export const seo: PageSeo = {
       primary: "legal protection insurance switzerland",
       secondary: [
         "legal expenses insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione protezione giuridica",
+      secondary: [
+        "protezione giuridica circolazione",
+        "protezione giuridica privata"
       ]
     }
   }

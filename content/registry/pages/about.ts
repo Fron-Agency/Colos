@@ -32,6 +32,15 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/chi-siamo",
+      title: "Chi siamo: COLOS SA",
+      description: "COLOS SA, broker assicurativo in Svizzera: sede a Evionnaz e ufficio vendite a Renens, vicino a Losanna.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03"
     }
   }
 }
@@ -58,6 +67,10 @@ export const seo: PageSeo = {
     },
     en: {
       primary: "colos sa about",
+      secondary: []
+    },
+    it: {
+      primary: "colos sa chi siamo",
       secondary: []
     }
   }

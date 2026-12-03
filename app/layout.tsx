@@ -93,7 +93,7 @@ const websiteSchema = {
   name: 'COLOS SA',
   description: "Conseil et courtage en assurances en Suisse : assurance maladie, véhicule, ménage, prévoyance, protection juridique, voyage et animaux.",
   publisher: { '@id': `${siteUrl}/#organization` },
-  inLanguage: ['fr-CH', 'en-CH', 'de-CH'],
+  inLanguage: ['fr-CH', 'en-CH', 'de-CH', 'it-CH'],
 }
 
 export default async function RootLayout({

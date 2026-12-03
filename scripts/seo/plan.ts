@@ -1,11 +1,11 @@
 // npm run content:plan -- --id=motorcycle --topic="Motorcycle insurance" --category=car --parent=services \
 //   --intent=commercial --group=motorcycle.advice \
 //   --kw-fr="assurance moto; assurance scooter" --kw-de="Motorradversicherung; Rollerversicherung" \
-//   --kw-en="motorcycle insurance switzerland" [--slug-fr=assurance-moto] [--scope=CH] [--write]
+//   --kw-en="motorcycle insurance switzerland" --kw-it="assicurazione moto" [--slug-fr=assurance-moto] [--scope=CH] [--write]
 //
 // Prints CREATE_NEW_PAGE / UPDATE_EXISTING_PAGE / MERGE_CANDIDATE / MANUAL_REVIEW_REQUIRED with
-// evidence. With --write and CREATE_NEW_PAGE only, scaffolds the registry entry (all three
-// locales as drafts) and three body files, then regenerates the indexes. Nothing is published.
+// evidence. With --write and CREATE_NEW_PAGE only, scaffolds the registry entry (all four
+// locales as drafts) and four body files, then regenerates the indexes. Nothing is published.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execSync } from 'node:child_process'
@@ -17,7 +17,7 @@ import { root } from './lib/generate'
 const id = arg('id')
 const topic = arg('topic')
 if (!id || !topic) {
-  console.error('Usage: npm run content:plan -- --id=<page-id> --topic="<topic>" --kw-fr="primary; secondary" --kw-de=... --kw-en=... [--write]')
+  console.error('Usage: npm run content:plan -- --id=<page-id> --topic="<topic>" --kw-fr="primary; secondary" --kw-de=... --kw-en=... --kw-it=... [--write]')
   process.exit(2)
 }
 const keywords: Proposal['keywords'] = {}
@@ -161,5 +161,5 @@ export default body
 `,
   )
 execSync('npm run -s registry:index', { stdio: 'inherit', cwd: root })
-console.log(`\nScaffolded content/registry/pages/${id}.ts and content/landing/${id}/{fr,de,en}.ts (drafts).`)
-console.log('Next: write FR, translate DE/EN, fill metadata + seo fields, then `npm run seo:validate`.')
+console.log(`\nScaffolded content/registry/pages/${id}.ts and content/landing/${id}/{fr,de,en,it}.ts (drafts).`)
+console.log('Next: write FR, translate DE/EN/IT, fill metadata + seo fields, then `npm run seo:validate`.')

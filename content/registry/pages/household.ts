@@ -54,6 +54,17 @@ export const page: PageDefinition = {
         "/en/insurance/home-insurance"
       ],
       label: "Household insurance"
+    },
+    it: {
+      path: "/it/assicurazione-economia-domestica",
+      title: "Assicurazione economia domestica",
+      description: "Stimi il valore di sostituzione dei Suoi beni e confronti la copertura di mobilio, furto ed effetti personali.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      document: "DE-04",
+      updated: "2026-12-03",
+      label: "Assicurazione economia domestica"
     }
   }
 }
@@ -89,6 +100,12 @@ export const seo: PageSeo = {
       primary: "household contents insurance switzerland",
       secondary: [
         "home contents insurance switzerland"
+      ]
+    },
+    it: {
+      primary: "assicurazione economia domestica",
+      secondary: [
+        "assicurazione mobilia domestica"
       ]
     }
   }

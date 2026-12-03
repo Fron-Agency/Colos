@@ -18,6 +18,7 @@ const crumbs: Record<Language, [home: string, services: string, nav: string]> = 
   fr: ['Accueil', 'Assurances', 'Fil d’Ariane'],
   de: ['Startseite', 'Versicherungen', 'Brotkrumennavigation'],
   en: ['Home', 'Insurance', 'Breadcrumbs'],
+  it: ['Home', 'Assicurazioni', 'Percorso di navigazione'],
 }
 
 // Breadcrumbs from the registry parent chain; home and hub keep their short localized names.

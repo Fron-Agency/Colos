@@ -10,38 +10,39 @@ export const fold = (s: string) =>
 const stop = new Set(
   ('assurance assurances versicherung versicherungen insurance suisse schweiz switzerland swiss ' +
     'de d l la le les des du en pour a au aux et un une sa colos the for in of on to my your and a an ' +
-    'und fur die der das im in mit eine ein ihr ihre sie online ch policy').split(' '),
+    'und fur die der das im in mit eine ein ihr ihre sie online ch policy ' +
+    'assicurazione assicurazioni svizzera il lo gli di del della per e una uno con').split(' '),
 )
 
-// Concept synonyms across FR/DE/EN (applied within one locale; translations are never compared).
+// Concept synonyms across FR/DE/EN/IT (applied within one locale; translations are never compared).
 const concept: Record<string, string> = {}
 const add = (key: string, words: string) => words.split(' ').forEach((w) => (concept[w] = key))
-add('health', 'maladie kranken krankenkasse krankenkassen krankenversicherung health lamal kvg caisse caisses')
-add('switch', 'changer change changement wechseln wechsel switch switching resilier resiliation kundigen kundigung cancel cancellation')
-add('quote', 'devis offre offres offerte offerten quote quotes offer')
-add('car', 'auto autos voiture voitures vehicule automobile car cars motor')
-add('travel', 'voyage voyages reise reisen travel trip')
-add('household', 'menage hausrat household contents habitation mobilier home')
-add('liability', 'responsabilite civile rc haftpflicht privathaftpflicht liability')
-add('life', 'vie leben lebensversicherung life')
-add('legal', 'juridique rechtsschutz rechtsschutzversicherung legal')
-add('pets', 'animaux animal tier tiere tierversicherung pet pets')
-add('deductible', 'franchise franchisen deductible deductibles')
-add('models', 'modele modeles modell modelle model models krankenkassenmodelle')
-add('family', 'famille familles familie familien family families')
-add('baby', 'bebe baby babys nouveau-ne neugeborenes newborn')
-add('newcomers', 'nouveaux arrivants neuzuzuger zuzug newcomers expat expats moving')
-add('advice', 'conseil conseils beratung advice')
-add('broker', 'courtier courtiers makler versicherungsmakler versicherungsbroker broker brokers')
-add('calculator', 'calculateur comparateur rechner praemienrechner pramienrechner calculator')
-add('premium', 'prime primes praemie praemien pramie pramien premium premiums')
-add('compare', 'comparer comparatif vergleichen vergleich compare comparison')
-add('motorcycle', 'moto motos motorrad motorrader motorcycle motorcycles motorbike')
-add('contact', 'contact kontakt contacter')
-add('imprint', 'mentions impressum notice')
-add('privacy', 'confidentialite datenschutz privacy')
-add('guides', 'guide guides ratgeber')
-add('about', 'propos uber uns about')
+add('health', 'maladie kranken krankenkasse krankenkassen krankenversicherung health lamal kvg caisse caisses malattia cassa casse')
+add('switch', 'changer change changement wechseln wechsel switch switching resilier resiliation kundigen kundigung cancel cancellation cambiare cambio disdire disdetta')
+add('quote', 'devis offre offres offerte offerten quote quotes offer preventivo preventivi offerta')
+add('car', 'auto autos voiture voitures vehicule automobile car cars motor veicolo')
+add('travel', 'voyage voyages reise reisen travel trip viaggio viaggi')
+add('household', 'menage hausrat household contents habitation mobilier home economia domestica')
+add('liability', 'responsabilite civile rc haftpflicht privathaftpflicht liability responsabilita')
+add('life', 'vie leben lebensversicherung life vita')
+add('legal', 'juridique rechtsschutz rechtsschutzversicherung legal protezione giuridica')
+add('pets', 'animaux animal tier tiere tierversicherung pet pets animali')
+add('deductible', 'franchise franchisen deductible deductibles franchigia franchigie')
+add('models', 'modele modeles modell modelle model models krankenkassenmodelle modello modelli')
+add('family', 'famille familles familie familien family families famiglia famiglie')
+add('baby', 'bebe baby babys nouveau-ne neugeborenes newborn neonato neonati bebe')
+add('newcomers', 'nouveaux arrivants neuzuzuger zuzug newcomers expat expats moving nuovi arrivati arrivo trasferimento')
+add('advice', 'conseil conseils beratung advice consulenza')
+add('broker', 'courtier courtiers makler versicherungsmakler versicherungsbroker broker brokers intermediario intermediari')
+add('calculator', 'calculateur comparateur rechner praemienrechner pramienrechner calculator calcolatore')
+add('premium', 'prime primes praemie praemien pramie pramien premium premiums premio premi')
+add('compare', 'comparer comparatif vergleichen vergleich compare comparison confrontare confronto')
+add('motorcycle', 'moto motos motorrad motorrader motorcycle motorcycles motorbike motocicletta')
+add('contact', 'contact kontakt contacter contatto contatti')
+add('imprint', 'mentions impressum notice note legali')
+add('privacy', 'confidentialite datenschutz privacy protezione dati')
+add('guides', 'guide guides ratgeber guida guide')
+add('about', 'propos uber uns about chi siamo')
 
 // German compounds: split known heads/tails so "Krankenkassenofferte" ~ "Krankenkasse Offerte".
 function splitCompound(word: string): string[] {
@@ -109,6 +110,7 @@ const contentStop: Record<Locale, Set<string>> = {
   fr: new Set('le la les de des du un une et en est pour que qui dans au aux sur par pas plus vous votre vos ce cette ces il elle ils on se sa son ses a ou si ne peut etre avec sont tout comme mais aussi nous'.split(' ')),
   de: new Set('der die das und ist ein eine einen zu den dem des im in mit sie ihr ihre ihren nicht auf fur von als auch es wenn oder bei sich wird kann werden sind an so wie was noch nur'.split(' ')),
   en: new Set('the a an and or of to in is for on with you your it be are can as at by this that not if from we our will have has'.split(' ')),
+  it: new Set('il lo la i gli le di del della dei delle da in con su per tra fra un uno una e o che non si ne al alla ai alle dal dalla nel nella sul sulla come anche piu sono essere puo vostro vostra vostri vostre voi'.split(' ')),
 }
 export function terms(text: string, lang: Locale) {
   return fold(text)

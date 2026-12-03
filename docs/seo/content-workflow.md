@@ -24,7 +24,7 @@ npm run content:plan -- --id=<page-id> --topic="<topic>" --category=<lead catego
   --audience="<customer>" --problem="<need>" --distinct="<reason for a dedicated page>" \
   --conversion="<desired enquiry>" --cta="<primary action>" --journey="<search to enquiry>" \
   --evidence="<service availability and factual sources>" \
-  --kw-fr="<primary>; <secondary>; ..." --kw-de="..." --kw-en="..." [--slug-fr=...] [--scope=CH]
+  --kw-fr="<primary>; <secondary>; ..." --kw-de="..." --kw-en="..." --kw-it="..." [--slug-fr=...] [--scope=CH]
 ```
 
 The command prints one of four decisions, with evidence:
@@ -41,14 +41,14 @@ Do not translate keyword phrases literally; research each language on its own te
 ## 3. Scaffold (only on CREATE_NEW_PAGE)
 
 Add `--write` to the same command. It creates:
-- `content/registry/pages/<id>.ts`: three draft locales with the proposed slugs, plus an `seo` record
-- `content/landing/<id>/{fr,de,en}.ts`: body stubs containing `TODO` markers
+- `content/registry/pages/<id>.ts`: four draft locales with the proposed slugs, plus an `seo` record
+- `content/landing/<id>/{fr,de,en,it}.ts`: body stubs containing `TODO` markers
 
 It then regenerates the index files. Nothing is published.
 
 Slug rules:
 - lowercase ASCII and hyphens only
-- FR has no prefix; DE uses `/de/` and EN uses `/en/`
+- FR has no prefix; DE uses `/de/`, EN uses `/en/` and IT uses `/it/`
 - German umlauts become ae/oe/ue (`/de/praemienrechner`)
 - never change a slug once published
 
@@ -59,11 +59,12 @@ Write original, useful content in `content/landing/<id>/fr.ts`, using the `md`, 
 - Use verified Swiss facts only. Check them against BAG/OFSP, FINMA, Fedlex or Priminfo.
 - Do not invent premiums, savings, reviews, guarantees, offices or partnerships. Date any deadline and set `reviewBy`.
 
-## 5. Translate DE and EN
+## 5. Translate DE, EN and IT
 
 Localize the whole page: headings, lists, tables, FAQ, CTAs, form copy, disclaimers and link labels.
 - **DE:** Swiss Standard German. Write "ss", never "ß". Use the terms Krankenkasse, Grundversicherung, Zusatzversicherung, Franchise, Selbstbehalt, Offerte and Prämien.
 - **EN:** natural English for residents and expats, keeping the Swiss concepts (deductible/franchise, KVG/LAMal, casco).
+- **IT:** Swiss Italian (it-CH), formal "Lei". Use the terms LAMal, cassa malati, assicurazione di base, complementare, franchigia, aliquota percentuale, UFSP and NPA. Link the Italian editions of official sources (`bag.admin.ch/it/...`, `priminfo.admin.ch/it/...`) when they exist.
 - Every number, date and legal fact must match the source. The validator compares FAQ, links and keywords; also compare the numbers yourself.
 
 ## 6. Complete the metadata and SEO record
@@ -89,7 +90,7 @@ Then record the review:
 
 ## 8. Publish
 
-Set `status: 'published'` for all three locales together, then run:
+Set `status: 'published'` for all four locales together, then run:
 
 ```bash
 npm run seo:validate -- --update-lock   # records the new published paths

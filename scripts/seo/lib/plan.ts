@@ -83,7 +83,7 @@ export function planProposal(proposal: Proposal, ctx: Pick<Context, 'defs' | 'se
   for (const lang of locales) {
     const kw = proposal.keywords[lang]
     if (!kw?.primary) {
-      raise('MANUAL_REVIEW_REQUIRED', `no ${lang} primary keyword (all three languages are required)`)
+      raise('MANUAL_REVIEW_REQUIRED', `no ${lang} primary keyword (all four languages are required)`)
       continue
     }
     for (const s of ctx.seo) {
@@ -116,7 +116,7 @@ export function planProposal(proposal: Proposal, ctx: Pick<Context, 'defs' | 'se
       conflicts.push({ page: hit, locale: lang, kind: 'path', phrase: path, score: 1 })
       raise('MANUAL_REVIEW_REQUIRED', `${path} is already registered by ${hit}`)
     }
-    if (/^\/(api|_next|advice|dp|it|fr)(\/|$)/.test(path)) raise('MANUAL_REVIEW_REQUIRED', `${path} uses a reserved prefix`)
+    if (/^\/(api|_next|advice|dp|fr)(\/|$)/.test(path)) raise('MANUAL_REVIEW_REQUIRED', `${path} uses a reserved prefix`)
   }
   if (outcome === 'CREATE_NEW_PAGE') reasons.push('CREATE_NEW_PAGE: no exact, similar or intent-group conflict found (keyword data preliminary)')
   return { outcome, reasons, conflicts, paths }

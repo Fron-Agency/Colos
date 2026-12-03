@@ -7,6 +7,7 @@ const copy = {
   fr: ['Cette page n’existe pas.', 'Retour à l’accueil', '/'],
   de: ['Diese Seite existiert nicht.', 'Zur Startseite', '/de/'],
   en: ['This page does not exist.', 'Back to the homepage', '/en/'],
+  it: ['Questa pagina non esiste.', 'Torna alla pagina iniziale', '/it/'],
 } as const
 
 export const metadata: Metadata = {

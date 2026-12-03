@@ -31,7 +31,7 @@ export type HealthIntent = (typeof healthIntents)[number]
 export type LeadIntent = (typeof leadIntents)[number]
 
 type Labels = Record<LeadIntent, string>
-const labels: Record<'fr' | 'de' | 'en', Labels> = {
+const labels: Record<Language, Labels> = {
   fr: {
     basic_health: 'Assurance maladie de base (LAMal)',
     supplementary_health: 'Assurance complémentaire santé',
@@ -83,13 +83,31 @@ const labels: Record<'fr' | 'de' | 'en', Labels> = {
     pets: 'Pet insurance',
     general_health_question: 'Other request',
   },
+  it: {
+    basic_health: 'Assicurazione malattia di base (LAMal)',
+    supplementary_health: 'Assicurazione complementare malattia',
+    premium_review: 'Verificare il mio premio malattia',
+    franchise_model: 'Franchigia o modello assicurativo',
+    switch_health: 'Cambiare cassa malati',
+    family_children: 'Assicurazione malattia per famiglia e figli',
+    new_to_switzerland: 'Nuovo arrivo in Svizzera',
+    car: 'Assicurazione auto / moto',
+    household: 'Assicurazione economia domestica',
+    liability: 'Responsabilità civile privata',
+    life_pension: 'Assicurazione vita e previdenza (3° pilastro)',
+    legal_protection: 'Protezione giuridica',
+    travel: 'Assicurazione viaggio',
+    pets: 'Assicurazione animali',
+    general_health_question: 'Altra richiesta',
+  },
 }
 const groupLabels = {
   fr: ['Assurance maladie', 'Autres assurances'],
   de: ['Krankenversicherung', 'Weitere Versicherungen'],
   en: ['Health insurance', 'Other insurance'],
+  it: ['Assicurazione malattia', 'Altre assicurazioni'],
 }
-const pick = <T,>(record: Record<'fr' | 'de' | 'en', T>, lang: Language) =>
+const pick = <T,>(record: Record<Language, T>, lang: Language) =>
   record[lang]
 
 export function healthIntentOptions(lang: Language) {
@@ -144,7 +162,7 @@ export function insuranceLine(category = '') {
 // Optional line-specific questions (no health data). Answers are appended to the message.
 type Question = { id: string; label: string; options?: string[]; year?: boolean }
 type QuestionSet = Partial<Record<LeadIntent, Question[]>>
-const questions: Record<'fr' | 'de' | 'en', QuestionSet> = {
+const questions: Record<Language, QuestionSet> = {
   fr: {
     car: [
       { id: 'vehicle', label: 'Véhicule', options: ['Voiture', 'Moto / scooter', 'Camping-car', 'Autre'] },
@@ -260,6 +278,45 @@ const questions: Record<'fr' | 'de' | 'en', QuestionSet> = {
     supplementary_health: [
       { id: 'interest', label: 'Main interest', options: ['Hospital (semi-private / private)', 'Dental care', 'Complementary medicine', 'Glasses and lenses', 'Other'] },
       { id: 'basic', label: 'Basic health insurance in Switzerland', options: ['Yes, already insured', 'No / new to Switzerland'] },
+    ],
+  },
+  it: {
+    car: [
+      { id: 'vehicle', label: 'Veicolo', options: ['Auto', 'Moto / scooter', 'Camper', 'Altro'] },
+      { id: 'year', label: 'Anno della prima messa in circolazione', year: true },
+      { id: 'cover', label: 'Copertura desiderata', options: ['Solo RC', 'RC + casco parziale', 'RC + casco totale', 'Non lo so ancora'] },
+      { id: 'leasing', label: 'Veicolo in leasing?', options: ['Sì', 'No'] },
+    ],
+    household: [
+      { id: 'housing', label: 'Abitazione', options: ['Appartamento', 'Casa'] },
+      { id: 'rooms', label: 'Numero di locali', options: ['Da 1 a 2', 'Da 3 a 4', '5 e più'] },
+      { id: 'liability', label: 'Aggiungere la responsabilità civile privata?', options: ['Sì', 'No', 'Già assicurato/a'] },
+    ],
+    liability: [
+      { id: 'who', label: 'Persone da assicurare', options: ['Solo io', 'Coppia', 'Famiglia'] },
+      { id: 'insured', label: 'Già assicurato/a in RC privata?', options: ['Sì', 'No'] },
+    ],
+    life_pension: [
+      { id: 'goal', label: 'Obiettivo', options: ['Proteggere i miei cari (capitale in caso di decesso)', 'Risparmio pilastro 3a', 'Risparmio pilastro 3b', 'Non lo so ancora'] },
+      { id: 'birth', label: 'Anno di nascita', year: true },
+      { id: 'status', label: 'Situazione professionale', options: ['Dipendente', 'Indipendente', 'Altro'] },
+    ],
+    legal_protection: [
+      { id: 'areas', label: 'Ambiti', options: ['Privato', 'Circolazione', 'Privato e circolazione'] },
+      { id: 'who', label: 'Persone da assicurare', options: ['Solo io', 'Famiglia'] },
+    ],
+    travel: [
+      { id: 'need', label: 'Esigenza', options: ['Spese di annullamento', 'Assistenza e rimpatrio', 'Entrambi'] },
+      { id: 'trips', label: 'Viaggi all’anno', options: ['1', 'Da 2 a 3', '4 e più'] },
+      { id: 'who', label: 'Persone da assicurare', options: ['Solo io', 'Famiglia'] },
+    ],
+    pets: [
+      { id: 'animal', label: 'Animale', options: ['Cane', 'Gatto', 'Altro'] },
+      { id: 'age', label: 'Età dell’animale', options: ['Meno di un anno', 'Da 1 a 7 anni', '8 anni e più'] },
+    ],
+    supplementary_health: [
+      { id: 'interest', label: 'Interesse principale', options: ['Ospedale (semiprivato / privato)', 'Cure dentarie', 'Medicina complementare', 'Occhiali e lenti', 'Altro'] },
+      { id: 'basic', label: 'Assicurazione di base in Svizzera', options: ['Sì, già assicurato/a', 'No / nuovo arrivo'] },
     ],
   },
 }

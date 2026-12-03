@@ -32,6 +32,15 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy"
+    },
+    it: {
+      path: "/it/grazie",
+      title: "Richiesta trasmessa",
+      description: "Conferma della Sua richiesta a COLOS SA.",
+      status: "published",
+      origin: "translation",
+      translationReview: "ai",
+      updated: "2026-12-03"
     }
   }
 }
