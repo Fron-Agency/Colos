@@ -1,10 +1,44 @@
 {
-  "base": "https://colos.ch",
-  "date": "2026-11-30T21:26:23.579Z",
-  "failures": [
-    "https://www.colos.ch: getaddrinfo ENOTFOUND www.colos.ch (DNS record missing?)"
-  ],
+  "base": "http://localhost:3124",
+  "date": "2026-12-03T00:02:10.809Z",
+  "failures": [],
   "pages": [
+    {
+      "page_id": "about",
+      "locale": "de",
+      "url": "https://colos.ch/de/ueber-uns",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/ueber-uns",
+      "robots": "index, follow",
+      "title": "Über COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "about",
+      "locale": "fr",
+      "url": "https://colos.ch/a-propos",
+      "http_status": 200,
+      "canonical": "https://colos.ch/a-propos",
+      "robots": "index, follow",
+      "title": "À propos de COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "about",
+      "locale": "en",
+      "url": "https://colos.ch/en/about",
+      "http_status": 200,
+      "canonical": "https://colos.ch/en/about",
+      "robots": "index, follow",
+      "title": "About COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
     {
       "page_id": "blog",
       "locale": "fr",
@@ -13,6 +47,18 @@
       "canonical": "https://colos.ch/blog",
       "robots": "index, follow",
       "title": "Guides sur les assurances en Suisse | COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "blog",
+      "locale": "de",
+      "url": "https://colos.ch/de/blog",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/blog",
+      "robots": "index, follow",
+      "title": "Ratgeber zu Versicherungen in der Schweiz | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -30,13 +76,13 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "about",
-      "locale": "en",
-      "url": "https://colos.ch/en/about",
+      "page_id": "calculator",
+      "locale": "fr",
+      "url": "https://colos.ch/calculateur",
       "http_status": 200,
-      "canonical": "https://colos.ch/en/about",
+      "canonical": "https://colos.ch/calculateur",
       "robots": "index, follow",
-      "title": "About COLOS SA",
+      "title": "Calculateur de primes d’assurance maladie 2027 | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -66,13 +112,13 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "about",
-      "locale": "de",
-      "url": "https://colos.ch/de/ueber-uns",
+      "page_id": "car",
+      "locale": "fr",
+      "url": "https://colos.ch/services/assurance-voiture",
       "http_status": 200,
-      "canonical": "https://colos.ch/de/ueber-uns",
+      "canonical": "https://colos.ch/services/assurance-voiture",
       "robots": "index, follow",
-      "title": "Über COLOS SA",
+      "title": "Assurance voiture en Suisse | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -90,37 +136,25 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "about",
-      "locale": "fr",
-      "url": "https://colos.ch/a-propos",
+      "page_id": "car",
+      "locale": "en",
+      "url": "https://colos.ch/en/car-insurance",
       "http_status": 200,
-      "canonical": "https://colos.ch/a-propos",
+      "canonical": "https://colos.ch/en/car-insurance",
       "robots": "index, follow",
-      "title": "À propos de COLOS SA",
+      "title": "Compare car insurance in Switzerland | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
     },
     {
-      "page_id": "blog",
-      "locale": "de",
-      "url": "https://colos.ch/de/blog",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/blog",
-      "robots": "index, follow",
-      "title": "Ratgeber zu Versicherungen in der Schweiz | COLOS SA",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "calculator",
+      "page_id": "car-quote",
       "locale": "fr",
-      "url": "https://colos.ch/calculateur",
+      "url": "https://colos.ch/devis-assurance-auto",
       "http_status": 200,
-      "canonical": "https://colos.ch/calculateur",
+      "canonical": "https://colos.ch/devis-assurance-auto",
       "robots": "index, follow",
-      "title": "Calculateur de primes d’assurance maladie 2027 | COLOS SA",
+      "title": "Devis assurance auto en Suisse | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -148,18 +182,6 @@
       "sitemap_status": "not listed"
     },
     {
-      "page_id": "car-quote",
-      "locale": "fr",
-      "url": "https://colos.ch/devis-assurance-auto",
-      "http_status": 200,
-      "canonical": "https://colos.ch/devis-assurance-auto",
-      "robots": "index, follow",
-      "title": "Devis assurance auto en Suisse | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
       "page_id": "confirmation",
       "locale": "en",
       "url": "https://colos.ch/en/thank-you",
@@ -169,18 +191,6 @@
       "title": "Request received | COLOS SA",
       "h1": 1,
       "sitemap_status": "not listed"
-    },
-    {
-      "page_id": "car",
-      "locale": "en",
-      "url": "https://colos.ch/en/car-insurance",
-      "http_status": 200,
-      "canonical": "https://colos.ch/en/car-insurance",
-      "robots": "index, follow",
-      "title": "Compare car insurance in Switzerland | COLOS SA",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
     },
     {
       "page_id": "contact",
@@ -207,18 +217,6 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "car",
-      "locale": "fr",
-      "url": "https://colos.ch/services/assurance-voiture",
-      "http_status": 200,
-      "canonical": "https://colos.ch/services/assurance-voiture",
-      "robots": "index, follow",
-      "title": "Assurance voiture en Suisse | COLOS SA",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
       "page_id": "contact",
       "locale": "en",
       "url": "https://colos.ch/en/contact",
@@ -232,24 +230,24 @@
     },
     {
       "page_id": "health",
-      "locale": "de",
-      "url": "https://colos.ch/de/krankenversicherung",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/krankenversicherung",
-      "robots": "index, follow",
-      "title": "Krankenkassenberatung Schweiz: Grundversicherung & Modelle | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "health",
       "locale": "fr",
       "url": "https://colos.ch/services/assurance-sante",
       "http_status": 200,
       "canonical": "https://colos.ch/services/assurance-sante",
       "robots": "index, follow",
       "title": "Assurance de base LAMal : prestations et modèles de soins | COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "health",
+      "locale": "de",
+      "url": "https://colos.ch/de/krankenversicherung",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/krankenversicherung",
+      "robots": "index, follow",
+      "title": "Krankenkassenberatung Schweiz: Grundversicherung & Modelle | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -351,13 +349,13 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "health-newborn",
-      "locale": "fr",
-      "url": "https://colos.ch/assurance-maladie-bebe",
+      "page_id": "health-models",
+      "locale": "de",
+      "url": "https://colos.ch/de/krankenkassenmodelle-vergleichen",
       "http_status": 200,
-      "canonical": "https://colos.ch/assurance-maladie-bebe",
+      "canonical": "https://colos.ch/de/krankenkassenmodelle-vergleichen",
       "robots": "index, follow",
-      "title": "Assurance maladie bébé en Suisse : démarches | COLOS",
+      "title": "Krankenkassenmodelle vergleichen: HMO & Co. | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -375,13 +373,37 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "health-models",
-      "locale": "de",
-      "url": "https://colos.ch/de/krankenkassenmodelle-vergleichen",
+      "page_id": "health-newborn",
+      "locale": "fr",
+      "url": "https://colos.ch/assurance-maladie-bebe",
       "http_status": 200,
-      "canonical": "https://colos.ch/de/krankenkassenmodelle-vergleichen",
+      "canonical": "https://colos.ch/assurance-maladie-bebe",
       "robots": "index, follow",
-      "title": "Krankenkassenmodelle vergleichen: HMO & Co. | COLOS",
+      "title": "Assurance maladie bébé en Suisse : démarches | COLOS",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "health-newborn",
+      "locale": "de",
+      "url": "https://colos.ch/de/krankenkasse-baby",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/krankenkasse-baby",
+      "robots": "index, follow",
+      "title": "Krankenkasse fürs Baby in der Schweiz | COLOS",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "health-newborn",
+      "locale": "en",
+      "url": "https://colos.ch/en/baby-health-insurance-switzerland",
+      "http_status": 200,
+      "canonical": "https://colos.ch/en/baby-health-insurance-switzerland",
+      "robots": "index, follow",
+      "title": "Baby Health Insurance in Switzerland | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -411,30 +433,6 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "health-newborn",
-      "locale": "en",
-      "url": "https://colos.ch/en/baby-health-insurance-switzerland",
-      "http_status": 200,
-      "canonical": "https://colos.ch/en/baby-health-insurance-switzerland",
-      "robots": "index, follow",
-      "title": "Baby Health Insurance in Switzerland | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "health-newborn",
-      "locale": "de",
-      "url": "https://colos.ch/de/krankenkasse-baby",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/krankenkasse-baby",
-      "robots": "index, follow",
-      "title": "Krankenkasse fürs Baby in der Schweiz | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
       "page_id": "health-newcomers",
       "locale": "en",
       "url": "https://colos.ch/en/health-insurance-newcomers-switzerland",
@@ -459,18 +457,6 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "household",
-      "locale": "fr",
-      "url": "https://colos.ch/services/assurance-habitation",
-      "http_status": 200,
-      "canonical": "https://colos.ch/services/assurance-habitation",
-      "robots": "index, follow",
-      "title": "Assurance ménage et habitation | COLOS SA",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
       "page_id": "home",
       "locale": "fr",
       "url": "https://colos.ch",
@@ -484,12 +470,36 @@
     },
     {
       "page_id": "home",
+      "locale": "de",
+      "url": "https://colos.ch/de/",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/",
+      "robots": "index, follow",
+      "title": "Versicherungsbroker Schweiz: Krankenkasse, Auto, Hausrat | COLOS",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "home",
       "locale": "en",
       "url": "https://colos.ch/en/",
       "http_status": 200,
       "canonical": "https://colos.ch/en/",
       "robots": "index, follow",
       "title": "Insurance Broker in Switzerland: Health, Car, Home | COLOS",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "household",
+      "locale": "fr",
+      "url": "https://colos.ch/services/assurance-habitation",
+      "http_status": 200,
+      "canonical": "https://colos.ch/services/assurance-habitation",
+      "robots": "index, follow",
+      "title": "Assurance ménage et habitation | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -514,18 +524,6 @@
       "canonical": "https://colos.ch/en/household-insurance",
       "robots": "index, follow",
       "title": "Compare household contents insurance | COLOS SA",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "home",
-      "locale": "de",
-      "url": "https://colos.ch/de/",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/",
-      "robots": "index, follow",
-      "title": "Versicherungsbroker Schweiz: Krankenkasse, Auto, Hausrat | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -568,6 +566,18 @@
     },
     {
       "page_id": "legal",
+      "locale": "fr",
+      "url": "https://colos.ch/mentions-legales",
+      "http_status": 200,
+      "canonical": "https://colos.ch/mentions-legales",
+      "robots": "index, follow",
+      "title": "Mentions légales | COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "legal",
       "locale": "de",
       "url": "https://colos.ch/de/impressum",
       "http_status": 200,
@@ -591,18 +601,6 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "legal",
-      "locale": "fr",
-      "url": "https://colos.ch/mentions-legales",
-      "http_status": 200,
-      "canonical": "https://colos.ch/mentions-legales",
-      "robots": "index, follow",
-      "title": "Mentions légales | COLOS SA",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
       "page_id": "legal-protection",
       "locale": "fr",
       "url": "https://colos.ch/services/assurance-protection-juridique",
@@ -610,6 +608,18 @@
       "canonical": "https://colos.ch/services/assurance-protection-juridique",
       "robots": "index, follow",
       "title": "Comparer la protection juridique | COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "legal-protection",
+      "locale": "de",
+      "url": "https://colos.ch/de/rechtsschutzversicherung",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/rechtsschutzversicherung",
+      "robots": "index, follow",
+      "title": "Rechtsschutzversicherung vergleichen Schweiz | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -639,13 +649,25 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "legal-protection",
+      "page_id": "liability",
       "locale": "de",
-      "url": "https://colos.ch/de/rechtsschutzversicherung",
+      "url": "https://colos.ch/de/privathaftpflichtversicherung",
       "http_status": 200,
-      "canonical": "https://colos.ch/de/rechtsschutzversicherung",
+      "canonical": "https://colos.ch/de/privathaftpflichtversicherung",
       "robots": "index, follow",
-      "title": "Rechtsschutzversicherung vergleichen Schweiz | COLOS",
+      "title": "Privathaftpflichtversicherung vergleichen | COLOS",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "liability",
+      "locale": "en",
+      "url": "https://colos.ch/en/personal-liability-insurance",
+      "http_status": 200,
+      "canonical": "https://colos.ch/en/personal-liability-insurance",
+      "robots": "index, follow",
+      "title": "Compare personal liability insurance in Switzerland | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -663,18 +685,6 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "liability",
-      "locale": "de",
-      "url": "https://colos.ch/de/privathaftpflichtversicherung",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/privathaftpflichtversicherung",
-      "robots": "index, follow",
-      "title": "Privathaftpflichtversicherung vergleichen | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
       "page_id": "life",
       "locale": "de",
       "url": "https://colos.ch/de/lebensversicherung",
@@ -682,18 +692,6 @@
       "canonical": "https://colos.ch/de/lebensversicherung",
       "robots": "index, follow",
       "title": "Lebensversicherung vergleichen Schweiz | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "liability",
-      "locale": "en",
-      "url": "https://colos.ch/en/personal-liability-insurance",
-      "http_status": 200,
-      "canonical": "https://colos.ch/en/personal-liability-insurance",
-      "robots": "index, follow",
-      "title": "Compare personal liability insurance in Switzerland | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -724,6 +722,18 @@
     },
     {
       "page_id": "pets",
+      "locale": "de",
+      "url": "https://colos.ch/de/tierversicherung",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/tierversicherung",
+      "robots": "index, follow",
+      "title": "Tierversicherung für Hunde und Katzen | COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "pets",
       "locale": "en",
       "url": "https://colos.ch/en/pet-insurance",
       "http_status": 200,
@@ -742,18 +752,6 @@
       "canonical": "https://colos.ch/confidentialite",
       "robots": "index, follow",
       "title": "Politique de confidentialité | COLOS SA",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "pets",
-      "locale": "de",
-      "url": "https://colos.ch/de/tierversicherung",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/tierversicherung",
-      "robots": "index, follow",
-      "title": "Tierversicherung für Hunde und Katzen | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -820,36 +818,24 @@
     },
     {
       "page_id": "switch-car",
-      "locale": "de",
-      "url": "https://colos.ch/de/autoversicherung-wechseln",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/autoversicherung-wechseln",
-      "robots": "index, follow",
-      "title": "Autoversicherung wechseln Schweiz: Fristen & Tipps | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "switch-health",
-      "locale": "fr",
-      "url": "https://colos.ch/changer-caisse-maladie",
-      "http_status": 200,
-      "canonical": "https://colos.ch/changer-caisse-maladie",
-      "robots": "index, follow",
-      "title": "Changer de caisse maladie : Guide | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "switch-car",
       "locale": "fr",
       "url": "https://colos.ch/changer-assurance-auto",
       "http_status": 200,
       "canonical": "https://colos.ch/changer-assurance-auto",
       "robots": "index, follow",
       "title": "Changer d’assurance voiture en Suisse : délais et conseils | COLOS",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "switch-car",
+      "locale": "de",
+      "url": "https://colos.ch/de/autoversicherung-wechseln",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/autoversicherung-wechseln",
+      "robots": "index, follow",
+      "title": "Autoversicherung wechseln Schweiz: Fristen & Tipps | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -868,12 +854,12 @@
     },
     {
       "page_id": "switch-health",
-      "locale": "en",
-      "url": "https://colos.ch/en/switch-health-insurance",
+      "locale": "fr",
+      "url": "https://colos.ch/changer-caisse-maladie",
       "http_status": 200,
-      "canonical": "https://colos.ch/en/switch-health-insurance",
+      "canonical": "https://colos.ch/changer-caisse-maladie",
       "robots": "index, follow",
-      "title": "Switching health insurance in Switzerland: deadlines & guide | COLOS",
+      "title": "Changer de caisse maladie : Guide | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -891,6 +877,18 @@
       "sitemap_status": "listed"
     },
     {
+      "page_id": "switch-health",
+      "locale": "en",
+      "url": "https://colos.ch/en/switch-health-insurance",
+      "http_status": 200,
+      "canonical": "https://colos.ch/en/switch-health-insurance",
+      "robots": "index, follow",
+      "title": "Switching health insurance in Switzerland: deadlines & guide | COLOS",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
       "page_id": "travel",
       "locale": "fr",
       "url": "https://colos.ch/services/assurance-voyage",
@@ -898,6 +896,18 @@
       "canonical": "https://colos.ch/services/assurance-voyage",
       "robots": "index, follow",
       "title": "Assurance voyage en Suisse | COLOS SA",
+      "h1": 1,
+      "hreflang_status": "ok",
+      "sitemap_status": "listed"
+    },
+    {
+      "page_id": "travel",
+      "locale": "de",
+      "url": "https://colos.ch/de/reiseversicherung",
+      "http_status": 200,
+      "canonical": "https://colos.ch/de/reiseversicherung",
+      "robots": "index, follow",
+      "title": "Reiseversicherungen vergleichen | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -927,13 +937,13 @@
       "sitemap_status": "listed"
     },
     {
-      "page_id": "travel",
+      "page_id": "travel-quote",
       "locale": "de",
-      "url": "https://colos.ch/de/reiseversicherung",
+      "url": "https://colos.ch/de/reiseversicherung-offerte",
       "http_status": 200,
-      "canonical": "https://colos.ch/de/reiseversicherung",
+      "canonical": "https://colos.ch/de/reiseversicherung-offerte",
       "robots": "index, follow",
-      "title": "Reiseversicherungen vergleichen | COLOS SA",
+      "title": "Reiseversicherung: Offerte anfragen in der Schweiz | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
@@ -946,18 +956,6 @@
       "canonical": "https://colos.ch/en/travel-insurance-quote",
       "robots": "index, follow",
       "title": "Travel insurance quote in Switzerland | COLOS",
-      "h1": 1,
-      "hreflang_status": "ok",
-      "sitemap_status": "listed"
-    },
-    {
-      "page_id": "travel-quote",
-      "locale": "de",
-      "url": "https://colos.ch/de/reiseversicherung-offerte",
-      "http_status": 200,
-      "canonical": "https://colos.ch/de/reiseversicherung-offerte",
-      "robots": "index, follow",
-      "title": "Reiseversicherung: Offerte anfragen in der Schweiz | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "sitemap_status": "listed"
