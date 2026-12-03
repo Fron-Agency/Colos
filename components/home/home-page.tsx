@@ -93,9 +93,13 @@ export default function HomePage() {
               </h1>
               <p>{copy.hero.text}</p>
               <div className={s.actions}>
-                <a href={'#' + sections.compare} className={button}>
-                  {copy.hero.compare} {arrow}
-                </a>
+                {go(
+                  { page: 'calculator' },
+                  button,
+                  <>
+                    {copy.hero.compare} {arrow}
+                  </>,
+                )}
                 <a href={'#' + sections.form} className={outline} data-lead-cta="consultation">
                   {copy.hero.offer}
                 </a>
