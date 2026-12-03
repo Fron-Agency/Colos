@@ -8,8 +8,8 @@ export const page: PageDefinition = {
   locales: {
     fr: {
       path: "/a-propos",
-      title: "À propos de COLOS SA",
-      description: "COLOS SA, courtier en assurances en Suisse : siège à Evionnaz et bureau de vente à Renens, près de Lausanne.",
+      title: "À propos de COLOS SA | Courtier en assurances suisse",
+      description: "Découvrez COLOS SA, votre courtier en assurances et en prévoyance en Suisse. Comparaison, négociation et accompagnement personnalisé.",
       status: "published",
       origin: "source",
       translationReview: "legacy",
@@ -19,24 +19,24 @@ export const page: PageDefinition = {
     },
     de: {
       path: "/de/ueber-uns",
-      title: "Über COLOS SA",
-      description: "COLOS SA ist Versicherungsbroker in der Schweiz – mit Sitz in Evionnaz und Verkaufsbüro in Renens.",
+      title: "Über COLOS SA | Schweizer Versicherungsbroker",
+      description: "Lernen Sie COLOS SA kennen, Ihren Broker für Versicherungen und Vorsorge in der Schweiz. Wir vergleichen, verhandeln und begleiten Sie persönlich.",
       status: "published",
       origin: "translation",
-      translationReview: "legacy"
+      translationReview: "ai"
     },
     en: {
       path: "/en/about",
-      title: "About COLOS SA",
-      description: "COLOS SA is an insurance broker in Switzerland, with its registered office in Evionnaz and a sales office in Renens.",
+      title: "About COLOS SA | Swiss insurance broker",
+      description: "Meet COLOS SA, your insurance and pension broker in Switzerland. We compare offers, negotiate terms and provide personalised support.",
       status: "published",
       origin: "translation",
-      translationReview: "legacy"
+      translationReview: "ai"
     },
     it: {
       path: "/it/chi-siamo",
-      title: "Chi siamo: COLOS SA",
-      description: "COLOS SA, broker assicurativo in Svizzera: sede a Evionnaz e ufficio vendite a Renens, vicino a Losanna.",
+      title: "Chi siamo | COLOS SA, broker assicurativo svizzero",
+      description: "Scoprite COLOS SA, il vostro broker in assicurazioni e previdenza in Svizzera. Confronto delle offerte, negoziazione e assistenza personalizzata.",
       status: "published",
       origin: "translation",
       translationReview: "ai",
