@@ -28,6 +28,59 @@ function hubGroups(lang: Language) {
       return [{ id: group.id, v, children }]
     })
 }
+const catalogueSections = [
+  {
+    ids: ["health"],
+    copy: {
+      fr: { heading: "Santé et famille", description: "Comparez l’assurance de base et préparez vos démarches pour chaque membre du foyer." },
+      de: { heading: "Gesundheit und Familie", description: "Vergleichen Sie die Grundversicherung und bereiten Sie die nächsten Schritte für jedes Familienmitglied vor." },
+      it: { heading: "Salute e famiglia", description: "Confronti l’assicurazione di base e prepari le pratiche per ogni membro della famiglia." },
+      en: { heading: "Health and family", description: "Compare compulsory health cover and prepare the next steps for each member of your household." },
+    },
+  },
+  {
+    ids: ["car","household","liability","legal-protection"],
+    copy: {
+      fr: { heading: "Mobilité et habitation", description: "Examinez les protections pour votre véhicule et vos biens, votre responsabilité civile et vos besoins de protection juridique." },
+      de: { heading: "Mobilität und Wohnen", description: "Prüfen Sie den Schutz für Ihr Fahrzeug und Ihre Sachen, Ihre Privathaftpflicht und Ihren Bedarf an Rechtsschutz." },
+      it: { heading: "Mobilità e abitazione", description: "Esamini le coperture per il veicolo e i beni, la responsabilità civile privata e le esigenze di protezione giuridica." },
+      en: { heading: "Motoring and home", description: "Review cover for your vehicle and belongings, personal liability and legal expenses." },
+    },
+  },
+  {
+    ids: ["life"],
+    copy: {
+      fr: { heading: "Prévoyance et vie", description: "Identifiez les conséquences financières d’un décès pour vos proches et le niveau de protection à examiner." },
+      de: { heading: "Vorsorge und Leben", description: "Klären Sie die finanziellen Folgen eines Todesfalls für Ihre Angehörigen und den benötigten Schutz." },
+      it: { heading: "Previdenza e vita", description: "Valuti le conseguenze economiche di un decesso per i Suoi familiari e la protezione da esaminare." },
+      en: { heading: "Pension planning and life cover", description: "Consider the financial impact of a death on your dependants and the protection they may need." },
+    },
+  },
+  {
+    ids: ["travel","pets"],
+    copy: {
+      fr: { heading: "Loisirs et voyages", description: "Préparez vos déplacements et examinez la couverture des frais vétérinaires de votre animal." },
+      de: { heading: "Freizeit und Reisen", description: "Bereiten Sie Ihre Reisen vor und prüfen Sie den Versicherungsschutz für Tierarztkosten." },
+      it: { heading: "Tempo libero e viaggi", description: "Prepari i Suoi viaggi e verifichi la copertura delle spese veterinarie per il Suo animale." },
+      en: { heading: "Leisure and travel", description: "Plan for travel disruptions and review cover for your pet’s veterinary costs." },
+    },
+  },
+  {
+    ids: ["lausanne"],
+    copy: {
+      fr: { heading: "Conseil en assurances", description: "Trouvez les coordonnées du bureau de vente à Renens et préparez votre demande de conseil." },
+      de: { heading: "Versicherungsberatung", description: "Hier finden Sie die Kontaktdaten des Verkaufsbüros in Renens und Hinweise für Ihre Beratungsanfrage." },
+      it: { heading: "Consulenza assicurativa", description: "Trovi i recapiti dell’ufficio vendite di Renens e prepari la Sua richiesta di consulenza." },
+      en: { heading: "Insurance advice", description: "Find the Renens sales office contact details and prepare your request for advice." },
+    },
+  },
+]
+const otherInsurance = {
+  fr: { heading: 'Autres assurances', description: '' },
+  de: { heading: 'Weitere Versicherungen', description: '' },
+  it: { heading: 'Altre assicurazioni', description: '' },
+  en: { heading: 'Other insurance', description: '' },
+}
 const premiumSource = {
   fr: {
     heading: 'Primes 2027 de l’assurance de base',
@@ -63,6 +116,12 @@ export default async function Services() {
   const lang = await requestLanguage()
   const calculator = available(pageFor('/calculator')!, lang)
   const groups = hubGroups(lang)
+  const sections = catalogueSections.map(({ ids, copy }) => ({
+    ...copy[lang],
+    items: groups.filter(({ id }) => ids.includes(id)),
+  }))
+  const remaining = groups.filter(({ id }) => !catalogueSections.some(({ ids }) => ids.includes(id)))
+  if (remaining.length) sections.push({ ...otherInsurance[lang], items: remaining })
   const source = premiumSource[lang]
 
   return (
@@ -75,29 +134,37 @@ export default async function Services() {
     >
       <ServicesHero />
       <div className="py-24">
-        <ul className="mx-auto grid max-w-6xl gap-4 px-6 pb-12 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map(({ id, v, children }) => (
-            <li key={id} className="h-full rounded-xl bg-white p-6 text-foreground">
-              <h2 className="font-serif text-2xl">
-                <Link href={v.path} className="hover:underline">
-                  {v.label ?? v.title}
-                </Link>
-              </h2>
-              <p className="mt-3">{v.description}</p>
-              {children.length > 0 && (
-                <ul className="mt-4 space-y-2 border-t border-foreground/10 pt-4 text-sm">
-                  {children.map((child) => (
-                    <li key={child.path}>
-                      <Link href={child.path} className="underline underline-offset-4">
-                        {child.label ?? child.title}
+        {sections.filter(({ items }) => items.length > 0).map(({ heading, description, items }) => (
+          <section key={heading} className="mx-auto mb-10 max-w-6xl px-6">
+            <div className="rounded-xl bg-background p-6 text-foreground [overflow-wrap:anywhere]">
+              <h2 className="font-serif text-3xl">{heading}</h2>
+              {description && <p className="mt-2 max-w-3xl leading-relaxed">{description}</p>}
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map(({ id, v, children }) => (
+                  <li key={id} className="h-full rounded-xl border border-border bg-card p-5 [overflow-wrap:anywhere]">
+                    <h3 className="font-serif text-2xl">
+                      <Link href={v.path} className="underline-offset-4 hover:underline">
+                        {v.label ?? v.title}
                       </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
+                    </h3>
+                    <p className="mt-3">{v.description}</p>
+                    {children.length > 0 && (
+                      <ul className="mt-4 space-y-2 border-t border-foreground/10 pt-4 text-sm">
+                        {children.map((child) => (
+                          <li key={child.path}>
+                            <Link href={child.path} className="underline underline-offset-4">
+                              {child.label ?? child.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
         {source && calculator && (
           <section className="mx-auto max-w-6xl px-6">
             <div className="rounded-xl bg-white p-8 text-foreground">

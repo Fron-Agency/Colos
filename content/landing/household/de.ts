@@ -84,6 +84,7 @@ Je nach Vertrag kann der Versicherer deshalb bei einem Schaden die Entschädigun
 Das kann auch bei einem Schaden passieren, der nicht den gesamten Hausrat betrifft.
 ### Was sollten Sie tun?
 Überprüfen Sie den Wert Ihrer Gegenstände regelmässig, besonders nach einem Umzug oder grösseren Anschaffungen.
+Gehen Sie Raum für Raum vor und erfassen Sie auch Gegenstände im Keller. Aktualisieren Sie die Liste nach einem Umzug oder einer grösseren Anschaffung. Prüfen Sie, ob für einzelne Gegenstände im Vertrag eine andere Bewertungsgrundlage gilt.
 Teure Einzelgegenstände wie Schmuck, Uhren oder Sammlungen können besondere Bedingungen und Entschädigungslimiten haben.
 Wenn Sie unsicher sind, ob Ihre Versicherungssumme noch ausreicht, können Sie dies bei Ihrer Anfrage erwähnen.
 

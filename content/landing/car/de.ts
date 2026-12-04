@@ -55,6 +55,7 @@ Ein allgemein genannter Durchschnittspreis sagt deshalb wenig darüber aus, welc
 ### 2. Die Höhe des Selbstbehalts
 Ein höherer Selbstbehalt kann Ihre Versicherungsprämie reduzieren.
 Im Schadenfall bezahlen Sie jedoch einen grösseren Betrag selbst. Prüfen Sie deshalb, welches finanzielle Risiko Sie übernehmen möchten.
+Fiktives Beispiel: Bei gleichem Versicherungsschutz ist eine Jahresprämie von CHF 900 mit einem Kollisionsselbstbehalt von CHF 1’000 ohne Schadenfall CHF 150 günstiger als CHF 1’050 Prämie und CHF 500 Selbstbehalt. Bei einer gedeckten Kollision, deren Kosten beide Selbstbehalte übersteigen, ergeben Prämie und Selbstbehalt im ersten Fall CHF 1’900 und im zweiten CHF 1’550. Vergleichen Sie auch die Entschädigung bei Totalschaden. Die Zahlen sind keine Tarife.
 ### 3. Der tatsächliche Versicherungsumfang
 Vergleichen Sie nicht nur Begriffe wie «Vollkasko», sondern konkrete Leistungen und Ausschlüsse.
 Die Bedingungen für Parkschäden, Glasbruch, Vandalismus oder grobe Fahrlässigkeit können sich unterscheiden.

@@ -205,7 +205,7 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }}
       />
-      <main className="insurance-article-surface text-foreground">
+      <main className={page.id === 'household' ? 'insurance-article-surface text-foreground [overflow-wrap:anywhere]' : 'insurance-article-surface text-foreground'}>
         <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-background px-4 py-8 sm:px-8">
           <nav aria-label={t[2]}>
             <ol className="flex flex-wrap gap-2 text-sm text-muted-foreground">
@@ -234,8 +234,10 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
           ))}
         </div>
       </main>
-      <Footer key={page.id} part="contact" form={body.form} category={page.category} />
-      <div className="insurance-article-surface text-foreground">
+      <div className={page.id === 'household' ? '[overflow-wrap:anywhere]' : undefined}>
+        <Footer key={page.id} part="contact" form={body.form} category={page.category} />
+      </div>
+      <div className={page.id === 'household' ? 'insurance-article-surface text-foreground [overflow-wrap:anywhere]' : 'insurance-article-surface text-foreground'}>
         <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-background px-4 pb-12 sm:px-8">
           {(page.pageType === 'quote' ? [...body.sections, ...(body.after ?? [])] : body.after)?.map((section) => (
             <ContentSection key={section.h2} section={section} lang={lang} formId={formId} />

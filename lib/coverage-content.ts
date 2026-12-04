@@ -76,7 +76,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
   car: {
     fr: {
       compare:
-        'La RC automobile couvre, dans les limites du contrat, les dommages causés à des tiers. Pour votre propre voiture, distinguez la casco partielle (par exemple vol ou grêle) et la couverture collision. Comparez-les avec la même franchise et la même base d’indemnisation.',
+        'La RC automobile couvre, dans les limites du contrat, les dommages causés à des tiers. Pour votre propre voiture, distinguez la casco partielle (par exemple vol ou grêle) et la couverture collision. Comparez-les avec la même franchise et la même base d’indemnisation. Exemple fictif : avec des garanties équivalentes, une prime annuelle de CHF 900 et une franchise collision de CHF 1’000 coûtent CHF 150 de moins par an qu’une prime de CHF 1’050 et une franchise de CHF 500 si aucun sinistre ne survient. Pour une collision couverte dont le coût dépasse les deux franchises, le total prime et franchise est de CHF 1’900 dans le premier cas et de CHF 1’550 dans le second. Comparez aussi la valeur indemnisée en cas de dommage total. Ces chiffres ne sont pas des tarifs.',
       prepare:
         'Pour demander un devis, indiquez le modèle, l’année de première mise en circulation, l’usage et le mode de financement. En cas de leasing, vérifiez les exigences du bailleur avant de choisir la casco.',
       faq: [
@@ -108,7 +108,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     en: {
       compare:
-        'Motor liability covers eligible claims by third parties. For damage to your own vehicle, compare partial casco for events such as theft and hail with additional collision cover. Ask how a total loss would be valued and compare the same deductible.',
+        'Motor liability covers eligible claims by third parties. For damage to your own vehicle, compare partial casco for events such as theft and hail with additional collision cover. Ask how a total loss would be valued and compare the same deductible. Illustrative example: For otherwise equivalent cover, an annual premium of CHF 900 with a CHF 1,000 collision excess costs CHF 150 less in a claim-free year than a CHF 1,050 premium with a CHF 500 excess. For one covered collision costing more than both excesses, premium plus excess would be CHF 1,900 under the first policy and CHF 1,550 under the second. Compare total-loss compensation as well. These figures are not quoted prices.',
       prepare:
         'Bring your vehicle registration, first registration date, expected use and current policy. Check any lease requirements before adjusting cover. The adviser can also review garage restrictions, breakdown assistance and bonus protection.',
       faq: [
@@ -124,7 +124,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     it: {
       compare:
-        'La RC veicoli a motore copre, nei limiti del contratto, i danni causati a terzi. Per la propria auto, distingua la casco parziale (per esempio furto o grandine) dalla copertura collisione. Le confronti con la stessa franchigia e la stessa base di indennizzo.',
+        'La RC veicoli a motore copre, nei limiti del contratto, i danni causati a terzi. Per la propria auto, distingua la casco parziale (per esempio furto o grandine) dalla copertura collisione. Le confronti con la stessa franchigia e la stessa base di indennizzo. Esempio ipotetico: a parità di copertura e in assenza di sinistri, un premio annuo di CHF 900 con franchigia collisione di CHF 1’000 costa CHF 150 in meno di un premio di CHF 1’050 con franchigia di CHF 500. Per una collisione coperta il cui costo supera entrambe le franchigie, il totale di premio e franchigia è di CHF 1’900 nel primo caso e CHF 1’550 nel secondo. Confronti anche l’indennizzo in caso di danno totale. Queste cifre non sono tariffe.',
       prepare:
         'Per richiedere un preventivo indichi il modello, l’anno della prima messa in circolazione, l’uso e il tipo di finanziamento. In caso di leasing, verifichi le esigenze del locatore prima di scegliere la casco.',
       faq: [
@@ -192,7 +192,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
   household: {
     fr: {
       compare:
-        'Inventoriez meubles, vêtements et appareils au prix de remplacement. Vérifiez les événements assurés et les sous-limites pour bijoux, vélos et vol hors du domicile.',
+        'Inventoriez meubles, vêtements et appareils au prix de remplacement. Vérifiez les événements assurés et les sous-limites pour bijoux, vélos et vol hors du domicile. Pour limiter les oublis, passez pièce par pièce et incluez aussi les biens conservés à la cave. Actualisez cet inventaire après un déménagement ou un achat important et vérifiez si le contrat applique une autre base de valeur pour certains objets.',
       prepare:
         'Indiquez le nombre de pièces, les personnes du ménage et les objets de valeur. En cas de déménagement, demandez à quelle date la nouvelle adresse est couverte.',
       faq: [
@@ -216,7 +216,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     en: {
       compare:
-        'Inventory furniture, clothing and electronics at today’s replacement cost. Review insured events and sublimits for jewellery, bicycles and theft away from home.',
+        'Inventory furniture, clothing and electronics at today’s replacement cost. Review insured events and sublimits for jewellery, bicycles and theft away from home. Go room by room and include anything stored in the cellar. Update the list after a move or major purchase, and check whether the policy uses another valuation basis for particular items.',
       prepare:
         'Bring the size of your home, household members and details of valuable items. When moving, ask when each address is covered and whether the sum insured needs updating.',
       faq: [
@@ -228,7 +228,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     it: {
       compare:
-        'Faccia l’inventario di mobili, vestiti e apparecchi al prezzo di sostituzione. Verifichi gli eventi assicurati e i limiti parziali per gioielli, biciclette e furto fuori dal domicilio.',
+        'Faccia l’inventario di mobili, vestiti e apparecchi al prezzo di sostituzione. Verifichi gli eventi assicurati e i limiti parziali per gioielli, biciclette e furto fuori dal domicilio. Proceda stanza per stanza, senza dimenticare ciò che conserva in cantina. Aggiorni l’elenco dopo un trasloco o un acquisto importante e verifichi se il contratto applica una base di valutazione diversa per determinati oggetti.',
       prepare:
         'Indichi il numero di locali, le persone dell’economia domestica e gli oggetti di valore. In caso di trasloco, chieda da quale data il nuovo indirizzo è coperto.',
       faq: [
