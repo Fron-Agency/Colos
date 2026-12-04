@@ -66,7 +66,7 @@ const catalogueSections = [
     },
   },
   {
-    ids: ["occupational-accident","motor-fleet","employer-pension","sickness-allowance"],
+    ids: ["occupational-accident","motor-fleet","employer-pension","sickness-allowance","business-liability"],
     copy: {
       fr: { heading: "Entreprises et indépendants", description: "Préparez les assurances du personnel, la prévoyance professionnelle et la couverture de votre flotte." },
       de: { heading: "Unternehmen und Selbstständige", description: "Planen Sie Unfallschutz und berufliche Vorsorge für Mitarbeitende sowie die Versicherung Ihrer Flotte." },

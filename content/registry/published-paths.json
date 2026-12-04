@@ -17,6 +17,12 @@
     "en": "/en/building-insurance",
     "it": "/it/assicurazione-stabili"
   },
+  "business-liability": {
+    "fr": "/services/responsabilite-civile-professionnelle",
+    "de": "/de/betriebs-berufshaftpflichtversicherung",
+    "en": "/en/business-professional-liability-insurance",
+    "it": "/it/responsabilita-civile-aziendale-professionale"
+  },
   "calculator": {
     "fr": "/calculateur",
     "de": "/de/praemienrechner",

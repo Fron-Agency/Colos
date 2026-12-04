@@ -5,6 +5,10 @@ import bBuildingDe from './building/de'
 import bBuildingEn from './building/en'
 import bBuildingFr from './building/fr'
 import bBuildingIt from './building/it'
+import bBusinessLiabilityDe from './business-liability/de'
+import bBusinessLiabilityEn from './business-liability/en'
+import bBusinessLiabilityFr from './business-liability/fr'
+import bBusinessLiabilityIt from './business-liability/it'
 import bCarQuoteDe from './car-quote/de'
 import bCarQuoteEn from './car-quote/en'
 import bCarQuoteFr from './car-quote/fr'
@@ -126,6 +130,10 @@ export const bodies: Record<string, LandingBody> = {
   'building/en': bBuildingEn,
   'building/fr': bBuildingFr,
   'building/it': bBuildingIt,
+  'business-liability/de': bBusinessLiabilityDe,
+  'business-liability/en': bBusinessLiabilityEn,
+  'business-liability/fr': bBusinessLiabilityFr,
+  'business-liability/it': bBusinessLiabilityIt,
   'car-quote/de': bCarQuoteDe,
   'car-quote/en': bCarQuoteEn,
   'car-quote/fr': bCarQuoteFr,

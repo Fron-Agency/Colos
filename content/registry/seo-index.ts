@@ -4,6 +4,7 @@ import type { PageSeo } from './types'
 import * as sAbout from './pages/about'
 import * as sBlog from './pages/blog'
 import * as sBuilding from './pages/building'
+import * as sBusinessLiability from './pages/business-liability'
 import * as sCalculator from './pages/calculator'
 import * as sCar from './pages/car'
 import * as sCarQuote from './pages/car-quote'
@@ -48,6 +49,7 @@ const modules: object[] = [
   sAbout,
   sBlog,
   sBuilding,
+  sBusinessLiability,
   sCalculator,
   sCar,
   sCarQuote,
