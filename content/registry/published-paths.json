@@ -185,6 +185,12 @@
     "en": "/en/insurance",
     "it": "/it/assicurazioni"
   },
+  "sickness-allowance": {
+    "fr": "/services/perte-de-gain-maladie",
+    "de": "/de/krankentaggeldversicherung",
+    "en": "/en/sickness-daily-allowance-insurance",
+    "it": "/it/assicurazione-indennita-giornaliera-malattia"
+  },
   "supplementary-dental": {
     "fr": "/services/assurance-dentaire",
     "de": "/de/zahnversicherung",

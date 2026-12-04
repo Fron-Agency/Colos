@@ -6,7 +6,7 @@ export const page: PageDefinition = {
   pageType: 'service',
   category: 'general_health_question',
   parentId: 'services',
-  relatedIds: ['services', 'contact', 'employer-pension'],
+  relatedIds: ['services', 'contact', 'employer-pension', 'sickness-allowance'],
   indexable: true,
   locales: {
     fr: {

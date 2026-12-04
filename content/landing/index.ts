@@ -88,6 +88,10 @@ import bRetirementPlanningDe from './retirement-planning/de'
 import bRetirementPlanningEn from './retirement-planning/en'
 import bRetirementPlanningFr from './retirement-planning/fr'
 import bRetirementPlanningIt from './retirement-planning/it'
+import bSicknessAllowanceDe from './sickness-allowance/de'
+import bSicknessAllowanceEn from './sickness-allowance/en'
+import bSicknessAllowanceFr from './sickness-allowance/fr'
+import bSicknessAllowanceIt from './sickness-allowance/it'
 import bSupplementaryDentalDe from './supplementary-dental/de'
 import bSupplementaryDentalEn from './supplementary-dental/en'
 import bSupplementaryDentalFr from './supplementary-dental/fr'
@@ -205,6 +209,10 @@ export const bodies: Record<string, LandingBody> = {
   'retirement-planning/en': bRetirementPlanningEn,
   'retirement-planning/fr': bRetirementPlanningFr,
   'retirement-planning/it': bRetirementPlanningIt,
+  'sickness-allowance/de': bSicknessAllowanceDe,
+  'sickness-allowance/en': bSicknessAllowanceEn,
+  'sickness-allowance/fr': bSicknessAllowanceFr,
+  'sickness-allowance/it': bSicknessAllowanceIt,
   'supplementary-dental/de': bSupplementaryDentalDe,
   'supplementary-dental/en': bSupplementaryDentalEn,
   'supplementary-dental/fr': bSupplementaryDentalFr,
