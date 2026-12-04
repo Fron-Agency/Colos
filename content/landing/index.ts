@@ -104,6 +104,10 @@ import bTravelQuoteDe from './travel-quote/de'
 import bTravelQuoteEn from './travel-quote/en'
 import bTravelQuoteFr from './travel-quote/fr'
 import bTravelQuoteIt from './travel-quote/it'
+import bVestedBenefitsDe from './vested-benefits/de'
+import bVestedBenefitsEn from './vested-benefits/en'
+import bVestedBenefitsFr from './vested-benefits/fr'
+import bVestedBenefitsIt from './vested-benefits/it'
 
 export const bodies: Record<string, LandingBody> = {
   'building/de': bBuildingDe,
@@ -209,4 +213,8 @@ export const bodies: Record<string, LandingBody> = {
   'travel-quote/en': bTravelQuoteEn,
   'travel-quote/fr': bTravelQuoteFr,
   'travel-quote/it': bTravelQuoteIt,
+  'vested-benefits/de': bVestedBenefitsDe,
+  'vested-benefits/en': bVestedBenefitsEn,
+  'vested-benefits/fr': bVestedBenefitsFr,
+  'vested-benefits/it': bVestedBenefitsIt,
 }

@@ -39,6 +39,7 @@ import * as sSwitchCar from './pages/switch-car'
 import * as sSwitchHealth from './pages/switch-health'
 import * as sTravel from './pages/travel'
 import * as sTravelQuote from './pages/travel-quote'
+import * as sVestedBenefits from './pages/vested-benefits'
 
 const modules: object[] = [
   sAbout,
@@ -79,5 +80,6 @@ const modules: object[] = [
   sSwitchHealth,
   sTravel,
   sTravelQuote,
+  sVestedBenefits,
 ]
 export const seoRecords: PageSeo[] = modules.flatMap((m) => ('seo' in m ? [m.seo as PageSeo] : []))

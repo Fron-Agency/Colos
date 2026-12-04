@@ -214,5 +214,11 @@
     "de": "/de/reiseversicherung-offerte",
     "en": "/en/travel-insurance-quote",
     "it": "/it/preventivo-assicurazione-viaggio"
+  },
+  "vested-benefits": {
+    "fr": "/services/libre-passage-lpp",
+    "de": "/de/freizuegigkeit-bvg",
+    "en": "/en/vested-benefits",
+    "it": "/it/libero-passaggio-lpp"
   }
 }

@@ -39,6 +39,7 @@ import { page as pSwitchCar } from './pages/switch-car'
 import { page as pSwitchHealth } from './pages/switch-health'
 import { page as pTravel } from './pages/travel'
 import { page as pTravelQuote } from './pages/travel-quote'
+import { page as pVestedBenefits } from './pages/vested-benefits'
 
 export const registry: PageDefinition[] = [
   pAbout,
@@ -79,4 +80,5 @@ export const registry: PageDefinition[] = [
   pSwitchHealth,
   pTravel,
   pTravelQuote,
+  pVestedBenefits,
 ]
