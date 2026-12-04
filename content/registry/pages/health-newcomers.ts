@@ -7,6 +7,7 @@ export const page: PageDefinition = {
   category: "new_to_switzerland",
   parentId: "health",
   relatedIds: [
+    "occupational-accident",
     "calculator",
     "health-models",
     "health-franchise"

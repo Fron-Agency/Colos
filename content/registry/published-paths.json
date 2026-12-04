@@ -119,6 +119,12 @@
     "en": "/en/motorcycle-insurance",
     "it": "/it/assicurazione-moto"
   },
+  "occupational-accident": {
+    "fr": "/services/assurance-accidents-professionnels",
+    "de": "/de/betriebsunfallversicherung-uvg",
+    "en": "/en/occupational-accident-insurance",
+    "it": "/it/assicurazione-infortuni-professionali"
+  },
   "pets": {
     "fr": "/services/assurance-animaux",
     "de": "/de/tierversicherung",

@@ -1,3 +1,5 @@
+import type { Product } from '../../lib/home-content'
+
 // Structured SEO landing content. Text supports **bold** and [label](target) where
 // target is `page:<registry id>`, `#<anchor>` or an absolute https URL.
 export type Block =
@@ -13,6 +15,7 @@ export type Block =
 export type Section = { h2: string; blocks: Block[] }
 
 export type LeadForm = {
+  product?: Product
   id: string
   heading: string
   intro: string[]

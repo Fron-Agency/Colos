@@ -11,6 +11,7 @@ import { useLanguage } from './app-shell'
 import type { LeadForm } from '@/content/landing/types'
 import { defaultIntent, healthIntentOptions, intentGroups, intentQuestions } from '@/lib/health-intents'
 import { trackAcquisition } from '@/lib/gtm'
+import { productIntent, productLabel } from '@/lib/home-content'
 import { regionBlockedMessage } from '@/lib/lead-geo'
 import { pageById, pages } from '@/lib/localized-routes'
 
@@ -76,7 +77,9 @@ export function Footer({
     [locale.linkCategories.company]: locale.companyLinks,
     [locale.linkCategories.legal]: locale.legalLinks,
   }
-  const [form, setForm] = useState({ ...initialForm, insurance: defaultIntent(category) as string })
+  const product = leadForm?.product
+  const enquiryIntent = product ? productIntent[product] : defaultIntent(category)
+  const [form, setForm] = useState({ ...initialForm, insurance: enquiryIntent as string })
   const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'error' | 'region'>('idle')
   // Answers to the line-specific questions: option index (as string) or a year.
   const [answers, setAnswers] = useState<Record<string, string>>({})
@@ -104,6 +107,7 @@ export function Footer({
         ...contact,
         message: [
           insuranceSummary,
+          product && `Produit : ${productLabel(product, 'fr')}`,
           ...details,
           topic && `Demande : ${topic}`,
           postcode.trim() && `Code postal : ${postcode.trim()}`,
@@ -111,7 +115,7 @@ export function Footer({
           message.trim(),
         ].filter(Boolean).join('\n\n'),
       }, insurance)
-      setForm({ ...initialForm, insurance: defaultIntent(category) as string })
+      setForm({ ...initialForm, insurance: enquiryIntent as string })
       setAnswers({})
       started.current = false
       setStatus('sent')
@@ -217,31 +221,40 @@ export function Footer({
                 const field = event.target
                 if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) field.setCustomValidity('')
               }} onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-insurance" className="text-xs text-white/75">
-                    {locale.insuranceLabel}
-                  </label>
-                  <select
-                    id="contact-insurance"
-                    name="insurance"
-                    value={form.insurance}
-                    required
-                    onChange={(event) => {
-                      setForm({ ...form, insurance: event.target.value })
-                      setAnswers({})
-                    }}
-                    className={fieldClass}
-                  >
-                    <option value="" className="bg-foreground">{locale.insurancePlaceholder}</option>
-                    {intentGroups(lang).map((group) => (
-                      <optgroup key={group.label} label={group.label} className="bg-foreground">
-                        {group.options.map(({ id, label }) => (
-                          <option key={id} value={id} className="bg-foreground">{label}</option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
-                </div>
+                {product ? (
+                  <div className="flex flex-col gap-1.5">
+                    <p className="text-xs text-white/75">{locale.insuranceLabel}</p>
+                    <p className="text-sm font-medium" data-enquiry-intent={enquiryIntent}>
+                      {productLabel(product, lang)}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-insurance" className="text-xs text-white/75">
+                      {locale.insuranceLabel}
+                    </label>
+                    <select
+                      id="contact-insurance"
+                      name="insurance"
+                      value={form.insurance}
+                      required
+                      onChange={(event) => {
+                        setForm({ ...form, insurance: event.target.value })
+                        setAnswers({})
+                      }}
+                      className={fieldClass}
+                    >
+                      <option value="" className="bg-foreground">{locale.insurancePlaceholder}</option>
+                      {intentGroups(lang).map((group) => (
+                        <optgroup key={group.label} label={group.label} className="bg-foreground">
+                          {group.options.map(({ id, label }) => (
+                            <option key={id} value={id} className="bg-foreground">{label}</option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 {questions.length > 0 && (
                   <details className="rounded border border-white/20 p-3">
                     <summary className="cursor-pointer text-sm">{{ fr: "Préciser ma demande (facultatif)", de: "Anfrage ergänzen (optional)", en: "Add enquiry details (optional)", it: "Precisare la mia richiesta (facoltativo)" }[lang]}</summary>

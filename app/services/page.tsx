@@ -66,6 +66,15 @@ const catalogueSections = [
     },
   },
   {
+    ids: ["occupational-accident"],
+    copy: {
+      fr: { heading: "Entreprises et indépendants", description: "Préparez la couverture accidents destinée au personnel de votre entreprise." },
+      de: { heading: "Unternehmen und Selbstständige", description: "Bereiten Sie den Unfallschutz für die Mitarbeitenden Ihres Unternehmens vor." },
+      it: { heading: "Aziende e indipendenti", description: "Prepari la copertura infortuni per il personale della Sua azienda." },
+      en: { heading: "Businesses and self-employed professionals", description: "Prepare accident insurance for the staff in your business." },
+    },
+  },
+  {
     ids: ["lausanne"],
     copy: {
       fr: { heading: "Conseil en assurances", description: "Trouvez les coordonnées du bureau de vente à Renens et préparez votre demande de conseil." },

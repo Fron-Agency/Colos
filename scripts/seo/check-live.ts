@@ -9,6 +9,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defaultIntent } from '../../lib/health-intents'
 import { load } from 'cheerio'
+import { productIntent } from '../../lib/home-content'
+import { bodies } from '../../content/landing'
 import { registry } from '../../content/registry'
 import { locales } from '../../content/registry/types'
 import { absoluteUrl, alternatesFor, toPages } from '../../lib/registry'
@@ -78,8 +80,11 @@ async function checkPage(page: (typeof pages)[number], lang: (typeof locales)[nu
   if (!title.trim() || !description.trim()) fail(`${v.path}: missing title/description`)
   if (h1 !== 1) fail(`${v.path}: ${h1} <h1>`)
   if (['service', 'guide', 'local', 'quote'].includes(page.pageType)) {
-    const field = $('#contact-insurance')
-    if (field.length !== 1 || (field.find('option[selected]').attr('value') ?? '') !== defaultIntent(page.category ?? ''))
+    const product = v.body ? bodies[v.body]?.form?.product : undefined
+    const field = product ? $('[data-enquiry-intent]') : $('#contact-insurance')
+    const actualIntent = product ? field.attr('data-enquiry-intent') : field.find('option[selected]').attr('value')
+    const expectedIntent = product ? productIntent[product] : defaultIntent(page.category ?? '')
+    if (field.length !== 1 || actualIntent !== expectedIntent)
       fail(`${v.path}: missing or incorrect enquiry category`)
     const cta = $('main header a[data-lead-cta="consultation"]').first().attr('href')
     const anchor = cta?.startsWith('#') && $('[id]').toArray().find(node => $(node).attr('id') === cta.slice(1))
