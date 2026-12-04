@@ -8,6 +8,11 @@ const body: LandingBody = {
 ## Séparer la base de la complémentaire
 L’assurance de base LAMal et les complémentaires ont des règles différentes. La complémentaire est facultative. Ses prestations, exclusions, primes et conditions d’admission varient selon le contrat. Les prises en charge de lunettes, de prévention, de médicaments, de transports médicaux ou de soins à l’étranger ne sont donc jamais acquises du seul fait d’avoir un contrat ambulatoire.
 
+## Vérifier les médecines complémentaires
+L’assurance de base prend en charge certaines prestations, dont l’acupuncture, lorsqu’elles sont facturées par un médecin disposant des qualifications requises. Pour une séance chez un thérapeute non médecin, vérifiez la complémentaire. Demandez à l’assureur de confirmer par écrit la méthode exacte, le praticien et le lieu de consultation. Vérifiez ensuite le plafond par séance, le plafond annuel et les modalités de remboursement avant de réserver un suivi.
+
+[OFSP – prestations de médecine complémentaire](https://www.bag.admin.ch/fr/medecines-complementaires-pratiquees-par-des-medecins)
+
 ## Comparer les limites poste par poste
 Pour les lunettes ou lentilles, vérifiez le montant, le bénéficiaire et la fréquence de renouvellement. En prévention, contrôlez les activités et les prestataires reconnus. Pour les médicaments, demandez la liste des produits concernés et les éventuelles conditions de prescription. Pour le transport médical et les soins à l’étranger, examinez les territoires, les plafonds et l’autorisation préalable. Un prestataire reconnu ne garantit pas le remboursement de toutes ses prestations.
 

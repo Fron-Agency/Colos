@@ -8,6 +8,11 @@ const body: LandingBody = {
 ## Grund- und Zusatzversicherung getrennt betrachten
 Für die obligatorische Grundversicherung nach KVG und für Zusatzversicherungen gelten unterschiedliche Regeln. Die Zusatzversicherung ist freiwillig. Leistungen, Ausschlüsse, Prämien und Aufnahmebedingungen richten sich nach dem Vertrag. Aus einer ambulanten Police ergibt sich allein noch kein Anspruch auf Beiträge an Brillen, Prävention, Medikamente, medizinische Transporte oder Behandlungen im Ausland.
 
+## Komplementärmedizin vor dem ersten Termin prüfen
+Die Grundversicherung übernimmt bestimmte Leistungen wie Akupunktur, wenn sie von einer entsprechend qualifizierten Ärztin oder einem entsprechend qualifizierten Arzt abgerechnet werden. Prüfen Sie bei Behandlungen durch nichtärztliche Therapeuten die Zusatzversicherung. Lassen Sie Methode, behandelnde Person und Praxisstandort schriftlich bestätigen. Klären Sie vor einer Terminserie den Höchstbetrag pro Sitzung, die Jahreslimite und das Verfahren zur Rückerstattung.
+
+[BAG – ärztliche Komplementärmedizin](https://www.bag.admin.ch/de/arztliche-komplementaermedizin)
+
 ## Limiten je Leistung vergleichen
 Prüfen Sie bei Brillen und Kontaktlinsen Betrag, berechtigte Person und Bezugsintervall. Bei der Prävention zählen die anerkannten Aktivitäten und Anbieter. Fragen Sie bei Medikamenten nach der Liste und ob ein Rezept nötig ist. Prüfen Sie bei medizinischen Transporten und Behandlungen im Ausland den Geltungsbereich, die Limiten und eine allfällige vorgängige Bewilligung. Die Anerkennung einer Fachperson bedeutet nicht, dass jede ihrer Leistungen vergütet wird.
 

@@ -8,6 +8,11 @@ const body: LandingBody = {
 ## Distinguere la copertura di base da quella complementare
 L’assicurazione di base LAMal e le complementari seguono regole diverse. La complementare è facoltativa. Prestazioni, esclusioni, premi e condizioni di ammissione dipendono dal contratto. Una polizza ambulatoriale non implica automaticamente un rimborso per occhiali, prevenzione, medicinali, trasporti sanitari o cure all’estero.
 
+## Verificare la medicina complementare prima della visita
+L’assicurazione di base copre determinate prestazioni, tra cui l’agopuntura, se fatturate da un medico con le qualifiche richieste. Per le sedute con un terapeuta non medico, verifichi la complementare. Chieda conferma scritta del metodo, del professionista e della sede. Prima di prenotare più sedute, controlli il massimale per seduta, il limite annuo e la procedura di rimborso.
+
+[UFSP – prestazioni di medicina complementare](https://www.bag.admin.ch/it/prestazioni-mediche-della-medicina-complementare)
+
 ## Esaminare i limiti di ogni prestazione
 Per occhiali e lenti a contatto controlli l’importo, chi ha diritto al rimborso e la frequenza. Per la prevenzione verifichi quali attività e fornitori sono riconosciuti. Per i medicinali chieda l’elenco dei prodotti ammessi e se è necessaria una prescrizione. Per trasporti sanitari e cure all’estero controlli territori, massimali e autorizzazioni preventive. Il riconoscimento di un professionista non garantisce il rimborso di ogni trattamento.
 

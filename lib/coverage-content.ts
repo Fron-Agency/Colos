@@ -298,7 +298,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
       faq: [
         [
           'Que vérifier pour une assistance médicale à l’étranger ?',
-          'Distinguez le remboursement des soins de l’organisation d’un transfert ou d’un rapatriement. Vérifiez qui vous devez joindre, quand l’accord préalable est requis et quels frais sont pris en charge pour votre destination.',
+          'Distinguez le remboursement des soins de l’organisation d’un transfert ou d’un rapatriement. Vérifiez qui vous devez joindre, quand l’accord préalable est requis et quels frais sont pris en charge pour votre destination. Avant le départ, enregistrez le numéro d’assistance et demandez qui autorise le transport. En cas d’urgence immédiate, appelez les secours locaux. Conservez rapports et factures. Vérifiez séparément les frais de soins, de recherche et de sauvetage et de retour en Suisse.',
         ],
         [
           'Quand faut-il organiser la couverture ?',
@@ -318,7 +318,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
       faq: [
         [
           'Worauf kommt es bei medizinischer Assistance im Ausland an?',
-          'Unterscheiden Sie die Erstattung von Behandlungskosten von der Organisation eines Transports oder einer Rückführung. Prüfen Sie, wen Sie kontaktieren müssen, wann eine vorgängige Zustimmung nötig ist und welche Kosten am Reiseziel gedeckt sind.',
+          'Unterscheiden Sie die Erstattung von Behandlungskosten von der Organisation eines Transports oder einer Rückführung. Prüfen Sie, wen Sie kontaktieren müssen, wann eine vorgängige Zustimmung nötig ist und welche Kosten am Reiseziel gedeckt sind. Speichern Sie vor der Abreise die Assistance-Nummer und klären Sie, wer einen Transport genehmigt. Rufen Sie bei akuter Gefahr die örtlichen Rettungsdienste. Bewahren Sie Berichte und Rechnungen auf. Prüfen Sie Behandlungskosten, Such- und Rettungskosten und die Rückkehr in die Schweiz einzeln.',
         ],
         [
           'Wann beginnt der Annullierungsschutz?',
@@ -334,7 +334,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
       faq: [
         [
           'What should I check for medical assistance abroad?',
-          'Separate reimbursement for treatment from the arrangements for medical transport or repatriation. Check whom to contact, when prior approval is required and which costs are covered at your destination.',
+          'Separate reimbursement for treatment from the arrangements for medical transport or repatriation. Check whom to contact, when prior approval is required and which costs are covered at your destination. Before departure, save the assistance number and check who authorises transport. Call local emergency services if immediate help is needed. Keep reports and invoices. Check medical expenses, search and rescue, and transport back to Switzerland separately.',
         ],
         [
           'When should I arrange cancellation cover?',
@@ -350,7 +350,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
       faq: [
         [
           'Che cosa verificare per l’assistenza medica all’estero?',
-          'Distingua il rimborso delle cure dall’organizzazione di un trasporto sanitario o di un rimpatrio. Verifichi chi contattare, quando è necessaria un’autorizzazione preventiva e quali costi sono coperti per la destinazione scelta.',
+          'Distingua il rimborso delle cure dall’organizzazione di un trasporto sanitario o di un rimpatrio. Verifichi chi contattare, quando è necessaria un’autorizzazione preventiva e quali costi sono coperti per la destinazione scelta. Prima della partenza salvi il numero dell’assistenza e chieda chi autorizza il trasporto. In caso di pericolo immediato contatti i soccorsi locali. Conservi referti e fatture. Verifichi separatamente le spese mediche, la ricerca e il salvataggio e il rientro in Svizzera.',
         ],
         [
           'Quando occorre organizzare la copertura?',

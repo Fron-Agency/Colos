@@ -8,6 +8,11 @@ const body: LandingBody = {
 ## Separate basic and supplementary cover
 Different rules apply to compulsory basic cover under LAMal/KVG and optional supplementary insurance. A supplementary policy sets its own benefits, exclusions, premiums and admission terms. Holding outpatient cover does not automatically entitle you to reimbursement for glasses, preventive care, medicines, medical transport or treatment abroad.
 
+## Check complementary medicine before booking
+Basic insurance covers certain services, including acupuncture, when billed by a doctor with the required qualifications. For sessions with a non-physician therapist, check your supplementary policy. Ask the insurer to confirm the exact method, practitioner and practice address in writing. Before booking a series of sessions, check the per-session maximum, annual limit and reimbursement procedure.
+
+[FOPH – compulsory health insurance guide](https://www.bag.admin.ch/dam/en/sd-web/eW3bxVwcU0qg/BAG_Ratgeber_Obligatorische_KV_e_2025.pdf#page=8)
+
 ## Compare limits benefit by benefit
 For glasses or contact lenses, check the amount payable, who qualifies and how often you can claim. For prevention, ask which activities and providers the insurer recognises. For medicines, check the eligible list and whether a prescription is needed. For transport and care abroad, review territorial limits, maximum payments and any requirement for advance authorisation. Recognition of a practitioner does not necessarily cover all services they provide.
 
