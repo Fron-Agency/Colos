@@ -38,6 +38,12 @@
     "en": "/en/contact",
     "it": "/it/contatti"
   },
+  "employer-pension": {
+    "fr": "/services/prevoyance-professionnelle-lpp",
+    "de": "/de/berufliche-vorsorge-bvg",
+    "en": "/en/occupational-pension",
+    "it": "/it/previdenza-professionale-lpp"
+  },
   "health": {
     "fr": "/services/assurance-sante",
     "de": "/de/krankenversicherung",

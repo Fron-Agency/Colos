@@ -66,12 +66,12 @@ const catalogueSections = [
     },
   },
   {
-    ids: ["occupational-accident","motor-fleet"],
+    ids: ["occupational-accident","motor-fleet","employer-pension"],
     copy: {
-      fr: { heading: "Entreprises et indépendants", description: "Préparez la couverture accidents de votre personnel et celle de votre flotte automobile." },
-      de: { heading: "Unternehmen und Selbstständige", description: "Bereiten Sie den Unfallschutz für Mitarbeitende und die Versicherung Ihrer Fahrzeugflotte vor." },
-      it: { heading: "Aziende e indipendenti", description: "Prepari le coperture per gli infortuni del personale e per la flotta aziendale." },
-      en: { heading: "Businesses and self-employed professionals", description: "Prepare accident cover for your staff and insurance for your company vehicles." },
+      fr: { heading: "Entreprises et indépendants", description: "Préparez les assurances du personnel, la prévoyance professionnelle et la couverture de votre flotte." },
+      de: { heading: "Unternehmen und Selbstständige", description: "Planen Sie Unfallschutz und berufliche Vorsorge für Mitarbeitende sowie die Versicherung Ihrer Flotte." },
+      it: { heading: "Aziende e indipendenti", description: "Prepari la copertura infortuni, la previdenza del personale e la copertura della flotta aziendale." },
+      en: { heading: "Businesses and self-employed professionals", description: "Prepare accident cover, occupational pensions and insurance for your company vehicles." },
     },
   },
   {

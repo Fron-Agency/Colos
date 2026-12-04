@@ -9,6 +9,7 @@ import * as sCar from './pages/car'
 import * as sCarQuote from './pages/car-quote'
 import * as sConfirmation from './pages/confirmation'
 import * as sContact from './pages/contact'
+import * as sEmployerPension from './pages/employer-pension'
 import * as sHealth from './pages/health'
 import * as sHealthFamily from './pages/health-family'
 import * as sHealthFranchise from './pages/health-franchise'
@@ -51,6 +52,7 @@ const modules: object[] = [
   sCarQuote,
   sConfirmation,
   sContact,
+  sEmployerPension,
   sHealth,
   sHealthFamily,
   sHealthFranchise,

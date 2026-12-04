@@ -12,6 +12,10 @@ import bCarQuoteIt from './car-quote/it'
 import bCarDe from './car/de'
 import bCarEn from './car/en'
 import bCarFr from './car/fr'
+import bEmployerPensionDe from './employer-pension/de'
+import bEmployerPensionEn from './employer-pension/en'
+import bEmployerPensionFr from './employer-pension/fr'
+import bEmployerPensionIt from './employer-pension/it'
 import bFamilyDe from './family/de'
 import bFamilyEn from './family/en'
 import bFamilyFr from './family/fr'
@@ -125,6 +129,10 @@ export const bodies: Record<string, LandingBody> = {
   'car/de': bCarDe,
   'car/en': bCarEn,
   'car/fr': bCarFr,
+  'employer-pension/de': bEmployerPensionDe,
+  'employer-pension/en': bEmployerPensionEn,
+  'employer-pension/fr': bEmployerPensionFr,
+  'employer-pension/it': bEmployerPensionIt,
   'family/de': bFamilyDe,
   'family/en': bFamilyEn,
   'family/fr': bFamilyFr,

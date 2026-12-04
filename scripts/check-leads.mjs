@@ -249,6 +249,7 @@ try {
       ['pillar-3a', 'life_pension', ['/services/troisieme-pilier-3a', '/de/saeule-3a', '/en/pillar-3a', '/it/terzo-pilastro-3a']],
       ['personal-accident', 'general_health_question', ['/services/assurance-accident', '/de/unfallversicherung', '/en/accident-insurance', '/it/assicurazione-infortuni']],
       ['motor-fleet', 'general_health_question', ['/services/assurance-flotte-automobile', '/de/flottenversicherung', '/en/fleet-insurance', '/it/assicurazione-flotta-auto']],
+      ['employer-pension', 'general_health_question', ['/services/prevoyance-professionnelle-lpp', '/de/berufliche-vorsorge-bvg', '/en/occupational-pension', '/it/previdenza-professionale-lpp']],
       ['occupational-accident', 'general_health_question', ['/services/assurance-accidents-professionnels', '/de/betriebsunfallversicherung-uvg', '/en/occupational-accident-insurance', '/it/assicurazione-infortuni-professionali']],
       ['building', 'general_health_question', ['/services/assurance-batiment', '/de/gebaeudeversicherung', '/en/building-insurance', '/it/assicurazione-stabili']],
       ['motorcycle', 'car', ['/services/assurance-moto', '/de/motorradversicherung', '/en/motorcycle-insurance', '/it/assicurazione-moto']],
