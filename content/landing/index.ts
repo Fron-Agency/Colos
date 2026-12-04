@@ -24,6 +24,10 @@ import bCarQuoteIt from './car-quote/it'
 import bCarDe from './car/de'
 import bCarEn from './car/en'
 import bCarFr from './car/fr'
+import bColosJuniorDe from './colos-junior/de'
+import bColosJuniorEn from './colos-junior/en'
+import bColosJuniorFr from './colos-junior/fr'
+import bColosJuniorIt from './colos-junior/it'
 import bCyberInsuranceDe from './cyber-insurance/de'
 import bCyberInsuranceEn from './cyber-insurance/en'
 import bCyberInsuranceFr from './cyber-insurance/fr'
@@ -47,9 +51,17 @@ import bHealthQuoteIt from './health-quote/it'
 import bHealthDe from './health/de'
 import bHealthEn from './health/en'
 import bHealthFr from './health/fr'
+import bHospitalCashDe from './hospital-cash/de'
+import bHospitalCashEn from './hospital-cash/en'
+import bHospitalCashFr from './hospital-cash/fr'
+import bHospitalCashIt from './hospital-cash/it'
 import bHouseholdDe from './household/de'
 import bHouseholdEn from './household/en'
 import bHouseholdFr from './household/fr'
+import bIncomeProtectionDe from './income-protection/de'
+import bIncomeProtectionEn from './income-protection/en'
+import bIncomeProtectionFr from './income-protection/fr'
+import bIncomeProtectionIt from './income-protection/it'
 import bLausanneDe from './lausanne/de'
 import bLausanneEn from './lausanne/en'
 import bLausanneFr from './lausanne/fr'
@@ -100,6 +112,10 @@ import bPillar3bDe from './pillar-3b/de'
 import bPillar3bEn from './pillar-3b/en'
 import bPillar3bFr from './pillar-3b/fr'
 import bPillar3bIt from './pillar-3b/it'
+import bRentalGuaranteeDe from './rental-guarantee/de'
+import bRentalGuaranteeEn from './rental-guarantee/en'
+import bRentalGuaranteeFr from './rental-guarantee/fr'
+import bRentalGuaranteeIt from './rental-guarantee/it'
 import bRetirementPlanningDe from './retirement-planning/de'
 import bRetirementPlanningEn from './retirement-planning/en'
 import bRetirementPlanningFr from './retirement-planning/fr'
@@ -161,6 +177,10 @@ export const bodies: Record<string, LandingBody> = {
   'car/de': bCarDe,
   'car/en': bCarEn,
   'car/fr': bCarFr,
+  'colos-junior/de': bColosJuniorDe,
+  'colos-junior/en': bColosJuniorEn,
+  'colos-junior/fr': bColosJuniorFr,
+  'colos-junior/it': bColosJuniorIt,
   'cyber-insurance/de': bCyberInsuranceDe,
   'cyber-insurance/en': bCyberInsuranceEn,
   'cyber-insurance/fr': bCyberInsuranceFr,
@@ -184,9 +204,17 @@ export const bodies: Record<string, LandingBody> = {
   'health/de': bHealthDe,
   'health/en': bHealthEn,
   'health/fr': bHealthFr,
+  'hospital-cash/de': bHospitalCashDe,
+  'hospital-cash/en': bHospitalCashEn,
+  'hospital-cash/fr': bHospitalCashFr,
+  'hospital-cash/it': bHospitalCashIt,
   'household/de': bHouseholdDe,
   'household/en': bHouseholdEn,
   'household/fr': bHouseholdFr,
+  'income-protection/de': bIncomeProtectionDe,
+  'income-protection/en': bIncomeProtectionEn,
+  'income-protection/fr': bIncomeProtectionFr,
+  'income-protection/it': bIncomeProtectionIt,
   'lausanne/de': bLausanneDe,
   'lausanne/en': bLausanneEn,
   'lausanne/fr': bLausanneFr,
@@ -237,6 +265,10 @@ export const bodies: Record<string, LandingBody> = {
   'pillar-3b/en': bPillar3bEn,
   'pillar-3b/fr': bPillar3bFr,
   'pillar-3b/it': bPillar3bIt,
+  'rental-guarantee/de': bRentalGuaranteeDe,
+  'rental-guarantee/en': bRentalGuaranteeEn,
+  'rental-guarantee/fr': bRentalGuaranteeFr,
+  'rental-guarantee/it': bRentalGuaranteeIt,
   'retirement-planning/de': bRetirementPlanningDe,
   'retirement-planning/en': bRetirementPlanningEn,
   'retirement-planning/fr': bRetirementPlanningFr,

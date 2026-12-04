@@ -39,7 +39,7 @@ const catalogueSections = [
     },
   },
   {
-    ids: ["car","motorcycle","building","household","liability","legal-protection"],
+    ids: ["car","motorcycle","building","household","rental-guarantee","liability","legal-protection"],
     copy: {
       fr: { heading: "Mobilité et habitation", description: "Examinez les protections pour votre véhicule et vos biens, votre responsabilité civile et vos besoins de protection juridique." },
       de: { heading: "Mobilität und Wohnen", description: "Prüfen Sie den Schutz für Ihr Fahrzeug und Ihre Sachen, Ihre Privathaftpflicht und Ihren Bedarf an Rechtsschutz." },
@@ -48,7 +48,7 @@ const catalogueSections = [
     },
   },
   {
-    ids: ["life","pillar-3a","pillar-3b","vested-benefits","retirement-planning"],
+    ids: ["life","pillar-3a","pillar-3b","vested-benefits","retirement-planning","income-protection"],
     copy: {
       fr: { heading: "Prévoyance et vie", description: "Identifiez les conséquences financières d’un décès pour vos proches et le niveau de protection à examiner." },
       de: { heading: "Vorsorge und Leben", description: "Klären Sie die finanziellen Folgen eines Todesfalls für Ihre Angehörigen und den benötigten Schutz." },

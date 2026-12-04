@@ -50,6 +50,12 @@
   "car-quote": {
     "fr": "/devis-assurance-auto"
   },
+  "colos-junior": {
+    "fr": "/services/colos-junior",
+    "de": "/de/colos-junior",
+    "en": "/en/colos-junior",
+    "it": "/it/colos-junior"
+  },
   "contact": {
     "fr": "/contact",
     "de": "/de/kontakt",
@@ -113,11 +119,23 @@
     "en": "/en/",
     "it": "/it/"
   },
+  "hospital-cash": {
+    "fr": "/services/capital-hospitalisation",
+    "de": "/de/spitalkapital",
+    "en": "/en/hospitalisation-cash-benefit",
+    "it": "/it/capitale-ospedalizzazione"
+  },
   "household": {
     "fr": "/services/assurance-habitation",
     "de": "/de/hausratversicherung",
     "en": "/en/household-insurance",
     "it": "/it/assicurazione-economia-domestica"
+  },
+  "income-protection": {
+    "fr": "/services/incapacite-de-gain",
+    "de": "/de/erwerbsunfaehigkeit",
+    "en": "/en/loss-of-earning-capacity",
+    "it": "/it/incapacita-guadagno"
   },
   "lausanne": {
     "fr": "/courtier-assurance-lausanne",
@@ -196,6 +214,12 @@
     "de": "/de/datenschutz",
     "en": "/en/privacy",
     "it": "/it/protezione-dei-dati"
+  },
+  "rental-guarantee": {
+    "fr": "/services/garantie-loyer",
+    "de": "/de/mietkautionsversicherung",
+    "en": "/en/rental-deposit-guarantee",
+    "it": "/it/garanzia-affitto"
   },
   "retirement-planning": {
     "fr": "/services/prevoyance-retraite",

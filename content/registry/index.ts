@@ -10,6 +10,7 @@ import { page as pBusinessProperty } from './pages/business-property'
 import { page as pCalculator } from './pages/calculator'
 import { page as pCar } from './pages/car'
 import { page as pCarQuote } from './pages/car-quote'
+import { page as pColosJunior } from './pages/colos-junior'
 import { page as pConfirmation } from './pages/confirmation'
 import { page as pContact } from './pages/contact'
 import { page as pCyberInsurance } from './pages/cyber-insurance'
@@ -22,7 +23,9 @@ import { page as pHealthNewborn } from './pages/health-newborn'
 import { page as pHealthNewcomers } from './pages/health-newcomers'
 import { page as pHealthQuote } from './pages/health-quote'
 import { page as pHome } from './pages/home'
+import { page as pHospitalCash } from './pages/hospital-cash'
 import { page as pHousehold } from './pages/household'
+import { page as pIncomeProtection } from './pages/income-protection'
 import { page as pLausanne } from './pages/lausanne'
 import { page as pLegal } from './pages/legal'
 import { page as pLegalProtection } from './pages/legal-protection'
@@ -36,6 +39,7 @@ import { page as pPets } from './pages/pets'
 import { page as pPillar3a } from './pages/pillar-3a'
 import { page as pPillar3b } from './pages/pillar-3b'
 import { page as pPrivacy } from './pages/privacy'
+import { page as pRentalGuarantee } from './pages/rental-guarantee'
 import { page as pRetirementPlanning } from './pages/retirement-planning'
 import { page as pServices } from './pages/services'
 import { page as pSicknessAllowance } from './pages/sickness-allowance'
@@ -58,6 +62,7 @@ export const registry: PageDefinition[] = [
   pCalculator,
   pCar,
   pCarQuote,
+  pColosJunior,
   pConfirmation,
   pContact,
   pCyberInsurance,
@@ -70,7 +75,9 @@ export const registry: PageDefinition[] = [
   pHealthNewcomers,
   pHealthQuote,
   pHome,
+  pHospitalCash,
   pHousehold,
+  pIncomeProtection,
   pLausanne,
   pLegal,
   pLegalProtection,
@@ -84,6 +91,7 @@ export const registry: PageDefinition[] = [
   pPillar3a,
   pPillar3b,
   pPrivacy,
+  pRentalGuarantee,
   pRetirementPlanning,
   pServices,
   pSicknessAllowance,

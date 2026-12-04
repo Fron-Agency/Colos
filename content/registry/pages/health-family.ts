@@ -7,6 +7,7 @@ export const page: PageDefinition = {
   category: "family_children",
   parentId: "health",
   relatedIds: [
+    "colos-junior",
     "health-newborn",
     "calculator",
     "health-franchise",

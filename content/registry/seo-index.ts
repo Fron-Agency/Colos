@@ -10,6 +10,7 @@ import * as sBusinessProperty from './pages/business-property'
 import * as sCalculator from './pages/calculator'
 import * as sCar from './pages/car'
 import * as sCarQuote from './pages/car-quote'
+import * as sColosJunior from './pages/colos-junior'
 import * as sConfirmation from './pages/confirmation'
 import * as sContact from './pages/contact'
 import * as sCyberInsurance from './pages/cyber-insurance'
@@ -22,7 +23,9 @@ import * as sHealthNewborn from './pages/health-newborn'
 import * as sHealthNewcomers from './pages/health-newcomers'
 import * as sHealthQuote from './pages/health-quote'
 import * as sHome from './pages/home'
+import * as sHospitalCash from './pages/hospital-cash'
 import * as sHousehold from './pages/household'
+import * as sIncomeProtection from './pages/income-protection'
 import * as sLausanne from './pages/lausanne'
 import * as sLegal from './pages/legal'
 import * as sLegalProtection from './pages/legal-protection'
@@ -36,6 +39,7 @@ import * as sPets from './pages/pets'
 import * as sPillar3a from './pages/pillar-3a'
 import * as sPillar3b from './pages/pillar-3b'
 import * as sPrivacy from './pages/privacy'
+import * as sRentalGuarantee from './pages/rental-guarantee'
 import * as sRetirementPlanning from './pages/retirement-planning'
 import * as sServices from './pages/services'
 import * as sSicknessAllowance from './pages/sickness-allowance'
@@ -58,6 +62,7 @@ const modules: object[] = [
   sCalculator,
   sCar,
   sCarQuote,
+  sColosJunior,
   sConfirmation,
   sContact,
   sCyberInsurance,
@@ -70,7 +75,9 @@ const modules: object[] = [
   sHealthNewcomers,
   sHealthQuote,
   sHome,
+  sHospitalCash,
   sHousehold,
+  sIncomeProtection,
   sLausanne,
   sLegal,
   sLegalProtection,
@@ -84,6 +91,7 @@ const modules: object[] = [
   sPillar3a,
   sPillar3b,
   sPrivacy,
+  sRentalGuarantee,
   sRetirementPlanning,
   sServices,
   sSicknessAllowance,

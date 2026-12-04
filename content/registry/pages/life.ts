@@ -8,6 +8,7 @@ export const page: PageDefinition = {
   parentId: "services",
   order: 5,
   relatedIds: [
+    "income-protection",
     "retirement-planning",
     "vested-benefits",
     "pillar-3a",
