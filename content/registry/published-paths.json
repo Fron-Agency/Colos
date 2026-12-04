@@ -119,6 +119,12 @@
     "en": "/en/life-insurance",
     "it": "/it/assicurazione-vita"
   },
+  "motor-fleet": {
+    "fr": "/services/assurance-flotte-automobile",
+    "de": "/de/flottenversicherung",
+    "en": "/en/fleet-insurance",
+    "it": "/it/assicurazione-flotta-auto"
+  },
   "motorcycle": {
     "fr": "/services/assurance-moto",
     "de": "/de/motorradversicherung",

@@ -23,6 +23,7 @@ import * as sLegal from './pages/legal'
 import * as sLegalProtection from './pages/legal-protection'
 import * as sLiability from './pages/liability'
 import * as sLife from './pages/life'
+import * as sMotorFleet from './pages/motor-fleet'
 import * as sMotorcycle from './pages/motorcycle'
 import * as sOccupationalAccident from './pages/occupational-accident'
 import * as sPersonalAccident from './pages/personal-accident'
@@ -62,6 +63,7 @@ const modules: object[] = [
   sLegalProtection,
   sLiability,
   sLife,
+  sMotorFleet,
   sMotorcycle,
   sOccupationalAccident,
   sPersonalAccident,

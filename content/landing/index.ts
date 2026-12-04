@@ -48,6 +48,10 @@ import bModelsDe from './models/de'
 import bModelsEn from './models/en'
 import bModelsFr from './models/fr'
 import bModelsIt from './models/it'
+import bMotorFleetDe from './motor-fleet/de'
+import bMotorFleetEn from './motor-fleet/en'
+import bMotorFleetFr from './motor-fleet/fr'
+import bMotorFleetIt from './motor-fleet/it'
 import bMotorcycleDe from './motorcycle/de'
 import bMotorcycleEn from './motorcycle/en'
 import bMotorcycleFr from './motorcycle/fr'
@@ -149,6 +153,10 @@ export const bodies: Record<string, LandingBody> = {
   'models/en': bModelsEn,
   'models/fr': bModelsFr,
   'models/it': bModelsIt,
+  'motor-fleet/de': bMotorFleetDe,
+  'motor-fleet/en': bMotorFleetEn,
+  'motor-fleet/fr': bMotorFleetFr,
+  'motor-fleet/it': bMotorFleetIt,
   'motorcycle/de': bMotorcycleDe,
   'motorcycle/en': bMotorcycleEn,
   'motorcycle/fr': bMotorcycleFr,
