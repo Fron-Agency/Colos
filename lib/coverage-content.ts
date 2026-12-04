@@ -242,7 +242,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
   'legal-protection': {
     fr: {
       compare:
-        'Comparez les litiges couverts dans la vie privée et la circulation. Vérifiez territoires, plafonds, franchise et modalités de choix d’un avocat.',
+        'Comparez les litiges couverts dans la vie privée et la circulation. Vérifiez territoires, plafonds, franchise et modalités de choix d’un avocat. Vérifiez si le plafond s’applique par litige ou pour toute l’année, et si un plafond distinct concerne les avis juridiques ou les frais de procédure à l’étranger. Demandez si un premier avis téléphonique inclut seulement une orientation ou si le contrat prévoit aussi une prise en charge de frais d’avocat et de justice dans le domaine concerné. En cas de litige, vérifiez la procédure d’accord avant d’engager ces frais.',
       prepare:
         'Précisez si la question concerne le travail, le bail ou la route. Si un conflit est déjà né, indiquez la date du premier événement avant toute demande de prise en charge.',
       faq: [
@@ -266,7 +266,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     en: {
       compare:
-        'Compare private and motoring legal protection by area of law. Check territorial limits, legal fees, deductible and the rules on appointing your own lawyer.',
+        'Compare private and motoring legal protection by area of law. Check territorial limits, legal fees, deductible and the rules on appointing your own lawyer. Check whether the limit applies per legal case or across the year, and whether advice or proceedings abroad have a separate limit. Ask whether an initial telephone consultation provides guidance only, and whether the policy also covers legal representation and court costs in the relevant area. If a dispute arises, check how to obtain cost approval before incurring those fees.',
       prepare:
         'Identify whether your concern involves tenancy, employment or road use. If a disagreement has already arisen, establish when the underlying event occurred.',
       faq: [
@@ -278,7 +278,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     it: {
       compare:
-        'Confronti le controversie coperte nella vita privata e nella circolazione. Verifichi validità territoriale, massimali, franchigia e modalità di scelta di un avvocato.',
+        'Confronti le controversie coperte nella vita privata e nella circolazione. Verifichi validità territoriale, massimali, franchigia e modalità di scelta di un avvocato. Verifichi se il massimale si applica per controversia o per l’intero anno e se la consulenza o i procedimenti all’estero hanno un limite separato. Chieda se la prima consulenza telefonica fornisce solo un orientamento oppure se la polizza prevede anche spese legali e giudiziarie nell’ambito interessato. In caso di controversia verifichi come ottenere l’autorizzazione prima di sostenere tali costi.',
       prepare:
         'Precisi se la questione riguarda il lavoro, la locazione o la strada. Se un conflitto è già sorto, indichi la data del primo evento prima di qualsiasi richiesta di presa a carico.',
       faq: [

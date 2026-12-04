@@ -76,6 +76,9 @@ Darum sollten Sie beim Vergleich nicht nur die Jahresprämie betrachten.
 Sie müssen diese Bedingungen nicht allein vergleichen.
 > Rechtsschutz-Offerte anfragen
 
+### Kostenlimiten und Kostengutsprache
+Prüfen Sie, ob die Limite pro Rechtsfall oder für das ganze Jahr gilt und ob für Beratungen oder Verfahrenskosten im Ausland eine separate Limite besteht. Fragen Sie, ob eine telefonische Erstberatung nur der Orientierung dient oder die Police im betreffenden Rechtsgebiet auch Anwalts- und Gerichtskosten vorsieht. Klären Sie im Streitfall das Verfahren für die Kostengutsprache, bevor solche Kosten anfallen.
+
 ## Wann bezahlt eine Rechtsschutzversicherung nicht?
 Das ist eine der wichtigsten Fragen vor dem Abschluss.
 Eine Rechtsschutzversicherung übernimmt nicht automatisch jeden Konflikt oder jedes Gerichtsverfahren.

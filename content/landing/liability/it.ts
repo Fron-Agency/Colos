@@ -54,6 +54,9 @@ Il locatore non può quindi esigere in tutti i casi il prezzo a nuovo completo.
 La Sua assicurazione di responsabilità civile può esaminare le pretese giustificate e respingere quelle ingiustificate.
 Per i danni locativi presti attenzione anche alle franchigie particolari e ai limiti di copertura.
 
+### Preparare i documenti in caso di danno nell’abitazione in affitto
+Conservi il verbale d’entrata e le fotografie datate. Se il locatore chiede un risarcimento, richieda una descrizione del danno e un conteggio dettagliato. Trasmetta i documenti all’assicuratore secondo le modalità previste dalla polizza e chieda quali altre prove occorrono. Distingua l’usura, i costi di ripristino e il valore residuo.
+
 ## Somma assicurata di 5 o 10 milioni di franchi?
 La somma assicurata è l’importo massimo fino al quale un assicuratore interviene, nel quadro della polizza, per le pretese assicurate.
 Perché questi importi sono così elevati?

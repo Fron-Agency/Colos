@@ -53,6 +53,9 @@ A landlord therefore cannot always demand the full price of a new item.
 Your liability insurance can examine justified claims and fend off unjustified ones.
 For tenant damage, also look out for special deductibles and cover limits.
 
+### Keep records for rental damage
+Keep your move-in report and dated photos. If the landlord asks for compensation, request a description of the damage and an itemised statement. Send them to your insurer as required by the policy and ask what other records are needed. Separate ordinary wear, repair costs and residual value when reviewing the claim.
+
 ## CHF 5 or 10 million sum insured?
 The sum insured is the maximum amount up to which an insurer pays for insured claims under the policy.
 Why are these amounts so high?

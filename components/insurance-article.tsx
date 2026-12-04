@@ -108,7 +108,7 @@ export function InsuranceArticle({
           __html: JSON.stringify(graph).replace(/</g, '\\u003c'),
         }}
       />
-      <main className={['life', 'pets', 'travel'].includes(page.id) ? 'min-h-screen insurance-article-surface text-foreground [overflow-wrap:anywhere]' : 'min-h-screen insurance-article-surface text-foreground'}>
+      <main className={['legal-protection', 'life', 'pets', 'travel'].includes(page.id) ? 'min-h-screen insurance-article-surface text-foreground [overflow-wrap:anywhere]' : 'min-h-screen insurance-article-surface text-foreground'}>
         <div className="mx-auto max-w-5xl rounded-3xl border border-border bg-background px-6 py-10 sm:px-10">
           <nav aria-label={t[7]}>
             <ol className="flex flex-wrap gap-2 text-sm text-muted-foreground">

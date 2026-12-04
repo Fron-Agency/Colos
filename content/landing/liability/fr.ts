@@ -53,6 +53,9 @@ Le bailleur ne peut donc pas exiger dans tous les cas le prix à neuf complet.
 Votre assurance responsabilité civile peut examiner les prétentions justifiées et repousser les prétentions injustifiées.
 Pour les dommages locatifs, faites aussi attention aux franchises particulières et aux limites de couverture.
 
+### Préparer les pièces en cas de dommage locatif
+Conservez l’état des lieux d’entrée et les photos datées. Si le bailleur réclame une indemnité, demandez un descriptif du dommage et un décompte détaillé. Transmettez ces éléments à votre assureur selon les modalités de déclaration de la police et demandez-lui quelles pièces supplémentaires sont nécessaires. Pour une estimation, distinguez l’usure constatée, le coût de remise en état et la valeur résiduelle.
+
 ## Somme d’assurance de 5 ou 10 millions de francs ?
 La somme d’assurance est le montant maximal jusqu’auquel un assureur intervient, dans le cadre de la police, pour des prétentions assurées.
 Pourquoi ces montants sont-ils si élevés ?

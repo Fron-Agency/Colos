@@ -54,6 +54,9 @@ Eine Vermietung kann deshalb nicht in jedem Fall den vollständigen Neupreis ver
 Ihre Haftpflichtversicherung kann berechtigte Forderungen prüfen und unberechtigte Ansprüche abwehren.
 Bei Mieterschäden sollten Sie ausserdem auf besondere Selbstbehalte und Deckungsgrenzen achten.
 
+### Unterlagen bei einem Mietschaden bereithalten
+Bewahren Sie das Einzugsprotokoll und datierte Fotos auf. Verlangt die Vermieterschaft Ersatz, bitten Sie um eine Beschreibung des Schadens und eine detaillierte Abrechnung. Reichen Sie die Unterlagen gemäss den Meldebedingungen Ihrer Police beim Versicherer ein und klären Sie, was noch benötigt wird. Unterscheiden Sie Abnutzung, Reparaturkosten und Restwert.
+
 ## 5 oder 10 Millionen Franken Deckungssumme?
 Die Deckungssumme ist der maximale Betrag, bis zu dem ein Versicherer im Rahmen der Police für versicherte Ansprüche leistet.
 Warum sind diese Beträge so hoch?

@@ -165,7 +165,7 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
   const v = available(page, lang)!
   const t = crumbs[lang]
   const formId = body.form.id
-  const wrapLongWords = ['health', 'household', 'life', 'supplementary-outpatient'].includes(page.id)
+  const wrapLongWords = ['health', 'household', 'legal-protection', 'liability', 'life', 'supplementary-outpatient'].includes(page.id)
   const introText = body.intro.filter(block => !('cta' in block))
   const primaryAction = body.intro.find(block => 'cta' in block) ?? { cta: body.form.submit }
   const intro = [...introText.slice(0, 1), primaryAction, ...introText.slice(1)]
