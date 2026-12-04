@@ -3,6 +3,7 @@
 import type { PageDefinition } from './types'
 import { page as pAbout } from './pages/about'
 import { page as pBlog } from './pages/blog'
+import { page as pBuilding } from './pages/building'
 import { page as pCalculator } from './pages/calculator'
 import { page as pCar } from './pages/car'
 import { page as pCarQuote } from './pages/car-quote'
@@ -38,6 +39,7 @@ import { page as pTravelQuote } from './pages/travel-quote'
 export const registry: PageDefinition[] = [
   pAbout,
   pBlog,
+  pBuilding,
   pCalculator,
   pCar,
   pCarQuote,

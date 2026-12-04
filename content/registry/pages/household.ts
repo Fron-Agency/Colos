@@ -8,6 +8,7 @@ export const page: PageDefinition = {
   parentId: "services",
   order: 3,
   relatedIds: [
+    "building",
     "liability",
     "legal-protection"
   ],

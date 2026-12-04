@@ -11,6 +11,12 @@
     "en": "/en/blog",
     "it": "/it/blog"
   },
+  "building": {
+    "fr": "/services/assurance-batiment",
+    "de": "/de/gebaeudeversicherung",
+    "en": "/en/building-insurance",
+    "it": "/it/assicurazione-stabili"
+  },
   "calculator": {
     "fr": "/calculateur",
     "de": "/de/praemienrechner",

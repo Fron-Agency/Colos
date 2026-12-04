@@ -19,6 +19,7 @@ const concept: Record<string, string> = {}
 const add = (key: string, words: string) => words.split(' ').forEach((w) => (concept[w] = key))
 add('health', 'maladie kranken krankenkasse krankenkassen krankenversicherung health lamal kvg caisse caisses malattia cassa casse')
 add('dental', 'dentaire dentaires zahn zahnversicherung zahnzusatz dental dentale dentaria dentario')
+add('building', 'batiment gebaude gebaudeversicherung stabili building')
 add('occupational-accident', 'laa uvg lainf berufsunfall berufsunfalle betriebsunfall berufsunfallversicherung occupational professionnelle professionnels professionali')
 add('inpatient', 'hospitalisation hospitalisations spital spitalzusatz ospedaliera ospedale hospital inpatient')
 add('outpatient', 'ambulatoire ambulatoires ambulant ambulante ambulanten outpatient ambulatoriale ambulatoriali')
