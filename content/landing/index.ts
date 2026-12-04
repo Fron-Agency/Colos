@@ -17,6 +17,10 @@ import bBusinessPropertyDe from './business-property/de'
 import bBusinessPropertyEn from './business-property/en'
 import bBusinessPropertyFr from './business-property/fr'
 import bBusinessPropertyIt from './business-property/it'
+import bCancellationClaimsDe from './cancellation-claims/de'
+import bCancellationClaimsEn from './cancellation-claims/en'
+import bCancellationClaimsFr from './cancellation-claims/fr'
+import bCancellationClaimsIt from './cancellation-claims/it'
 import bCarQuoteDe from './car-quote/de'
 import bCarQuoteEn from './car-quote/en'
 import bCarQuoteFr from './car-quote/fr'
@@ -62,6 +66,10 @@ import bIncomeProtectionDe from './income-protection/de'
 import bIncomeProtectionEn from './income-protection/en'
 import bIncomeProtectionFr from './income-protection/fr'
 import bIncomeProtectionIt from './income-protection/it'
+import bInsuranceReviewDe from './insurance-review/de'
+import bInsuranceReviewEn from './insurance-review/en'
+import bInsuranceReviewFr from './insurance-review/fr'
+import bInsuranceReviewIt from './insurance-review/it'
 import bLausanneDe from './lausanne/de'
 import bLausanneEn from './lausanne/en'
 import bLausanneFr from './lausanne/fr'
@@ -100,6 +108,10 @@ import bOccupationalAccidentDe from './occupational-accident/de'
 import bOccupationalAccidentEn from './occupational-accident/en'
 import bOccupationalAccidentFr from './occupational-accident/fr'
 import bOccupationalAccidentIt from './occupational-accident/it'
+import bPensionAssetsFinderDe from './pension-assets-finder/de'
+import bPensionAssetsFinderEn from './pension-assets-finder/en'
+import bPensionAssetsFinderFr from './pension-assets-finder/fr'
+import bPensionAssetsFinderIt from './pension-assets-finder/it'
 import bPersonalAccidentDe from './personal-accident/de'
 import bPersonalAccidentEn from './personal-accident/en'
 import bPersonalAccidentFr from './personal-accident/fr'
@@ -152,6 +164,10 @@ import bVestedBenefitsDe from './vested-benefits/de'
 import bVestedBenefitsEn from './vested-benefits/en'
 import bVestedBenefitsFr from './vested-benefits/fr'
 import bVestedBenefitsIt from './vested-benefits/it'
+import bWelcomeSwitzerlandDe from './welcome-switzerland/de'
+import bWelcomeSwitzerlandEn from './welcome-switzerland/en'
+import bWelcomeSwitzerlandFr from './welcome-switzerland/fr'
+import bWelcomeSwitzerlandIt from './welcome-switzerland/it'
 
 export const bodies: Record<string, LandingBody> = {
   'building/de': bBuildingDe,
@@ -170,6 +186,10 @@ export const bodies: Record<string, LandingBody> = {
   'business-property/en': bBusinessPropertyEn,
   'business-property/fr': bBusinessPropertyFr,
   'business-property/it': bBusinessPropertyIt,
+  'cancellation-claims/de': bCancellationClaimsDe,
+  'cancellation-claims/en': bCancellationClaimsEn,
+  'cancellation-claims/fr': bCancellationClaimsFr,
+  'cancellation-claims/it': bCancellationClaimsIt,
   'car-quote/de': bCarQuoteDe,
   'car-quote/en': bCarQuoteEn,
   'car-quote/fr': bCarQuoteFr,
@@ -215,6 +235,10 @@ export const bodies: Record<string, LandingBody> = {
   'income-protection/en': bIncomeProtectionEn,
   'income-protection/fr': bIncomeProtectionFr,
   'income-protection/it': bIncomeProtectionIt,
+  'insurance-review/de': bInsuranceReviewDe,
+  'insurance-review/en': bInsuranceReviewEn,
+  'insurance-review/fr': bInsuranceReviewFr,
+  'insurance-review/it': bInsuranceReviewIt,
   'lausanne/de': bLausanneDe,
   'lausanne/en': bLausanneEn,
   'lausanne/fr': bLausanneFr,
@@ -253,6 +277,10 @@ export const bodies: Record<string, LandingBody> = {
   'occupational-accident/en': bOccupationalAccidentEn,
   'occupational-accident/fr': bOccupationalAccidentFr,
   'occupational-accident/it': bOccupationalAccidentIt,
+  'pension-assets-finder/de': bPensionAssetsFinderDe,
+  'pension-assets-finder/en': bPensionAssetsFinderEn,
+  'pension-assets-finder/fr': bPensionAssetsFinderFr,
+  'pension-assets-finder/it': bPensionAssetsFinderIt,
   'personal-accident/de': bPersonalAccidentDe,
   'personal-accident/en': bPersonalAccidentEn,
   'personal-accident/fr': bPersonalAccidentFr,
@@ -305,4 +333,8 @@ export const bodies: Record<string, LandingBody> = {
   'vested-benefits/en': bVestedBenefitsEn,
   'vested-benefits/fr': bVestedBenefitsFr,
   'vested-benefits/it': bVestedBenefitsIt,
+  'welcome-switzerland/de': bWelcomeSwitzerlandDe,
+  'welcome-switzerland/en': bWelcomeSwitzerlandEn,
+  'welcome-switzerland/fr': bWelcomeSwitzerlandFr,
+  'welcome-switzerland/it': bWelcomeSwitzerlandIt,
 }

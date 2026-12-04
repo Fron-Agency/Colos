@@ -75,12 +75,12 @@ const catalogueSections = [
     },
   },
   {
-    ids: ["lausanne"],
+    ids: ["lausanne","insurance-review","cancellation-claims","welcome-switzerland","pension-assets-finder"],
     copy: {
-      fr: { heading: "Conseil en assurances", description: "Trouvez les coordonnées du bureau de vente à Renens et préparez votre demande de conseil." },
-      de: { heading: "Versicherungsberatung", description: "Hier finden Sie die Kontaktdaten des Verkaufsbüros in Renens und Hinweise für Ihre Beratungsanfrage." },
+      fr: { heading: "Conseil en assurances", description: "Passez en revue vos assurances et préparez vos démarches avec les guides et consultations COLOS." },
+      de: { heading: "Versicherungsberatung", description: "Prüfen Sie Ihre Versicherungen und bereiten Sie die nächsten Schritte mit den Ratgebern und der Beratung von COLOS vor." },
       it: { heading: "Consulenza assicurativa", description: "Trovi i recapiti dell’ufficio vendite di Renens e prepari la Sua richiesta di consulenza." },
-      en: { heading: "Insurance advice", description: "Find the Renens sales office contact details and prepare your request for advice." },
+      en: { heading: "Insurance advice", description: "Review your insurance and prepare your next steps with COLOS guides and consultations." },
     },
   },
 ]

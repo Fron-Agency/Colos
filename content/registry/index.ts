@@ -8,6 +8,7 @@ import { page as pBusinessLegal } from './pages/business-legal'
 import { page as pBusinessLiability } from './pages/business-liability'
 import { page as pBusinessProperty } from './pages/business-property'
 import { page as pCalculator } from './pages/calculator'
+import { page as pCancellationClaims } from './pages/cancellation-claims'
 import { page as pCar } from './pages/car'
 import { page as pCarQuote } from './pages/car-quote'
 import { page as pColosJunior } from './pages/colos-junior'
@@ -26,6 +27,7 @@ import { page as pHome } from './pages/home'
 import { page as pHospitalCash } from './pages/hospital-cash'
 import { page as pHousehold } from './pages/household'
 import { page as pIncomeProtection } from './pages/income-protection'
+import { page as pInsuranceReview } from './pages/insurance-review'
 import { page as pLausanne } from './pages/lausanne'
 import { page as pLegal } from './pages/legal'
 import { page as pLegalProtection } from './pages/legal-protection'
@@ -34,6 +36,7 @@ import { page as pLife } from './pages/life'
 import { page as pMotorFleet } from './pages/motor-fleet'
 import { page as pMotorcycle } from './pages/motorcycle'
 import { page as pOccupationalAccident } from './pages/occupational-accident'
+import { page as pPensionAssetsFinder } from './pages/pension-assets-finder'
 import { page as pPersonalAccident } from './pages/personal-accident'
 import { page as pPets } from './pages/pets'
 import { page as pPillar3a } from './pages/pillar-3a'
@@ -51,6 +54,7 @@ import { page as pSwitchHealth } from './pages/switch-health'
 import { page as pTravel } from './pages/travel'
 import { page as pTravelQuote } from './pages/travel-quote'
 import { page as pVestedBenefits } from './pages/vested-benefits'
+import { page as pWelcomeSwitzerland } from './pages/welcome-switzerland'
 
 export const registry: PageDefinition[] = [
   pAbout,
@@ -60,6 +64,7 @@ export const registry: PageDefinition[] = [
   pBusinessLiability,
   pBusinessProperty,
   pCalculator,
+  pCancellationClaims,
   pCar,
   pCarQuote,
   pColosJunior,
@@ -78,6 +83,7 @@ export const registry: PageDefinition[] = [
   pHospitalCash,
   pHousehold,
   pIncomeProtection,
+  pInsuranceReview,
   pLausanne,
   pLegal,
   pLegalProtection,
@@ -86,6 +92,7 @@ export const registry: PageDefinition[] = [
   pMotorFleet,
   pMotorcycle,
   pOccupationalAccident,
+  pPensionAssetsFinder,
   pPersonalAccident,
   pPets,
   pPillar3a,
@@ -103,4 +110,5 @@ export const registry: PageDefinition[] = [
   pTravel,
   pTravelQuote,
   pVestedBenefits,
+  pWelcomeSwitzerland,
 ]

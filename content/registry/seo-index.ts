@@ -8,6 +8,7 @@ import * as sBusinessLegal from './pages/business-legal'
 import * as sBusinessLiability from './pages/business-liability'
 import * as sBusinessProperty from './pages/business-property'
 import * as sCalculator from './pages/calculator'
+import * as sCancellationClaims from './pages/cancellation-claims'
 import * as sCar from './pages/car'
 import * as sCarQuote from './pages/car-quote'
 import * as sColosJunior from './pages/colos-junior'
@@ -26,6 +27,7 @@ import * as sHome from './pages/home'
 import * as sHospitalCash from './pages/hospital-cash'
 import * as sHousehold from './pages/household'
 import * as sIncomeProtection from './pages/income-protection'
+import * as sInsuranceReview from './pages/insurance-review'
 import * as sLausanne from './pages/lausanne'
 import * as sLegal from './pages/legal'
 import * as sLegalProtection from './pages/legal-protection'
@@ -34,6 +36,7 @@ import * as sLife from './pages/life'
 import * as sMotorFleet from './pages/motor-fleet'
 import * as sMotorcycle from './pages/motorcycle'
 import * as sOccupationalAccident from './pages/occupational-accident'
+import * as sPensionAssetsFinder from './pages/pension-assets-finder'
 import * as sPersonalAccident from './pages/personal-accident'
 import * as sPets from './pages/pets'
 import * as sPillar3a from './pages/pillar-3a'
@@ -51,6 +54,7 @@ import * as sSwitchHealth from './pages/switch-health'
 import * as sTravel from './pages/travel'
 import * as sTravelQuote from './pages/travel-quote'
 import * as sVestedBenefits from './pages/vested-benefits'
+import * as sWelcomeSwitzerland from './pages/welcome-switzerland'
 
 const modules: object[] = [
   sAbout,
@@ -60,6 +64,7 @@ const modules: object[] = [
   sBusinessLiability,
   sBusinessProperty,
   sCalculator,
+  sCancellationClaims,
   sCar,
   sCarQuote,
   sColosJunior,
@@ -78,6 +83,7 @@ const modules: object[] = [
   sHospitalCash,
   sHousehold,
   sIncomeProtection,
+  sInsuranceReview,
   sLausanne,
   sLegal,
   sLegalProtection,
@@ -86,6 +92,7 @@ const modules: object[] = [
   sMotorFleet,
   sMotorcycle,
   sOccupationalAccident,
+  sPensionAssetsFinder,
   sPersonalAccident,
   sPets,
   sPillar3a,
@@ -103,5 +110,6 @@ const modules: object[] = [
   sTravel,
   sTravelQuote,
   sVestedBenefits,
+  sWelcomeSwitzerland,
 ]
 export const seoRecords: PageSeo[] = modules.flatMap((m) => ('seo' in m ? [m.seo as PageSeo] : []))

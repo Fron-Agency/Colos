@@ -41,6 +41,12 @@
     "en": "/en/calculator",
     "it": "/it/calcolatore-premi"
   },
+  "cancellation-claims": {
+    "fr": "/services/resiliation-et-sinistres",
+    "de": "/de/kuendigung-schadenfaelle",
+    "en": "/en/cancellation-and-claims",
+    "it": "/it/disdetta-sinistri"
+  },
   "car": {
     "fr": "/services/assurance-voiture",
     "de": "/de/autoversicherung",
@@ -137,6 +143,12 @@
     "en": "/en/loss-of-earning-capacity",
     "it": "/it/incapacita-guadagno"
   },
+  "insurance-review": {
+    "fr": "/services/bilan-assurances",
+    "de": "/de/versicherungscheck",
+    "en": "/en/insurance-review",
+    "it": "/it/analisi-assicurativa"
+  },
   "lausanne": {
     "fr": "/courtier-assurance-lausanne",
     "de": "/de/versicherungsmakler-lausanne",
@@ -184,6 +196,12 @@
     "de": "/de/betriebsunfallversicherung-uvg",
     "en": "/en/occupational-accident-insurance",
     "it": "/it/assicurazione-infortuni-professionali"
+  },
+  "pension-assets-finder": {
+    "fr": "/services/lpp-finder",
+    "de": "/de/bvg-guthaben-finden",
+    "en": "/en/pension-assets-finder",
+    "it": "/it/ricerca-averi-lpp"
   },
   "personal-accident": {
     "fr": "/services/assurance-accident",
@@ -286,5 +304,11 @@
     "de": "/de/freizuegigkeit-bvg",
     "en": "/en/vested-benefits",
     "it": "/it/libero-passaggio-lpp"
+  },
+  "welcome-switzerland": {
+    "fr": "/services/bienvenue-en-suisse",
+    "de": "/de/willkommen-schweiz",
+    "en": "/en/welcome-to-switzerland",
+    "it": "/it/benvenuti-in-svizzera"
   }
 }

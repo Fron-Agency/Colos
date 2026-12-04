@@ -7,6 +7,7 @@ export const page: PageDefinition = {
   category: "switch_health",
   parentId: "health",
   relatedIds: [
+    "cancellation-claims",
     "calculator",
     "health-franchise",
     "health-models"
