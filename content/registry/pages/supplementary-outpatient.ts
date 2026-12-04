@@ -6,7 +6,7 @@ export const page: PageDefinition = {
   pageType: 'service',
   category: 'supplementary_health',
   parentId: 'health',
-  relatedIds: ['health', 'services'],
+  relatedIds: ['health', 'supplementary-hospital', 'services'],
   indexable: true,
   locales: {
     fr: {

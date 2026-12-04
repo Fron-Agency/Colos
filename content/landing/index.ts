@@ -52,6 +52,10 @@ import bNewcomersDe from './newcomers/de'
 import bNewcomersEn from './newcomers/en'
 import bNewcomersFr from './newcomers/fr'
 import bNewcomersIt from './newcomers/it'
+import bSupplementaryHospitalDe from './supplementary-hospital/de'
+import bSupplementaryHospitalEn from './supplementary-hospital/en'
+import bSupplementaryHospitalFr from './supplementary-hospital/fr'
+import bSupplementaryHospitalIt from './supplementary-hospital/it'
 import bSupplementaryOutpatientDe from './supplementary-outpatient/de'
 import bSupplementaryOutpatientEn from './supplementary-outpatient/en'
 import bSupplementaryOutpatientFr from './supplementary-outpatient/fr'
@@ -121,6 +125,10 @@ export const bodies: Record<string, LandingBody> = {
   'newcomers/en': bNewcomersEn,
   'newcomers/fr': bNewcomersFr,
   'newcomers/it': bNewcomersIt,
+  'supplementary-hospital/de': bSupplementaryHospitalDe,
+  'supplementary-hospital/en': bSupplementaryHospitalEn,
+  'supplementary-hospital/fr': bSupplementaryHospitalFr,
+  'supplementary-hospital/it': bSupplementaryHospitalIt,
   'supplementary-outpatient/de': bSupplementaryOutpatientDe,
   'supplementary-outpatient/en': bSupplementaryOutpatientEn,
   'supplementary-outpatient/fr': bSupplementaryOutpatientFr,

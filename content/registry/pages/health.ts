@@ -9,6 +9,7 @@ export const page: PageDefinition = {
   order: 1,
   relatedIds: [
     "supplementary-outpatient",
+    "supplementary-hospital",
     "calculator",
     "switch-health",
     "health-franchise",

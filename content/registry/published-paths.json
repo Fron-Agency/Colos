@@ -131,6 +131,12 @@
     "en": "/en/insurance",
     "it": "/it/assicurazioni"
   },
+  "supplementary-hospital": {
+    "fr": "/services/assurance-hospitalisation",
+    "de": "/de/spitalzusatzversicherung",
+    "en": "/en/supplementary-hospital-insurance",
+    "it": "/it/assicurazione-complementare-ospedaliera"
+  },
   "supplementary-outpatient": {
     "fr": "/services/assurance-complementaire-ambulatoire",
     "de": "/de/ambulante-zusatzversicherung",
