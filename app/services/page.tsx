@@ -39,7 +39,7 @@ const catalogueSections = [
     },
   },
   {
-    ids: ["car","household","liability","legal-protection"],
+    ids: ["car","motorcycle","household","liability","legal-protection"],
     copy: {
       fr: { heading: "Mobilité et habitation", description: "Examinez les protections pour votre véhicule et vos biens, votre responsabilité civile et vos besoins de protection juridique." },
       de: { heading: "Mobilität und Wohnen", description: "Prüfen Sie den Schutz für Ihr Fahrzeug und Ihre Sachen, Ihre Privathaftpflicht und Ihren Bedarf an Rechtsschutz." },

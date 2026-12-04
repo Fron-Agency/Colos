@@ -27,12 +27,12 @@ const errors = (c: Context, page?: string) =>
   validate(c).issues.filter((i) => i.level === 'error' && (!page || i.page === page))
 const codes = (c: Context, page?: string) => errors(c, page).map((i) => i.code)
 
-// ---- fixture: a hypothetical approved motorcycle insurance topic ----
+// ---- fixture: a hypothetical approved caravan insurance topic ----
 const words: Record<Locale, string> = {
-  fr: 'moto scooter permis cylindrée équipement casque vol garage',
-  de: 'Motorrad Roller Ausweis Hubraum Ausrüstung Helm Diebstahl Garage',
-  en: 'motorcycle scooter licence engine equipment helmet theft garage',
-  it: 'moto scooter licenza cilindrata equipaggiamento casco furto garage',
+  fr: 'caravane remorque attelage essieu timon bâche camping stationnement',
+  de: 'Wohnwagen Anhänger Deichsel Achse Plane Camping Stellplatz Abstellort',
+  en: 'caravan trailer drawbar axle awning campsite storage parking',
+  it: 'roulotte rimorchio timone assale veranda campeggio deposito parcheggio',
 }
 const fixtureBody = (lang: Locale): LandingBody => {
   const w = words[lang]
@@ -47,20 +47,20 @@ const fixtureBody = (lang: Locale): LandingBody => {
   }
 }
 const kw: Proposal['keywords'] = {
-  fr: { primary: 'assurance moto', secondary: ['assurance scooter'] },
-  de: { primary: 'Motorradversicherung', secondary: ['Rollerversicherung'] },
-  en: { primary: 'motorcycle insurance switzerland', secondary: [] },
-  it: { primary: 'assicurazione moto', secondary: [] },
+  fr: { primary: 'assurance caravane', secondary: ['couverture remorque de camping'] },
+  de: { primary: 'Wohnwagenversicherung', secondary: ['Wohnwagenkasko'] },
+  en: { primary: 'caravan insurance switzerland', secondary: [] },
+  it: { primary: 'assicurazione roulotte', secondary: [] },
 }
 const proposal: Proposal = {
-  id: 'fixture-motorcycle',
-  topic: 'Motorcycle insurance',
-  business: { audience: 'Motorcyclists', userObjective: 'Insure a motorcycle', uniqueValue: 'Motorcycle-specific cover', conversionObjective: 'Vehicle quote request', primaryCta: 'Request an offer', customerJourney: 'Describe the motorcycle and request suitable cover.' },
-  evidence: 'The existing vehicle enquiry accepts motorbikes and scooters.',
+  id: 'fixture-caravan',
+  topic: 'Caravan insurance',
+  business: { audience: 'Caravan owners', userObjective: 'Insure a caravan', uniqueValue: 'Caravan-specific cover', conversionObjective: 'Vehicle quote request', primaryCta: 'Request an offer', customerJourney: 'Describe the caravan and request suitable cover.' },
+  evidence: 'The existing vehicle enquiry supports the hypothetical caravan product in this fixture.',
   category: 'car',
   parentId: 'services',
   searchIntent: 'commercial',
-  intentGroup: 'motorcycle.advice',
+  intentGroup: 'caravan.advice',
   geographicScope: 'CH',
   keywords: kw,
 }
@@ -77,13 +77,13 @@ const fixturePage = (status: 'published' | 'draft' = 'published'): PageDefinitio
       l,
       {
         path: planProposal(proposal, base).paths[l]!,
-        title: `Fixture motorcycle insurance ${l} | COLOS`,
-        description: `Fixture description for motorcycle insurance in ${l}, long enough to pass the soft length check easily.`,
-        label: `Motorcycle ${l}`,
+        title: `Fixture caravan insurance ${l} | COLOS`,
+        description: `Fixture description for caravan insurance in ${l}, long enough to pass the soft length check easily.`,
+        label: `Caravan ${l}`,
         status,
         origin: l === 'fr' ? 'source' : 'translation',
         translationReview: 'owner',
-        body: `fixture-motorcycle/${l}`,
+        body: `fixture-caravan/${l}`,
         updated: '2026-11-26',
       },
     ]),
@@ -92,18 +92,18 @@ const fixturePage = (status: 'published' | 'draft' = 'published'): PageDefinitio
 const fixtureSeo: PageSeo = {
   id: proposal.id,
   searchIntent: 'commercial',
-  intentGroup: 'motorcycle.advice',
+  intentGroup: 'caravan.advice',
   primaryCta: proposal.business.primaryCta,
   customerJourney: proposal.business.customerJourney,
-  audience: 'Motorcyclists',
-  userObjective: 'Insure a motorcycle',
-  uniqueValue: 'Motorcycle-specific cover',
+  audience: 'Caravan owners',
+  userObjective: 'Insure a caravan',
+  uniqueValue: 'Caravan-specific cover',
   conversionObjective: 'Car request form',
   geographicScope: 'CH',
   ownership: 'preliminary',
   keywords: { fr: { primary: kw.fr!.primary, secondary: kw.fr!.secondary! }, de: { primary: kw.de!.primary, secondary: kw.de!.secondary! }, en: { primary: kw.en!.primary, secondary: [] }, it: { primary: kw.it!.primary, secondary: [] } },
 }
-const fixtureBodies = Object.fromEntries(locales.map((l) => [`fixture-motorcycle/${l}`, fixtureBody(l)]))
+const fixtureBodies = Object.fromEntries(locales.map((l) => [`fixture-caravan/${l}`, fixtureBody(l)]))
 
 let passed = 0
 function test(name: string, fn: () => void) {
@@ -141,14 +141,14 @@ test('A proposal requires a supported product and a customer journey', () => {
 test('A: new distinct page → one ID, 4 slugs, 4 canonicals, reciprocal hreflang, 4 sitemap entries', () => {
   const plan = planProposal(proposal, base)
   assert.equal(plan.outcome, 'CREATE_NEW_PAGE', plan.reasons.join('\n'))
-  assert.deepEqual(plan.paths, { fr: '/assurance-moto', de: '/de/motorradversicherung', en: '/en/motorcycle-insurance-switzerland', it: '/it/assicurazione-moto' })
+  assert.deepEqual(plan.paths, { fr: '/assurance-caravane', de: '/de/wohnwagenversicherung', en: '/en/caravan-insurance-switzerland', it: '/it/assicurazione-roulotte' })
   const c = ctxWith({ defs: [fixturePage()], seo: [fixtureSeo], bodies: fixtureBodies })
   assert.deepEqual(codes(c, proposal.id), [])
   const page = toPages(c.defs).find((p) => p.id === proposal.id)!
   const alt = alternatesFor(page)
   assert.deepEqual(Object.keys(alt).sort(), ['de-CH', 'en-CH', 'fr-CH', 'it-CH', 'x-default'])
   for (const l of locales) assert.equal(alt[l + '-CH'], absoluteUrl(page.variants[l]!.path)) // self canonical = cluster entry
-  assert.equal(alt['x-default'], absoluteUrl('/assurance-moto'))
+  assert.equal(alt['x-default'], absoluteUrl('/assurance-caravane'))
   const urls = sitemapEntries(toPages(c.defs)).map((e) => e.url)
   for (const l of locales) assert(urls.includes(absoluteUrl(page.variants[l]!.path)))
   assert.equal(urls.length, sitemapEntries(toPages(base.defs)).length + 4)
@@ -190,7 +190,7 @@ test('D: missing or unapproved translation blocks publication', () => {
   const unreviewed = fixturePage()
   unreviewed.locales.de!.translationReview = 'none'
   assert(codes(ctxWith({ defs: [unreviewed], seo: [fixtureSeo], bodies: fixtureBodies }), proposal.id).includes('UNAPPROVED_TRANSLATION'))
-  const placeholder = { ...fixtureBodies, 'fixture-motorcycle/en': { ...fixtureBody('en'), h1: 'TODO' } }
+  const placeholder = { ...fixtureBodies, 'fixture-caravan/en': { ...fixtureBody('en'), h1: 'TODO' } }
   const pc = validate(ctxWith({ defs: [fixturePage()], seo: [fixtureSeo], bodies: placeholder })).issues.filter((i) => i.page === proposal.id)
   assert(pc.some((i) => i.code === 'PLACEHOLDER_CONTENT'), JSON.stringify(pc))
 })
@@ -203,7 +203,7 @@ test('E: duplicate pathname (also case-insensitive) is rejected', () => {
   const c = codes(ctxWith({ defs: [page], seo: [fixtureSeo], bodies: fixtureBodies }))
   assert(c.includes('DUPLICATE_PATH') && c.includes('INVALID_PATH'))
   assert.equal(planProposal({ ...proposal, slugs: { de: 'krankenkasse-wechseln' } }, base).outcome, 'MANUAL_REVIEW_REQUIRED')
-  page.locales.de!.path = '/en/motorrad'
+  page.locales.de!.path = '/en/wohnwagen'
   assert(codes(ctxWith({ defs: [page], seo: [fixtureSeo], bodies: fixtureBodies })).includes('INVALID_PREFIX'))
 })
 
@@ -237,7 +237,7 @@ test('H: drafts are excluded from the sitemap and hreflang', () => {
   assert.deepEqual(codes(c, proposal.id), [])
   const pages = toPages(c.defs)
   const urls = sitemapEntries(pages).map((e) => e.url)
-  assert(!urls.some((u) => u.includes('moto')))
+  assert(!urls.some((u) => u.includes('caravan')))
   assert.deepEqual(alternatesFor(pages.find((p) => p.id === proposal.id)!), {})
   // Partially published (one draft locale): the draft URL is never an hreflang target.
   const hq = pages.find((p) => p.id === 'health-quote')!

@@ -41,7 +41,7 @@ add('broker', 'courtier courtiers makler versicherungsmakler versicherungsbroker
 add('calculator', 'calculateur comparateur rechner praemienrechner pramienrechner calculator calcolatore')
 add('premium', 'prime primes praemie praemien pramie pramien premium premiums premio premi')
 add('compare', 'comparer comparatif vergleichen vergleich compare comparison confrontare confronto')
-add('motorcycle', 'moto motos motorrad motorrader motorcycle motorcycles motorbike motocicletta')
+add('motorcycle', 'moto motos motorrad motorrader motorradversicherung motorcycle motorcycles motorbike motocicletta')
 add('contact', 'contact kontakt contacter contatto contatti')
 add('imprint', 'mentions impressum notice note legali')
 add('privacy', 'confidentialite datenschutz privacy protezione dati')

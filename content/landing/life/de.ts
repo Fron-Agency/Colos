@@ -96,6 +96,7 @@ In der Schweiz können bestimmte Lebensversicherungsprodukte im Rahmen der gebun
 Die Säule 3a bietet unter bestimmten gesetzlichen Voraussetzungen steuerliche Vorteile.
 Dafür gelten Vorschriften für Einzahlungen, Begünstigung und Kapitalbezug.
 Nicht jede Person kann Beiträge in die Säule 3a leisten oder diese steuerlich abziehen.
+Vergleichen Sie für die Säule 3a ein Konto, eine Wertschriftenlösung und eine Police mit Risikoschutz getrennt. Prüfen Sie den Zugang zum Kapital, die Kosten und die Folgen eines Beitragsunterbruchs. Abzüge und Kapitalbezug richten sich nach den gesetzlichen Voraussetzungen und Ihrer Situation. Prüfen Sie beim BSV die Limiten für das betreffende Jahr.
 ### Säule 3b — Freie Vorsorge
 Die Säule 3b bietet grundsätzlich mehr Flexibilität. Die steuerliche Behandlung hängt jedoch von der konkreten Lösung und der persönlichen Situation ab.
 ### Was ist die bessere Wahl?

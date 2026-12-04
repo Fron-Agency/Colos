@@ -113,6 +113,12 @@
     "en": "/en/life-insurance",
     "it": "/it/assicurazione-vita"
   },
+  "motorcycle": {
+    "fr": "/services/assurance-moto",
+    "de": "/de/motorradversicherung",
+    "en": "/en/motorcycle-insurance",
+    "it": "/it/assicurazione-moto"
+  },
   "pets": {
     "fr": "/services/assurance-animaux",
     "de": "/de/tierversicherung",
