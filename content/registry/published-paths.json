@@ -17,11 +17,23 @@
     "en": "/en/building-insurance",
     "it": "/it/assicurazione-stabili"
   },
+  "business-legal": {
+    "fr": "/services/protection-juridique-professionnelle",
+    "de": "/de/betriebsrechtsschutzversicherung",
+    "en": "/en/business-legal-protection-insurance",
+    "it": "/it/protezione-giuridica-professionale"
+  },
   "business-liability": {
     "fr": "/services/responsabilite-civile-professionnelle",
     "de": "/de/betriebs-berufshaftpflichtversicherung",
     "en": "/en/business-professional-liability-insurance",
     "it": "/it/responsabilita-civile-aziendale-professionale"
+  },
+  "business-property": {
+    "fr": "/services/assurance-choses-interruption-activite",
+    "de": "/de/sach-betriebsunterbrechungsversicherung",
+    "en": "/en/property-business-interruption-insurance",
+    "it": "/it/assicurazione-cose-interruzione-attivita"
   },
   "calculator": {
     "fr": "/calculateur",
@@ -43,6 +55,12 @@
     "de": "/de/kontakt",
     "en": "/en/contact",
     "it": "/it/contatti"
+  },
+  "cyber-insurance": {
+    "fr": "/services/cyberassurance",
+    "de": "/de/cyberversicherung",
+    "en": "/en/cyber-insurance",
+    "it": "/it/assicurazione-cyber"
   },
   "employer-pension": {
     "fr": "/services/prevoyance-professionnelle-lpp",

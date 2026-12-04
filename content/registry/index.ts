@@ -4,12 +4,15 @@ import type { PageDefinition } from './types'
 import { page as pAbout } from './pages/about'
 import { page as pBlog } from './pages/blog'
 import { page as pBuilding } from './pages/building'
+import { page as pBusinessLegal } from './pages/business-legal'
 import { page as pBusinessLiability } from './pages/business-liability'
+import { page as pBusinessProperty } from './pages/business-property'
 import { page as pCalculator } from './pages/calculator'
 import { page as pCar } from './pages/car'
 import { page as pCarQuote } from './pages/car-quote'
 import { page as pConfirmation } from './pages/confirmation'
 import { page as pContact } from './pages/contact'
+import { page as pCyberInsurance } from './pages/cyber-insurance'
 import { page as pEmployerPension } from './pages/employer-pension'
 import { page as pHealth } from './pages/health'
 import { page as pHealthFamily } from './pages/health-family'
@@ -49,12 +52,15 @@ export const registry: PageDefinition[] = [
   pAbout,
   pBlog,
   pBuilding,
+  pBusinessLegal,
   pBusinessLiability,
+  pBusinessProperty,
   pCalculator,
   pCar,
   pCarQuote,
   pConfirmation,
   pContact,
+  pCyberInsurance,
   pEmployerPension,
   pHealth,
   pHealthFamily,

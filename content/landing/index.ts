@@ -5,10 +5,18 @@ import bBuildingDe from './building/de'
 import bBuildingEn from './building/en'
 import bBuildingFr from './building/fr'
 import bBuildingIt from './building/it'
+import bBusinessLegalDe from './business-legal/de'
+import bBusinessLegalEn from './business-legal/en'
+import bBusinessLegalFr from './business-legal/fr'
+import bBusinessLegalIt from './business-legal/it'
 import bBusinessLiabilityDe from './business-liability/de'
 import bBusinessLiabilityEn from './business-liability/en'
 import bBusinessLiabilityFr from './business-liability/fr'
 import bBusinessLiabilityIt from './business-liability/it'
+import bBusinessPropertyDe from './business-property/de'
+import bBusinessPropertyEn from './business-property/en'
+import bBusinessPropertyFr from './business-property/fr'
+import bBusinessPropertyIt from './business-property/it'
 import bCarQuoteDe from './car-quote/de'
 import bCarQuoteEn from './car-quote/en'
 import bCarQuoteFr from './car-quote/fr'
@@ -16,6 +24,10 @@ import bCarQuoteIt from './car-quote/it'
 import bCarDe from './car/de'
 import bCarEn from './car/en'
 import bCarFr from './car/fr'
+import bCyberInsuranceDe from './cyber-insurance/de'
+import bCyberInsuranceEn from './cyber-insurance/en'
+import bCyberInsuranceFr from './cyber-insurance/fr'
+import bCyberInsuranceIt from './cyber-insurance/it'
 import bEmployerPensionDe from './employer-pension/de'
 import bEmployerPensionEn from './employer-pension/en'
 import bEmployerPensionFr from './employer-pension/fr'
@@ -130,10 +142,18 @@ export const bodies: Record<string, LandingBody> = {
   'building/en': bBuildingEn,
   'building/fr': bBuildingFr,
   'building/it': bBuildingIt,
+  'business-legal/de': bBusinessLegalDe,
+  'business-legal/en': bBusinessLegalEn,
+  'business-legal/fr': bBusinessLegalFr,
+  'business-legal/it': bBusinessLegalIt,
   'business-liability/de': bBusinessLiabilityDe,
   'business-liability/en': bBusinessLiabilityEn,
   'business-liability/fr': bBusinessLiabilityFr,
   'business-liability/it': bBusinessLiabilityIt,
+  'business-property/de': bBusinessPropertyDe,
+  'business-property/en': bBusinessPropertyEn,
+  'business-property/fr': bBusinessPropertyFr,
+  'business-property/it': bBusinessPropertyIt,
   'car-quote/de': bCarQuoteDe,
   'car-quote/en': bCarQuoteEn,
   'car-quote/fr': bCarQuoteFr,
@@ -141,6 +161,10 @@ export const bodies: Record<string, LandingBody> = {
   'car/de': bCarDe,
   'car/en': bCarEn,
   'car/fr': bCarFr,
+  'cyber-insurance/de': bCyberInsuranceDe,
+  'cyber-insurance/en': bCyberInsuranceEn,
+  'cyber-insurance/fr': bCyberInsuranceFr,
+  'cyber-insurance/it': bCyberInsuranceIt,
   'employer-pension/de': bEmployerPensionDe,
   'employer-pension/en': bEmployerPensionEn,
   'employer-pension/fr': bEmployerPensionFr,

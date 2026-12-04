@@ -4,12 +4,15 @@ import type { PageSeo } from './types'
 import * as sAbout from './pages/about'
 import * as sBlog from './pages/blog'
 import * as sBuilding from './pages/building'
+import * as sBusinessLegal from './pages/business-legal'
 import * as sBusinessLiability from './pages/business-liability'
+import * as sBusinessProperty from './pages/business-property'
 import * as sCalculator from './pages/calculator'
 import * as sCar from './pages/car'
 import * as sCarQuote from './pages/car-quote'
 import * as sConfirmation from './pages/confirmation'
 import * as sContact from './pages/contact'
+import * as sCyberInsurance from './pages/cyber-insurance'
 import * as sEmployerPension from './pages/employer-pension'
 import * as sHealth from './pages/health'
 import * as sHealthFamily from './pages/health-family'
@@ -49,12 +52,15 @@ const modules: object[] = [
   sAbout,
   sBlog,
   sBuilding,
+  sBusinessLegal,
   sBusinessLiability,
+  sBusinessProperty,
   sCalculator,
   sCar,
   sCarQuote,
   sConfirmation,
   sContact,
+  sCyberInsurance,
   sEmployerPension,
   sHealth,
   sHealthFamily,

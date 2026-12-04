@@ -7,7 +7,7 @@ export const page: PageDefinition = {
   category: "juridique",
   parentId: "services",
   order: 6,
-  relatedIds: [
+  relatedIds: ['business-legal',
     "car",
     "household"
   ],
