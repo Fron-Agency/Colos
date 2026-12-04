@@ -16,6 +16,9 @@ The general rule is clear: the child must be enrolled in basic insurance **withi
 The obligation applies regardless of the child's health. A basic insurer operating in your area must accept the child under the rules of the Health Insurance Act (KVG/LAMal). Optional supplementary insurance follows different conditions, which need to be checked separately. See the official [Priminfo FAQ](https://www.priminfo.admin.ch/en/faq).
 Preparing before the birth can make things easier, but the most important thing is to understand what you are choosing. It is not just about finding a low monthly premium: check your place of residence, the child's deductible, the care model and access to a paediatrician or other suitable professionals. With [COLOS](page:home), you can prepare a request for advice without automatically signing up for a new policy.
 
+## If enrolment is late
+Contact the health insurer promptly and, if needed, the relevant cantonal authority. If enrolment is late, cover generally starts on the date of enrolment. A premium surcharge can apply if the delay is unjustified. Ask the insurer to confirm the dates and explain how any invoices you have already received will be handled.
+
 ## Basic insurance for children: the main rules
 Basic insurance covers benefits defined by federal law. It is not a "premium" product whose essential cover each insurer can rewrite freely. Premiums and some practical aspects of accessing care do vary by insurer and model, so the choice is concrete: you compare options that suit your family.
 Each child is insured individually. They do not have to be with the same insurer as their parents. Keeping all contracts in one place can make administration easier; in other cases, a different insurer may better suit your place of residence or preferred care pathway. A good comparison is based on your child's profile and real conditions, not on a general promise that "the whole family will save".
