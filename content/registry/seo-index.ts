@@ -31,6 +31,7 @@ import * as sPets from './pages/pets'
 import * as sPillar3a from './pages/pillar-3a'
 import * as sPillar3b from './pages/pillar-3b'
 import * as sPrivacy from './pages/privacy'
+import * as sRetirementPlanning from './pages/retirement-planning'
 import * as sServices from './pages/services'
 import * as sSupplementaryDental from './pages/supplementary-dental'
 import * as sSupplementaryHospital from './pages/supplementary-hospital'
@@ -72,6 +73,7 @@ const modules: object[] = [
   sPillar3a,
   sPillar3b,
   sPrivacy,
+  sRetirementPlanning,
   sServices,
   sSupplementaryDental,
   sSupplementaryHospital,

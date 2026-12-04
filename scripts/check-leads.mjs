@@ -244,6 +244,7 @@ try {
   if (process.env.SEO_CHECK_LANDINGS === '1') {
     const landings = [
       ['vested-benefits', 'general_health_question', ['/services/libre-passage-lpp', '/de/freizuegigkeit-bvg', '/en/vested-benefits', '/it/libero-passaggio-lpp']],
+      ['retirement-planning', 'life_pension', ['/services/prevoyance-retraite', '/de/pensionierungsplanung', '/en/retirement-planning', '/it/previdenza-pensionamento']],
       ['pillar-3b', 'life_pension', ['/services/troisieme-pilier-3b', '/de/saeule-3b', '/en/pillar-3b', '/it/terzo-pilastro-3b']],
       ['pillar-3a', 'life_pension', ['/services/troisieme-pilier-3a', '/de/saeule-3a', '/en/pillar-3a', '/it/terzo-pilastro-3a']],
       ['personal-accident', 'general_health_question', ['/services/assurance-accident', '/de/unfallversicherung', '/en/accident-insurance', '/it/assicurazione-infortuni']],

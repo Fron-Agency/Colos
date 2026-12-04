@@ -80,6 +80,10 @@ import bPillar3bDe from './pillar-3b/de'
 import bPillar3bEn from './pillar-3b/en'
 import bPillar3bFr from './pillar-3b/fr'
 import bPillar3bIt from './pillar-3b/it'
+import bRetirementPlanningDe from './retirement-planning/de'
+import bRetirementPlanningEn from './retirement-planning/en'
+import bRetirementPlanningFr from './retirement-planning/fr'
+import bRetirementPlanningIt from './retirement-planning/it'
 import bSupplementaryDentalDe from './supplementary-dental/de'
 import bSupplementaryDentalEn from './supplementary-dental/en'
 import bSupplementaryDentalFr from './supplementary-dental/fr'
@@ -189,6 +193,10 @@ export const bodies: Record<string, LandingBody> = {
   'pillar-3b/en': bPillar3bEn,
   'pillar-3b/fr': bPillar3bFr,
   'pillar-3b/it': bPillar3bIt,
+  'retirement-planning/de': bRetirementPlanningDe,
+  'retirement-planning/en': bRetirementPlanningEn,
+  'retirement-planning/fr': bRetirementPlanningFr,
+  'retirement-planning/it': bRetirementPlanningIt,
   'supplementary-dental/de': bSupplementaryDentalDe,
   'supplementary-dental/en': bSupplementaryDentalEn,
   'supplementary-dental/fr': bSupplementaryDentalFr,

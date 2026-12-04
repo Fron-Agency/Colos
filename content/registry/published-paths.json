@@ -167,6 +167,12 @@
     "en": "/en/privacy",
     "it": "/it/protezione-dei-dati"
   },
+  "retirement-planning": {
+    "fr": "/services/prevoyance-retraite",
+    "de": "/de/pensionierungsplanung",
+    "en": "/en/retirement-planning",
+    "it": "/it/previdenza-pensionamento"
+  },
   "services": {
     "fr": "/assurances",
     "de": "/de/versicherungen",

@@ -31,6 +31,7 @@ import { page as pPets } from './pages/pets'
 import { page as pPillar3a } from './pages/pillar-3a'
 import { page as pPillar3b } from './pages/pillar-3b'
 import { page as pPrivacy } from './pages/privacy'
+import { page as pRetirementPlanning } from './pages/retirement-planning'
 import { page as pServices } from './pages/services'
 import { page as pSupplementaryDental } from './pages/supplementary-dental'
 import { page as pSupplementaryHospital } from './pages/supplementary-hospital'
@@ -72,6 +73,7 @@ export const registry: PageDefinition[] = [
   pPillar3a,
   pPillar3b,
   pPrivacy,
+  pRetirementPlanning,
   pServices,
   pSupplementaryDental,
   pSupplementaryHospital,
