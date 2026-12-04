@@ -143,6 +143,12 @@
     "en": "/en/pet-insurance",
     "it": "/it/assicurazione-animali"
   },
+  "pillar-3a": {
+    "fr": "/services/troisieme-pilier-3a",
+    "de": "/de/saeule-3a",
+    "en": "/en/pillar-3a",
+    "it": "/it/terzo-pilastro-3a"
+  },
   "privacy": {
     "fr": "/confidentialite",
     "de": "/de/datenschutz",

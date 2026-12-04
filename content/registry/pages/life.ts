@@ -8,6 +8,7 @@ export const page: PageDefinition = {
   parentId: "services",
   order: 5,
   relatedIds: [
+    "pillar-3a",
     "health",
     "household"
   ],
@@ -75,8 +76,8 @@ export const seo: PageSeo = {
   searchIntent: "commercial",
   intentGroup: "life.advice",
   audience: "Families and savers",
-  userObjective: "Protect relatives and plan pension (3a)",
-  uniqueValue: "Risk cover vs savings, pillar 3a/3b",
+  userObjective: "Protect relatives and assess life insurance",
+  uniqueValue: "Compare insured risks, beneficiaries, premiums and surrender terms",
   primaryCta: "Request a pension consultation",
   customerJourney: "Identify a family protection or retirement goal and request a consultation.",
   conversionObjective: "Life/pension request form",
@@ -86,15 +87,12 @@ export const seo: PageSeo = {
     fr: {
       primary: "assurance vie",
       secondary: [
-        "3e pilier",
-        "pilier 3a",
         "assurance décès"
       ]
     },
     de: {
       primary: "lebensversicherung",
       secondary: [
-        "säule 3a",
         "risikolebensversicherung",
         "todesfallversicherung"
       ]
@@ -102,15 +100,12 @@ export const seo: PageSeo = {
     en: {
       primary: "life insurance switzerland",
       secondary: [
-        "pillar 3a",
         "term life insurance switzerland"
       ]
     },
     it: {
       primary: "assicurazione vita",
       secondary: [
-        "3° pilastro",
-        "pilastro 3a",
         "assicurazione in caso di decesso"
       ]
     }

@@ -68,6 +68,10 @@ import bPersonalAccidentDe from './personal-accident/de'
 import bPersonalAccidentEn from './personal-accident/en'
 import bPersonalAccidentFr from './personal-accident/fr'
 import bPersonalAccidentIt from './personal-accident/it'
+import bPillar3aDe from './pillar-3a/de'
+import bPillar3aEn from './pillar-3a/en'
+import bPillar3aFr from './pillar-3a/fr'
+import bPillar3aIt from './pillar-3a/it'
 import bSupplementaryDentalDe from './supplementary-dental/de'
 import bSupplementaryDentalEn from './supplementary-dental/en'
 import bSupplementaryDentalFr from './supplementary-dental/fr'
@@ -161,6 +165,10 @@ export const bodies: Record<string, LandingBody> = {
   'personal-accident/en': bPersonalAccidentEn,
   'personal-accident/fr': bPersonalAccidentFr,
   'personal-accident/it': bPersonalAccidentIt,
+  'pillar-3a/de': bPillar3aDe,
+  'pillar-3a/en': bPillar3aEn,
+  'pillar-3a/fr': bPillar3aFr,
+  'pillar-3a/it': bPillar3aIt,
   'supplementary-dental/de': bSupplementaryDentalDe,
   'supplementary-dental/en': bSupplementaryDentalEn,
   'supplementary-dental/fr': bSupplementaryDentalFr,

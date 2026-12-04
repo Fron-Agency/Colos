@@ -374,7 +374,7 @@ export const homeCopy: Record<Language, Copy> = {
         { title: 'Assurance automobile', text: 'La RC protège contre les dommages causés aux tiers. La casco partielle couvre notamment le vol et certains dommages naturels ; la casco complète ajoute généralement les collisions causées à votre véhicule.', page: 'car', product: 'car' },
         { title: 'Assurance ménage', text: 'Protégez votre mobilier, vos vêtements et vos appareils contre le vol, les dégâts d’eau et les autres risques assurés.', page: 'household', product: 'household' },
         { title: 'Responsabilité civile privée', text: 'Couvre les dommages dont vous êtes légalement responsable envers autrui.', page: 'liability', product: 'liability' },
-        { title: 'Troisième pilier 3a', text: 'Épargne liée pour la retraite avec avantages fiscaux sous conditions.', page: 'life', product: 'p3a' },
+        { title: 'Troisième pilier 3a', text: 'Épargne liée pour la retraite avec avantages fiscaux sous conditions.', page: 'pillar-3a', product: 'p3a' },
       ],
     },
     compare: {
@@ -491,7 +491,7 @@ export const homeCopy: Record<Language, Copy> = {
         { title: 'Autoversicherung', text: 'Die Haftpflicht deckt Schäden, die Sie Dritten zufügen. Die Teilkasko deckt namentlich Diebstahl und gewisse Naturereignisse; die Vollkasko ergänzt in der Regel Kollisionsschäden an Ihrem eigenen Fahrzeug.', page: 'car', product: 'car' },
         { title: 'Hausratversicherung', text: 'Schützen Sie Ihre Möbel, Kleider und Geräte gegen Diebstahl, Wasserschäden und weitere versicherte Risiken.', page: 'household', product: 'household' },
         { title: 'Privathaftpflicht', text: 'Deckt Schäden, für die Sie gegenüber Dritten gesetzlich haften.', page: 'liability', product: 'liability' },
-        { title: 'Säule 3a', text: 'Gebundene Vorsorge für das Alter mit Steuervorteilen unter bestimmten Voraussetzungen.', page: 'life', product: 'p3a' },
+        { title: 'Säule 3a', text: 'Gebundene Vorsorge für das Alter mit Steuervorteilen unter bestimmten Voraussetzungen.', page: 'pillar-3a', product: 'p3a' },
       ],
     },
     compare: {
@@ -608,7 +608,7 @@ export const homeCopy: Record<Language, Copy> = {
         { title: 'Car insurance', text: 'Liability cover pays for damage you cause to third parties. Partial comprehensive cover notably includes theft and certain natural hazards; fully comprehensive cover usually adds collision damage to your own vehicle.', page: 'car', product: 'car' },
         { title: 'Household contents insurance', text: 'Protect your furniture, clothes and devices against theft, water damage and other insured risks.', page: 'household', product: 'household' },
         { title: 'Personal liability insurance', text: 'Covers damage for which you are legally liable to others.', page: 'liability', product: 'liability' },
-        { title: 'Pillar 3a', text: 'Tied retirement savings with tax advantages, subject to conditions.', page: 'life', product: 'p3a' },
+        { title: 'Pillar 3a', text: 'Tied retirement savings with tax advantages, subject to conditions.', page: 'pillar-3a', product: 'p3a' },
       ],
     },
     compare: {
@@ -725,7 +725,7 @@ export const homeCopy: Record<Language, Copy> = {
         { title: 'Assicurazione auto', text: 'La RC protegge dai danni causati a terzi. La casco parziale copre in particolare il furto e alcuni danni naturali; la casco totale aggiunge generalmente le collisioni che danneggiano il Suo veicolo.', page: 'car', product: 'car' },
         { title: 'Assicurazione economia domestica', text: 'Protegga mobili, vestiti e apparecchi da furto, danni causati dall’acqua e dagli altri rischi assicurati.', page: 'household', product: 'household' },
         { title: 'Responsabilità civile privata', text: 'Copre i danni di cui Lei è legalmente responsabile nei confronti di terzi.', page: 'liability', product: 'liability' },
-        { title: 'Pilastro 3a', text: 'Risparmio vincolato per la pensione con vantaggi fiscali a determinate condizioni.', page: 'life', product: 'p3a' },
+        { title: 'Pilastro 3a', text: 'Risparmio vincolato per la pensione con vantaggi fiscali a determinate condizioni.', page: 'pillar-3a', product: 'p3a' },
       ],
     },
     compare: {
