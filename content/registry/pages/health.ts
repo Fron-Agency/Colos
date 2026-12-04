@@ -8,6 +8,7 @@ export const page: PageDefinition = {
   parentId: "services",
   order: 1,
   relatedIds: [
+    "personal-accident",
     "supplementary-outpatient",
     "supplementary-dental",
     "supplementary-hospital",

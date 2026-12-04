@@ -243,6 +243,7 @@ try {
   // every page's lead is accepted and attributed to its page id and locale.
   if (process.env.SEO_CHECK_LANDINGS === '1') {
     const landings = [
+      ['personal-accident', 'general_health_question', ['/services/assurance-accident', '/de/unfallversicherung', '/en/accident-insurance', '/it/assicurazione-infortuni']],
       ['occupational-accident', 'general_health_question', ['/services/assurance-accidents-professionnels', '/de/betriebsunfallversicherung-uvg', '/en/occupational-accident-insurance', '/it/assicurazione-infortuni-professionali']],
       ['building', 'general_health_question', ['/services/assurance-batiment', '/de/gebaeudeversicherung', '/en/building-insurance', '/it/assicurazione-stabili']],
       ['motorcycle', 'car', ['/services/assurance-moto', '/de/motorradversicherung', '/en/motorcycle-insurance', '/it/assicurazione-moto']],

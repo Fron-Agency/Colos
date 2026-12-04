@@ -131,6 +131,12 @@
     "en": "/en/occupational-accident-insurance",
     "it": "/it/assicurazione-infortuni-professionali"
   },
+  "personal-accident": {
+    "fr": "/services/assurance-accident",
+    "de": "/de/unfallversicherung",
+    "en": "/en/accident-insurance",
+    "it": "/it/assicurazione-infortuni"
+  },
   "pets": {
     "fr": "/services/assurance-animaux",
     "de": "/de/tierversicherung",
