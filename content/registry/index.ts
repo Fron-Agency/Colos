@@ -28,6 +28,7 @@ import { page as pOccupationalAccident } from './pages/occupational-accident'
 import { page as pPersonalAccident } from './pages/personal-accident'
 import { page as pPets } from './pages/pets'
 import { page as pPillar3a } from './pages/pillar-3a'
+import { page as pPillar3b } from './pages/pillar-3b'
 import { page as pPrivacy } from './pages/privacy'
 import { page as pServices } from './pages/services'
 import { page as pSupplementaryDental } from './pages/supplementary-dental'
@@ -66,6 +67,7 @@ export const registry: PageDefinition[] = [
   pPersonalAccident,
   pPets,
   pPillar3a,
+  pPillar3b,
   pPrivacy,
   pServices,
   pSupplementaryDental,

@@ -48,7 +48,7 @@ const catalogueSections = [
     },
   },
   {
-    ids: ["life","pillar-3a"],
+    ids: ["life","pillar-3a","pillar-3b"],
     copy: {
       fr: { heading: "Prévoyance et vie", description: "Identifiez les conséquences financières d’un décès pour vos proches et le niveau de protection à examiner." },
       de: { heading: "Vorsorge und Leben", description: "Klären Sie die finanziellen Folgen eines Todesfalls für Ihre Angehörigen und den benötigten Schutz." },

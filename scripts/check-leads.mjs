@@ -243,6 +243,7 @@ try {
   // every page's lead is accepted and attributed to its page id and locale.
   if (process.env.SEO_CHECK_LANDINGS === '1') {
     const landings = [
+      ['pillar-3b', 'life_pension', ['/services/troisieme-pilier-3b', '/de/saeule-3b', '/en/pillar-3b', '/it/terzo-pilastro-3b']],
       ['pillar-3a', 'life_pension', ['/services/troisieme-pilier-3a', '/de/saeule-3a', '/en/pillar-3a', '/it/terzo-pilastro-3a']],
       ['personal-accident', 'general_health_question', ['/services/assurance-accident', '/de/unfallversicherung', '/en/accident-insurance', '/it/assicurazione-infortuni']],
       ['occupational-accident', 'general_health_question', ['/services/assurance-accidents-professionnels', '/de/betriebsunfallversicherung-uvg', '/en/occupational-accident-insurance', '/it/assicurazione-infortuni-professionali']],

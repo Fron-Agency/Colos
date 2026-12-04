@@ -6,7 +6,7 @@ export const page: PageDefinition = {
   pageType: 'service',
   category: 'life_pension',
   parentId: 'services',
-  relatedIds: ['life', 'services'],
+  relatedIds: ['life', 'pillar-3b', 'services'],
   indexable: true,
   locales: {
     fr: {

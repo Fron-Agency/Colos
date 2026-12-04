@@ -149,6 +149,12 @@
     "en": "/en/pillar-3a",
     "it": "/it/terzo-pilastro-3a"
   },
+  "pillar-3b": {
+    "fr": "/services/troisieme-pilier-3b",
+    "de": "/de/saeule-3b",
+    "en": "/en/pillar-3b",
+    "it": "/it/terzo-pilastro-3b"
+  },
   "privacy": {
     "fr": "/confidentialite",
     "de": "/de/datenschutz",

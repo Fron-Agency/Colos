@@ -9,6 +9,7 @@ export const page: PageDefinition = {
   order: 5,
   relatedIds: [
     "pillar-3a",
+    "pillar-3b",
     "health",
     "household"
   ],
