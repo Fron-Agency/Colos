@@ -142,7 +142,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
   life: {
     fr: {
       compare:
-        'Estimez les revenus à remplacer et les engagements à couvrir en cas de décès. Une assurance de risque pur et un contrat associant protection et épargne n’ont pas la même structure de frais ni la même souplesse.',
+        'Estimez les revenus à remplacer et les engagements à couvrir en cas de décès. Une assurance de risque pur et un contrat associant protection et épargne n’ont pas la même structure de frais ni la même souplesse. Exemple fictif : si des charges de CHF 4’600 par mois subsistent et que les ressources confirmées des proches atteignent CHF 2’800, l’écart est de CHF 1’800 par mois. Sur deux ans, cela représente CHF 43’200 avant les frais ponctuels. Utilisez ce calcul pour préparer la discussion sur le capital décès. Vérifiez séparément les bénéficiaires et les prestations existantes. Ce montant n’est pas une recommandation de capital.',
       prepare:
         'Listez les personnes à protéger, la durée souhaitée et les prestations déjà prévues par votre caisse de pension. Demandez les valeurs de rachat et distinguez les montants garantis des projections.',
       faq: [
@@ -166,7 +166,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     en: {
       compare:
-        'Estimate the income your dependants would lose and the debts they would need to cover. Compare term life cover with policies combining protection and savings, including fees and flexibility.',
+        'Estimate the income your dependants would lose and the debts they would need to cover. Compare term life cover with policies combining protection and savings, including fees and flexibility. Illustrative example: If ongoing expenses after a death are CHF 4,600 a month and survivors have CHF 2,800 in confirmed resources, the shortfall is CHF 1,800 a month. Over two years that is CHF 43,200 before one-off expenses. Use the calculation to prepare a discussion about death benefit cover. Check beneficiaries and existing benefits separately. The figure is not a recommended sum insured.',
       prepare:
         'Bring your pension fund statement and current policies. Review beneficiaries, term and the consequences of ending payments. Request guaranteed benefits and projections separately.',
       faq: [
@@ -178,7 +178,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     it: {
       compare:
-        'Stimi i redditi da sostituire e gli impegni da coprire in caso di decesso. Un’assicurazione di rischio puro e un contratto che unisce protezione e risparmio non hanno la stessa struttura dei costi né la stessa flessibilità.',
+        'Stimi i redditi da sostituire e gli impegni da coprire in caso di decesso. Un’assicurazione di rischio puro e un contratto che unisce protezione e risparmio non hanno la stessa struttura dei costi né la stessa flessibilità. Esempio ipotetico: se dopo un decesso le spese ricorrenti sono di CHF 4’600 al mese e le risorse confermate dei familiari ammontano a CHF 2’800, la differenza è di CHF 1’800 al mese. In due anni sono CHF 43’200, prima delle spese una tantum. Usi il calcolo per preparare un colloquio sul capitale in caso di decesso. Verifichi separatamente beneficiari e prestazioni esistenti. La cifra non è una somma assicurata raccomandata.',
       prepare:
         'Elenchi le persone da proteggere, la durata desiderata e le prestazioni già previste dalla Sua cassa pensioni. Chieda i valori di riscatto e distingua gli importi garantiti dalle proiezioni.',
       faq: [
@@ -366,7 +366,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
   pets: {
     fr: {
       compare:
-        'Pour un chien ou un chat, distinguez accident et maladie. Comparez plafond annuel, franchise et part des frais vétérinaires remboursée.',
+        'Pour un chien ou un chat, distinguez accident et maladie. Comparez plafond annuel, franchise et part des frais vétérinaires remboursée. Exemple fictif : sur CHF 1’000 de frais admissibles, une franchise de CHF 250 laisse CHF 750. Si la police rembourse 80 % du solde après la franchise, le remboursement serait de CHF 600, sous réserve du plafond encore disponible. Demandez dans quel ordre la police applique la franchise et la participation. Cette illustration ne décrit aucune offre.',
       prepare:
         'Indiquez l’espèce, l’âge et le type de soins souhaité. Demandez les conditions d’entrée et les délais d’attente avant d’arrêter une couverture existante.',
       faq: [
@@ -378,7 +378,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     de: {
       compare:
-        'Unterscheiden Sie bei Hund und Katze Unfall- und Krankheitskosten. Prüfen Sie Jahreslimite, Franchise und den Anteil der erstatteten Tierarztrechnung.',
+        'Unterscheiden Sie bei Hund und Katze Unfall- und Krankheitskosten. Prüfen Sie Jahreslimite, Franchise und den Anteil der erstatteten Tierarztrechnung. Fiktives Beispiel: Von CHF 1’000 anrechenbaren Tierarztkosten bleiben nach einer Franchise von CHF 250 noch CHF 750. Vergütet die Police anschliessend 80 % dieses Restbetrags, wären das CHF 600, sofern die verfügbare Limite ausreicht. Fragen Sie, in welcher Reihenfolge Franchise und Kostenbeteiligung angewendet werden. Das Beispiel ist keine Offerte.',
       prepare:
         'Halten Sie Tierart, Alter und gewünschte Leistungen bereit. Klären Sie Aufnahmebedingungen und Wartefristen, bevor Sie Ihre bestehende Police kündigen.',
       faq: [
@@ -390,7 +390,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     en: {
       compare:
-        'Distinguish accident cover from illness cover for dogs and cats. Check the annual limit, deductible and percentage reimbursed on veterinary bills.',
+        'Distinguish accident cover from illness cover for dogs and cats. Check the annual limit, deductible and percentage reimbursed on veterinary bills. Illustrative example: On an eligible CHF 1,000 vet bill, a CHF 250 deductible leaves CHF 750. If the policy then reimburses 80% of that balance, it would pay CHF 600, subject to the remaining benefit limit. Check the order in which the policy applies the deductible and co-payment. This is not an insurance offer.',
       prepare:
         'Bring the animal’s species, age and the benefits you want to review. Check entry requirements and waiting periods before replacing existing insurance.',
       faq: [
@@ -402,7 +402,7 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     it: {
       compare:
-        'Per un cane o un gatto distingua infortunio e malattia. Confronti massimale annuo, franchigia e quota delle spese veterinarie rimborsata.',
+        'Per un cane o un gatto distingua infortunio e malattia. Confronti massimale annuo, franchigia e quota delle spese veterinarie rimborsata. Esempio ipotetico: da una fattura veterinaria ammissibile di CHF 1’000, dopo una franchigia di CHF 250 restano CHF 750. Se la polizza rimborsa poi l’80% del residuo, il rimborso sarebbe di CHF 600, nei limiti del massimale ancora disponibile. Verifichi in quale ordine si applicano franchigia e partecipazione ai costi. L’esempio non è un’offerta.',
       prepare:
         'Indichi la specie, l’età e il tipo di cure desiderato. Chieda le condizioni di ammissione e i termini di attesa prima di interrompere una copertura esistente.',
       faq: [

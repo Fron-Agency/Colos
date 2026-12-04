@@ -87,6 +87,9 @@ Eine zusätzliche Lebensversicherung sollte deshalb nicht isoliert betrachtet we
 Es gibt keine Versicherungssumme, die für jeden Haushalt richtig ist.
 Wenn Sie unsicher sind, welche Absicherung zu Ihrer Situation passt, können Sie Ihre Fragen über das Formular an COLOS richten.
 
+### Beispiel für eine finanzielle Lücke
+Fiktives Beispiel: Betragen die laufenden Ausgaben nach einem Todesfall CHF 4’600 pro Monat und die bestätigten Mittel der Angehörigen CHF 2’800, fehlen monatlich CHF 1’800. Über zwei Jahre ergibt das CHF 43’200, ohne einmalige Kosten. Die Rechnung dient als Vorbereitung für das Gespräch über das Todesfallkapital. Prüfen Sie Begünstigte und bestehende Ansprüche separat. Der Betrag ist keine Empfehlung für die Versicherungssumme.
+
 ## Lebensversicherung in der Säule 3a oder 3b?
 In der Schweiz können bestimmte Lebensversicherungsprodukte im Rahmen der gebundenen Vorsorge 3a oder der freien Vorsorge 3b angeboten werden.
 ### Säule 3a — Gebundene Vorsorge
