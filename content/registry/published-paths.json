@@ -131,6 +131,12 @@
     "en": "/en/insurance",
     "it": "/it/assicurazioni"
   },
+  "supplementary-outpatient": {
+    "fr": "/services/assurance-complementaire-ambulatoire",
+    "de": "/de/ambulante-zusatzversicherung",
+    "en": "/en/outpatient-supplementary-insurance",
+    "it": "/it/assicurazione-complementare-ambulatoriale"
+  },
   "switch-car": {
     "fr": "/changer-assurance-auto",
     "de": "/de/autoversicherung-wechseln",

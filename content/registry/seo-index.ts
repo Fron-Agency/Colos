@@ -25,6 +25,7 @@ import * as sLife from './pages/life'
 import * as sPets from './pages/pets'
 import * as sPrivacy from './pages/privacy'
 import * as sServices from './pages/services'
+import * as sSupplementaryOutpatient from './pages/supplementary-outpatient'
 import * as sSwitchCar from './pages/switch-car'
 import * as sSwitchHealth from './pages/switch-health'
 import * as sTravel from './pages/travel'
@@ -55,6 +56,7 @@ const modules: object[] = [
   sPets,
   sPrivacy,
   sServices,
+  sSupplementaryOutpatient,
   sSwitchCar,
   sSwitchHealth,
   sTravel,

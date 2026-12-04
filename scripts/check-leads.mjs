@@ -243,6 +243,7 @@ try {
   // every page's lead is accepted and attributed to its page id and locale.
   if (process.env.SEO_CHECK_LANDINGS === '1') {
     const landings = [
+      ['supplementary-outpatient', 'supplementary_health', ['/services/assurance-complementaire-ambulatoire', '/de/ambulante-zusatzversicherung', '/en/outpatient-supplementary-insurance', '/it/assicurazione-complementare-ambulatoriale']],
       ['health-newcomers', 'new_to_switzerland', ['/assurance-maladie-nouveaux-arrivants', '/de/krankenkasse-neuzuzueger', '/en/health-insurance-newcomers-switzerland']],
       ['health-newborn', 'family_children', ['/assurance-maladie-bebe', '/de/krankenkasse-baby', '/en/baby-health-insurance-switzerland']],
       ['health-franchise', 'franchise_model', ['/franchise-assurance-maladie', '/de/krankenkasse-franchise-vergleichen', '/en/swiss-health-insurance-deductible']],
@@ -262,12 +263,12 @@ try {
         assert.equal(r.status, 200, path)
         const row = (await pool.query('SELECT * FROM "LeadConversion" WHERE "leadId"=$1', [body.attribution.lead_id])).rows[0]
         assert.equal(row.pageId, pageId, path)
-        assert.equal(row.locale, ['fr', 'de', 'en'][i] + '-CH', path)
+        assert.equal(row.locale, ['fr', 'de', 'en', 'it'][i] + '-CH', path)
         assert.equal(row.landingPage, path, path)
         const email = messages.get('contact/' + body.attribution.lead_id)
         assert(email.html.includes(intent) && email.html.includes(pageId), path)
       }
-    console.log(`${landings.length * 3} landing pages: leads accepted and attributed to page id, locale and intent.`)
+    console.log(`${landings.reduce((sum, [, , paths]) => sum + paths.length, 0)} landing pages: leads accepted and attributed to page id, locale and intent.`)
   }
   console.log(
     'Contact and calculator passed validation, refusal, delivery, failure, retry, attribution and conversion deduplication checks.',
