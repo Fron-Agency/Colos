@@ -8,11 +8,11 @@ export function BlogHero() {
   const t = existingTranslation(lang).blog
 
   return (
-    <div className="max-w-4xl mx-auto px-6 pt-36 pb-8 text-center">
-      <h1 className="font-serif text-4xl md:text-5xl text-white font-medium mb-4 text-balance">
-        {t.heroTitlePrefix} <span className="italic brand-gradient-text">{t.heroTitleHighlight}</span> {t.heroTitleSuffix}
+    <div className="px-6 pt-36 pb-10 text-center bg-gradient-to-r from-[#3D006E] to-[#6B1A8A]">
+      <h1 className="font-serif text-4xl md:text-5xl text-white font-medium mb-4 text-balance mx-auto max-w-4xl">
+        {t.heroTitlePrefix}
       </h1>
-      <p className="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
+      <p className="text-white text-lg leading-relaxed max-w-2xl mx-auto">
         {t.heroSubtitle}
       </p>
     </div>

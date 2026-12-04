@@ -673,10 +673,10 @@ const translations: Record<Language, Translation> = {
       headingHighlight: 'mises à jour',
       headingSuffix: '',
       subtitle: 'Guides pratiques sur l’assurance maladie en Suisse.',
-      heroTitlePrefix: 'Le',
-      heroTitleHighlight: 'Blog',
-      heroTitleSuffix: 'Assurance maladie',
-      heroSubtitle: 'Guides pratiques sur l’assurance maladie en Suisse : primes, franchises, modèles de soins et changement de caisse.',
+      heroTitlePrefix: 'Guides et conseils sur les assurances en Suisse',
+      heroTitleHighlight: '',
+      heroTitleSuffix: '',
+      heroSubtitle: 'Retrouvez des informations pratiques pour mieux comprendre vos assurances, comparer vos besoins et préparer vos démarches. De l’assurance maladie à la mobilité, au logement et à la prévoyance, nos guides vous orientent vers les protections à examiner. Pour une offre adaptée à votre situation, contactez COLOS.',
       posts: [
         {
           id: 1,
@@ -786,8 +786,8 @@ const translations: Record<Language, Translation> = {
     },
     impressumPage: {
       backLabel: '← Retour',
-      title: 'Impressum',
-      subtitle: 'Mentions légales',
+      title: 'Mentions légales',
+      subtitle: 'COLOS SA',
       siteOwnerHeading: 'Responsable du site',
       hqLabel: 'Siège : Route du Simplon 51, 1902 Evionnaz',
       salesOfficeLabel: 'Bureau de vente : Rue de Lausanne 75, 1020 Renens',
@@ -1225,10 +1225,10 @@ const translations: Record<Language, Translation> = {
       headingHighlight: 'updates',
       headingSuffix: '',
       subtitle: 'Practical guides to Swiss health insurance.',
-      heroTitlePrefix: 'The',
-      heroTitleHighlight: 'Blog',
-      heroTitleSuffix: 'Health insurance',
-      heroSubtitle: 'Practical guides to Swiss health insurance: premiums, deductibles, care models and switching insurer.',
+      heroTitlePrefix: 'Insurance guides and advice for Switzerland',
+      heroTitleHighlight: '',
+      heroTitleSuffix: '',
+      heroSubtitle: 'Find practical information to understand your insurance, assess your needs and prepare your next steps. From health insurance to motoring, household cover and pensions, our guides explain what to review. Contact COLOS for a quote tailored to your circumstances.',
       posts: [
         {
           id: 1,
@@ -1777,10 +1777,10 @@ const translations: Record<Language, Translation> = {
       headingHighlight: 'Updates',
       headingSuffix: '',
       subtitle: 'Praktische Ratgeber zur Krankenversicherung in der Schweiz.',
-      heroTitlePrefix: 'Der',
-      heroTitleHighlight: 'Blog',
-      heroTitleSuffix: 'Krankenversicherung',
-      heroSubtitle: 'Praktische Ratgeber zur Krankenversicherung in der Schweiz: Prämien, Franchise, Versicherungsmodelle und Kassenwechsel.',
+      heroTitlePrefix: 'Ratgeber zu Versicherungen in der Schweiz',
+      heroTitleHighlight: '',
+      heroTitleSuffix: '',
+      heroSubtitle: 'Hier finden Sie praktische Hinweise, um Ihre Versicherungen besser zu verstehen, Ihren Bedarf einzuschätzen und die nächsten Schritte vorzubereiten. Von der Krankenversicherung über Mobilität und Wohnen bis zur Vorsorge zeigen unsere Ratgeber, welchen Schutz Sie prüfen können. Kontaktieren Sie COLOS für eine passende Offerte.',
       posts: [
         {
           id: 1,
@@ -2329,10 +2329,10 @@ const translations: Record<Language, Translation> = {
       headingHighlight: 'aggiornamenti',
       headingSuffix: '',
       subtitle: 'Guide pratiche sull’assicurazione malattia in Svizzera.',
-      heroTitlePrefix: 'Il',
-      heroTitleHighlight: 'Blog',
-      heroTitleSuffix: 'Assicurazione malattia',
-      heroSubtitle: 'Guide pratiche sull’assicurazione malattia in Svizzera: premi, franchigie, modelli assicurativi e cambio di cassa.',
+      heroTitlePrefix: 'Guide e consigli sulle assicurazioni in Svizzera',
+      heroTitleHighlight: '',
+      heroTitleSuffix: '',
+      heroSubtitle: 'Trovi informazioni pratiche per capire meglio le Sue assicurazioni, valutare le Sue esigenze e preparare le prossime pratiche. Dalla cassa malati alla mobilità, all’abitazione e alla previdenza, le nostre guide Le indicano quali coperture esaminare. Contatti COLOS per un preventivo adatto alla Sua situazione.',
       posts: [
         {
           id: 1,

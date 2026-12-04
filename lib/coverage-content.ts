@@ -292,10 +292,14 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
   travel: {
     fr: {
       compare:
-        'L’annulation concerne les frais engagés avant un départ empêché pour une raison assurée. L’assistance intervient pendant le séjour selon le contrat. Vérifiez les personnes, destinations, durées et motifs couverts.',
+        'L’annulation concerne les frais engagés avant un départ empêché pour une raison assurée. L’assistance intervient pendant le séjour selon le contrat. Vérifiez les personnes, destinations, durées et motifs couverts. Avant de comparer une offre, calculez le montant réellement exposé. Pour un voyage fictif de CHF 2’400 dont CHF 900 restent remboursables par les prestataires, la perte maximale liée à ces réservations est de CHF 1’500 à ce moment-là. La police détermine ensuite les événements assurés, les justificatifs et les plafonds applicables. Pour comparer une police ponctuelle et une police annuelle, vérifiez aussi la durée maximale par séjour et les activités déclarées.',
       prepare:
         'Pour demander une offre, indiquez le pays, les dates, le montant non remboursable et les personnes à assurer. Comparez vos garanties de carte de crédit avant de souscrire.',
       faq: [
+        [
+          'Que vérifier pour une assistance médicale à l’étranger ?',
+          'Distinguez le remboursement des soins de l’organisation d’un transfert ou d’un rapatriement. Vérifiez qui vous devez joindre, quand l’accord préalable est requis et quels frais sont pris en charge pour votre destination.',
+        ],
         [
           'Quand faut-il organiser la couverture ?',
           'Vérifiez les délais après réservation et la date de prise d’effet. Un événement déjà connu peut être exclu.',
@@ -308,10 +312,14 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     de: {
       compare:
-        'Annullierungskosten betreffen gebuchte Leistungen vor Reisebeginn. Assistance betrifft Hilfe unterwegs. Prüfen Sie versicherte Gründe, Länder, Mitreisende und Höchstdauer pro Reise.',
+        'Annullierungskosten betreffen gebuchte Leistungen vor Reisebeginn. Assistance betrifft Hilfe unterwegs. Prüfen Sie versicherte Gründe, Länder, Mitreisende und Höchstdauer pro Reise. Berechnen Sie vor dem Offertvergleich, welcher Betrag tatsächlich auf dem Spiel steht. Kostet eine fiktive Reise CHF 2’400 und erstatten die Anbieter zu diesem Zeitpunkt noch CHF 900, beträgt der mögliche Verlust aus diesen Buchungen CHF 1’500. Welche Ereignisse versichert sind und welche Nachweise und Höchstbeträge gelten, ergibt sich aus der Police. Prüfen Sie beim Vergleich von Einzelreise- und Jahrespolicen auch die Höchstdauer je Reise und die angegebenen Aktivitäten.',
       prepare:
         'Nennen Sie Reisedaten, Buchungskosten und nicht erstattbare Beträge. Legen Sie die Leistungen Ihrer Kreditkarte daneben, damit Doppelversicherungen erkennbar werden.',
       faq: [
+        [
+          'Worauf kommt es bei medizinischer Assistance im Ausland an?',
+          'Unterscheiden Sie die Erstattung von Behandlungskosten von der Organisation eines Transports oder einer Rückführung. Prüfen Sie, wen Sie kontaktieren müssen, wann eine vorgängige Zustimmung nötig ist und welche Kosten am Reiseziel gedeckt sind.',
+        ],
         [
           'Wann beginnt der Annullierungsschutz?',
           'Prüfen Sie Abschlussfrist nach Buchung, Versicherungsbeginn und Ausschlüsse für bereits bekannte Ereignisse.',
@@ -320,10 +328,14 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     en: {
       compare:
-        'Cancellation cover addresses eligible prepaid losses before departure. Assistance applies while travelling. Check covered reasons, territories, travelling companions and maximum trip length.',
+        'Cancellation cover addresses eligible prepaid losses before departure. Assistance applies while travelling. Check covered reasons, territories, travelling companions and maximum trip length. Before comparing quotes, work out how much you stand to lose. If an illustrative trip costs CHF 2,400 and providers would still refund CHF 900, the amount at risk from those bookings at that point is CHF 1,500. The policy determines which events are insured, what evidence is required and which limits apply. When comparing single-trip and annual cover, also check the maximum duration per trip and the activities declared.',
       prepare:
         'List dates, non-refundable bookings and people to insure. Review any credit card benefits alongside the offer for overlaps and payment conditions.',
       faq: [
+        [
+          'What should I check for medical assistance abroad?',
+          'Separate reimbursement for treatment from the arrangements for medical transport or repatriation. Check whom to contact, when prior approval is required and which costs are covered at your destination.',
+        ],
         [
           'When should I arrange cancellation cover?',
           'Check the purchase deadline after booking and the effective date. An event you already know about may be excluded.',
@@ -332,10 +344,14 @@ export const coverage: Record<string, Record<Language, Coverage>> = {
     },
     it: {
       compare:
-        'L’annullamento riguarda le spese sostenute prima di una partenza impedita per un motivo assicurato. L’assistenza interviene durante il soggiorno secondo il contratto. Verifichi le persone, le destinazioni, le durate e i motivi coperti.',
+        'L’annullamento riguarda le spese sostenute prima di una partenza impedita per un motivo assicurato. L’assistenza interviene durante il soggiorno secondo il contratto. Verifichi le persone, le destinazioni, le durate e i motivi coperti. Prima di confrontare i preventivi, calcoli l’importo effettivamente a rischio. Se un viaggio ipotetico costa CHF 2’400 e i fornitori possono ancora rimborsare CHF 900, a quel momento la perdita potenziale sulle prenotazioni è di CHF 1’500. La polizza stabilisce quali eventi sono assicurati, quali giustificativi servono e quali massimali si applicano. Per confrontare una polizza per un singolo viaggio e una annuale, verifichi anche la durata massima per soggiorno e le attività dichiarate.',
       prepare:
         'Per richiedere un’offerta indichi il Paese, le date, l’importo non rimborsabile e le persone da assicurare. Confronti le garanzie della Sua carta di credito prima di sottoscrivere.',
       faq: [
+        [
+          'Che cosa verificare per l’assistenza medica all’estero?',
+          'Distingua il rimborso delle cure dall’organizzazione di un trasporto sanitario o di un rimpatrio. Verifichi chi contattare, quando è necessaria un’autorizzazione preventiva e quali costi sono coperti per la destinazione scelta.',
+        ],
         [
           'Quando occorre organizzare la copertura?',
           'Verifichi i termini dopo la prenotazione e la data di decorrenza. Un evento già noto può essere escluso.',
