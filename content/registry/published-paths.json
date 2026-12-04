@@ -131,6 +131,12 @@
     "en": "/en/insurance",
     "it": "/it/assicurazioni"
   },
+  "supplementary-dental": {
+    "fr": "/services/assurance-dentaire",
+    "de": "/de/zahnversicherung",
+    "en": "/en/dental-insurance",
+    "it": "/it/assicurazione-dentale"
+  },
   "supplementary-hospital": {
     "fr": "/services/assurance-hospitalisation",
     "de": "/de/spitalzusatzversicherung",

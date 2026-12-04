@@ -25,6 +25,7 @@ import { page as pLife } from './pages/life'
 import { page as pPets } from './pages/pets'
 import { page as pPrivacy } from './pages/privacy'
 import { page as pServices } from './pages/services'
+import { page as pSupplementaryDental } from './pages/supplementary-dental'
 import { page as pSupplementaryHospital } from './pages/supplementary-hospital'
 import { page as pSupplementaryOutpatient } from './pages/supplementary-outpatient'
 import { page as pSwitchCar } from './pages/switch-car'
@@ -57,6 +58,7 @@ export const registry: PageDefinition[] = [
   pPets,
   pPrivacy,
   pServices,
+  pSupplementaryDental,
   pSupplementaryHospital,
   pSupplementaryOutpatient,
   pSwitchCar,
