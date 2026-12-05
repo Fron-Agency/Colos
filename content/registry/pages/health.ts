@@ -56,13 +56,14 @@ export const page: PageDefinition = {
     },
     en: {
       path: "/en/health-insurance",
-      title: "Swiss basic health insurance (KVG): cover and care models",
-      description: "Compare deductibles and care models for Swiss basic health insurance. Review supplementary benefits separately with COLOS.",
+      title: "Swiss basic health insurance (KVG): compare premiums and get advice",
+      description: "Compare Swiss basic health insurance premiums and deductibles. Get advice on enrolment or switching, and review supplementary cover separately.",
       status: "published",
       origin: "translation",
       translationReview: "legacy",
       document: "DE-06",
-      pendingBody: "health/en",
+      body: "health/en",
+      updated: "2026-12-05",
       aliases: [
         "/en/insurance/health-insurance"
       ],

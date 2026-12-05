@@ -1,14 +1,11 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (en-CH) of DE-06 « krankenkassenberatung ». Not published until reviewed.
 const body: LandingBody = {
-  h1: 'Health insurance advice in Switzerland: what makes sense for you?',
+  h1: 'Swiss basic health insurance: compare premiums and get advice',
   intro: md(`
-Your health insurance premium is rising. You have seen different offers but do not know which model suits you. Or you want to switch insurer without overlooking anything important.
-This is exactly where personal **health insurance advice** can help.
-The cheapest monthly premium is not always the best choice for your everyday life. Your deductible, choice of doctor and existing supplementary insurance also matter.
-COLOS SA helps you understand your situation and discuss possible changes.
+Compare premiums for compulsory Swiss health insurance on the same basis before enrolling or switching. Start with your municipality, age group, deductible and accident cover. Then consider how a different premium and deductible would affect your annual budget.
+Use the [premium calculator](page:calculator) to check published figures, or ask COLOS for advice on basic coverage, switching and keeping supplementary insurance separate.
 > Have my health insurance reviewed
 ~ A short contact request instead of a complicated questionnaire. The enquiry does not create an insurance contract.
 `),
@@ -68,15 +65,10 @@ If you need regular treatment or would struggle with high out-of-pocket health c
 So it is not just about the premium, but about your total possible annual costs.
 > Discuss the right deductible
 
-## Family doctor, HMO or telemedicine: which model suits you?
-Cheaper models can save on premiums. In return, certain rules apply.
-**Standard model:** you generally have a free choice of doctor.
-**Family doctor model:** for health problems, you normally contact your agreed family doctor's practice first.
-**HMO model:** your first point of contact is usually a specific health centre or doctors' network.
-**Telemedicine model:** before treatment, you normally first contact the designated telephone or digital advice service.
-There are also models with a pharmacy as the first point of contact or with several contact options to choose from.
-The rules and exceptions vary by product.
-So think about how you prefer to receive medical care in everyday life. The cheapest model is of little use if its rules are impractical for you.
+## Compare basic insurance premiums on the same basis
+For a useful comparison, start with the same premium year, municipality, age group, deductible and accident setting. Check the annual premium as well as the monthly figure, then review what each option would mean for the amount you could pay out of pocket. Compare each family member separately because their settings and premiums may differ.
+
+When you are ready to check prices, use the [Swiss basic health insurance premium calculator](page:calculator). If you are unsure which options belong in the comparison, use the [care model guide](page:health-models) to check first-contact rules, provider networks and exceptions before choosing a model.
 
 ## Basic and supplementary insurance are two separate decisions
 This is where mistakes are especially common.
@@ -90,6 +82,7 @@ Depending on the product, additional benefits may be insured, for example certai
 The insurer may require a health assessment, impose reservations or refuse an application.
 ! Important: only cancel your existing supplementary insurance once the new insurer you want has confirmed your admission in writing.
 You can switch basic insurance and keep your current supplementary insurance with a different provider.
+[Federal Office of Public Health — Basic insurance benefits and tariffs](https://www.bag.admin.ch/en/health-insurance-benefits-and-tariffs)
 
 ## Health insurance quote or personal advice?
 An online premium calculator is useful if you want to compare current figures.
@@ -151,9 +144,8 @@ Under certain conditions you can adjust your insurance model. A regular change o
 ### Is health insurance advice worthwhile for families?
 Advice can help you look at the different needs and premiums of adults and children.
 Deductibles, insurance models and any supplementary insurance should also be reviewed separately.
-### Can I keep my family doctor if I switch?
-That depends on the new insurance model.
-Before switching, check whether your practice is included in the chosen model or whether you keep a free choice of doctor.
+### Which settings should I keep the same when comparing prices?
+Use the same premium year, municipality, age group, deductible and accident setting. Compare care access separately in the [care model guide](page:health-models).
 ### How do premium reductions work?
 People with certain income and asset levels may be entitled to a cantonal premium reduction.
 Conditions, application procedures and deadlines differ between cantons. The relevant cantonal office is responsible.

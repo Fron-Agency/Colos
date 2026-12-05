@@ -6,8 +6,7 @@ import { faq, md, section, sections } from '../md'
 const body: LandingBody = {
   h1: 'Swiss health insurance models: how standard, HMO and Telmed differ',
   intro: md(`
-When comparing health insurers, most people look at the monthly premium first. Yet two offers with similar deductibles and the same statutory basic benefits can work very differently in everyday life.
-The reason is often the insurance model. This guide explains the standard, family doctor, HMO, telemedicine and pharmacy models, as well as the model categories used for 2027.
+Who do you contact first when you need care in Switzerland? The answer depends on your basic insurance model. Compare the standard, family doctor, HMO, telemedicine and pharmacy models by their access rules, provider networks and exceptions. Start with the practices and services you can realistically reach.
 `),
   sections: sections(`
 ## Your insurance model shapes your care pathway
@@ -17,8 +16,7 @@ This guide explains the principles of the models in compulsory health insurance 
 
 ## What stays the same in basic insurance
 Swiss compulsory health insurance is based on a statutory list of benefits. Switching from the standard model to a model with a restricted choice of provider does not turn basic insurance into a completely different product. What can differ are the access conditions, the first point of contact, certain exceptions to the contact rules and the steps you need to take. Before assuming a doctor or treatment is accessible in the same way, check the documents for the specific model.
-Your premium also depends on other factors: the insurer, your place of residence and premium region, your age, deductible, accident cover and coverage year. Comparing two premiums without aligning these settings can be misleading. For example, an offer with a CHF 2,500 deductible is not directly comparable with one that has a CHF 300 deductible, and a price for one municipality does not necessarily apply in another.
-The safest advice is simple: first separate the choice of model from the choice of deductible, then bring the two together to assess annual cost and constraints. Our guide to the [Swiss health insurance deductible](page:health-franchise) covers the second question. Here, the focus is on how you access care.
+Check the first point of contact and exceptions in the insurer’s written conditions. For prices, deductibles and switching advice, see [Swiss basic health insurance](page:health).
 
 ## The standard model: the benchmark for all others
 In ordinary basic insurance – the standard model – you generally have free choice among approved providers, in line with the legal rules and applicable cover. That flexibility can help if you want to see different specialists directly, travel often between Swiss regions or prefer not to follow a prior procedure. With comparable settings, it may come with a higher premium than a model with a restricted choice.
@@ -95,8 +93,8 @@ Not necessarily. First-contact conditions and exceptions are specific to each pr
 They are categories used in the official Priminfo comparison to describe forms of first contact. The detailed obligations are still set by the insurer's product and its conditions.
 ### Are pharmacy models suitable for families?
 They can be, if the conditions, participating pharmacies and procedures for children suit your household. Check these points before choosing.
-### Can I keep the same deductible with a different model?
-Often yes, depending on what the insurer offers. Compare with an identical deductible before attributing a premium difference to the model alone.
+### What if my first point of contact is closed?
+Check the model’s written rules for evenings, weekends, holidays and emergencies. Save any alternative number or provider instructions that apply to your plan.
 ### Can I change model in the middle of the year?
 That depends on the type of change, the applicable rules and the insurer's conditions. Do not assume an effective date without confirmation.
 ### Is an alternative model suitable if I need regular care?
