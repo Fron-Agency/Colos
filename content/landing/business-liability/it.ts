@@ -11,6 +11,24 @@ Consideri i danni a persone o cose di terzi, per esempio durante un montaggio da
 ## Confrontare le regole di notifica
 Chieda quando notificare una richiesta, come vengono trattati incarichi precedenti e quali territori rientrano nella copertura. Verifichi il ruolo dei subappaltatori e i requisiti dei clienti. Confronti franchigie, sottolimiti ed esclusioni usando gli stessi esempi.
 
+## Descrivere le attività che generano responsabilità
+Elenchi servizi effettivi, prodotti consegnati e interventi presso clienti. Includa attività accessorie, mercati esteri e lavori affidati a subappaltatori. Confronti l’elenco con le attività dichiarate nell’offerta. Una definizione generica può lasciare dubbi sulla copertura dell’attività da cui nasce una richiesta.
+
+Un artigiano danneggia il pavimento del cliente durante il montaggio, una consulenza causa una perdita finanziaria, oppure emerge un difetto dopo la consegna. Ogni scenario richiede verifiche diverse. Prepari un esempio realistico per ciascuna categoria rilevante.
+
+## Confrontare massimali e tempi di notifica
+| Elemento | Domanda da chiarire |
+| Massimali e franchigie | Il limite vale per evento, per anno o per entrambi? |
+| Beni affidati e lavori consegnati | Esistono esclusioni o sottolimiti per questi danni? |
+| Errore di consulenza | È ammessa la perdita economica senza danno a persone o cose? |
+| Cambio di assicuratore o cessazione dell’attività | Quale data conta e qual è la portata della retroattività? |
+
+Per una copertura basata sulla data della richiesta, verifichi attività precedenti, circostanze già note e richieste dopo la scadenza. Chieda come vengano raggruppate richieste legate a uno stesso evento. Se il cliente impone una copertura, controlli territorio, somma e testo dell’attestazione. Verifichi a parte penali e costi per rifare la propria prestazione.
+
+## Preparare documenti e denuncia
+Conservi contratto, corrispondenza, fotografie e cronologia. Segua termini e canali dell’assicuratore. Chieda quali misure urgenti può adottare e quando serve un consenso. Eviti promesse di pagamento prima di chiarire responsabilità e copertura. Per controversie e spese legali consulti la [protezione giuridica aziendale](page:business-legal). Per gli eventi digitali verifichi l’[assicurazione cyber](page:cyber-insurance).
+> Richiedere una consulenza RC professionale
+
 [AXA – RC aziendale e professionale (francese)](https://www.axa.ch/fr/blog/entreprises/sicherheit-und-recht/difference-responsabilite-civile-entreprise-responsabilite-civile-professionnelle.html)
 `),
   form: {
