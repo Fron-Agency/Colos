@@ -150,7 +150,7 @@ export function Footer({
                     <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.phoneLabel}</p>
+                    <p className="text-[10px] tracking-widest text-white/65 uppercase mb-0.5">{locale.phoneLabel}</p>
                     <p className="text-sm">+41 21 552 60 22</p>
                   </div>
                 </a>
@@ -159,7 +159,7 @@ export function Footer({
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.emailLabel}</p>
+                    <p className="text-[10px] tracking-widest text-white/65 uppercase mb-0.5">{locale.emailLabel}</p>
                     <p className="text-sm">info@colos.ch</p>
                   </div>
                 </a>
@@ -168,7 +168,7 @@ export function Footer({
                     <MapPin className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.officeLabel}</p>
+                    <p className="text-[10px] tracking-widest text-white/65 uppercase mb-0.5">{locale.officeLabel}</p>
                     <p className="text-sm">{locale.officeValue}</p>
                     <p className="text-sm">
                       {locale.officeSalesValue}
@@ -180,7 +180,7 @@ export function Footer({
                     <PaperclipIcon className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[10px] tracking-widest text-white/30 uppercase mb-0.5">{locale.finmaLabel}</p>
+                    <p className="text-[10px] tracking-widest text-white/65 uppercase mb-0.5">{locale.finmaLabel}</p>
                     <p className="text-sm">{locale.finma}</p>
                     <a href={locale.finmaLink} className="text-sm text-white/80 underline underline-offset-4 hover:text-white">
                       {locale.finmaLinkLabel}
@@ -464,7 +464,7 @@ export function Footer({
                 className="h-10 w-auto object-contain brightness-0 invert"
               />
             </div>
-            <p className="text-white/40 text-sm leading-relaxed max-w-xs">
+            <p className="text-white/65 text-sm leading-relaxed max-w-xs">
               {locale.brandDescription}
             </p>
           </div>
@@ -472,7 +472,7 @@ export function Footer({
           {/* Link columns */}
           {Object.entries(footerLinks).map(([cat, links]) => (
             <div key={cat}>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/25 mb-4">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/65 mb-4">
                 {cat}
               </p>
               <ul className="flex flex-col gap-2.5">
@@ -490,7 +490,7 @@ export function Footer({
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <p className="text-[11px] text-white/25">
+          <p className="text-[11px] text-white/65">
             {locale.copyright}
           </p>
           <div className="flex flex-wrap items-center gap-1">
@@ -504,7 +504,7 @@ export function Footer({
                 className={`px-3 py-1 text-[11px] font-medium transition-colors ${
                   lang === l
                     ? 'text-white border-b border-[#C4356A]'
-                    : 'text-white/30 hover:text-white/60'
+                    : 'text-white/65 hover:text-white/85'
                 }`}
               >
                 {langLabels[l]}
