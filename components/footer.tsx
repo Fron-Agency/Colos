@@ -13,21 +13,39 @@ import { defaultIntent, healthIntentOptions, intentGroups, intentQuestions } fro
 import { trackAcquisition } from '@/lib/gtm'
 import { productIntent, productLabel } from '@/lib/home-content'
 import { regionBlockedMessage } from '@/lib/lead-geo'
-import { pageById, pages } from '@/lib/localized-routes'
+import { pageById } from '@/lib/localized-routes'
 
-// Footer service links, generated from the registry: every insurance line (pageType 'service',
-// by `order`), with the health premium calculator right after health insurance.
-function serviceLinks(lang: Language) {
-  const lines = pages
-    .filter((page) => page.pageType === 'service')
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-  const calculator = pageById('calculator')
-  const ordered = lines.flatMap((page) => (page.id === 'health' && calculator ? [page, calculator] : [page]))
-  return ordered.flatMap((page) => {
-    const v = page.variants[lang]
-    return v ? [{ label: v.label ?? v.title, href: page.internal }] : []
-  })
-}
+const footerNavigation = {
+  fr: {
+    headings: ['Assurances', 'Services'],
+    insurance: ['Toutes nos assurances', 'Assurance maladie', 'Assurances complémentaires', 'Mobilité et habitation', 'Prévoyance et vie', 'Assurances entreprises'],
+    services: ['Calculateur de primes', 'Bilan d’assurances', 'Résiliation et sinistres', 'Bienvenue en Suisse', 'LPP Finder'],
+    company: ['À propos', 'Guides et conseils', 'Contact', 'Mentions légales', 'Confidentialité'],
+  },
+  de: {
+    headings: ['Versicherungen', 'Dienstleistungen'],
+    insurance: ['Alle Versicherungen', 'Krankenversicherung', 'Zusatzversicherungen', 'Mobilität und Wohnen', 'Vorsorge und Leben', 'Unternehmensversicherungen'],
+    services: ['Prämienrechner', 'Versicherungscheck', 'Kündigung und Schadenfälle', 'Willkommen in der Schweiz', 'LPP Finder'],
+    company: ['Über uns', 'Ratgeber', 'Kontakt', 'Impressum', 'Datenschutz'],
+  },
+  it: {
+    headings: ['Assicurazioni', 'Servizi'],
+    insurance: ['Tutte le assicurazioni', 'Assicurazione malattia', 'Assicurazioni complementari', 'Mobilità e abitazione', 'Previdenza e vita', 'Assicurazioni aziendali'],
+    services: ['Calcolatore dei premi', 'Analisi assicurativa', 'Disdette e sinistri', 'Benvenuti in Svizzera', 'LPP Finder'],
+    company: ['Chi siamo', 'Guide e consigli', 'Contatti', 'Note legali', 'Privacy'],
+  },
+  en: {
+    headings: ['Insurance', 'Services'],
+    insurance: ['All insurance', 'Health insurance', 'Supplementary insurance', 'Motoring and home', 'Pension planning and life cover', 'Business insurance'],
+    services: ['Premium calculator', 'Insurance review', 'Cancellations and claims', 'Welcome to Switzerland', 'LPP Finder'],
+    company: ['About us', 'Guides and advice', 'Contact', 'Legal notice', 'Privacy'],
+  },
+} satisfies Record<Language, { headings: string[]; insurance: string[]; services: string[]; company: string[] }>
+
+const insuranceDestinations = ['/services', pageById('health')!.internal, pageById('supplementary-outpatient')!.internal, '/services#car', '/services#life', '/services#occupational-accident']
+const serviceDestinations = ['/calculator', '/advice/insurance-review', '/advice/cancellation-claims', '/advice/welcome-switzerland', '/advice/pension-assets-finder']
+const companyDestinations = ['/about', '/blog', '/contact', '/impressum', '/privacy']
+
 
 const langLabels: Record<Language, string> = {
   fr: 'Français',
@@ -72,11 +90,12 @@ export function Footer({
   }[lang]
   const ContactHeading = contactPage ? 'h1' : 'h2'
   const FormHeading = contactPage ? 'h2' : 'h3'
-  const footerLinks = {
-    [locale.linkCategories.services]: serviceLinks(lang),
-    [locale.linkCategories.company]: locale.companyLinks,
-    [locale.linkCategories.legal]: locale.legalLinks,
-  }
+  const nav = footerNavigation[lang]
+  const footerLinks = [
+    { heading: nav.headings[0], labels: nav.insurance, destinations: insuranceDestinations },
+    { heading: nav.headings[1], labels: nav.services, destinations: serviceDestinations },
+    { heading: 'COLOS', labels: nav.company, destinations: companyDestinations },
+  ]
   const product = leadForm?.product
   const enquiryIntent = product ? productIntent[product] : defaultIntent(category)
   const [form, setForm] = useState({ ...initialForm, insurance: enquiryIntent as string })
@@ -445,74 +464,78 @@ export function Footer({
   if (part === 'contact') return <section>{contactBand}</section>
 
   return (
-    <footer id={part === 'all' ? 'contact' : undefined} className="scroll-mt-20 bg-foreground text-white">
-
-      {/* Contact + CTA band */}
-      {part === 'all' && contactBand}
-
-      {/* Bottom links */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="mb-4">
-              <Image
-                src="/colosLogo.png"
-                alt="COLOS"
-                width={110}
-                height={40}
-                className="h-10 w-auto object-contain brightness-0 invert"
-              />
-            </div>
-            <p className="text-white/65 text-sm leading-relaxed max-w-xs">
-              {locale.brandDescription}
-            </p>
-          </div>
-
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([cat, links]) => (
-            <div key={cat}>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/65 mb-4">
-                {cat}
+    <>
+      {part === 'all' && <section id="contact" className="scroll-mt-20 bg-foreground text-white">{contactBand}</section>}
+      <footer className="bg-foreground text-white" data-footer-navigation>
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+          <div className="mb-7 grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:gap-8">
+            {/* Brand */}
+            <div className="col-span-2 lg:col-span-1">
+              <div className="mb-3">
+                <Image
+                  src="/colosLogo.png"
+                  alt="COLOS"
+                  width={110}
+                  height={40}
+                  className="h-10 w-auto object-contain brightness-0 invert"
+                />
+              </div>
+              <p className="text-white/65 text-sm leading-relaxed max-w-xs">
+                {locale.brandDescription}
               </p>
-              <ul className="flex flex-col gap-2.5">
-                {links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-white/65 hover:text-white transition-colors">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <address className="mt-3 space-y-1 text-sm not-italic text-white/65">
+                <a href="tel:+41215526022" className="block hover:text-white">+41 21 552 60 22</a>
+                <a href="mailto:info@colos.ch" className="block break-words hover:text-white">info@colos.ch</a>
+                <p>{locale.officeValue}</p>
+                <a href={locale.finmaLink} className="block underline underline-offset-4 hover:text-white">{locale.finma}</a>
+              </address>
             </div>
-          ))}
-        </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <p className="text-[11px] text-white/65">
-            {locale.copyright}
-          </p>
-          <div className="flex flex-wrap items-center gap-1">
-            {choices.map((l) => (
-              <button
-                key={l}
-                type="button"
-                lang={l}
-                aria-pressed={lang === l}
-                onClick={() => setLang(l)}
-                className={`px-3 py-1 text-[11px] font-medium transition-colors ${
-                  lang === l
-                    ? 'text-white border-b border-[#C4356A]'
-                    : 'text-white/65 hover:text-white/85'
-                }`}
-              >
-                {langLabels[l]}
-              </button>
+            {/* Link columns */}
+            {footerLinks.map(({ heading, labels, destinations }) => (
+              <div key={heading}>
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-white/65 mb-3">
+                  {heading}
+                </p>
+                <ul className="flex flex-col gap-2">
+                  {destinations.map((href, index) => (
+                    <li key={href}>
+                      <Link href={href} className="text-sm text-white/65 hover:text-white transition-colors">
+                        {labels[index]}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
+
+          {/* Bottom bar */}
+          <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <p className="text-[11px] text-white/65">
+              {locale.copyright}
+            </p>
+            <div className="flex flex-wrap items-center gap-1">
+              {choices.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  lang={l}
+                  aria-pressed={lang === l}
+                  onClick={() => setLang(l)}
+                  className={`px-3 py-1 text-[11px] font-medium transition-colors ${
+                    lang === l
+                      ? 'text-white border-b border-[#C4356A]'
+                      : 'text-white/65 hover:text-white/85'
+                  }`}
+                >
+                  {langLabels[l]}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }

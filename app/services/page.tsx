@@ -126,11 +126,12 @@ export default async function Services() {
   const calculator = available(pageFor('/calculator')!, lang)
   const groups = hubGroups(lang)
   const sections = catalogueSections.map(({ ids, copy }) => ({
+    anchor: ids[0],
     ...copy[lang],
     items: groups.filter(({ id }) => ids.includes(id)),
   }))
   const remaining = groups.filter(({ id }) => !catalogueSections.some(({ ids }) => ids.includes(id)))
-  if (remaining.length) sections.push({ ...otherInsurance[lang], items: remaining })
+  if (remaining.length) sections.push({ anchor: "other-insurance", ...otherInsurance[lang], items: remaining })
   const source = premiumSource[lang]
 
   return (
@@ -143,8 +144,8 @@ export default async function Services() {
     >
       <ServicesHero />
       <div className="py-24">
-        {sections.filter(({ items }) => items.length > 0).map(({ heading, description, items }) => (
-          <section key={heading} className="mx-auto mb-10 max-w-6xl px-6">
+        {sections.filter(({ items }) => items.length > 0).map(({ anchor, heading, description, items }) => (
+          <section id={anchor} key={heading} className="mx-auto mb-10 max-w-6xl scroll-mt-24 px-6">
             <div className="rounded-xl bg-background p-6 text-foreground [overflow-wrap:anywhere]">
               <h2 className="font-serif text-3xl">{heading}</h2>
               {description && <p className="mt-2 max-w-3xl leading-relaxed">{description}</p>}
