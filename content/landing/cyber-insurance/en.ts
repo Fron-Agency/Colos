@@ -11,6 +11,21 @@ List the services you need to sell, deliver or invoice. Separate your own lost i
 ## Prepare contacts before an incident
 Check the insurer’s contact, deadlines, prior authorisation and permitted providers. Review deductibles, sublimits and security requirements. Keep the contacts somewhere accessible to your team.
 
+## Compare the costs a digital incident could create
+If orders or invoicing stop, separate restoration costs from the income lost while operations are interrupted. List any claims by customers or suppliers separately. Each may have different cover and limits. If a provider hosts essential software, check whether an incident there is an insured event and whether the provider needs to be named.
+
+| Cost | Question to confirm |
+| Restoration | Which costs, providers and approvals apply? |
+| Digital interruption | What triggers cover and what waiting periods and limits apply? |
+| Claims by others | Which liabilities and defence costs qualify? |
+| Payment manipulation | Is separate cover required and what exclusions apply? |
+
+## Check policy conditions before applying
+Compare the insurer’s questions with measures you have actually implemented, such as tested backups or stronger authentication. Give an accurate status for any work still in progress. Ask who needs to be notified of material changes and what happens when you outsource an essential service.
+
+Example: an external provider outage stops orders for a day. Even without physical damage, the business may incur recovery costs and lose sales. Ask separately if the event at the provider, recovery costs and duration meet the contract terms. Compare with [interruption after physical damage](page:business-property).
+> Request cyber insurance advice
+
 [Zurich – insurance wording (French)](https://www.zurich.ch/fr/clientele-entreprises/choses-cyber/cyberassurance)
 `),
   form: {

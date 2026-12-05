@@ -11,6 +11,21 @@ Ermitteln Sie, welche Dienste für Verkauf, Lieferung oder Rechnungsstellung nö
 ## Kontakte vor einem Vorfall klären
 Prüfen Sie die Kontaktstelle des Versicherers, Meldefristen, vorgängige Zustimmung und zulässige Dienstleister. Lesen Sie Selbstbehalte, Sublimiten und Sicherheitsanforderungen. Halten Sie die Kontakte für Ihr Team zugänglich.
 
+## Kosten nach einem digitalen Vorfall vergleichen
+Fallen Rechnungsstellung oder Bestellungen aus, trennen Sie Wiederherstellungskosten von Betriebsverlusten. Listen Sie mögliche Ansprüche von Kunden oder Lieferanten separat auf. Für die einzelnen Posten können unterschiedliche Deckungen und Limiten gelten. Betreibt ein Dienstleister zentrale Systeme, klären Sie, ob ein Ausfall dort ein versichertes Ereignis ist und ob der Dienstleister in der Police genannt wird.
+
+| Kostenbereich | Was schriftlich zu klären ist |
+| Wiederherstellung | Welche Kosten, Dienstleister und Zustimmungen sind vorgesehen? |
+| Digitale Betriebsunterbrechung | Welche Auslöser, Wartefristen und Limiten gelten? |
+| Ansprüche Dritter | Welche Haftpflicht- und Abwehrkosten sind erfasst? |
+| Zahlungsmanipulation | Ist eine separate Deckung nötig und welche Ausschlüsse gelten? |
+
+## Voraussetzungen vor Abschluss prüfen
+Vergleichen Sie die Angaben des Versicherers mit den tatsächlich umgesetzten Massnahmen, etwa getesteten Sicherungskopien oder zusätzlicher Authentifizierung. Kennzeichnen Sie Massnahmen, die noch nicht vollständig umgesetzt sind. Fragen Sie, wem wesentliche Änderungen gemeldet werden und was bei Auslagerung zentraler Dienste gilt.
+
+Beispiel: Ein Dienstleister fällt aus und Bestellungen können einen Tag lang nicht bearbeitet werden. Auch ohne Sachschaden sind Zusatzkosten und Umsatzausfälle möglich. Klären Sie einzeln, ob der Vorfall beim Dienstleister, die Wiederherstellungskosten und die Dauer die Bedingungen erfüllen. Vergleichen Sie mit der [Unterbrechung nach Sachschaden](page:business-property).
+> Beratung zur Cyberversicherung anfragen
+
 [Zurich – Versicherungsbedingungen (Französisch)](https://www.zurich.ch/fr/clientele-entreprises/choses-cyber/cyberassurance)
 `),
   form: {
