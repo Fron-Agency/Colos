@@ -11,6 +11,21 @@ Review supplier and customer contracts, commercial leases and employment relatio
 ## Check before incurring fees
 Before appointing a lawyer, check notification, prior authorisation, choice of counsel and limits. Compare mediation, expert evidence and proceedings. Ask which event the policy treats as the start of a dispute.
 
+## Identify disputes in your business
+A retailer may dispute a delivery, an employer may face a claim under an employment contract, and a tenant may challenge work to leased premises. For each scenario, list the contract, entities and countries involved. Check that the company entering the policy is an insured party. Subsidiaries may be treated differently.
+
+| Item | Question for the insurer |
+| Dispute area | Do commercial leases, employment and supplier contracts qualify? |
+| Start of a dispute | Which event counts and is there a waiting period? |
+| Costs | Which limits apply to mediation, expert reports and appeals? |
+| Choice of lawyer | What must you do before appointing counsel? |
+
+## Example: a supplier invoice is disputed
+A supplier demands payment and the business claims the delivery falls short of the contract. Keep the order, delivery evidence, correspondence and procedural deadlines. Follow the insurer’s reporting instructions before incurring costs that can wait. Identify who can assist if a deadline is close. Cover for legal costs does not determine the outcome or pay the underlying debt.
+
+For a damages claim arising from your work, also review [business liability](page:business-liability). Have a list of contract types and territories ready. Share case files and third-party information only through the agreed channel.
+> Request business legal protection advice
+
 [AXA-ARAG – insurance wording (French)](https://www.axa.ch/fr/clients-entreprises/offres/responsabilite/protection-juridique-entreprise.html)
 `),
   form: {

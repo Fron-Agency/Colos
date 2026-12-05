@@ -11,6 +11,21 @@ Valuti contratti con clienti e fornitori, locazione commerciale e rapporti di la
 ## Verificare prima di sostenere spese
 Prima di incaricare un avvocato, controlli notifica, approvazione preventiva, scelta del legale e massimali. Confronti mediazione, perizie e procedura. Chieda quale evento determina l’inizio della controversia.
 
+## Individuare le controversie aziendali
+Un commercio può contestare una consegna, un datore può ricevere una richiesta legata al contratto di lavoro e un locatario può discutere opere nei locali. Annoti contratto, imprese coinvolte e Paesi. Verifichi che la società contraente sia tra gli assicurati. Le filiali possono avere un trattamento diverso.
+
+| Elemento | Domanda per l’assicuratore |
+| Ambiti | Sono compresi locazione commerciale, lavoro e contratti con fornitori? |
+| Inizio della controversia | Quale evento conta e si applica una carenza? |
+| Spese | Quali limiti valgono per mediazione, perizie e ricorsi? |
+| Scelta del legale | Quali passaggi occorrono prima dell’incarico? |
+
+## Esempio: fattura di un fornitore contestata
+Il fornitore chiede il pagamento e l’impresa contesta la conformità della consegna. Conservi ordine, prova di consegna, corrispondenza e termini procedurali. Segua le istruzioni dell’assicuratore prima di sostenere spese rinviabili. Chiarisca chi può assisterla se una scadenza è imminente. La copertura delle spese non determina l’esito della lite o il pagamento del debito.
+
+Per una richiesta di risarcimento legata alla sua attività verifichi anche la [RC professionale](page:business-liability). Prepari tipi di contratti e Paesi interessati. Inoltri fascicoli e dati di terzi solo tramite il canale concordato.
+> Richiedere una consulenza sulla protezione giuridica
+
 [AXA-ARAG – condizioni di assicurazione (francese)](https://www.axa.ch/fr/clients-entreprises/offres/responsabilite/protection-juridique-entreprise.html)
 `),
   form: {

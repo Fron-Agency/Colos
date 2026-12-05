@@ -11,6 +11,21 @@ Prüfen Sie Verträge mit Kunden und Lieferanten, Geschäftsmiete und Arbeitsver
 ## Kostenübernahme abklären
 Klären Sie vor der Beauftragung einer Kanzlei Meldepflicht, Kostengutsprache, Anwaltswahl und Höchstbeträge. Vergleichen Sie Leistungen für Mediation, Gutachten und Verfahren. Fragen Sie, welches Ereignis als Beginn eines Streitfalls gilt.
 
+## Mögliche Streitfälle im Betrieb erfassen
+Ein Geschäft kann eine Lieferung beanstanden, ein Arbeitgeber mit einer Forderung aus dem Arbeitsvertrag konfrontiert sein und ein Gewerbemieter Umbauten bestreiten. Notieren Sie Vertrag, beteiligte Unternehmen und Länder. Prüfen Sie, ob die Gesellschaft, die den Vertrag abschliesst, als versichert gilt. Tochtergesellschaften können anders behandelt werden.
+
+| Vergleichspunkt | Frage an den Versicherer |
+| Rechtsgebiet | Sind Geschäftsmiete, Arbeitsverhältnisse und Lieferverträge eingeschlossen? |
+| Beginn des Streitfalls | Welches Ereignis zählt und gilt eine Wartefrist? |
+| Kosten | Welche Limiten gelten für Mediation, Gutachten und Rechtsmittel? |
+| Anwaltswahl | Welche Schritte sind vor der Beauftragung nötig? |
+
+## Beispiel: strittige Lieferantenrechnung
+Ein Lieferant verlangt Zahlung, das Unternehmen beanstandet die Lieferung. Bewahren Sie Bestellung, Lieferbeleg, Korrespondenz und Verfahrensfristen auf. Befolgen Sie die Meldevorgaben des Versicherers, bevor Sie Kosten auslösen, die warten können. Klären Sie, wer bei dringenden Fristen helfen kann. Eine Kostenübernahme entscheidet weder über den Prozesserfolg noch über die zugrunde liegende Forderung.
+
+Bei Schadenersatzansprüchen wegen Ihrer Tätigkeit prüfen Sie auch die [Berufshaftpflicht](page:business-liability). Halten Sie Vertragsarten und Länder bereit. Übermitteln Sie Akten und Daten Dritter nur über den vereinbarten Kanal.
+> Beratung zum Betriebsrechtsschutz anfragen
+
 [AXA-ARAG – Versicherungsbedingungen (Französisch)](https://www.axa.ch/fr/clients-entreprises/offres/responsabilite/protection-juridique-entreprise.html)
 `),
   form: {
