@@ -30,6 +30,23 @@ Bewahren Sie Vertrag, Korrespondenz, Fotos und den zeitlichen Ablauf auf. Halten
 > Beratung zur Betriebshaftpflicht anfragen
 
 [AXA – Betriebs- und Berufshaftpflicht (Französisch)](https://www.axa.ch/fr/blog/entreprises/sicherheit-und-recht/difference-responsabilite-civile-entreprise-responsabilite-civile-professionnelle.html)
+
+## Versicherungspflicht und versicherte Unternehmen klären
+Für bestimmte Tätigkeiten besteht eine Versicherungspflicht. Fragen Sie vor Beginn bei der zuständigen Stelle nach und prüfen Sie die Vorgaben des Kundenvertrags separat. Gleichen Sie den verlangten Nachweis mit der vertragsschliessenden Firma, den Leistungen, dem Gebiet, den Limiten und der Laufzeit ab. Falls ein anderes Unternehmen Rechnung stellt oder vor Ort arbeitet, klären Sie den versicherten Personenkreis.
+
+## Drei Fälle mit dem Versicherer besprechen
+Ein Monteur beschädigt das Gerät, an dem er arbeitet, und das Parkett des Kunden. Erkundigen Sie sich nach der Deckung für das bearbeitete Gerät, die übrigen Sachen und die Wiederholung der Montage. Klären Sie bei einem Unterauftrag, wie Ihre eigene Haftung versichert ist und welchen Nachweis der Subunternehmer vorlegen soll.
+
+Ein Kunde macht aufgrund einer fehlerhaften Beratung Ausgaben und verlangt Ersatz. Lassen Sie bestätigen, ob die Beratungstätigkeit und der reine Vermögensschaden versichert sind. Wurde die Beratung unter einer früheren Police erbracht, nennen Sie das Leistungsdatum, den Zeitpunkt der ersten Kenntnis und das Datum der Forderung. So lässt sich klären, wohin Sie den Fall melden.
+
+Ein ausgeliefertes Bauteil überhitzt und beschädigt andere Sachen. Trennen Sie den Schaden beim Kunden, den Ersatz des Bauteils und einen möglichen Rückruf. Fragen Sie nach den Limiten für die einzelnen Kosten und der Behandlung mehrerer Ansprüche aus demselben Mangel. Geben Sie an, ob Sie das Produkt entwickeln, importieren, herstellen oder vertreiben.
+
+## Preise mit denselben Annahmen vergleichen
+Erfassen Sie Umsatz nach Tätigkeit, tatsächlich verkaufte Leistungen, Absatzmärkte, Schadenverlauf und Kundenanforderungen. Fragen Sie, welche Angaben die Prämie beeinflussen. Vergleichen Sie Selbstbehalte, Jahreslimiten und Teillimiten anhand derselben Fälle. Klären Sie, ob Abwehrkosten die Versicherungssumme vermindern. Bei einer Teillimite kann trotz hoher Versicherungssumme wenig Deckung für anvertraute Sachen bestehen.
+
+Lassen Sie sich die Deckung bei neuen Tätigkeiten, Exporten oder zusätzlichen Gruppengesellschaften schriftlich bestätigen. Beschreiben Sie für das Erstgespräch mit COLOS Ihre Risiken ohne vertrauliche Verträge oder Schadenakten. Für eigene Betriebsmittel und Ausfälle nach Sachschäden prüfen Sie auch die [Sach- und Betriebsunterbrechungsversicherung](page:business-property).
+
+[KMU-Portal des Bundes — Obligatorische und sinnvolle Versicherungen](https://www.kmu.admin.ch/de/versicherungen-was-ist-obligatorisch-was-sinnvoll)
 `),
   form: {
     id: 'business-liability-advice',
@@ -49,6 +66,21 @@ Bewahren Sie Vertrag, Korrespondenz, Fotos und den zeitlichen Ablauf auf. Halten
     items: faq(`
 ### Sind Rechtskosten immer eingeschlossen?
 Prüfen Sie Abwehrkosten für versicherte Ansprüche. Für Vertragsstreitigkeiten ausserhalb einer versicherten Schadenersatzforderung ist der Rechtsschutz separat zu beurteilen.
+
+### Deckt meine Privathaftpflicht selbstständige Aufträge?
+Prüfen Sie die Privatpolice auch bei Nebenerwerb und Arbeit von zu Hause.
+
+### Ist die Betriebshaftpflicht obligatorisch?
+Prüfen Sie die Vorgaben für Ihre Tätigkeit und die separaten Kundenanforderungen.
+
+### Sind Beratungsfehler gedeckt?
+Prüfen Sie die deklarierte Tätigkeit und die Definition des Vermögensschadens.
+
+### Sind Subunternehmen versichert?
+Klären Sie den versicherten Personenkreis und den erforderlichen Nachweis.
+
+### Sind Cyberrisiken eingeschlossen?
+Prüfen Sie die Ausschlüsse und Erweiterungen für den konkreten digitalen Vorfall.
 `),
   },
   closing: section("## Beratung zur Betriebs- und Berufshaftpflicht anfragen\nNennen Sie Branche, Dienstleistungen, Betriebsgrösse und Kundenanforderungen. Senden Sie keine Schadenakten."),

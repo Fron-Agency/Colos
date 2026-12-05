@@ -30,6 +30,23 @@ Conservi contratto, corrispondenza, fotografie e cronologia. Segua termini e can
 > Richiedere una consulenza RC professionale
 
 [AXA – RC aziendale e professionale (francese)](https://www.axa.ch/fr/blog/entreprises/sicherheit-und-recht/difference-responsabilite-civile-entreprise-responsabilite-civile-professionnelle.html)
+
+## Verificare l’obbligo assicurativo e i soggetti assicurati
+Per certe attività l’assicurazione è obbligatoria. Prima di iniziare, consultate l’autorità competente e verificate separatamente le condizioni del cliente. Confrontate l’attestato richiesto con la società che stipula il contratto, le prestazioni, i territori, i massimali e le date. Se un altro soggetto fattura o lavora sul posto, chiarite chi rientra tra gli assicurati.
+
+## Discutere tre casi con l’assicuratore
+Un installatore danneggia l’apparecchio su cui interviene e il parquet del cliente. Chiedete come sono trattati il bene oggetto dei lavori, gli altri beni e il costo di rifare l’installazione. Se ricorrete al subappalto, chiarite come è coperta la vostra responsabilità e quale attestato chiedere al subappaltatore.
+
+Un cliente sostiene spese sulla base di una consulenza errata e ne chiede il risarcimento. Fate confermare se sono coperte l’attività di consulenza e la perdita patrimoniale senza lesioni o danni materiali. Se la prestazione risale a una polizza precedente, indicate le date della consulenza, della prima conoscenza del problema e della richiesta per chiarire a chi segnalare il caso.
+
+Un componente consegnato si surriscalda e danneggia altri beni. Distinguete il danno subito dal cliente, la sostituzione del componente e un eventuale richiamo. Chiedete quali massimali valgono per ogni costo e se le pretese legate allo stesso difetto sono raggruppate. Precisate se progettate, importate, fabbricate o distribuite il prodotto.
+
+## Confrontare i prezzi a parità di condizioni
+Preparate il fatturato per attività, le prestazioni effettivamente vendute, i mercati serviti, lo storico dei sinistri e i requisiti dei clienti. Chiedete quali dati incidono sul premio. Confrontate franchigie, massimali annui e sottomassimali sugli stessi casi. Verificate se le spese di difesa erodono il massimale. Un massimale generale elevato può offrire poco per un bene in consegna se esiste un sottomassimale.
+
+Prima di estendere l’attività, esportare o integrare un’altra società, fate confermare per iscritto la copertura. Per il primo colloquio con COLOS riassumete i rischi senza allegare documenti riservati o fascicoli di sinistro. Per le vostre attrezzature e le interruzioni dopo un danno materiale, esaminate anche l’[assicurazione cose e interruzione d’esercizio](page:business-property).
+
+[Portale PMI della Confederazione — Assicurazioni da considerare](https://www.kmu.admin.ch/it/assicurazioni-le-assicurazioni-che-si-devono-tenere-a-mente)
 `),
   form: {
     id: 'business-liability-advice',
@@ -49,6 +66,21 @@ Conservi contratto, corrispondenza, fotografie e cronologia. Segua termini e can
     items: faq(`
 ### Le spese legali sono sempre incluse?
 Verifichi le spese di difesa relative a richieste assicurate. Valuti a parte la protezione giuridica per controversie contrattuali senza una richiesta di risarcimento assicurata.
+
+### La RC privata copre il mio lavoro indipendente?
+Verificate la polizza privata, anche per attività accessorie o svolte da casa.
+
+### La RC aziendale è obbligatoria?
+Verificate le norme per la vostra attività e i requisiti distinti del cliente.
+
+### L’errore di consulenza è coperto?
+Controllate l’attività dichiarata e la definizione di perdita patrimoniale.
+
+### I subappaltatori sono assicurati?
+Chiarite chi è assicurato e quale attestato deve fornire il subappaltatore.
+
+### Il rischio informatico è incluso?
+Verificate esclusioni ed estensioni per lo scenario digitale concreto.
 `),
   },
   closing: section("## Richiedere una consulenza RC professionale\nIndichi settore, servizi, dimensioni aziendali e requisiti dei clienti. Non invii fascicoli di sinistro."),
