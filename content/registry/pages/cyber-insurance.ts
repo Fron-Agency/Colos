@@ -23,7 +23,7 @@ export const page: PageDefinition = {
     de: {
       path: "/de/cyberversicherung",
       title: "Cyberversicherung für Schweizer Unternehmen",
-      description: "Prüfen Sie Deckung, Limiten und Meldewege bei digitalen Vorfällen.",
+      description: "Vergleichen Sie Cyberdeckungen für Schweizer Unternehmen. Prüfen Sie Limiten, Betriebsunterbruch, externe Dienstleister und Meldewege.",
       label: "Cyberversicherung",
       status: 'published',
       origin: 'translation',
