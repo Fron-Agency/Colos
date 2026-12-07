@@ -47,6 +47,40 @@ Preparate il fatturato per attività, le prestazioni effettivamente vendute, i m
 Prima di estendere l’attività, esportare o integrare un’altra società, fate confermare per iscritto la copertura. Per il primo colloquio con COLOS riassumete i rischi senza allegare documenti riservati o fascicoli di sinistro. Per le vostre attrezzature e le interruzioni dopo un danno materiale, esaminate anche l’[assicurazione cose e interruzione d’esercizio](page:business-property).
 
 [Portale PMI della Confederazione — Assicurazioni da considerare](https://www.kmu.admin.ch/it/assicurazioni-le-assicurazioni-che-si-devono-tenere-a-mente)
+
+## Distinguere responsabilità e copertura assicurativa
+Il diritto svizzero distingue le pretese che derivano da un atto illecito e quelle legate all’inadempimento di un contratto. Gli art. 41 e 97 del Codice delle obbligazioni sono due punti di partenza per l’analisi. Occorre esaminare i fatti, il rapporto con il cliente e il tipo di danno. Anche una pretesa fondata può restare fuori dalla copertura, per esempio per un’attività o un Paese escluso. Chiedete inoltre come l’assicuratore esamina e respinge una pretesa contestata quando il caso rientra nella polizza. Chiarite a chi rivolgersi e quando occorre il suo consenso.
+
+Per le professioni regolamentate verificate i requisiti presso l’autorità che rilascia l’autorizzazione. Per determinate professioni mediche universitarie esercitate sotto la propria responsabilità professionale, l’art. 40 LPMed prevede un’assicurazione adeguata ai rischi o garanzie equivalenti. Se il cliente richiede una copertura diversa, confrontate entrambe le condizioni prima di firmare. Un contratto con il cliente può estendere le responsabilità dell’impresa. Verificate separatamente quanto richiesto dal contratto, la copertura offerta dalla polizza e il contenuto dell’attestato.
+
+[Fedlex — Codice delle obbligazioni, artt. 41 e 97](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it)
+
+[Fedlex — Legge sulle professioni mediche, art. 40](https://www.fedlex.admin.ch/eli/cc/2007/537/it)
+
+## Confrontare le offerte per tipo di pretesa
+| Possibile pretesa | Punto da confermare |
+| Un visitatore si ferisce nei locali commerciali | È coperta l’attività nella sede interessata? Quali costi di difesa sono compresi? |
+| Un’attrezzatura prestata o affidata viene danneggiata | Rientrano i beni in custodia o in uso? Che limite e franchigia si applicano? |
+| Un errore di calcolo in un incarico di consulenza | La consulenza è indicata in polizza e il danno patrimoniale puro è coperto? |
+| Richiamo di una serie di prodotti | La polizza distingue i danni a terzi, la sostituzione del prodotto e i costi di richiamo? |
+
+Per ogni riga annotate clausola, esclusioni, limite specifico e franchigia. Se il testo è incerto, presentate il caso all’assicuratore e chiedete, se necessario, una modifica scritta al contratto. Per gli incarichi con elementi internazionali distinguete il luogo dell’attività, il Paese in cui potrebbe verificarsi il danno e il tribunale davanti al quale un terzo potrebbe agire. Le condizioni possono variare in base a questi elementi. Controllate anche se il committente chiede una particolare forma di attestato.
+
+## Verificare il massimale annuo con due sinistri
+Immaginate due danni indipendenti e interamente coperti di CHF 700 000 e CHF 500 000 nello stesso anno assicurativo. Con un massimale di CHF 1 milione per evento e CHF 1 milione complessivo all’anno, CHF 200 000 superano il limite annuo, prima di considerare franchigie e condizioni sulle spese di difesa. Il limite per evento è sufficiente per ciascun sinistro preso da solo, mentre quello annuo non copre entrambi per intero. L’esempio serve a confrontare le offerte. Chiedete inoltre quando più danni riconducibili alla stessa causa sono trattati come un evento unico e a quale anno vengono attribuiti.
+
+## Esaminare un cambio di polizza con date concrete
+Un consulente conclude un mandato in novembre e cambia contratto il 1º gennaio. In febbraio il cliente chiede un risarcimento. Per entrambe le polizze verificate la data determinante, l’eventuale periodo di retroattività e la procedura per notificare le circostanze già note prima del cambio. Chiedete se una notifica svolta prima della scadenza viene considerata quando la pretesa arriva più tardi. Illustrate la cronologia ai due assicuratori prima di disdire. Ripetete la verifica in caso di chiusura, fusione o cessazione di un servizio.
+
+## Verificare le persone e le società assicurate
+Se l’azienda lavora con dipendenti, indipendenti o altre società del gruppo, individuate chi firma il mandato, chi esegue la prestazione e chi emette la fattura. Chiedete chi è assicurato in ogni ruolo e quando il committente resta esposto. Un subappaltatore può disporre di una polizza propria, mentre quella della vostra azienda può trattare diversamente la vostra responsabilità per il suo operato.
+
+Conservate l’attestato del fornitore, la descrizione delle attività assegnate e le date. Quando l’incarico cambia, verificate se l’assicuratore deve confermare la modifica. In caso di costituzione o acquisizione di un’impresa, chiedete anche da quale data società e prestazioni rientrano nella polizza. Potrete così ricostruire quali attività erano state dichiarate quando è emersa la pretesa.
+
+## Documentare la scelta prima della firma
+Raccogliete descrizione delle attività, fatturato per settore, Paesi interessati, massimali chiesti dai clienti ed esempi anonimizzati. Stimate le spese che l’azienda riuscirebbe a sostenere, come una franchigia o il rifacimento dei propri lavori. Quando arrivano le offerte, associate importi ed esclusioni agli scenari e annotate le differenze contrattuali. Stabilite poi chi conserva gli attestati, chi controlla i nuovi mandati e chi notifica un evento. Un confronto documentato sarà più facile da aggiornare al rinnovo.
+
+[Portale PMI della Confederazione — Responsabilità civile e assicurazioni aziendali](https://www.kmu.admin.ch/it/assicurazioni-le-assicurazioni-che-si-devono-tenere-a-mente)
 `),
   form: {
     id: 'business-liability-advice',

@@ -47,6 +47,40 @@ Préparez le chiffre d’affaires par activité, les prestations réellement ven
 Avant de diversifier l’activité, d’exporter ou d’intégrer une nouvelle société, faites confirmer le périmètre par écrit. Pour préparer le premier échange avec COLOS, résumez l’activité et les risques sans joindre de contrats confidentiels ni de dossiers de sinistre. Pour les propres équipements de l’entreprise et un arrêt après dommage matériel, examinez aussi l’[assurance choses et interruption](page:business-property).
 
 [Portail PME de la Confédération — Assurances d’entreprise](https://www.kmu.admin.ch/fr/assurances-sociales-et-assurances-pour-lentreprise)
+
+## Distinguer responsabilité et couverture d’assurance
+Le droit suisse distingue les prétentions découlant d’un acte illicite et celles liées à l’inexécution d’un contrat. Les art. 41 et 97 du Code des obligations donnent deux points de départ. Il faut ensuite examiner les faits, la relation avec le client et le type de dommage. Une prétention juridiquement fondée peut rester hors de la garantie si, par exemple, elle concerne une activité ou un pays exclu. Demandez également à l’assureur comment il vérifie et défend une prétention contestée lorsqu’elle relève de la police.
+
+Pour un métier réglementé, cherchez l’exigence précise auprès de l’autorité qui délivre l’autorisation. Pour certaines professions médicales universitaires exercées sous propre responsabilité professionnelle, l’art. 40 LPMéd prévoit une assurance adaptée à la nature et à l’étendue des risques ou des sûretés équivalentes. Si votre client exige une couverture différente, comparez les deux jeux d’exigences avant de signer. Un contrat client qui élargit votre responsabilité mérite une lecture distincte de l’attestation.
+
+[Fedlex — Code des obligations, art. 41 et 97](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr)
+
+[Fedlex — Loi sur les professions médicales, art. 40](https://www.fedlex.admin.ch/eli/cc/2007/537/fr)
+
+## Établir une fiche de comparaison par type de demande
+| Demande possible | Point à faire confirmer |
+| Blessure d’un visiteur dans vos locaux | L’exploitation des locaux concernés est-elle incluse ? Quels frais de défense sont pris en charge ? |
+| Outil prêté ou bien confié endommagé | Le contrat vise-t-il les biens gardés ou utilisés ? Quelle franchise et quelle limite s’appliquent ? |
+| Erreur de calcul dans un mandat de conseil | L’activité figure-t-elle au contrat et le dommage économique pur est-il couvert ? |
+| Retrait d’une série de produits | La police distingue-t-elle les dommages causés aux tiers, le remplacement du produit et les frais de rappel ? |
+
+Consignez pour chaque ligne la clause, les exclusions, la sous-limite et la franchise. Si une clause est incertaine, demandez une réponse liée au scénario et une modification du texte contractuel si nécessaire. Pour un mandat international, distinguez le lieu de la prestation, le pays où un dommage peut survenir et le tribunal où une demande peut être déposée. Un assureur peut appliquer des conditions différentes selon ces éléments.
+
+## Tester le plafond annuel avec deux événements
+Imaginez deux dommages distincts et entièrement couverts de CHF 700 000 et CHF 500 000 sur la même année d’assurance. Une police offrant CHF 1 million par événement et CHF 1 million au total sur l’année laisse CHF 200 000 de dommages au-delà du plafond annuel, avant de considérer les franchises et le traitement des frais de défense. Une limite par événement peut donc convenir à chaque incident pris isolément et rester insuffisante pour l’ensemble. Cet exemple est un outil de comparaison. Demandez aussi comment le contrat regroupe des demandes liées à une même cause et à quelle année elles sont rattachées.
+
+## Vérifier une transition avec des dates concrètes
+Un consultant termine un mandat en novembre et change de contrat le 1er janvier. En février, le client réclame une indemnité. Pour chaque police, identifiez la date prise en compte, la période rétroactive éventuelle et les modalités de déclaration des faits connus avant le changement. Demandez si une notification adressée avant la fin de l’ancienne police peut être prise en compte lorsqu’une demande est formulée plus tard. Décrivez cette chronologie aux assureurs avant de résilier. Faites aussi le point si votre entreprise ferme, fusionne ou cesse une prestation.
+
+## Vérifier les personnes et sociétés désignées
+Si votre entreprise travaille avec des salariés, des indépendants ou une autre société du groupe, identifiez qui signe le mandat, qui exécute la prestation et qui la facture. Demandez qui est assuré pour chaque rôle et dans quelles circonstances le donneur d’ordre reste exposé. Un sous-traitant peut avoir son propre contrat sans que la police de votre entreprise règle de la même façon votre responsabilité pour son intervention.
+
+Conservez l’attestation du prestataire, la description du travail confié et les dates. À chaque modification de la mission, vérifiez si l’assureur doit accepter le changement. Pour une entreprise nouvellement créée ou reprise, demandez aussi à partir de quelle date les sociétés et les prestations entrent dans la police.
+
+## Préparer une décision documentée
+Réunissez une description des activités, la répartition du chiffre d’affaires, les pays concernés, les limites exigées par les clients et des exemples anonymisés de demandes. Notez ce que l’entreprise pourrait financer elle-même, par exemple une franchise ou le coût de reprendre son travail. À la réception des offres, faites correspondre les montants et les exclusions à vos scénarios. Convenez ensuite de la personne qui garde les attestations, vérifie les nouveaux mandats et déclare un événement.
+
+[Portail PME de la Confédération — Responsabilité civile et assurances d’entreprise](https://www.kmu.admin.ch/fr/assurances-sociales-et-assurances-pour-lentreprise)
 `),
   form: {
     id: 'business-liability-advice',

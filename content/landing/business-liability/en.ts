@@ -47,6 +47,38 @@ Prepare your revenue by activity, the services you sell, markets served, claims 
 Before taking on a different activity, exporting or adding a company to your group, get written confirmation of the scope. For the first discussion with COLOS, summarise activities and exposures and keep confidential contracts and claim files out of the form. To protect your own equipment and cover downtime after physical damage, see [business property and interruption insurance](page:business-property).
 
 [Swiss SME Portal — Maximum damages and deductibles](https://www.kmu.admin.ch/en/insurance-policies-maximum-damages-and-deductible)
+
+## Check the legal basis and the insurance terms separately
+Swiss law distinguishes claims arising from an unlawful act and claims arising from a failure to perform a contract. Articles 41 and 97 of the Code of Obligations are two starting points. The analysis then depends on the facts, the relationship with the customer and the type of harm. A valid claim can fall outside the policy, for example if the work or country is excluded. Ask how the insurer assesses and defends a contested claim within the policy’s scope and who will act as your contact.
+
+For a regulated occupation, check the precise insurance requirement with the licensing authority. For certain university-level medical professions practised under the professional's own responsibility, Article 40 of the Medical Professions Act provides for liability cover appropriate to the risks or equivalent security. If a customer asks for different protection, compare both sets of requirements before signing. A customer contract may extend your legal exposure. Review what the contract requires, what the policy covers and what the insurance certificate says.
+
+[Fedlex — Code of Obligations, Articles 41 and 97 (in French)](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr)
+
+[Fedlex — Medical Professions Act, Article 40 (in French)](https://www.fedlex.admin.ch/eli/cc/2007/537/fr)
+
+## Compare offers against specific demands
+| Possible claim | What to confirm |
+| A visitor is injured on your premises | Is the operation at that site covered? What defence costs are included? |
+| A borrowed tool or entrusted item is damaged | Does the policy cover items in your care or use? What limit and deductible apply? |
+| A calculation error in an advisory assignment | Is the activity declared and is pure financial loss included? |
+| A batch of products needs recalling | Does the policy distinguish damage to third parties, replacing the product and recall expenses? |
+
+Record the clause, exclusions, sublimit and deductible for each row. If the wording is unclear, ask the insurer to respond to the example and request a change to the contract if needed. For international work, distinguish where you perform the services, where damage could occur and where a third party could bring a claim. A policy can apply different conditions to those factors. Check whether your customer requires a certificate in a particular form.
+
+## Test the annual cap with two events
+Assume two independent and fully covered losses of CHF 700 000 and CHF 500 000 in the same policy year. A limit of CHF 1 million per event and CHF 1 million in total for the year leaves CHF 200 000 of damage beyond the annual cap, before considering deductibles and how the policy treats defence costs. The event limit can therefore cover either incident on its own while the annual limit falls short across both. Use the example to compare offers. Ask as well when claims arising from one cause count as one event and which policy year applies.
+
+## Use dates to test a switch in insurance
+A consultant completes an assignment in November and changes insurer on 1 January. In February the client seeks compensation. For both contracts, check which date matters, the extent of any retroactive cover and how to report circumstances you know about before switching. Ask whether a notification before the old policy expired can be taken into account if a demand arrives later. Provide the timeline to both insurers before cancelling. Repeat the check if the company closes, merges or stops offering a service.
+
+## Identify the people and companies insured
+If you work with employees, freelancers or another company within the group, record who signs the assignment, performs the work and invoices the customer. Ask who is insured in each role and when your business remains exposed for someone else’s work. A subcontractor can have their own insurance while your company’s policy treats your liability for their work differently.
+
+Keep the supplier’s certificate, the description of the commissioned work and the dates. If the assignment changes, check whether the insurer needs to approve the change. If you set up a business or acquire one, also ask from which date the companies and their activities are included in the policy. This helps establish what work was declared when a claim arose.
+
+## Record the basis for an insurance decision
+Prepare the activity description, turnover by business line, relevant countries, customer requirements for limits and anonymised examples. Estimate which costs the business could fund itself, such as a deductible or the cost of redoing its work. When the offers arrive, match the limits and exclusions to each example and document points where the terms differ. Assign someone to retain certificates, review new assignments and report incidents. This record makes the next renewal review easier.
 `),
   form: {
     id: 'business-liability-advice',
