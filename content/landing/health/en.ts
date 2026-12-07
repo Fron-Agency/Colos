@@ -19,25 +19,6 @@ What counts is the date the insurer receives it, not the postmark.
 Do not wait for an advice appointment before sending a necessary cancellation. Register with the new insurer in good time and clarify the applicable steps directly with the insurers. The individual steps are explained in our guide to [switching health insurance](page:switch-health).
 > Discuss switching options
 
-## What would you like to change about your health insurance?
-It is not always about changing everything. A small adjustment can already make sense.
-### "I pay too much every month."
-You want to know whether there is cheaper basic insurance where you live.
-Then compare offers with the same deductible and an insurance model whose rules suit you.
-### "I don't know which deductible to choose."
-You are wondering whether CHF 300 or CHF 2,500 is better.
-The right answer depends on the healthcare costs you expect and how much you could pay yourself for unexpected treatment.
-### "I want to keep my family doctor."
-You are interested in a cheaper model but want to keep seeing your usual practice.
-So check before switching whether your practice is included in the model you want.
-### "I have supplementary insurance and don't want to lose anything."
-Switching basic insurance does not mean you also have to cancel your supplementary insurance.
-Caution is especially important with existing supplementary cover.
-### "I need insurance for my family."
-Children, young adults and parents can have different premiums and needs.
-A single family plan is not automatically the cheapest solution.
-> Clarify my situation with COLOS
-
 ## Comparing basic insurance: what really matters?
 The benefits of compulsory basic insurance are set by law in Switzerland.
 This means that a cheaper health insurer does not simply offer fewer legally insured benefits.
@@ -65,10 +46,22 @@ If you need regular treatment or would struggle with high out-of-pocket health c
 So it is not just about the premium, but about your total possible annual costs.
 > Discuss the right deductible
 
+Compare annual costs at different levels of healthcare use. In a hypothetical example, a premium difference of CHF 80 a month adds up to CHF 960 a year. For an adult with CHF 2,000 of eligible treatment subject to standard cost sharing, the amount paid for those treatments is CHF 470 with a CHF 300 deductible and CHF 2,000 with a CHF 2,500 deductible. The CHF 1,530 difference exceeds the assumed premium saving. The comparison excludes hospital contributions and uncovered costs.
+
 ## Compare basic insurance premiums on the same basis
 For a useful comparison, start with the same premium year, municipality, age group, deductible and accident setting. Check the annual premium as well as the monthly figure, then review what each option would mean for the amount you could pay out of pocket. Compare each family member separately because their settings and premiums may differ.
 
 When you are ready to check prices, use the [Swiss basic health insurance premium calculator](page:calculator). If you are unsure which options belong in the comparison, use the [care model guide](page:health-models) to check first-contact rules, provider networks and exceptions before choosing a model.
+
+| Item | What to hold constant |
+| Year and municipality | Use the same coverage period and the actual place of residence. |
+| Deductible and model | Change one setting at a time when testing options. |
+| Accident cover | Verify the employer’s insurance before requesting suspension. |
+| Annual cost | Compare twelve premiums alongside estimated cost sharing. |
+
+## Enrol after a birth or move to Switzerland
+Basic insurance is individual, including for children. When the insurance obligation starts at birth or on establishing residence, you generally have three months to enrol. If you enrol within that period, cover and premiums apply from the date the obligation began. Check cross-border cases and possible exemptions with the competent authority. Keep the written confirmation and budget for premiums payable from the start date.
+[FOPH — Requirement to obtain insurance for Swiss residents](https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland)
 
 ## Basic and supplementary insurance are two separate decisions
 This is where mistakes are especially common.
@@ -90,7 +83,7 @@ On [Priminfo](https://www.priminfo.admin.ch/en/praemien) you will find the offic
 What a calculator cannot decide for you: which model fits your daily routine? How much financial risk can you take on? What happens to your supplementary insurance?
 A personal conversation can help with this.
 At COLOS you can ask your question even if you have not yet chosen a health insurer.
-This is an advice request, not an automatically calculated comparison of all providers. If you would like to request a specific quote for basic or supplementary insurance, you will find the details on our page [Request a health insurance quote](page:health-quote).
+The consultation helps you decide which options to ask about. Your insurer confirms a specific offer and its terms.
 Which insurers and products can be considered in your case and how brokerage is remunerated should be explained transparently during the consultation.
 `),
   form: {
@@ -171,7 +164,6 @@ Find out which questions you should clarify before deciding.
     h2: 'More information',
     links: [
       ['Switching health insurance', 'page:switch-health'],
-      ['Request a health insurance quote', 'page:health-quote'],
       ['Premium calculator', 'page:calculator'],
       ['All insurance services', 'page:services'],
       ['More questions? Contact COLOS', 'page:contact'],

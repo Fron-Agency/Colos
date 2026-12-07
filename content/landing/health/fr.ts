@@ -1,7 +1,6 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (fr-CH) of DE-06 « krankenkassenberatung ». Not published until reviewed.
 const body: LandingBody = {
   h1: 'Conseil en assurance maladie en Suisse : qu’est-ce qui vous convient ?',
   intro: md(`
@@ -21,25 +20,6 @@ Si vous souhaitez changer d'assurance de base au 1er janvier, votre résiliation
 C'est la date de réception par l'assureur qui compte, pas le cachet de la poste.
 N'attendez pas un rendez-vous de conseil pour envoyer une résiliation nécessaire. Inscrivez-vous à temps auprès de la nouvelle caisse et clarifiez les démarches applicables directement avec les assureurs. Les différentes étapes sont expliquées dans notre guide [Changer de caisse maladie](page:switch-health).
 > Discuter des possibilités de changement
-
-## Que souhaitez-vous changer dans votre assurance maladie ?
-Il ne s'agit pas toujours de tout changer. Une petite adaptation peut déjà être judicieuse.
-### « Je paie trop chaque mois. »
-Vous voulez savoir s'il existe une assurance de base moins chère pour votre domicile.
-Comparez alors de préférence des offres avec la même franchise et un modèle d'assurance dont les règles vous conviennent.
-### « Je ne sais pas quelle franchise choisir. »
-Vous hésitez entre 300 et 2'500 francs.
-La bonne réponse dépend des frais de santé que vous prévoyez et du montant que vous pourriez payer vous-même lors d'un traitement imprévu.
-### « Je souhaite garder mon médecin de famille. »
-Vous vous intéressez à un modèle moins cher, mais souhaitez continuer à consulter votre cabinet habituel.
-Vérifiez donc avant de changer si votre cabinet fait partie du modèle souhaité.
-### « J'ai une assurance complémentaire et je ne veux rien perdre. »
-Changer d'assurance de base ne signifie pas que vous devez aussi résilier votre assurance complémentaire.
-La prudence est de mise, en particulier pour les couvertures complémentaires existantes.
-### « J'ai besoin d'une assurance pour ma famille. »
-Les primes et les besoins peuvent différer pour les enfants, les jeunes adultes et les parents.
-Un tarif familial unique n'est pas automatiquement la solution la moins chère.
-> Clarifier ma situation avec COLOS
 
 ## Comparer l'assurance de base : qu'est-ce qui compte vraiment ?
 Les prestations de l'assurance obligatoire des soins sont réglées par la loi en Suisse.
@@ -68,15 +48,19 @@ Si vous avez régulièrement besoin de traitements ou si des frais de santé él
 Il ne s'agit donc pas seulement de la prime, mais de l'ensemble de vos coûts annuels possibles.
 > Discuter de la franchise adaptée
 
-## Médecin de famille, HMO ou télémédecine : quel modèle vous convient ?
-Les modèles moins chers peuvent faire économiser des primes. Ils comportent en revanche certaines règles.
-**Modèle standard :** vous avez en principe le libre choix du médecin.
-**Modèle médecin de famille :** en cas de problème de santé, vous vous adressez normalement d'abord au cabinet de médecin de famille convenu.
-**Modèle HMO :** le premier interlocuteur est en règle générale un centre de santé ou un réseau de médecins déterminé.
-**Modèle télémédecine :** avant un traitement, vous contactez normalement d'abord le service de conseil téléphonique ou numérique prévu.
-Il existe aussi des modèles avec une pharmacie comme premier interlocuteur ou avec plusieurs voies de contact au choix.
-Les règles et exceptions varient selon le produit.
-Réfléchissez donc à la manière dont vous préférez recevoir des soins au quotidien. Le modèle le moins cher est peu utile si ses règles ne vous conviennent pas.
+Comparez également le coût annuel avec deux niveaux de soins. Dans un exemple fictif, une différence de CHF 80 par mois représente CHF 960 par an. Avec CHF 2 000 de soins soumis à la participation ordinaire, un adulte paierait CHF 470 pour ces soins avec une franchise de CHF 300 et CHF 2 000 avec une franchise de CHF 2 500. L’écart de CHF 1 530 dépasse le gain de prime illustratif. Le calcul exclut la contribution hospitalière et les frais non couverts.
+
+## Comparer les mêmes paramètres
+| Paramètre | Vérification |
+| Année et commune | Retenir la même période de couverture et le domicile réel. |
+| Franchise et modèle | Modifier un seul critère à la fois dans la simulation. |
+| Accidents | Vérifier l’assurance employeur avant de demander une suspension. |
+| Coût annuel | Comparer douze primes avec une estimation de participation aux soins. |
+[Calculer les primes LAMal](page:calculator) et consulter la [comparaison des modèles](page:health-models).
+
+## S’affilier après une naissance ou une arrivée
+L’assurance de base est individuelle, y compris pour les enfants. Quand l’obligation débute à la naissance ou à l’établissement du domicile, il faut généralement s’affilier dans les trois mois. En cas d’affiliation dans le délai, couverture et primes remontent à la date de début de l’obligation. Vérifiez les situations transfrontalières et les exemptions avec l’autorité compétente. Conservez la confirmation écrite et prévoyez les primes rétroactives.
+[OFSP — Obligation de s’assurer pour les personnes domiciliées en Suisse](https://www.bag.admin.ch/fr/assurance-maladie-obligation-de-sassurer-pour-les-assures-domicilies-en-suisse)
 
 ## Assurance de base et assurance complémentaire : deux décisions distinctes
 C'est ici que les erreurs sont les plus fréquentes.

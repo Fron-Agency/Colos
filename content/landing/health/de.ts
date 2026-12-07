@@ -68,15 +68,19 @@ Wenn Sie regelmässig Behandlungen benötigen oder hohe eigene Gesundheitsausgab
 Es geht also nicht nur um die Krankenkassenprämie, sondern um Ihre gesamten möglichen Jahreskosten.
 > Passende Franchise besprechen
 
-## Hausarzt, HMO oder Telmed: Welches Modell passt zu Ihnen?
-Günstigere Modelle können Prämien sparen. Dafür gelten bestimmte Regeln.
-**Standardmodell:** Sie haben grundsätzlich freie Arztwahl.
-**Hausarztmodell:** Bei gesundheitlichen Problemen wenden Sie sich normalerweise zuerst an die vereinbarte Hausarztpraxis.
-**HMO-Modell:** Die erste Anlaufstelle ist in der Regel ein bestimmtes Gesundheitszentrum oder Ärztenetzwerk.
-**Telmed-Modell:** Sie kontaktieren vor einer Behandlung normalerweise zuerst die vorgesehene telefonische oder digitale Beratungsstelle.
-Es gibt auch Modelle mit einer Apotheke als erster Anlaufstelle oder mit mehreren wählbaren Kontaktwegen.
-Die Regeln und Ausnahmen unterscheiden sich je nach Produkt.
-Überlegen Sie deshalb, wie Sie im Alltag am liebsten medizinische Hilfe erhalten. Das günstigste Modell ist wenig hilfreich, wenn seine Vorgaben für Sie unpraktisch sind.
+Vergleichen Sie auch die Jahreskosten bei unterschiedlichen Gesundheitsausgaben. In einem fiktiven Beispiel ergeben CHF 80 Prämienunterschied pro Monat CHF 960 im Jahr. Bei CHF 2’000 Behandlungskosten mit normaler Kostenbeteiligung zahlt eine erwachsene Person mit CHF 300 Franchise CHF 470 für diese Behandlungen. Mit CHF 2’500 Franchise sind es CHF 2’000. Die Differenz von CHF 1’530 ist höher als die angenommene Prämienersparnis. Spitalbeitrag und nicht gedeckte Leistungen bleiben bei diesem Beispiel ausser Betracht.
+
+## Angebote mit denselben Angaben vergleichen
+| Parameter | Was zu prüfen ist |
+| Jahr und Gemeinde | Dieselbe Deckungsperiode und den tatsächlichen Wohnort verwenden. |
+| Franchise und Modell | Jeweils nur ein Merkmal in der Berechnung ändern. |
+| Unfälle | Die Deckung des Arbeitgebers vor einer Sistierung überprüfen. |
+| Jahreskosten | Zwölf Prämien und eine Schätzung der Kostenbeteiligung vergleichen. |
+Nutzen Sie den [Prämienrechner](page:calculator) und den [Vergleich der Versicherungsmodelle](page:health-models).
+
+## Anmeldung nach Geburt oder Zuzug
+Die Grundversicherung gilt pro Person. Auch jedes Kind braucht seine eigene Deckung. Beginnt die Versicherungspflicht bei der Geburt oder mit der Wohnsitznahme, beträgt die Anmeldefrist grundsätzlich drei Monate. Bei fristgerechter Anmeldung gelten Deckung und Prämien rückwirkend ab Beginn der Versicherungspflicht. Klären Sie grenzüberschreitende Fälle und mögliche Ausnahmen mit der zuständigen Stelle. Bewahren Sie die Bestätigung auf und berücksichtigen Sie rückwirkende Prämien.
+[BAG — Versicherungspflicht für Personen mit Wohnsitz in der Schweiz](https://www.bag.admin.ch/de/krankenversicherung-versicherungspflicht-fuer-versicherte-mit-wohnsitz-in-der-schweiz)
 
 ## Grundversicherung und Zusatzversicherung sind zwei verschiedene Entscheidungen
 Hier passieren besonders häufig Fehler.

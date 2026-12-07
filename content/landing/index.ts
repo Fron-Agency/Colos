@@ -55,6 +55,7 @@ import bHealthQuoteIt from './health-quote/it'
 import bHealthDe from './health/de'
 import bHealthEn from './health/en'
 import bHealthFr from './health/fr'
+import bHealthIt from './health/it'
 import bHospitalCashDe from './hospital-cash/de'
 import bHospitalCashEn from './hospital-cash/en'
 import bHospitalCashFr from './hospital-cash/fr'
@@ -224,6 +225,7 @@ export const bodies: Record<string, LandingBody> = {
   'health/de': bHealthDe,
   'health/en': bHealthEn,
   'health/fr': bHealthFr,
+  'health/it': bHealthIt,
   'hospital-cash/de': bHospitalCashDe,
   'hospital-cash/en': bHospitalCashEn,
   'hospital-cash/fr': bHospitalCashFr,

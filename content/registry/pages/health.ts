@@ -26,13 +26,14 @@ export const page: PageDefinition = {
   locales: {
     fr: {
       path: "/services/assurance-sante",
-      title: "Assurance de base LAMal : prestations et modèles de soins",
-      description: "Comparez les modèles de soins et la franchise de votre assurance de base. Examinez séparément vos besoins en assurance complémentaire.",
+      title: "Assurance de base LAMal : comparer les primes en Suisse",
+      description: "Comparez les primes de l’assurance de base LAMal, les franchises et la participation aux coûts. Préparez une affiliation ou un changement de caisse.",
       status: "published",
       origin: "translation",
       translationReview: "legacy",
       document: "DE-06",
-      pendingBody: "health/fr",
+      body: "health/fr",
+      updated: "2026-12-07",
       aliases: [
         "/assurances/assurance-sante"
       ],
@@ -40,7 +41,7 @@ export const page: PageDefinition = {
     },
     de: {
       path: "/de/krankenversicherung",
-      title: "Krankenkassenberatung Schweiz: Grundversicherung & Modelle | COLOS",
+      title: "Grundversicherung in der Schweiz: Prämien vergleichen | COLOS",
       description: "Krankenkassenberatung in der Schweiz: Prämien, Franchise, Versicherungsmodell und Kassenwechsel prüfen. Jetzt persönliche Beratung bei COLOS anfragen.",
       status: "published",
       origin: "source",
@@ -71,12 +72,13 @@ export const page: PageDefinition = {
     },
     it: {
       path: "/it/assicurazione-malattia",
-      title: "Assicurazione di base LAMal: prestazioni e modelli",
-      description: "Confronti i modelli assicurativi e la franchigia della Sua assicurazione di base. Esamini separatamente le Sue esigenze di assicurazione complementare.",
+      title: "Assicurazione di base LAMal: confronto premi in Svizzera",
+      description: "Confrontate premi LAMal e franchigie in Svizzera. Verificate la partecipazione ai costi e preparate l’iscrizione o il cambio di cassa malati.",
       status: "published",
       origin: "translation",
       translationReview: "ai",
       document: "DE-06",
+      body: "health/it",
       updated: "2026-12-03",
       label: "Assicurazione malattia"
     }
