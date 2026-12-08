@@ -20,6 +20,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "source",
       translationReview: "legacy",
+      body: "travel/fr",
       aliases: [
         "/assurances/assurance-voyage"
       ],
@@ -32,6 +33,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy",
+      body: "travel/de",
       aliases: [
         "/de/versicherungen/reiseversicherung"
       ],
@@ -44,6 +46,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy",
+      body: "travel/en",
       aliases: [
         "/en/insurance/travel-insurance"
       ],
@@ -56,6 +59,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "ai",
+      body: "travel/it",
       updated: "2026-12-03",
       label: "Assicurazione viaggio"
     }
@@ -69,7 +73,7 @@ export const seo: PageSeo = {
   intentGroup: "travel.advice",
   audience: "Travellers resident in Switzerland",
   userObjective: "Overview of travel insurance cover",
-  uniqueValue: "Short overview: cancellation and assistance",
+  uniqueValue: "Compare cancellation, interruption, medical expenses abroad, emergency assistance and repatriation",
   primaryCta: "Request a travel quote",
   customerJourney: "Consider cancellation and assistance needs and request suitable travel cover.",
   conversionObjective: "Travel request form",
@@ -87,13 +91,15 @@ export const seo: PageSeo = {
       primary: "reiseversicherung",
       secondary: [
         "annullierungsversicherung",
-        "reiseversicherung schweiz"
+        "reiseversicherung schweiz",
+        "ausland-assistance"
       ]
     },
     en: {
       primary: "travel insurance switzerland",
       secondary: [
-        "trip cancellation insurance switzerland"
+        "trip cancellation insurance switzerland",
+        "travel assistance abroad"
       ]
     },
     it: {
