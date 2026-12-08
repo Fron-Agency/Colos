@@ -10,56 +10,42 @@ Preparing for a baby means making many decisions, and health insurance can easil
 This guide explains the enrolment deadline, the child deductible, what to compare and the steps to plan before and after the birth.
 `),
   sections: sections(`
-## A baby is on the way: health insurance needs its own step
-In Switzerland, a newborn needs their own compulsory health insurance, even if both parents are already insured. The baby is not automatically added as an insured person to the mother's or father's policy. Their cover has to be arranged in their own name.
-The general rule is clear: the child must be enrolled in basic insurance **within three months of birth**. If enrolment happens within that period, basic cover takes effect from birth and premiums are due from that date.
-The obligation applies regardless of the child's health. A basic insurer operating in your area must accept the child under the rules of the Health Insurance Act (KVG/LAMal). Optional supplementary insurance follows different conditions, which need to be checked separately. See the official [Priminfo FAQ](https://www.priminfo.admin.ch/en/faq).
-Preparing before the birth can make things easier, but the most important thing is to understand what you are choosing. It is not just about finding a low monthly premium: check your place of residence, the child's deductible, the care model and access to a paediatrician or other suitable professionals. With [COLOS](page:home), you can prepare a request for advice without automatically signing up for a new policy.
+## Insure your baby from birth
+In Switzerland, parents generally must enrol a newborn in compulsory basic health insurance within three months of birth. If you enrol on time, cover is backdated to birth and premiums are due from that date. Your baby needs their own policy even if you choose your own health insurer. A basic insurer operating in your area must accept the child regardless of health. Complete the basic KVG/LAMal enrolment on time while you compare optional cover.
 
-## If enrolment is late
-Contact the health insurer promptly and, if needed, the relevant cantonal authority. If enrolment is late, cover generally starts on the date of enrolment. A premium surcharge can apply if the delay is unjustified. Ask the insurer to confirm the dates and explain how any invoices you have already received will be handled.
+If the three months have already passed, contact the insurer immediately and, if needed, the competent cantonal authority. Cover generally starts at enrolment when you apply late. A premium surcharge may apply if the delay is unjustified. Confirm the dates and ask how to deal with invoices received between birth and enrolment. If your baby is born overseas, your family moves, or cross-border rules apply, check the insurance obligation for your residence and circumstances.
 
-## Basic insurance for children: the main rules
-Basic insurance covers benefits defined by federal law. It is not a "premium" product whose essential cover each insurer can rewrite freely. Premiums and some practical aspects of accessing care do vary by insurer and model, so the choice is concrete: you compare options that suit your family.
-Each child is insured individually. They do not have to be with the same insurer as their parents. Keeping all contracts in one place can make administration easier; in other cases, a different insurer may better suit your place of residence or preferred care pathway. A good comparison is based on your child's profile and real conditions, not on a general promise that "the whole family will save".
-A newborn normally has the standard deductible of **CHF 0** in basic insurance. Optional deductibles for children go up to CHF 600, and not every insurer has to offer every level. A higher deductible can sometimes lower the premium, but it means paying more yourself if your child needs care.
-After the deductible, the co-payment is normally 10% of the covered costs concerned, capped at CHF 350 a year for children, subject to the applicable rules and exceptions. The FOPH explains the deductible levels on its page about [optional deductibles](https://www.bag.admin.ch/en/health-insurance-optional-deductibles).
+[FOPH — Requirement to obtain insurance and when cover starts](https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland)
 
-## Why prepare before the birth?
-Preparing in advance saves time. You can compare insurers, understand the models and check how final enrolment works after the birth. You will then have a list of details ready once you know your baby's first name and exact date of birth. Procedures differ between insurers, so ask which confirmations and documents they expect.
-Do not confuse preparing in advance with guaranteed acceptance for supplementary insurance. Some supplementary products have specific rules for applying before birth. But acceptance without health questions, guaranteed acceptance or particular cover should never be assumed without the insurer's written conditions. In supplementary insurance, questionnaires, exclusions or refusals are possible depending on the product and timing.
-COLOS's role is to clarify the steps, compare the settings of basic insurance and guide you towards the appropriate enrolment steps. A request for advice is not a policy, nor proof that your child is already insured. To plan your family's situation, you can open the [COLOS premium calculator](page:calculator): it uses the premiums published on Priminfo, and the insurer's offer remains decisive.
+## Plan the steps before and after delivery
+| When | What to do | What to keep |
+| Before birth | Compare basic premiums and models for the expected place of residence. Ask about deadlines for any optional policy you want to consider. | Contact details, list of documents and any written acceptance. |
+| Once the baby is born | Send the name, date of birth, address and documents requested by the insurer. | Evidence of sending and receipt. |
+| Within three months | Check that basic enrolment is recorded with cover from the date of birth. | Policy or confirmation of cover naming the child. |
+| As the child grows | Review outpatient, dental and hospital needs. | The terms and current limits of each contract. |
 
-## What to compare for your baby's health insurance
-### 1. The premium for your place of residence and the right year
-A premium that applies in another municipality, another canton or a previous year will not necessarily apply to your child. Have your postcode and the expected or actual date of birth ready. If next year's premiums have already been approved, compare the correct coverage year. The official [Priminfo](https://www.priminfo.admin.ch/en/praemien) website is the neutral reference for basic insurance premiums.
-### 2. The deductible: CHF 0 or an optional level?
-A zero deductible is the usual starting point for a child. Optional deductibles can lower the premium, but their consequences should be weighed against possible costs and your family's ability to pay bills. Paediatric visits, illnesses and other care can make a calculation based only on the premium less meaningful. A child's actual needs are unpredictable, so be wary of claims such as "CHF 600 always pays off".
-### 3. The care model and access to a paediatrician
-A model with a set first point of contact may have a different premium. But you need to understand how it works for children: a family doctor's practice, a group practice, a telephone service or conditions for referral to a specialist. Check that a paediatrician is available, whether they belong to a network and which rules apply to children and emergencies under the exact model.
-### 4. Your family's administration
-The number of insured people, how invoices arrive and how documents are tracked all matter for busy parents. Ask how you receive confirmations, handle reimbursements and reach a contact person. A convenient app or customer portal does not replace comparing the contract conditions.
-### 5. Supplementary health insurance, separately
-Supplementary cover may include some benefits beyond basic insurance, depending on the contract. It is optional and has its own rules. COLOS can help you compare possible supplementary cover for your child. Never cancel an existing supplementary policy, and never assume a new one will be accepted, before you have written confirmation.
+Suppose a baby is born on 24 December and the health insurer confirms timely enrolment in January. Basic cover starts in December and premiums are due from birth. For a birth partway through a month, the insurer calculates premiums by the day. Compare the rates for the two years separately when enrolment crosses New Year. Keep early invoices even if your child’s insurance card has not arrived. For a covered service, ask how to submit the documents once enrolment is confirmed.
 
-## Before the birth: a preparation checklist
-Start by deciding where the child will live. You can then compare premiums for a baby's profile with insurers operating in your region, choose a deductible and review the models. Ask which details can be recorded before the birth and which documents will be needed afterwards.
-If your family is planning to move, or one parent has only recently arrived in Switzerland, the administrative situation needs particular care. The rules must be checked in light of your residence and when the obligation to be insured began. For people who have recently moved, see our page on [health insurance for newcomers](page:health-newcomers). That topic is different from enrolling a baby.
-It also helps to prepare a short list of questions for the insurer: cover from birth, confirmation of the start date, care model, accepted paediatrician, premium payment and any documents needed after the birth. Keep a copy of the answers. If you contact COLOS, the expected month of birth and your canton or postcode are enough – please do not include medical details in the form.
+## Compare basic insurance for the child’s actual profile
+Use the same address, cover year, age bracket and accident setting in each quote. A baby is generally outside occupational accident insurance. Keep accident cover in basic insurance unless separate full coverage permits a confirmed suspension. The [COLOS premium calculator](page:calculator) uses premiums published on [Priminfo](https://www.priminfo.admin.ch/en/praemien). The insurer’s offer remains decisive.
 
-## After the birth: completing enrolment correctly
-Once your baby is born, send the insurer the required details within the stated deadline: the child's final name, date of birth and other administrative information. Make sure you receive written confirmation of basic insurance enrolment and the start date. If you prepared things before the birth, do not assume everything is complete without confirmation.
-A baby may need care in the very first days. That makes it useful to keep invoices, certificates and other documents. However, a first treatment or invoice is not proof that the policy is in place – confirmation from the insurer is more reliable. If an administrative problem arises, contact the insurer straight away and, if necessary, the competent cantonal authority.
-If you have several children, keep a note of each child's deductible, model and policy. The contracts do not have to be identical. For questions about the whole household, our page on [family health insurance](page:health-family) explains how to compare several people, and our [Swiss health insurance](page:health) page covers the general principles.
+The standard child deductible is CHF 0. An optional child deductible may go up to CHF 600 depending on the insurer’s options. For services concerned, the ordinary co-payment is 10% of costs above the deductible, generally capped at CHF 350 per year for a child, subject to the applicable exceptions. Consider the annual premium alongside the amount your family could pay itself if the child has several visits or courses of treatment.
 
-## How to avoid deciding on price alone
-A lower premium naturally catches the eye, especially when your family budget changes with a new baby. Still, ask yourself what happens in the event of a check-up, an illness, regular follow-up or an emergency. Does the model require a specific first point of contact? Is your preferred paediatrician in the network? How does reimbursement work? Is the deductible consistent with your household's financial cushion?
-Put the answers into a simple table, using the same year, the same region, the same deductible and the same cover. Then compare the differences between models and procedures. If a premium looks unusually low, check the settings: the wrong age group or address can make a comparison misleading. Be wary of estimates of "hundreds of francs saved" without a documented calculation for your actual profile.
-Finally, remember that children and parents do not necessarily have the same needs. A deductible strategy that makes sense for a healthy adult does not automatically apply to a newborn. Good advice explains these differences rather than selling the same solution to the whole household.
+Suppose two hypothetical offers for the same model differ by CHF 10 a month, with the CHF 300 deductible costing less than CHF 0. The annual premium saving is CHF 120. For CHF 500 of eligible treatment, your ordinary cost share would be CHF 50 without a deductible and CHF 320 with the higher deductible: CHF 300 plus 10% of the remaining CHF 200. The extra cost share of CHF 270 exceeds the premium saving in this example. Use the figures to see what the choice can mean for your budget. They do not represent actual rates or a binding reimbursement decision.
 
-## Ask COLOS for advice about your baby
-The form below is kept simple: your situation (baby expected or newborn), your postcode if you wish, a way to contact you and the purpose of your request. It does not ask for any pregnancy diagnosis, family medical history or test results.
-Submitting the form does not insure your child: confirmation of cover comes from the insurer, under the applicable conditions.
+Check the care pathway before choosing a model. Who is the first point of contact, which paediatric practices are included and what happens in an emergency or if the child needs a specialist referral? Ask how invoices arrive and how parents can access the child’s administrative records. The model terms matter as much as how easy an app is to use. To compare several people in one household, see [family health insurance](page:health-family).
+
+[FOPH — Optional deductibles and amounts for children](https://www.bag.admin.ch/en/health-insurance-optional-deductibles)
+
+## Check optional prenatal applications separately
+You can ask about [outpatient supplementary insurance](page:supplementary-outpatient) or [supplementary hospital insurance](page:supplementary-hospital) before birth. Both are optional. Prenatal deadlines, documents, health questions, exclusions and start dates vary by product. Ask whether you need to confirm the actual birth date or complete another step after delivery. An acknowledgement or preliminary quote does not guarantee acceptance. Wait for the written decision and verify the start date, conditions and exact benefits before relying on the policy.
+
+Treat the mother’s and the baby’s arrangements separately. The mother’s insurer generally pays for a healthy newborn’s hospital stay with her. If the baby is ill and needs hospital treatment, the child’s own insurer is responsible under the applicable rules. Supplementary maternity cover does not replace the child’s policy. For the baby’s own hospital cover, check recognised facilities, admission conditions and the costs included.
+
+[ch.ch — Health insurance benefits during pregnancy and after birth](https://www.ch.ch/en/family-and-partnership/maternity-and-paternity/pregnancy-and-birth/health-insurance-benefits/)
+
+## Prepare a COLOS Baby enquiry
+Note the expected month of birth or the actual date, the canton or postcode and the benefits you want to compare. Keep diagnoses, test results and medical records for the channel the insurer specifies. The form is for advice. The health insurer must confirm enrolment and cover. As your child grows, [COLOS Junior](page:colos-junior) helps you review changing insurance needs. For the newborn, the immediate task is confirming when their own basic insurance starts.
 > Prepare my baby's health insurance with COLOS
 `),
   form: {
