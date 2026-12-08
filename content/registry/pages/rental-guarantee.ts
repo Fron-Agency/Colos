@@ -69,7 +69,7 @@ export const seo: PageSeo = {
   geographicScope: 'CH',
   ownership: 'preliminary',
   keywords: {
-    fr: { primary: "garantie loyer caution bancaire", secondary: [] },
+    fr: { primary: "garantie de loyer suisse", secondary: ["assurance garantie de loyer", "dépôt de loyer compte bloqué"] },
     de: { primary: "mietkautionsversicherung", secondary: [] },
     it: { primary: "garanzia affitto deposito cauzionale", secondary: [] },
     en: { primary: "rental deposit guarantee switzerland", secondary: [] },
