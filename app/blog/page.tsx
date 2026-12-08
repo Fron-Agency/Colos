@@ -1,4 +1,4 @@
-import { BlogSection } from '@/components/blog-section'
+import { BlogEmptyState } from '@/components/blog-section'
 import { BlogHero } from '@/components/blog-hero'
 import { Footer } from '@/components/footer'
 import { localizedMetadata } from '@/lib/request-language'
@@ -16,7 +16,7 @@ export default function Blog() {
     >
         <BlogHero />
         <div className="py-24">
-          <BlogSection articles />
+          <BlogEmptyState />
         </div>
         <Footer />
     </main>

@@ -117,7 +117,8 @@ async function checkPage(page: (typeof pages)[number], lang: (typeof locales)[nu
   row.architecture_type = architectureType(page)
   row.outgoing_links = links.size
 
-  // Architecture: the catalogue links every family; the blog lists no commercial page as an entry.
+  // Architecture: the catalogue links every family; the blog lists no existing page as content
+  // (empty state with a catalogue link only, until the blog phase starts).
   if (page.id === 'services') {
     const missing = catalogueFamilies.filter((f) => !links.has(pathOf(f.id, lang)?.path ?? '?')).map((f) => f.code)
     row.catalogue_coverage = `${catalogueFamilies.length - missing.length}/${catalogueFamilies.length}`
@@ -129,7 +130,7 @@ async function checkPage(page: (typeof pages)[number], lang: (typeof locales)[nu
     for (const p of pages) {
       const type = architectureType(p)
       const path = p.variants[lang]?.path
-      if (path && listed.has(path) && type !== 'INFORMATIONAL_GUIDE' && type !== 'INSURANCE_CATALOGUE')
+      if (path && listed.has(path) && type !== 'INSURANCE_CATALOGUE')
         fail(`${v.path}: blog lists ${type} ${p.id}`)
     }
     if (/BlogPosting|"@type":"Article"/.test(res.body)) fail(`${v.path}: article schema on the blog index`)

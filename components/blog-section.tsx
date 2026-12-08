@@ -23,9 +23,8 @@ function guides(lang: Language) {
     })
 }
 
-// `articles` adds the blog-article area. No article is published yet, so it shows an honest
-// empty state instead of presenting guides or commercial pages as articles.
-export function BlogSection({ articles = false }: { articles?: boolean }) {
+// Guides list (About page). The blog landing page does not use it: see BlogEmptyState.
+export function BlogSection() {
   const { lang } = useLanguage()
   const t = existingTranslation(lang).blog
   const list = guides(lang)
@@ -70,19 +69,28 @@ export function BlogSection({ articles = false }: { articles?: boolean }) {
           ))}
         </ul>
 
-        {articles && (
-          <div className="mt-16 rounded-3xl border border-dashed border-border p-8 text-center">
-            <h2 className="font-serif text-3xl text-foreground">{t.articlesHeading}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">{t.articlesEmpty}</p>
-            <Link
-              href={localizedHref('/services', lang)}
-              className="mt-6 inline-flex items-center gap-1.5 rounded-full brand-gradient px-6 py-3 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              {t.articlesCta}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-        )}
+      </div>
+    </section>
+  )
+}
+
+// Blog landing page until the blog phase starts: no article, guide or commercial page is listed
+// as blog content. Guides stay reachable from the insurance pages and contextual links.
+export function BlogEmptyState() {
+  const { lang } = useLanguage()
+  const t = existingTranslation(lang).blog
+  return (
+    <section className="bg-background py-24 lg:py-32" id="blog">
+      <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
+        <h2 className="font-serif text-3xl text-foreground lg:text-4xl">{t.articlesHeading}</h2>
+        <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">{t.articlesEmpty}</p>
+        <Link
+          href={localizedHref('/services', lang)}
+          className="mt-8 inline-flex items-center gap-1.5 rounded-full brand-gradient px-6 py-3 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          {t.articlesCta}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   )
