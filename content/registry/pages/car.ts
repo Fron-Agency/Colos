@@ -24,7 +24,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "legacy",
       document: "DE-02",
-      pendingBody: "car/fr",
+      body: "car/fr",
       aliases: [
         "/assurances/assurance-voiture"
       ],
@@ -52,7 +52,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "legacy",
       document: "DE-02",
-      pendingBody: "car/en",
+      body: "car/en",
       aliases: [
         "/en/insurance/car-insurance"
       ],
@@ -66,6 +66,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "ai",
       document: "DE-02",
+      body: "car/it",
       updated: "2026-12-03",
       label: "Assicurazione auto"
     }

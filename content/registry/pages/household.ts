@@ -23,7 +23,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "legacy",
       document: "DE-04",
-      pendingBody: "household/fr",
+      body: "household/fr",
       aliases: [
         "/assurances/assurance-habitation"
       ],
@@ -51,7 +51,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "legacy",
       document: "DE-04",
-      pendingBody: "household/en",
+      body: "household/en",
       aliases: [
         "/en/insurance/home-insurance"
       ],
@@ -65,6 +65,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "ai",
       document: "DE-04",
+      body: "household/it",
       updated: "2026-12-03",
       label: "Assicurazione economia domestica"
     }

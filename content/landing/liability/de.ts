@@ -57,6 +57,12 @@ Bei Mieterschäden sollten Sie ausserdem auf besondere Selbstbehalte und Deckung
 ### Unterlagen bei einem Mietschaden bereithalten
 Bewahren Sie das Einzugsprotokoll und datierte Fotos auf. Verlangt die Vermieterschaft Ersatz, bitten Sie um eine Beschreibung des Schadens und eine detaillierte Abrechnung. Reichen Sie die Unterlagen gemäss den Meldebedingungen Ihrer Police beim Versicherer ein und klären Sie, was noch benötigt wird. Unterscheiden Sie Abnutzung, Reparaturkosten und Restwert.
 
+### Die Mieterdeckung anhand eines beschädigten Lavabos prüfen
+Artikel 267 des Obligationenrechts verlangt die Rückgabe der Wohnung in dem Zustand, der sich aus vertragsgemässem Gebrauch ergibt. Fällt ein Gegenstand auf das Lavabo und entsteht ein Riss, gleichen Sie Einzugsprotokoll, Fotos und den tatsächlichen Ablauf ab. Bitten Sie die Verwaltung um eine Abrechnung mit Angaben zu Schaden, Alter, Reparatur und Ersatz. Leiten Sie Sachverhalt und Offerte an den Versicherer weiter, bevor Sie einen Betrag zusagen. Übliche Abnutzung, Berechnung der Forderung und die Leistung aus der Police sind getrennte Fragen. [Fedlex – Obligationenrecht, Art. 267 und 267a](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de).
+
+### Die Versicherung nach Ursache des Schadens wählen
+Bei einem privaten Ereignis klären Sie zuerst, wer verantwortlich sein könnte und wer Ersatz verlangt. Eine entgeltliche Tätigkeit kann eine [Betriebs- und Berufshaftpflichtversicherung](page:business-liability) erfordern, auch wenn sie zu Hause stattfindet. Für eigene Sachen prüfen Sie die [Hausratversicherung](page:household). Laut Behördenportal ist die Haftpflicht für Hundehalter in den meisten Kantonen obligatorisch. Prüfen Sie die Regeln am Wohnort und ob die Halterin oder der Halter vom Vertrag erfasst wird. [ch.ch – Privathaftpflichtversicherung](https://www.ch.ch/de/versicherungen/privathaftpflichtversicherung/).
+
 ## 5 oder 10 Millionen Franken Deckungssumme?
 Die Deckungssumme ist der maximale Betrag, bis zu dem ein Versicherer im Rahmen der Police für versicherte Ansprüche leistet.
 Warum sind diese Beträge so hoch?

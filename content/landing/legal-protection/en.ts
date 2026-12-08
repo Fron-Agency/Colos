@@ -1,7 +1,6 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (en-CH) of DE-05 « rechtsschutzversicherung vergleich ». Not published until reviewed.
 const body: LandingBody = {
   h1: 'Compare legal protection insurance: which disputes do you want to cover?',
   intro: md(`
@@ -40,6 +39,7 @@ In Switzerland, legal protection insurance is often offered by area of life.
 | Private legal protection | Housing, work, consumer contracts, certain insurance disputes |
 | Traffic legal protection | Road accidents, certain vehicle disputes and traffic proceedings |
 | Combined legal protection | Combination of private and traffic legal protection |
+| Dispute arising from self-employment | Review separate business legal protection and check the insured capacity. |
 ### Private legal protection
 Private legal protection covers legal questions in your private life.
 These can include, for example, conflicts with your employer, landlord or contractual partners.
@@ -121,6 +121,10 @@ When switching, waiting periods and rules on previous insurance can be important
 A seamless switch can offer advantages under certain contract conditions. This must be checked for the specific offer.
 **Do not cancel your existing insurance before you understand the conditions of the new cover.**
 > Have my existing legal protection reviewed
+
+## Report a dispute and check how to appoint a lawyer
+For a tenancy dispute, keep the lease, notices, delivery dates and correspondence. The Swiss government portal [ch.ch explains tenancy conciliation](https://www.ch.ch/fr/logement/location-d-un-logement/bruit--defauts-du-logement--loyer/) in French. A request for cover does not automatically stop a procedural deadline. If a deadline is close, seek qualified advice promptly.
+[Article 167 of the Swiss Insurance Supervision Ordinance](https://www.fedlex.admin.ch/eli/cc/2005/735/en#art_167) provides for a choice of qualified representative where one is required for judicial or administrative proceedings or a conflict of interest arises. Before appointing them, confirm the mandate and fees the policy will pay. For damages claimed against you, check [private liability insurance](page:liability). For your business contracts as a self-employed person, check [commercial legal protection](page:business-legal).
 `),
   form: {
     id: 'legal-protection-request',

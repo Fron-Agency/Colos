@@ -40,6 +40,7 @@ In der Schweiz werden Rechtsschutzversicherungen häufig nach Lebensbereichen an
 | Privatrechtsschutz | Wohnen, Arbeit, Konsumentenverträge, bestimmte Versicherungsstreitigkeiten |
 | Verkehrsrechtsschutz | Verkehrsunfälle, bestimmte Fahrzeugstreitigkeiten und Verkehrsverfahren |
 | Kombinierter Rechtsschutz | Verbindung von Privat- und Verkehrsrechtsschutz |
+| Streit aus selbstständiger Tätigkeit | Separaten Betriebsrechtsschutz prüfen und klären, in welcher Eigenschaft die Person versichert ist. |
 ### Privatrechtsschutz
 Der Privatrechtsschutz betrifft rechtliche Fragen aus Ihrem privaten Alltag.
 Dazu können beispielsweise Konflikte mit dem Arbeitgeber, dem Vermieter oder Vertragspartnern gehören.
@@ -124,6 +125,10 @@ Beim Wechsel können Wartefristen und Regelungen zur Vorversicherung wichtig sei
 Ein nahtloser Wechsel kann unter bestimmten Vertragsbedingungen Vorteile bieten. Das muss für das konkrete Angebot geprüft werden.
 **Kündigen Sie Ihre bestehende Versicherung nicht, bevor Sie die Bedingungen des neuen Schutzes verstanden haben.**
 > Bestehenden Rechtsschutz prüfen lassen
+
+## Einen Fall melden und die Vertretung klären
+Bewahren Sie bei einem Mietstreit Vertrag, Mitteilungen, Zustellungsdatum und Korrespondenz auf. Das [Behördenportal ch.ch erläutert die Schlichtung bei Mietstreitigkeiten](https://www.ch.ch/fr/logement/location-d-un-logement/bruit--defauts-du-logement--loyer/) auf Französisch. Eine Deckungsanfrage hemmt Verfahrensfristen nicht automatisch. Fragen Sie bei einer dringenden Frist unverzüglich eine qualifizierte Fachperson.
+[Art. 167 der Aufsichtsverordnung](https://www.fedlex.admin.ch/eli/cc/2005/735/de#art_167) verlangt die Wahlmöglichkeit für eine qualifizierte Vertretung, wenn diese für ein Gerichts- oder Verwaltungsverfahren nötig ist oder ein Interessenkonflikt besteht. Lassen Sie vor der Beauftragung Vergütung und Umfang der Kostengutsprache bestätigen. Geht es um eine Schadenersatzforderung gegen Sie, prüfen Sie die [Privathaftpflicht](page:liability). Für geschäftliche Verträge als selbständig erwerbende Person prüfen Sie den [Betriebsrechtsschutz](page:business-legal).
 `),
   form: {
     id: 'rechtsschutz-anfrage',

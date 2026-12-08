@@ -28,6 +28,7 @@ import bCarQuoteIt from './car-quote/it'
 import bCarDe from './car/de'
 import bCarEn from './car/en'
 import bCarFr from './car/fr'
+import bCarIt from './car/it'
 import bColosJuniorDe from './colos-junior/de'
 import bColosJuniorEn from './colos-junior/en'
 import bColosJuniorFr from './colos-junior/fr'
@@ -63,6 +64,7 @@ import bHospitalCashIt from './hospital-cash/it'
 import bHouseholdDe from './household/de'
 import bHouseholdEn from './household/en'
 import bHouseholdFr from './household/fr'
+import bHouseholdIt from './household/it'
 import bIncomeProtectionDe from './income-protection/de'
 import bIncomeProtectionEn from './income-protection/en'
 import bIncomeProtectionFr from './income-protection/fr'
@@ -78,6 +80,7 @@ import bLausanneIt from './lausanne/it'
 import bLegalProtectionDe from './legal-protection/de'
 import bLegalProtectionEn from './legal-protection/en'
 import bLegalProtectionFr from './legal-protection/fr'
+import bLegalProtectionIt from './legal-protection/it'
 import bLiabilityDe from './liability/de'
 import bLiabilityEn from './liability/en'
 import bLiabilityFr from './liability/fr'
@@ -85,6 +88,7 @@ import bLiabilityIt from './liability/it'
 import bLifeDe from './life/de'
 import bLifeEn from './life/en'
 import bLifeFr from './life/fr'
+import bLifeIt from './life/it'
 import bModelsDe from './models/de'
 import bModelsEn from './models/en'
 import bModelsFr from './models/fr'
@@ -199,6 +203,7 @@ export const bodies: Record<string, LandingBody> = {
   'car/en': bCarEn,
   'car/fr': bCarFr,
   'colos-junior/de': bColosJuniorDe,
+  'car/it': bCarIt,
   'colos-junior/en': bColosJuniorEn,
   'colos-junior/fr': bColosJuniorFr,
   'colos-junior/it': bColosJuniorIt,
@@ -234,6 +239,7 @@ export const bodies: Record<string, LandingBody> = {
   'household/en': bHouseholdEn,
   'household/fr': bHouseholdFr,
   'income-protection/de': bIncomeProtectionDe,
+  'household/it': bHouseholdIt,
   'income-protection/en': bIncomeProtectionEn,
   'income-protection/fr': bIncomeProtectionFr,
   'income-protection/it': bIncomeProtectionIt,
@@ -248,6 +254,7 @@ export const bodies: Record<string, LandingBody> = {
   'legal-protection/de': bLegalProtectionDe,
   'legal-protection/en': bLegalProtectionEn,
   'legal-protection/fr': bLegalProtectionFr,
+  'legal-protection/it': bLegalProtectionIt,
   'liability/de': bLiabilityDe,
   'liability/en': bLiabilityEn,
   'liability/fr': bLiabilityFr,
@@ -255,6 +262,7 @@ export const bodies: Record<string, LandingBody> = {
   'life/de': bLifeDe,
   'life/en': bLifeEn,
   'life/fr': bLifeFr,
+  'life/it': bLifeIt,
   'models/de': bModelsDe,
   'models/en': bModelsEn,
   'models/fr': bModelsFr,

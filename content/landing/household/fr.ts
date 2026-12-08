@@ -112,6 +112,11 @@ Examinez d'abord votre contrat actuel.
 Il est parfois aussi possible d'adapter l'assurance existante sans changer d'assureur.
 Ne résiliez donc pas de manière précipitée.
 > Changer d'assurance ménage – examiner les possibilités
+
+## Estimer le mobilier, puis vérifier le canton
+Passez pièce par pièce, jusqu’à la cave et au dépôt. Additionnez les valeurs de remplacement selon la police et vérifiez les biens professionnels à domicile séparément. Conservez photos et justificatifs hors du formulaire public.
+Dans un exemple fictif, CHF 60 000 assurés pour CHF 80 000 de biens peuvent donner CHF 9 000 sur CHF 12 000 de dommages reconnus si la réduction est proportionnelle, avant franchise et limites. Demandez si le contrat renonce à cette réduction dans certains cas.
+Dans les cantons où une protection du mobilier est obligatoire, vérifiez les risques et l’adresse couverte. L’[ECA Vaud](https://www.eca-vaud.ch/assurances/assurance-mobilier-menage/) et la [NSV Nidwald](https://www.sichere-sache.ch/de/versichern/hausrat) expliquent leurs régimes. Un dégât touchant les installations fixes relève d’un examen de l’[assurance bâtiment](page:building). La [garantie de loyer](page:rental-guarantee) répond au besoin distinct de fournir une sûreté au bailleur.
 `),
   form: {
     id: 'demande-assurance-menage',
@@ -146,8 +151,8 @@ Une bonne assurance devrait couvrir les risques pertinents pour vous, avoir une 
 Comparez donc le prix et les prestations ensemble.
 ### L'assurance ménage est-elle obligatoire en Suisse ?
 Dans la plupart des cantons, elle est facultative.
-Des exceptions existent dans les cantons de Vaud, Nidwald, Fribourg et Jura. L'assurance contre l'incendie et les dommages naturels pour le mobilier y est obligatoire.
-Dans les cantons de Vaud et de Nidwald, cette couverture passe par l'assurance cantonale compétente. À Fribourg et dans le Jura, le choix de l'assureur est en principe libre.
+Vaud, Nidwald, Fribourg et Jura prévoient des obligations cantonales liées au mobilier.
+À Vaud et à Nidwald, la couverture obligatoire contre l’incendie et les éléments naturels relève de l’assureur cantonal. À Fribourg et dans le Jura, confirmez les risques visés et les modalités locales.
 Les couvertures complémentaires sont à distinguer de cette obligation.
 ### Quelle est la différence entre assurance ménage et assurance bâtiment ?
 L'assurance ménage concerne vos biens mobiliers, comme les meubles et les vêtements.

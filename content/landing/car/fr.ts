@@ -1,7 +1,7 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (fr-CH) of DE-02 « autoversicherung vergleich ». Not published until reviewed.
+// Editorial translation (fr-CH) of DE-02 « autoversicherung vergleich ».
 const body: LandingBody = {
   h1: 'Comparer les assurances voiture : quelle couverture pour votre véhicule ?',
   intro: md(`
@@ -12,17 +12,8 @@ COLOS SA vous aide à examiner votre situation actuelle et à discuter des possi
 ~ Vous nous envoyez votre demande. Un conseiller vous contacte pour discuter des prochaines étapes. Aucune comparaison automatique de prix n'est effectuée.
 `),
   sections: sections(`
-## Que souhaitez-vous améliorer dans votre assurance voiture ?
-L'une de ces situations vous concerne peut-être :
-### Ma prime d'assurance est trop élevée.
-Vous souhaitez vérifier si votre couverture actuelle correspond encore à vos besoins ou si d'autres possibilités entrent en ligne de compte.
-### J'ai acheté une voiture neuve ou d'occasion.
-Vous avez besoin d'une assurance et voulez savoir si la RC seule, la casco partielle ou la casco complète est le bon choix.
-### Je souhaite changer d'assurance voiture.
-Vous avez déjà un contrat et voulez examiner les conditions, les délais de résiliation et les alternatives. Consultez aussi notre guide [Changer d'assurance voiture](page:switch-car).
-### J'hésite au sujet de l'assurance casco.
-Vous voulez éviter de payer des couvertures complémentaires inutiles, sans pour autant assumer vous-même des risques importants.
-Vous vous reconnaissez dans l'une de ces situations ? Vous pouvez transmettre directement votre demande à COLOS.
+## Préparer votre comparaison
+Pour une nouvelle voiture, notez le modèle, la date de mise en circulation et le financement. Si vous changez d’assureur, relevez la prime, le niveau de couverture et l’échéance du contrat actuel. Notre [guide de changement d’assurance voiture](page:switch-car) explique les démarches séparément.
 > Commencer ma demande d'assurance
 
 ## RC, casco partielle ou casco complète : quelle différence ?
@@ -46,6 +37,17 @@ Les dommages à votre propre véhicule peuvent ainsi être assurés même lorsqu
 Pour une voiture neuve, de valeur ou en leasing, cette couverture peut être particulièrement pertinente.
 Qu'elle soit financièrement intéressante dépend toutefois de la valeur du véhicule, de la prime et de votre risque personnel.
 > Discuter de la couverture adaptée
+
+## Comparer une voiture privée sur des données identiques
+| Garantie | Exemple et point à confirmer |
+| Responsabilité civile automobile | Collision avec un autre véhicule : vérifiez les dommages aux tiers couverts et les règles concernant les conducteurs. |
+| Casco partielle | Grêle ou vol : vérifiez les événements énumérés, la franchise et la prise en charge du vitrage. |
+| Casco collision | Manœuvre causant un dommage à votre voiture : vérifiez la qualification de la collision et la franchise. |
+| Options | Dommage de parcage, dépannage ou voiture de remplacement : vérifiez les conditions, la durée et les limites. |
+
+L’article 63 de la loi sur la circulation routière exige une assurance RC avant la mise en circulation sur la voie publique. Demandez à l’assureur l’attestation nécessaire à l’immatriculation, puis confirmez la date de couverture et les documents demandés par le service cantonal. La casco est une décision distincte, sauf engagement contractuel tel qu’un leasing. [Fedlex – Loi sur la circulation routière, art. 63](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/fr).
+Pour deux couvertures fictives identiques, comparez CHF 900 de prime annuelle et CHF 1’000 de franchise collision à CHF 1’050 de prime et CHF 500 de franchise. Sans sinistre, la première coûte CHF 150 de moins. Après une collision admissible dont le coût dépasse les deux franchises, prime et franchise ensemble s’élèvent à CHF 1’900 dans le premier cas et CHF 1’550 dans le second. Ce scénario ne constitue pas un tarif.
+Pour un véhicule électrique, demandez le traitement de la batterie embarquée, du câble et du dépannage si vous ne pouvez plus rouler. Pour le dommage total, comparez la valeur vénale et le calcul d’une majoration éventuelle. Vérifiez les exigences du leasing et demandez qui reçoit l’indemnité. Indiquez le kilométrage, les conducteurs habituels et les trajets professionnels. Le périmètre d’une [flotte d’entreprise](page:motor-fleet) ou d’une [moto](page:motorcycle) est différent.
 
 ## Comparer les assurances voiture : à quoi faire attention côté prix
 Deux offres avec des primes annuelles différentes ne peuvent pas être comparées utilement sans examiner aussi les prestations.
@@ -108,7 +110,7 @@ Un conseiller peut clarifier avec vous les informations nécessaires à l'examen
 Si nécessaire, les données du véhicule, une police existante ou certaines conditions d'assurance peuvent être utiles.
 ### Discutez des prochaines étapes
 Vous pouvez poser vos questions sur les couvertures, les franchises et les solutions d'assurance disponibles.
-Une demande via cette page ne constitue pas encore une souscription.
+Pour une demande ciblée, consultez aussi le [devis d’assurance auto](page:car-quote). Une demande ne conclut pas de contrat.
 > Demander une assurance voiture maintenant
 `),
   form: {
@@ -135,9 +137,6 @@ Une demande via cette page ne constitue pas encore une souscription.
 ### Combien coûte une assurance voiture en Suisse ?
 La prime annuelle dépend notamment du véhicule, du profil du conducteur, du domicile, de la couverture choisie et de la franchise.
 Une offre pertinente doit tenir compte de ces facteurs. Un prix forfaitaire ne peut donc pas servir d'offre personnelle.
-### Quelle est l'assurance voiture la moins chère ?
-Cela dépend de votre véhicule et des prestations souhaitées.
-La prime la plus basse ne signifie pas forcément la protection la plus avantageuse en cas de sinistre. Comparez aussi la franchise, les indemnisations et les exclusions.
 ### La casco complète est-elle obligatoire en cas de leasing ?
 La loi n'impose pas de manière générale la casco complète.
 De nombreux contrats de leasing exigent toutefois une couverture casco complète. Vérifiez les conditions de votre contrat de leasing avant de choisir une assurance.
@@ -145,10 +144,6 @@ De nombreux contrats de leasing exigent toutefois une couverture casco complète
 On ne peut pas en décider uniquement sur la base de l'âge du véhicule.
 Ce qui compte, c'est la valeur actuelle du véhicule, le coût de la casco complète et votre capacité à financer vous-même des réparations ou un dommage total.
 Une comparaison individuelle est donc plus judicieuse qu'une règle fixe liée à l'âge.
-### Que choisir : casco partielle ou casco complète ?
-La casco partielle couvre certains dommages à votre propre véhicule, par exemple dus au vol ou aux événements naturels, selon le contrat.
-La casco complète ajoute généralement les dommages de collision que vous causez vous-même.
-La variante la plus judicieuse dépend du véhicule et de votre risque.
 ### La casco partielle couvre-t-elle un dommage de parcage ?
 Tous les dommages de parcage ne sont pas automatiquement couverts par la casco partielle.
 Pour des dommages causés par des véhicules inconnus, une couverture dommages de parcage complémentaire peut être pertinente. La couverture exacte doit être vérifiée dans la police.
@@ -156,18 +151,9 @@ Pour des dommages causés par des véhicules inconnus, une couverture dommages d
 Non, pas sans autre.
 Un changement est par exemple possible à l'échéance ordinaire du contrat ou, sous certaines conditions, lors d'un changement de véhicule, d'une modification de prime ou après un sinistre assuré.
 Les conditions contractuelles et délais de résiliation applicables doivent être respectés.
-### Comment rendre mon assurance voiture moins chère ?
-Les pistes possibles sont une franchise adaptée, le réexamen de la couverture casco et la suppression de couvertures complémentaires inutiles.
-Ne réduisez toutefois pas seulement la prime : tenez aussi compte des risques qui restent à votre charge.
-### Puis-je assurer une voiture sans casco complète ?
-Oui. Pour un véhicule régulièrement immatriculé, c'est en principe l'assurance responsabilité civile pour véhicules à moteur qui est exigée par la loi.
-Qu'une assurance casco soit nécessaire ou utile en plus dépend notamment de votre véhicule et d'éventuelles obligations contractuelles.
 ### Quelles informations faut-il pour une offre d'assurance voiture ?
 Une offre concrète nécessite généralement des informations sur le véhicule, le détenteur, l'utilisation et la couverture souhaitée.
 Pour votre première demande à COLOS, vous n'avez pas besoin de réunir toutes ces informations. Décrivez d'abord votre demande dans le formulaire.
-### Puis-je faire examiner mon assurance voiture actuelle ?
-Vous pouvez contacter COLOS pour discuter de votre couverture actuelle et d'alternatives possibles.
-Si vous avez déjà une police ou une offre, mentionnez-le dans votre demande. L'équipe pourra ensuite vous indiquer les documents utiles.
 ### La demande auprès de COLOS est-elle payante ?
 Le formulaire vous permet d'abord de prendre contact. Si des prestations ultérieures entraînent des frais, ou comment une intermédiation est rémunérée, cela doit être clarifié de manière transparente avant tout mandat.
 L'envoi de la demande ne constitue pas une souscription.

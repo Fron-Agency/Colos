@@ -56,6 +56,12 @@ For tenant damage, also look out for special deductibles and cover limits.
 ### Keep records for rental damage
 Keep your move-in report and dated photos. If the landlord asks for compensation, request a description of the damage and an itemised statement. Send them to your insurer as required by the policy and ask what other records are needed. Separate ordinary wear, repair costs and residual value when reviewing the claim.
 
+### Test the policy against a cracked basin in a rented flat
+Article 267 of the Swiss Code of Obligations requires a tenant to return the property in the condition left by use in accordance with the tenancy. If an object falls and cracks the basin, compare the initial inspection record, photographs and the account of what happened. Ask the landlord for an itemised claim that distinguishes the damage, age, repair and replacement. Send the facts and estimate to the insurer before promising a payment. Normal wear, calculation of the claim and payment under the policy are separate matters. [Fedlex – Code of Obligations, Articles 267 and 267a, in French](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr).
+
+### Choose the contract based on what caused the damage
+For an incident in private life, establish who may be responsible and who is seeking compensation. Paid work can require [business and professional liability insurance](page:business-liability), even when performed at home. Consider [household contents insurance](page:household) for your own belongings. The federal information portal identifies compulsory liability insurance for dog owners in most cantons. Check the rules where you live and whether the owner or keeper is insured under the contract. [ch.ch – Personal liability insurance](https://www.ch.ch/en/insurance/personal-liability-insurance/).
+
 ## CHF 5 or 10 million sum insured?
 The sum insured is the maximum amount up to which an insurer pays for insured claims under the policy.
 Why are these amounts so high?
@@ -165,24 +171,12 @@ With this information, a comparison can be prepared more precisely.
 In principle, there is no general legal obligation for all private individuals.
 Special requirements apply in certain situations, for example for dog ownership in some cantons.
 In addition, many landlords ask for proof of insurance.
-### Do I need personal liability insurance as a tenant?
-It is generally voluntary, but very useful.
-It can protect you from the financial consequences if you cause damage to your rented flat for which you are liable.
 ### Does personal liability pay if my child breaks something?
 That depends on the child’s age, the liability situation and the policy conditions.
 Various products also include benefits for certain damage caused by children, even where there is no legal liability.
 ### Is my dog co-insured?
 Damage caused to third parties by ordinary pets is included in many personal liability policies.
 Still check the conditions and the cantonal rules on keeping dogs.
-### What happens if I damage a friend’s phone?
-If you are legally responsible for the damage, personal liability insurance may apply.
-Special restrictions can apply to entrusted or borrowed items.
-### Is a lost flat key insured?
-Certain costs may be covered by personal liability insurance, such as justified claims related to replacing a locking system.
-Cover depends on the contract conditions.
-### Is a CHF 5 million sum insured enough?
-For many everyday situations, this is a high sum insured.
-Whether it is enough for your needs depends on your risks and personal circumstances. Also compare the cost of higher cover.
 ### Does personal liability pay for damage to my own car?
 No, not as normal personal liability cover.
 For your own car, motor vehicle insurance is relevant.
@@ -196,9 +190,6 @@ Damage between people insured under the same policy is generally not covered lik
 Special benefits may differ depending on the contract.
 ### Does a new policy cover damage that has already occurred?
 A newly taken-out policy generally offers no retroactive protection for damage that occurred before cover began.
-### Can I request a personal liability quote from COLOS?
-Yes, you can send COLOS a contact request to discuss your insurance needs and the next steps.
-Additional information may be needed for a specific quote.
 `),
   },
   closing: section(`

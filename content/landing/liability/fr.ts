@@ -8,24 +8,13 @@ const body: LandingBody = {
 Un bref moment d’inattention peut coûter cher.
 Vous renversez du café sur l’ordinateur portable d’un ami. À vélo, vous blessez quelqu’un. Ou, lors d’un déménagement, vous abîmez le sol de votre logement loué.
 Une assurance responsabilité civile privée peut vous protéger contre des demandes de dommages-intérêts élevées. Elle paie les prétentions justifiées dans le cadre de la police et aide aussi à repousser les prétentions injustifiées.
-Mais quelle assurance vous convient ? Une somme d’assurance de 5 millions de francs suffit-elle ? Vos enfants sont-ils coassurés ? Et combien coûte cette protection ?
-**Ne comparez pas seulement le prix. Vérifiez ce qui pourrait réellement arriver dans votre quotidien.**
 COLOS SA vous aide à clarifier vos besoins d’assurance et à discuter des offres possibles.
 > Faire vérifier ma responsabilité civile
 ~ Vous envoyez une demande de contact. Il n’y a pas de comparaison tarifaire automatique ni de conclusion d’assurance.
 `),
   sections: sections(`
 ## Où souhaitez-vous être protégé ?
-### Dans mon logement loué
-Un objet lourd endommage le lavabo. En déplaçant un meuble, vous rayez profondément le parquet.
-Pour de tels dommages, vous pouvez être responsable envers le bailleur.
-Une assurance responsabilité civile privée adaptée peut prendre en charge les prétentions justifiées.
-### Au quotidien avec des enfants ou des animaux
-Votre enfant endommage le bien d’autrui en jouant. Votre chien blesse une autre personne.
-Selon la situation et les conditions du contrat, votre assurance responsabilité civile privée peut intervenir.
-### En déplacement ou en faisant du sport
-Vous provoquez un accident à vélo ou endommagez par mégarde un objet appartenant à quelqu’un d’autre.
-Des prétentions en responsabilité civile peuvent aussi naître en dehors de votre logement.
+Dans un logement loué, un objet peut fendre le lavabo ou un meuble rayer le parquet. Au quotidien, un enfant peut abîmer le bien d’autrui ou un chien blesser quelqu’un. Un accident à vélo peut aussi entraîner une prétention. Comparez la responsabilité et les conditions de la police pour chaque situation.
 > Demander une couverture RC adaptée
 
 ## Que paie une assurance responsabilité civile privée ?
@@ -55,6 +44,12 @@ Pour les dommages locatifs, faites aussi attention aux franchises particulières
 
 ### Préparer les pièces en cas de dommage locatif
 Conservez l’état des lieux d’entrée et les photos datées. Si le bailleur réclame une indemnité, demandez un descriptif du dommage et un décompte détaillé. Transmettez ces éléments à votre assureur selon les modalités de déclaration de la police et demandez-lui quelles pièces supplémentaires sont nécessaires. Pour une estimation, distinguez l’usure constatée, le coût de remise en état et la valeur résiduelle.
+
+### Tester la couverture sur le lavabo d’un logement loué
+L’article 267 du Code des obligations demande de restituer le logement dans l’état qui résulte d’un usage conforme au bail. Si un objet tombe et fend le lavabo, comparez l’état des lieux d’entrée, les photos et le récit de l’événement. Demandez au bailleur un décompte séparant dommage, âge de l’installation, réparation possible et remplacement. En cas de prétention, transmettez les faits et le devis à l’assureur avant de promettre un montant. L’usure normale, le calcul de la prétention et l’indemnité prévue par la police sont des questions distinctes. [Fedlex – Code des obligations, art. 267 et 267a](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr).
+
+### Choisir le contrat selon l’origine du dommage
+Pour une activité privée, commencez par identifier la personne responsable et le tiers qui demande réparation. Une mission rémunérée peut nécessiter la [RC entreprise et professionnelle](page:business-liability), même si elle est exercée à domicile. Comparez aussi la couverture de vos propres biens avec l’[assurance ménage](page:household). Pour les chiens, le portail fédéral indique une obligation dans la plupart des cantons. Vérifiez les règles de votre lieu de domicile et la couverture du détenteur déclaré. [ch.ch – Responsabilité civile privée](https://www.ch.ch/fr/assurances/assurance-responsabilite-civile-privee--rc-/).
 
 ## Somme d’assurance de 5 ou 10 millions de francs ?
 La somme d’assurance est le montant maximal jusqu’auquel un assureur intervient, dans le cadre de la police, pour des prétentions assurées.
@@ -165,28 +160,12 @@ Avec ces informations, une comparaison peut être préparée de façon plus cibl
 Il n’existe en principe pas d’obligation légale générale pour tous les particuliers.
 Des exigences particulières s’appliquent dans certaines situations, par exemple pour la détention de chiens dans certains cantons.
 En outre, de nombreux bailleurs demandent une attestation d’assurance.
-### Ai-je besoin d’une responsabilité civile privée en tant que locataire ?
-Elle est en principe facultative, mais très utile.
-Elle peut vous protéger des conséquences financières si vous causez à votre logement loué un dommage dont vous êtes responsable.
 ### La responsabilité civile paie-t-elle si mon enfant casse quelque chose ?
 Cela dépend de l’âge de l’enfant, de la situation de responsabilité et des conditions d’assurance.
 Plusieurs produits prévoient aussi des prestations pour certains dommages causés par des enfants, même en l’absence de responsabilité juridique.
 ### Mon chien est-il coassuré ?
 Les dommages causés à des tiers par des animaux domestiques usuels sont inclus dans de nombreuses assurances responsabilité civile privée.
 Vérifiez néanmoins les conditions et les règles cantonales relatives à la détention de chiens.
-### Que se passe-t-il si j’endommage le téléphone d’un ami ?
-Si vous êtes juridiquement responsable du dommage, l’assurance responsabilité civile privée peut intervenir.
-Des restrictions particulières peuvent s’appliquer aux objets confiés ou empruntés.
-### Une clé de logement perdue est-elle assurée ?
-Certains frais peuvent être couverts par la responsabilité civile privée, par exemple des prétentions justifiées liées au remplacement d’un système de fermeture.
-La couverture dépend des conditions du contrat.
-### Une somme d’assurance de 5 millions de francs suffit-elle ?
-Pour de nombreuses situations du quotidien, c’est une somme d’assurance élevée.
-Qu’elle suffise à vos besoins dépend toutefois de vos risques et de votre situation personnelle. Comparez aussi le coût d’une couverture plus élevée.
-### La responsabilité civile privée paie-t-elle un dommage à ma propre voiture ?
-Non, pas dans le cadre d’une couverture RC privée ordinaire.
-Pour votre propre voiture, c’est l’assurance véhicule à moteur qui est pertinente.
-Vous trouverez plus d’informations sur notre page consacrée à l’[assurance voiture](page:car).
 ### Puis-je changer d’assurance responsabilité civile privée à tout moment ?
 Pas forcément.
 La durée du contrat, les délais de résiliation et, le cas échéant, des droits de résiliation particuliers s’appliquent.
@@ -196,9 +175,6 @@ Les dommages entre personnes assurées par la même police ne sont en principe p
 Des prestations particulières peuvent différer selon le contrat.
 ### Une nouvelle police couvre-t-elle un dommage déjà survenu ?
 Une police nouvellement conclue n’offre en principe pas de protection rétroactive pour des dommages survenus avant le début de l’assurance.
-### Puis-je demander une offre de responsabilité civile privée auprès de COLOS ?
-Oui, vous pouvez envoyer une demande de contact à COLOS pour discuter de vos besoins d’assurance et des prochaines étapes.
-Des informations supplémentaires peuvent être nécessaires pour une offre concrète.
 `),
   },
   closing: section(`

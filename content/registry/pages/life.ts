@@ -20,13 +20,13 @@ export const page: PageDefinition = {
   locales: {
     fr: {
       path: "/services/assurance-vie",
-      title: "Comparer les assurances vie en Suisse",
+      title: "Assurance vie et décès en Suisse",
       description: "Évaluez le capital nécessaire à vos proches et les différences entre protection décès et épargne à long terme.",
       status: "published",
       origin: "translation",
       translationReview: "legacy",
       document: "DE-03",
-      pendingBody: "life/fr",
+      body: "life/fr",
       aliases: [
         "/assurances/assurance-vie"
       ],
@@ -34,8 +34,8 @@ export const page: PageDefinition = {
     },
     de: {
       path: "/de/lebensversicherung",
-      title: "Lebensversicherung vergleichen Schweiz | COLOS",
-      description: "Lebensversicherung in der Schweiz vergleichen: Risikoschutz, Todesfallsumme, Säule 3a und 3b. Lassen Sie Ihre Möglichkeiten prüfen.",
+      title: "Lebensversicherung und Todesfallschutz | COLOS",
+      description: "Vergleichen Sie Lebensversicherungen in der Schweiz nach Todesfallkapital, Laufzeit, Begünstigung und Bedingungen.",
       status: "published",
       origin: "source",
       translationReview: "legacy",
@@ -48,13 +48,13 @@ export const page: PageDefinition = {
     },
     en: {
       path: "/en/life-insurance",
-      title: "Compare Swiss life insurance",
+      title: "Life and death benefit insurance in Switzerland",
       description: "Review the benefit your family would need, the length of cover and the costs of combining protection and savings.",
       status: "published",
       origin: "translation",
       translationReview: "legacy",
       document: "DE-03",
-      pendingBody: "life/en",
+      body: "life/en",
       aliases: [
         "/en/insurance/life-insurance"
       ],
@@ -62,12 +62,13 @@ export const page: PageDefinition = {
     },
     it: {
       path: "/it/assicurazione-vita",
-      title: "Confrontare le assicurazioni vita in Svizzera",
+      title: "Assicurazione vita e decesso in Svizzera",
       description: "Valuti il capitale necessario ai Suoi cari e le differenze tra protezione in caso di decesso e risparmio a lungo termine.",
       status: "published",
       origin: "translation",
       translationReview: "ai",
       document: "DE-03",
+      body: "life/it",
       updated: "2026-12-03",
       label: "Vita e previdenza"
     }
