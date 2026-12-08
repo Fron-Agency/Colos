@@ -88,6 +88,7 @@ import bLiabilityIt from './liability/it'
 import bLifeDe from './life/de'
 import bLifeEn from './life/en'
 import bLifeFr from './life/fr'
+import bLifeIt from './life/it'
 import bModelsDe from './models/de'
 import bModelsEn from './models/en'
 import bModelsFr from './models/fr'
@@ -261,6 +262,7 @@ export const bodies: Record<string, LandingBody> = {
   'life/de': bLifeDe,
   'life/en': bLifeEn,
   'life/fr': bLifeFr,
+  'life/it': bLifeIt,
   'models/de': bModelsDe,
   'models/en': bModelsEn,
   'models/fr': bModelsFr,

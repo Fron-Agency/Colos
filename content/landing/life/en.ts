@@ -1,9 +1,8 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (en-CH) of DE-03 « lebensversicherung vergleich ». Not published until reviewed.
 const body: LandingBody = {
-  h1: 'Compare life insurance: what protection do you really need?',
+  h1: 'Life and death benefit insurance in Switzerland',
   intro: md(`
 What would happen financially if your income suddenly stopped or your family had to manage without you?
 Life insurance can help cover financial risks. But not every policy serves the same purpose. Some protect your loved ones in the event of death; others combine risk protection with long-term saving.
@@ -36,6 +35,7 @@ When comparing life insurance, you will come across different types of product.
 | Term life insurance | Financial protection in the event of an insured death | Sum insured, term, premium |
 | Endowment (mixed) life insurance | Risk protection combined with building capital | Costs, guarantees, surrender value |
 | Unit-linked life insurance | Risk protection with investment-linked capital growth | Investment risks, fees, possible losses |
+| Decreasing term cover | Cover a financial need that reduces over time | Amount still insured at each scheduled date |
 ### Term life insurance
 With pure term life cover, you pay for the agreed protection.
 If you are alive when the contract ends, pure term cover normally pays out no savings.
@@ -87,18 +87,14 @@ Additional life insurance should therefore not be considered in isolation.
 There is no sum insured that is right for every household.
 If you are unsure which protection suits your situation, you can send your questions to COLOS using the form.
 
-## Life insurance in pillar 3a or 3b?
-In Switzerland, certain life insurance products can be offered within tied pension provision (pillar 3a) or free pension provision (pillar 3b).
-### Pillar 3a — tied pension provision
-Pillar 3a offers tax advantages under certain legal conditions.
-In return, rules apply to contributions, beneficiaries and capital withdrawal.
-Not everyone can pay into pillar 3a or deduct contributions from their taxes.
-### Pillar 3b — free pension provision
-Pillar 3b generally offers more flexibility. The tax treatment, however, depends on the specific solution and your personal situation.
-### Which is the better choice?
-That depends among other things on whether your main goal is death cover, long-term retirement saving or a combination of both.
-Especially with long-term insurance contracts, you should understand the conditions for later changes or early termination.
-> Discuss pillar 3a and 3b
+### An illustrative death benefit calculation
+If the remaining need is CHF 30,000 a year for five years plus CHF 20,000 in one-off expenses, the gross need is CHF 170,000. Subtracting CHF 50,000 of genuinely available resources leaves CHF 120,000. This is an example, never a recommended amount. Ask the pension fund to confirm existing entitlements for each dependant. [FSIO – Occupational pension survivor benefits (French)](https://www.bsv.admin.ch/fr/prevoyance-survivants-prevoyance-professionnelle)
+
+## Check the beneficiary clause and the policy framework
+Ask who receives the benefit, in what order and in what proportions. Confirm what happens if a beneficiary dies first or if the policy is pledged, and review the clause after family changes. The designation must comply with the framework that governs the policy. [Pillar 3a](page:pillar-3a) has specific rules, including for beneficiaries. [Free provision under pillar 3b](page:pillar-3b) also includes arrangements outside insurance. For income lost while you are alive, review [loss-of-earning-capacity cover](page:income-protection). To coordinate pensions and spending after employment, see [retirement planning](page:retirement-planning).
+
+For policies with a savings component, request surrender values at the dates that matter to you. Separate written guarantees from projections. [FINMA – Individual life insurance](https://www.finma.ch/en/supervision/insurers/sector-specific-tools/individual-life-insurance/)
+
 
 ## Existing life insurance: keep, adjust or switch?
 Not every existing policy needs to be replaced.

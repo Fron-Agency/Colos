@@ -3,7 +3,7 @@ import { faq, md, section, sections } from '../md'
 
 // Source: DE-03 « lebensversicherung vergleich » (supplied editorial document, de-CH).
 const body: LandingBody = {
-  h1: 'Lebensversicherung vergleichen: Welche Absicherung brauchen Sie wirklich?',
+  h1: 'Lebensversicherung und Todesfallschutz in der Schweiz',
   intro: md(`
 Was würde finanziell passieren, wenn Ihr Einkommen plötzlich wegfällt oder Ihre Familie ohne Sie auskommen müsste?
 Eine Lebensversicherung kann helfen, finanzielle Risiken abzusichern. Doch nicht jede Police erfüllt denselben Zweck. Manche Versicherungen schützen Angehörige im Todesfall, andere kombinieren Risikoschutz mit langfristigem Sparen.
@@ -36,6 +36,7 @@ Beim Vergleich von Lebensversicherungen begegnen Ihnen unterschiedliche Produkta
 | Risikolebensversicherung | Finanzielle Absicherung bei versichertem Todesfall | Versicherungssumme, Laufzeit, Prämie |
 | Gemischte Lebensversicherung | Risikoschutz kombiniert mit Kapitalaufbau | Kosten, Garantien, Rückkaufswert |
 | Fondsgebundene Lebensversicherung | Risikoschutz mit anlageabhängigem Kapitalaufbau | Anlagerisiken, Gebühren, mögliche Verluste |
+| Todesfallversicherung mit sinkender Summe | Einen mit der Zeit abnehmenden Bedarf decken | Verbleibende Leistung zu den vereinbarten Stichtagen |
 ### Risikolebensversicherung
 Bei einer reinen Todesfall-Risikoversicherung bezahlen Sie für den vereinbarten Versicherungsschutz.
 Erleben Sie das Vertragsende, erfolgt bei einer reinen Todesfallversicherung normalerweise keine Auszahlung aus einem Sparguthaben.
@@ -88,21 +89,16 @@ Es gibt keine Versicherungssumme, die für jeden Haushalt richtig ist.
 Wenn Sie unsicher sind, welche Absicherung zu Ihrer Situation passt, können Sie Ihre Fragen über das Formular an COLOS richten.
 
 ### Beispiel für eine finanzielle Lücke
-Fiktives Beispiel: Betragen die laufenden Ausgaben nach einem Todesfall CHF 4’600 pro Monat und die bestätigten Mittel der Angehörigen CHF 2’800, fehlen monatlich CHF 1’800. Über zwei Jahre ergibt das CHF 43’200, ohne einmalige Kosten. Die Rechnung dient als Vorbereitung für das Gespräch über das Todesfallkapital. Prüfen Sie Begünstigte und bestehende Ansprüche separat. Der Betrag ist keine Empfehlung für die Versicherungssumme.
+Bei einem verbleibenden Bedarf von CHF 30 000 pro Jahr über fünf Jahre und CHF 20 000 einmaligen Ausgaben ergibt sich ein Gesamtbedarf von CHF 170 000. Sind CHF 50 000 tatsächlich verfügbar, bleiben CHF 120 000 offen. Das ist ein Rechenbeispiel und keine Empfehlung. Lassen Sie bestehende Ansprüche für jede begünstigte Person von der Vorsorgeeinrichtung bestätigen. [BSV – Hinterlassenenleistungen in der beruflichen Vorsorge](https://www.bsv.admin.ch/de/hinterlassenenvorsorge-beruflichen-vorsorge)
 
-## Lebensversicherung in der Säule 3a oder 3b?
-In der Schweiz können bestimmte Lebensversicherungsprodukte im Rahmen der gebundenen Vorsorge 3a oder der freien Vorsorge 3b angeboten werden.
-### Säule 3a — Gebundene Vorsorge
-Die Säule 3a bietet unter bestimmten gesetzlichen Voraussetzungen steuerliche Vorteile.
-Dafür gelten Vorschriften für Einzahlungen, Begünstigung und Kapitalbezug.
-Nicht jede Person kann Beiträge in die Säule 3a leisten oder diese steuerlich abziehen.
-Vergleichen Sie für die Säule 3a ein Konto, eine Wertschriftenlösung und eine Police mit Risikoschutz getrennt. Prüfen Sie den Zugang zum Kapital, die Kosten und die Folgen eines Beitragsunterbruchs. Abzüge und Kapitalbezug richten sich nach den gesetzlichen Voraussetzungen und Ihrer Situation. Prüfen Sie beim BSV die Limiten für das betreffende Jahr.
-### Säule 3b — Freie Vorsorge
-Die Säule 3b bietet grundsätzlich mehr Flexibilität. Die steuerliche Behandlung hängt jedoch von der konkreten Lösung und der persönlichen Situation ab.
-### Was ist die bessere Wahl?
-Das hängt unter anderem davon ab, ob Ihr Hauptziel Todesfallschutz, langfristige Vorsorge oder eine Kombination aus beidem ist.
-Besonders bei langfristigen Versicherungsverträgen sollten Sie die Bedingungen einer späteren Vertragsänderung oder vorzeitigen Auflösung verstehen.
-> Säule 3a und 3b besprechen
+## Begünstigung und Vertragsrahmen klären
+Fragen Sie nach, wer das Kapital in welcher Reihenfolge und zu welchen Anteilen erhält. Klären Sie, was beim Vorversterben eines Begünstigten oder bei einer Verpfändung der Police gilt. Überprüfen Sie die Klausel bei Veränderungen in der Familie. Die Begünstigung muss dem für die Police geltenden Rahmen entsprechen. Für die [Säule 3a](page:pillar-3a) gelten eigene Regeln, insbesondere für die Begünstigung. Die [freie Vorsorge 3b](page:pillar-3b) umfasst auch Lösungen ausserhalb von Versicherungen. Geht es um einen Einkommensausfall zu Lebzeiten, prüfen Sie die [Erwerbsunfähigkeit](page:income-protection). Für die Koordination von Renten und Ausgaben nach dem Erwerbsleben dient die [Pensionierungsplanung](page:retirement-planning).
+
+Lassen Sie sich bei Policen mit Sparanteil die Rückkaufswerte für die relevanten Termine nennen. Trennen Sie schriftlich garantierte Leistungen von Hochrechnungen. [FINMA – Einzellebensversicherung](https://www.finma.ch/de/ueberwachung/versicherungen/spartenspezifische-instrumente/einzellebensversicherung/)
+
+
+### Welche Unterlagen werden im Leistungsfall benötigt?
+Fragen Sie den Versicherer vor dem Abschluss, welche Angaben die Hinterbliebenen im Todesfall einreichen müssen und wohin die Meldung geht. Halten Sie die Policennummer und die Kontaktstelle so fest, dass die Berechtigten sie finden können. Ist die Police zur Sicherung eines Darlehens verpfändet, lassen Sie sich schriftlich erklären, wie die Leistung zwischen der Finanzierung und den Begünstigten aufgeteilt werden kann. Das hilft, die für den Haushalt erwartete Zahlung realistisch einzuschätzen.
 
 ## Bestehende Lebensversicherung: Behalten, anpassen oder wechseln?
 Nicht jede bestehende Police muss ersetzt werden.

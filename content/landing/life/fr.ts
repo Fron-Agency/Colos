@@ -1,9 +1,8 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (fr-CH) of DE-03 « lebensversicherung vergleich ». Not published until reviewed.
 const body: LandingBody = {
-  h1: 'Comparer les assurances vie : de quelle protection avez-vous vraiment besoin ?',
+  h1: 'Assurance vie et décès en Suisse',
   intro: md(`
 Que se passerait-il financièrement si votre revenu disparaissait soudainement ou si votre famille devait se passer de vous ?
 Une assurance vie peut aider à couvrir des risques financiers. Mais toutes les polices ne poursuivent pas le même but. Certaines protègent les proches en cas de décès, d'autres combinent protection du risque et épargne à long terme.
@@ -36,6 +35,7 @@ En comparant les assurances vie, vous rencontrerez différents types de produits
 | Assurance risque décès | Protection financière en cas de décès assuré | Capital assuré, durée, prime |
 | Assurance vie mixte | Protection du risque combinée à la constitution d'un capital | Coûts, garanties, valeur de rachat |
 | Assurance vie liée à des fonds | Protection du risque avec constitution d'un capital dépendant des placements | Risques de placement, frais, pertes possibles |
+| Assurance décès à capital décroissant | Couvrir un besoin qui diminue au fil du temps | Montant encore assuré à chaque échéance |
 ### Assurance risque décès
 Avec une assurance risque décès pure, vous payez pour la protection convenue.
 Si vous êtes en vie à l'échéance du contrat, une assurance décès pure ne verse normalement aucun capital d'épargne.
@@ -87,18 +87,14 @@ Une assurance vie supplémentaire ne doit donc pas être considérée isolément
 Il n'existe pas de capital assuré qui convienne à tous les ménages.
 Si vous ne savez pas quelle protection correspond à votre situation, vous pouvez adresser vos questions à COLOS via le formulaire.
 
-## Assurance vie dans le pilier 3a ou 3b ?
-En Suisse, certains produits d'assurance vie peuvent être proposés dans le cadre de la prévoyance liée 3a ou de la prévoyance libre 3b.
-### Pilier 3a — Prévoyance liée
-Le pilier 3a offre des avantages fiscaux sous certaines conditions légales.
-En contrepartie, des règles s'appliquent aux versements, à la désignation des bénéficiaires et au retrait du capital.
-Toute personne ne peut pas verser de cotisations au pilier 3a ni les déduire fiscalement.
-### Pilier 3b — Prévoyance libre
-Le pilier 3b offre en principe plus de flexibilité. Le traitement fiscal dépend toutefois de la solution concrète et de la situation personnelle.
-### Quel est le meilleur choix ?
-Cela dépend notamment de votre objectif principal : protection en cas de décès, prévoyance à long terme ou combinaison des deux.
-En particulier pour les contrats d'assurance à long terme, vous devriez comprendre les conditions d'une modification ultérieure ou d'une résiliation anticipée.
-> Discuter du pilier 3a et 3b
+### Exemple de capital décès
+Avec un besoin annuel restant de CHF 30 000 pendant cinq ans et CHF 20 000 de dépenses ponctuelles, le besoin brut est de CHF 170 000. Déduire CHF 50 000 d’avoirs réellement disponibles laisse CHF 120 000 à couvrir. Il s’agit d’un exemple, jamais d’un montant recommandé. Vérifiez séparément les droits de chaque proche auprès de la caisse de pension. [OFAS – Prévoyance pour les survivants](https://www.bsv.admin.ch/fr/prevoyance-survivants-prevoyance-professionnelle)
+
+## Vérifier les bénéficiaires et le cadre de la police
+Demandez qui recevrait effectivement le capital, dans quel ordre et avec quelle part. Faites confirmer ce qui se passe si un bénéficiaire décède avant vous ou si la police est mise en gage, puis relisez la clause après un changement familial. La désignation doit respecter le cadre applicable au contrat. Le [pilier 3a](page:pillar-3a) suit des règles propres, notamment pour les bénéficiaires. La [prévoyance libre 3b](page:pillar-3b) couvre aussi des solutions hors assurance. Pour un revenu interrompu de votre vivant, examinez l’[incapacité de gain](page:income-protection). Pour coordonner rentes et budget après l’activité, consultez la [planification de la retraite](page:retirement-planning).
+
+Pour une police avec épargne, demandez les valeurs de rachat aux dates pertinentes et distinguez les engagements écrits des projections. [FINMA – Assurance-vie individuelle](https://www.finma.ch/fr/surveillance/assurances/instruments-sp%C3%A9cifiques-%C3%A0-un-secteur/individual-life-insurance)
+
 
 ## Assurance vie existante : la conserver, l'adapter ou la changer ?
 Toute police existante ne doit pas forcément être remplacée.
