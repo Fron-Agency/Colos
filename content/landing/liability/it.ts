@@ -57,6 +57,12 @@ Per i danni locativi presti attenzione anche alle franchigie particolari e ai li
 ### Preparare i documenti in caso di danno nell’abitazione in affitto
 Conservi il verbale d’entrata e le fotografie datate. Se il locatore chiede un risarcimento, richieda una descrizione del danno e un conteggio dettagliato. Trasmetta i documenti all’assicuratore secondo le modalità previste dalla polizza e chieda quali altre prove occorrono. Distingua l’usura, i costi di ripristino e il valore residuo.
 
+### Verificare la copertura sul caso di un lavabo danneggiato
+L’articolo 267 del Codice delle obbligazioni prevede la restituzione dell’alloggio nello stato risultante da un uso conforme al contratto. Se un oggetto cade e incrina il lavabo, confronti il verbale iniziale, le foto e la dinamica. Chieda al locatore un conteggio che distingua il danno, l’età dell’installazione, la riparazione e l’eventuale sostituzione. Prima di promettere un importo, trasmetta i fatti e il preventivo all’assicuratore. L’usura normale, la quantificazione del danno e l’indennizzo della polizza sono questioni separate. [Fedlex – Codice delle obbligazioni, art. 267 e 267a](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it).
+
+### Scegliere la protezione in base alla causa del danno
+Per un fatto privato, identifichi chi potrebbe rispondere del danno e chi chiede il risarcimento. Un incarico retribuito può richiedere una [RC aziendale e professionale](page:business-liability), anche se è svolto a casa. Per i beni propri esamini invece l’[assicurazione economia domestica](page:household). Il portale federale indica che nella maggior parte dei Cantoni la responsabilità civile è obbligatoria per chi detiene un cane. Verifichi le norme del luogo di domicilio e che la persona che detiene l’animale rientri nel contratto. [ch.ch – Responsabilità civile privata, in inglese](https://www.ch.ch/en/insurance/personal-liability-insurance/).
+
 ## Somma assicurata di 5 o 10 milioni di franchi?
 La somma assicurata è l’importo massimo fino al quale un assicuratore interviene, nel quadro della polizza, per le pretese assicurate.
 Perché questi importi sono così elevati?
@@ -166,28 +172,12 @@ Con queste informazioni un confronto può essere preparato in modo più mirato.
 Di principio non esiste un obbligo legale generale per tutti i privati.
 In alcune situazioni si applicano requisiti particolari, per esempio per la detenzione di cani in alcuni Cantoni.
 Inoltre, molti locatori chiedono un’attestazione d’assicurazione.
-### Mi serve una responsabilità civile privata come inquilino?
-È di principio facoltativa, ma molto utile.
-Può proteggerLa dalle conseguenze finanziarie se causa alla Sua abitazione in affitto un danno di cui è responsabile.
 ### La responsabilità civile paga se mio figlio rompe qualcosa?
 Dipende dall’età del bambino, dalla situazione di responsabilità e dalle condizioni d’assicurazione.
 Diversi prodotti prevedono anche prestazioni per determinati danni causati da bambini, anche in assenza di responsabilità giuridica.
 ### Il mio cane è coassicurato?
 I danni causati a terzi da animali domestici usuali sono inclusi in molte assicurazioni di responsabilità civile privata.
 Verifichi comunque le condizioni e le regole cantonali sulla detenzione di cani.
-### Che cosa succede se danneggio il telefono di un amico?
-Se è giuridicamente responsabile del danno, l’assicurazione di responsabilità civile privata può intervenire.
-Per gli oggetti affidati o presi in prestito possono valere restrizioni particolari.
-### Una chiave di casa persa è assicurata?
-Alcune spese possono essere coperte dalla responsabilità civile privata, per esempio pretese giustificate legate alla sostituzione di un impianto di chiusura.
-La copertura dipende dalle condizioni del contratto.
-### Basta una somma assicurata di 5 milioni di franchi?
-Per molte situazioni quotidiane è una somma assicurata elevata.
-Che basti per le Sue esigenze dipende però dai Suoi rischi e dalla Sua situazione personale. Confronti anche il costo di una copertura più elevata.
-### La responsabilità civile privata paga un danno alla mia auto?
-No, non nel quadro di una normale copertura RC privata.
-Per la Sua auto è rilevante l’assicurazione dei veicoli a motore.
-Trova maggiori informazioni sulla nostra pagina dedicata all’[assicurazione auto](page:car).
 ### Posso cambiare assicurazione di responsabilità civile privata in qualsiasi momento?
 Non necessariamente.
 Si applicano la durata del contratto, i termini di disdetta ed eventualmente diritti di disdetta particolari.
@@ -197,9 +187,6 @@ I danni tra persone assicurate dalla stessa polizza non sono di principio copert
 Prestazioni particolari possono differire secondo il contratto.
 ### Una nuova polizza copre un danno già avvenuto?
 Una polizza appena stipulata non offre di principio una protezione retroattiva per danni avvenuti prima dell’inizio dell’assicurazione.
-### Posso richiedere a COLOS un’offerta di responsabilità civile privata?
-Sì, può inviare a COLOS una richiesta di contatto per discutere delle Sue esigenze assicurative e dei prossimi passi.
-Per un’offerta concreta possono essere necessarie informazioni supplementari.
 `),
   },
   closing: section(`

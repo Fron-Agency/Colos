@@ -112,6 +112,11 @@ First look at your existing contract.
 Sometimes your existing insurance can be adjusted without changing provider.
 So don't cancel too hastily.
 > Switch household insurance – review my options
+
+## Inventory the contents and check your canton
+Work room by room through furniture, clothing, bedding, kitchen equipment and electronics. Include the cellar and any storage unit if your policy recognises those addresses. Ask how it treats equipment used for work at home. Record the replacement cost on the basis specified by your policy. Keep photographs and receipts securely. Your first enquiry needs an overall estimate, not an itemised list of valuables.
+Suppose your contents have an insurable value of CHF 80,000, but your insured sum is CHF 60,000. With proportional reduction, CHF 12,000 of eligible damage could produce CHF 9,000 before deductibles and policy limits. Ask whether the policy waives that reduction in any circumstances. A suitable total does not remove category limits for valuables or bicycles.
+Check any compulsory fire and natural hazard cover for the exact address. [ECA Vaud](https://www.eca-vaud.ch/assurances/assurance-mobilier-menage/) and [NSV Nidwalden](https://www.sichere-sache.ch/de/versichern/hausrat) explain their rules in French and German. For damage to fixed parts of the property, check [building insurance](page:building). A [rental deposit guarantee](page:rental-guarantee) serves separately as security for the landlord. When moving, ask which locations and dates the policy covers and whether transit is insured.
 `),
   form: {
     id: 'household-insurance-request',
@@ -144,8 +149,8 @@ Good insurance should cover the risks relevant to you, have a suitable sum insur
 So compare price and benefits together.
 ### Is household insurance compulsory in Switzerland?
 In most cantons it is voluntary.
-Exceptions exist in Vaud, Nidwalden, Fribourg and Jura, where insurance of household contents against fire and natural hazards is compulsory.
-In Vaud and Nidwalden, this cover is provided by the responsible cantonal insurer. In Fribourg and Jura, you can generally choose your insurer.
+Vaud, Nidwalden, Fribourg and Jura have canton-specific insurance requirements for movable property.
+Vaud and Nidwalden require fire and natural hazard cover from the cantonal insurer. In Fribourg and Jura, check precisely what the local requirement covers and how to meet it.
 Additional cover is to be distinguished from this requirement.
 ### What is the difference between household and building insurance?
 Household insurance covers your movable belongings, such as furniture and clothes.

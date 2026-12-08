@@ -12,17 +12,8 @@ COLOS SA unterstützt Sie dabei, Ihre aktuelle Situation zu prüfen und passende
 ~ Sie senden uns Ihre Anfrage. Ein Berater kontaktiert Sie, um die nächsten Schritte zu besprechen. Es erfolgt kein automatischer Preisvergleich.
 `),
   sections: sections(`
-## Was möchten Sie bei Ihrer Autoversicherung verbessern?
-Vielleicht trifft eine dieser Situationen auf Sie zu:
-### Meine Versicherungsprämie ist zu hoch.
-Sie möchten prüfen, ob Ihre bestehende Deckung noch zu Ihren Bedürfnissen passt oder ob andere Möglichkeiten infrage kommen.
-### Ich habe ein neues oder gebrauchtes Auto gekauft.
-Sie benötigen eine Versicherung und möchten wissen, ob Haftpflicht, Teilkasko oder Vollkasko die richtige Wahl ist.
-### Ich möchte meine Autoversicherung wechseln.
-Sie haben bereits einen Vertrag und wollen die Konditionen, Kündigungsfristen und Alternativen prüfen. Lesen Sie dazu auch unseren Ratgeber [Autoversicherung wechseln](page:switch-car).
-### Ich bin mir bei der Kaskoversicherung unsicher.
-Sie möchten vermeiden, unnötige Zusatzdeckungen zu bezahlen, aber auch keine wichtigen Risiken selbst tragen.
-Erkennen Sie Ihre Situation wieder? Dann können Sie COLOS Ihre Anfrage direkt übermitteln.
+## Den Autoversicherungsvergleich vorbereiten
+Für ein neues Auto erfassen Sie Modell, Erstzulassung und Finanzierung. Für einen Wechsel halten Sie Prämie, Leistungen und Ablaufdatum der jetzigen Police fest. Der [Ratgeber zum Versicherungswechsel](page:switch-car) erläutert das Vorgehen.
 > Versicherungsanfrage starten
 
 ## Haftpflicht, Teilkasko oder Vollkasko: Was ist der Unterschied?
@@ -46,6 +37,17 @@ Damit können auch Schäden am eigenen Fahrzeug versichert sein, wenn Sie selbst
 Bei einem neuen, hochwertigen oder geleasten Auto kann diese Deckung besonders relevant sein.
 Ob sie sich finanziell lohnt, hängt jedoch vom Fahrzeugwert, der Prämie und Ihrem persönlichen Risiko ab.
 > Passende Versicherungsdeckung besprechen
+
+## Dasselbe Privatauto mit identischen Eckdaten vergleichen
+| Deckung | Beispiel und Prüffrage |
+| Motorfahrzeug-Haftpflicht | Zusammenstoss mit einem anderen Fahrzeug: Welche Drittschäden und welche Fahrerregelungen sind zu beachten? |
+| Teilkasko | Hagel oder Diebstahl: Welche Ereignisse, Selbstbehalte und Vergütungen für Glas sind vorgesehen? |
+| Kollisionskasko | Ein Manöver beschädigt Ihr eigenes Auto: Gilt es als versicherte Kollision und wie hoch ist der Selbstbehalt? |
+| Optionen | Parkschaden, Pannenhilfe oder Ersatzwagen: Welche Voraussetzungen, Dauern und Grenzen gelten? |
+
+Artikel 63 des Strassenverkehrsgesetzes verlangt vor der Inverkehrsetzung auf öffentlichen Strassen eine Haftpflichtversicherung. Holen Sie für die Zulassung den Versicherungsnachweis ein. Stimmen Sie Deckungsbeginn und Unterlagen mit dem kantonalen Strassenverkehrsamt ab. Kasko ist eine separate Entscheidung, ausser sie ist vertraglich verlangt, etwa beim Leasing. [Fedlex – Strassenverkehrsgesetz, Art. 63](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de).
+Vergleichen Sie zwei fiktive Policen mit gleichen Leistungen: CHF 900 Jahresprämie und CHF 1’000 Kollisionsselbstbehalt gegenüber CHF 1’050 Prämie und CHF 500 Selbstbehalt. Ohne Schaden kostet die erste Lösung CHF 150 weniger. Bei einer versicherten Kollision mit Kosten oberhalb beider Selbstbehalte ergeben Prämie und Selbstbehalt CHF 1’900 beziehungsweise CHF 1’550. Das Beispiel zeigt keine verfügbaren Tarife.
+Beim Elektroauto klären Sie Schutz für die eingebaute Batterie, das Ladekabel und Pannenhilfe bei Fahrunfähigkeit. Prüfen Sie bei Totalschaden den Zeitwert und eine mögliche Mehrwertentschädigung. Beim Leasing sind die Vertragsvorgaben und der Zahlungsempfänger zu überprüfen. Geben Sie Kilometerleistung, regelmässige Fahrerinnen und Fahrer sowie geschäftliche Fahrten an. Für eine [Firmenflotte](page:motor-fleet) oder ein [Motorrad](page:motorcycle) gelten andere Vergleichskriterien.
 
 ## Autoversicherung Vergleich: Darauf sollten Sie beim Preis achten
 Zwei Angebote mit unterschiedlichen Jahresprämien lassen sich nicht sinnvoll vergleichen, ohne auch die Leistungen zu prüfen.

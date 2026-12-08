@@ -113,6 +113,11 @@ Schauen Sie sich zuerst den bestehenden Vertrag an.
 Manchmal ist auch eine Anpassung der bestehenden Versicherung möglich, ohne dass Sie den Anbieter wechseln müssen.
 Kündigen Sie deshalb nicht vorschnell.
 > Hausratversicherung wechseln – Möglichkeiten prüfen
+
+## Hausrat erfassen und den Standort prüfen
+Beginnen Sie im Wohnzimmer und gehen Sie Raum für Raum bis zum Keller oder Lager. Rechnen Sie auch Kleidung, Geschirr, Bettwäsche und kleinere Geräte ein. Verwenden Sie die Bewertungsgrundlage der Police und klären Sie beruflich genutzte Geräte zu Hause separat. Halten Sie Fotos und Kaufbelege sicher bereit. Für die erste Anfrage genügen Ort, Belegung, eine Gesamtschätzung und die gewünschten Deckungen. Geben Sie keine Liste einzelner Wertgegenstände im öffentlichen Formular an.
+Ein frei erfundenes Beispiel: Bei CHF 80 000 versicherbarem Wert und CHF 60 000 Versicherungssumme ergibt eine proportionale Kürzung aus CHF 12 000 anerkanntem Schaden CHF 9 000 vor Selbstbehalt und Limiten. Ob eine solche Kürzung zulässig ist oder der Versicherer darauf verzichtet, richtet sich nach den massgebenden Bedingungen. Auch eine korrekte Gesamtsumme ersetzt keine Prüfung der Limiten für Wertsachen oder Velos.
+Klären Sie eine allfällige kantonale Feuer- und Elementardeckung am konkreten Standort. Die [ECA Waadt](https://www.eca-vaud.ch/assurances/assurance-mobilier-menage/) und die [NSV Nidwalden](https://www.sichere-sache.ch/de/versichern/hausrat) erläutern ihre Regeln. Sind feste Installationen betroffen, prüfen Sie die [Gebäudeversicherung](page:building). Eine [Mietkaution oder Mietkautionsversicherung](page:rental-guarantee) dient dagegen als Sicherheit für die Vermieterschaft. Klären Sie bei einem Umzug separat, wann alter und neuer Standort gedeckt sind und ob auch der Transport eingeschlossen ist.
 `),
   form: {
     id: 'hausrat-anfrage',
@@ -147,8 +152,8 @@ Eine gute Versicherung sollte die für Sie relevanten Risiken abdecken, eine pas
 Vergleichen Sie deshalb Preis und Leistungen gemeinsam.
 ### Ist die Hausratversicherung in der Schweiz obligatorisch?
 In den meisten Kantonen ist sie freiwillig.
-Ausnahmen bestehen in Waadt, Nidwalden, Freiburg und Jura. Dort ist die Versicherung gegen Feuer- und Elementarschäden am Hausrat vorgeschrieben.
-In Waadt und Nidwalden erfolgt diese Deckung über die zuständige kantonale Versicherung. In Freiburg und Jura besteht grundsätzlich die Wahl des Versicherers.
+Waadt, Nidwalden, Freiburg und Jura kennen kantonale Versicherungspflichten für Fahrhabe.
+In Waadt und Nidwalden deckt die kantonale Versicherung die obligatorischen Feuer- und Elementarrisiken. In Freiburg und Jura prüfen Sie den Umfang und die Vorgaben vor Ort.
 Zusätzliche Deckungen bleiben davon zu unterscheiden.
 ### Was ist der Unterschied zwischen Hausrat und Gebäudeversicherung?
 Die Hausratversicherung betrifft Ihre beweglichen Gegenstände, etwa Möbel und Kleidung.

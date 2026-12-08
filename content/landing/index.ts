@@ -28,6 +28,7 @@ import bCarQuoteIt from './car-quote/it'
 import bCarDe from './car/de'
 import bCarEn from './car/en'
 import bCarFr from './car/fr'
+import bCarIt from './car/it'
 import bColosJuniorDe from './colos-junior/de'
 import bColosJuniorEn from './colos-junior/en'
 import bColosJuniorFr from './colos-junior/fr'
@@ -63,6 +64,7 @@ import bHospitalCashIt from './hospital-cash/it'
 import bHouseholdDe from './household/de'
 import bHouseholdEn from './household/en'
 import bHouseholdFr from './household/fr'
+import bHouseholdIt from './household/it'
 import bIncomeProtectionDe from './income-protection/de'
 import bIncomeProtectionEn from './income-protection/en'
 import bIncomeProtectionFr from './income-protection/fr'
@@ -199,6 +201,7 @@ export const bodies: Record<string, LandingBody> = {
   'car/en': bCarEn,
   'car/fr': bCarFr,
   'colos-junior/de': bColosJuniorDe,
+  'car/it': bCarIt,
   'colos-junior/en': bColosJuniorEn,
   'colos-junior/fr': bColosJuniorFr,
   'colos-junior/it': bColosJuniorIt,
@@ -234,6 +237,7 @@ export const bodies: Record<string, LandingBody> = {
   'household/en': bHouseholdEn,
   'household/fr': bHouseholdFr,
   'income-protection/de': bIncomeProtectionDe,
+  'household/it': bHouseholdIt,
   'income-protection/en': bIncomeProtectionEn,
   'income-protection/fr': bIncomeProtectionFr,
   'income-protection/it': bIncomeProtectionIt,

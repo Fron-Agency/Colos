@@ -1,7 +1,7 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (en-CH) of DE-02 « autoversicherung vergleich ». Not published until reviewed.
+// Editorial translation (en-CH) of DE-02 « autoversicherung vergleich ».
 const body: LandingBody = {
   h1: 'Compare car insurance: which cover suits your car?',
   intro: md(`
@@ -12,17 +12,8 @@ COLOS SA helps you review your current situation and discuss suitable insurance 
 ~ You send us your enquiry. An adviser contacts you to discuss the next steps. No automatic price comparison is made.
 `),
   sections: sections(`
-## What would you like to improve about your car insurance?
-Perhaps one of these situations applies to you:
-### My insurance premium is too high.
-You want to check whether your current cover still meets your needs or whether other options are worth considering.
-### I have bought a new or used car.
-You need insurance and want to know whether third-party liability, partial casco or comprehensive casco is the right choice.
-### I want to switch car insurance.
-You already have a contract and want to review the conditions, notice periods and alternatives. See also our guide to [switching car insurance](page:switch-car).
-### I am unsure about casco insurance.
-You want to avoid paying for unnecessary add-ons, without carrying important risks yourself.
-Recognise your situation? Then you can send your enquiry to COLOS directly.
+## Prepare a car insurance comparison
+For a new car, note the model, first registration and how it is financed. To compare an existing policy, record its premium, cover and renewal date. Our [guide to switching car insurance](page:switch-car) explains the separate cancellation process.
 > Start my insurance enquiry
 
 ## Liability, partial casco or comprehensive casco: what is the difference?
@@ -46,6 +37,17 @@ This means damage to your own vehicle can also be insured if you cause an accide
 For a new, high-value or leased car, this cover can be particularly relevant.
 Whether it is worthwhile financially depends on the vehicle's value, the premium and your personal risk.
 > Discuss suitable cover
+
+## Compare the same private car on identical assumptions
+| Cover | Example and what to check |
+| Motor liability | Collision with another vehicle: check covered third-party losses and driver terms. |
+| Partial casco | Hail or theft: check the listed events, deductible and glass benefit. |
+| Collision cover | A manoeuvre damages your car: check whether the damage qualifies as a collision and which deductible applies. |
+| Options | Parking damage, roadside assistance or a replacement car: check terms, duration and limits. |
+
+Article 63 of the Swiss Road Traffic Act requires motor liability insurance before a vehicle is used on public roads. Request proof of insurance for registration and confirm the start date and documents with the cantonal vehicle licensing office. Casco is a separate decision unless a contract, such as a lease, requires it. [Fedlex – Road Traffic Act, Article 63, in French](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/fr).
+Compare two hypothetical policies with identical benefits: a CHF 900 annual premium with a CHF 1,000 collision deductible versus a CHF 1,050 premium and a CHF 500 deductible. In a claim-free year the first costs CHF 150 less. After one covered collision costing more than both deductibles, the annual premium and deductible together would be CHF 1,900 and CHF 1,550 respectively. These figures are illustrations rather than quoted prices.
+For an electric car, check the onboard battery, charging cable and assistance if the vehicle cannot continue. For a total loss, compare market value with any supplementary valuation. With a lease, check the contract and who receives the payment. Provide estimated mileage, regular drivers and business use. A [business fleet](page:motor-fleet) or [motorcycle](page:motorcycle) has different coverage considerations.
 
 ## Comparing car insurance: what to look for on price
 Two offers with different annual premiums cannot be meaningfully compared without also checking the benefits.
