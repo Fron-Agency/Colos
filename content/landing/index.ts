@@ -80,6 +80,7 @@ import bLausanneIt from './lausanne/it'
 import bLegalProtectionDe from './legal-protection/de'
 import bLegalProtectionEn from './legal-protection/en'
 import bLegalProtectionFr from './legal-protection/fr'
+import bLegalProtectionIt from './legal-protection/it'
 import bLiabilityDe from './liability/de'
 import bLiabilityEn from './liability/en'
 import bLiabilityFr from './liability/fr'
@@ -252,6 +253,7 @@ export const bodies: Record<string, LandingBody> = {
   'legal-protection/de': bLegalProtectionDe,
   'legal-protection/en': bLegalProtectionEn,
   'legal-protection/fr': bLegalProtectionFr,
+  'legal-protection/it': bLegalProtectionIt,
   'liability/de': bLiabilityDe,
   'liability/en': bLiabilityEn,
   'liability/fr': bLiabilityFr,

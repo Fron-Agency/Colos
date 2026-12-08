@@ -21,7 +21,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "legacy",
       document: "DE-05",
-      pendingBody: "legal-protection/fr",
+      body: "legal-protection/fr",
       aliases: [
         "/assurances/assurance-protection-juridique"
       ],
@@ -49,7 +49,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "legacy",
       document: "DE-05",
-      pendingBody: "legal-protection/en",
+      body: "legal-protection/en",
       aliases: [
         "/en/insurance/legal-protection-insurance"
       ],
@@ -63,6 +63,7 @@ export const page: PageDefinition = {
       origin: "translation",
       translationReview: "ai",
       document: "DE-05",
+      body: "legal-protection/it",
       updated: "2026-12-03",
       label: "Protezione giuridica"
     }

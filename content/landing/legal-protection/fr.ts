@@ -1,15 +1,10 @@
 import type { LandingBody } from '../types'
 import { faq, md, section, sections } from '../md'
 
-// DRAFT TRANSLATION (fr-CH) of DE-05 « rechtsschutzversicherung vergleich ». Not published until reviewed.
 const body: LandingBody = {
   h1: 'Comparer les assurances protection juridique : quels litiges souhaitez-vous couvrir ?',
   intro: md(`
-Un différend avec votre bailleur. Des problèmes après un licenciement. Un litige avec une boutique en ligne. Ou une procédure juridique après un accident de la route.
-Parfois, une discussion suffit pour trouver une solution. Parfois, un soutien juridique est nécessaire – et il peut coûter cher.
-Une assurance protection juridique peut prendre en charge des conseils juridiques et certains frais juridiques pour les litiges assurés.
-Mais **toutes les assurances protection juridique ne vous protègent pas dans les mêmes situations**.
-Si vous souhaitez comparer les assurances protection juridique en Suisse, COLOS SA vous aide à comprendre les différences importantes et à discuter des possibilités d'assurance adaptées.
+Un conflit avec un bailleur, un employeur, un vendeur ou après un accident peut nécessiter un conseil ou une procédure. Selon la police, la protection juridique finance certains frais pour les litiges assurés.
 > Demander une assurance protection juridique
 ~ Envoyez une demande de contact. Un conseiller COLOS pourra ensuite vous contacter. Vous ne concluez aucune assurance.
 `),
@@ -40,18 +35,8 @@ En Suisse, les assurances protection juridique sont souvent proposées par domai
 | Protection juridique privée | Logement, travail, contrats de consommation, certains litiges avec des assurances |
 | Protection juridique circulation | Accidents de la route, certains litiges liés au véhicule et procédures en matière de circulation |
 | Protection juridique combinée | Combinaison de la protection privée et circulation |
-### Protection juridique privée
-La protection juridique privée concerne les questions juridiques de votre vie privée.
-Il peut s'agir par exemple de conflits avec l'employeur, le bailleur ou des partenaires contractuels.
-Les domaines juridiques effectivement assurés figurent dans les conditions d'assurance.
-### Protection juridique circulation
-La protection juridique circulation concerne certains litiges juridiques liés à la circulation routière.
-Elle peut par exemple être pertinente pour des différends assurés après un accident ou pour certains litiges liés à un véhicule.
-Elle ne remplace pas l'assurance responsabilité civile pour véhicules à moteur.
-Vous trouverez plus d'informations sur notre page [assurance voiture](page:car).
-### Protection juridique combinée
-Si vous souhaitez couvrir à la fois les risques privés et ceux liés à la circulation, une combinaison peut être judicieuse.
-Vérifiez toutefois que les domaines juridiques assurés correspondent à vos besoins réels.
+| Litige lié à une activité indépendante | Examiner une couverture professionnelle distincte et vérifier quelle qualité de la personne est assurée. |
+Vérifiez les domaines effectivement assurés dans les conditions de chaque module. La protection circulation ne remplace pas l’[assurance responsabilité civile automobile](page:car). Sans voiture, vérifiez si la police protège les piétons, les cyclistes et les passagers.
 > Faire comparer protection privée et circulation
 
 ## Combien coûte une assurance protection juridique en Suisse ?
@@ -121,6 +106,10 @@ Lors d'un changement, les délais de carence et les règles relatives à l'assur
 Un changement sans interruption peut présenter des avantages selon les conditions du contrat. Cela doit être vérifié pour l'offre concrète.
 **Ne résiliez pas votre assurance actuelle avant d'avoir compris les conditions de la nouvelle protection.**
 > Faire examiner ma protection juridique actuelle
+
+## Préparer l’annonce et vérifier le choix du conseil
+Pour un litige locatif, gardez le bail, les avis, la date de réception et les échanges. Le [portail ch.ch décrit la conciliation en matière de bail](https://www.ch.ch/fr/logement/location-d-un-logement/bruit--defauts-du-logement--loyer/). Une annonce à l’assureur ne suspend pas les délais de procédure.
+L’[art. 167 de l’ordonnance sur la surveillance](https://www.fedlex.admin.ch/eli/cc/2005/735/fr#art_167) prévoit le choix d’un mandataire qualifié dans certaines procédures ou en cas de conflit d’intérêts. Avant de l’engager, clarifiez le mandat et les frais autorisés. Pour une demande de dommages-intérêts contre vous, faites examiner la [RC privée](page:liability). Pour vos contrats d’activité indépendante, vérifiez la [protection juridique professionnelle](page:business-legal).
 `),
   form: {
     id: 'demande-protection-juridique',
