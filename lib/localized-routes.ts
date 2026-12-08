@@ -2,6 +2,7 @@
 // aliases, metadata, publication status and language alternates come from there.
 import { registry } from '../content/registry'
 import { locales, type Locale } from '../content/registry/types'
+import { catalogueFamily, cataloguePageTypes } from '../content/registry/catalogue'
 import {
   absoluteUrl,
   alternatesFor,
@@ -82,16 +83,21 @@ export function sitemap() {
   return sitemapEntries(pages)
 }
 
-// Breadcrumb trail: home > insurance hub > parent (if any) > page, in the given language.
+// Breadcrumb trail in the given language:
+// - catalogue products and brokerage services: home > insurance catalogue > page
+// - guides, quotes, calculator, local pages: home > insurance catalogue > insurance line > page
+// - company, contact, legal and listing pages: home > page
 export function breadcrumbTrail(page: Page, lang: Language) {
   const chain: Page[] = []
-  for (let p: Page | undefined = page; p && p.id !== 'home'; p = p.parentId ? pageById(p.parentId) : undefined) {
-    chain.unshift(p)
-    if (chain.length > 5) break
-  }
+  if (catalogueFamily(page.id)) chain.push(page)
+  else
+    for (let p: Page | undefined = page; p && p.id !== 'home'; p = p.parentId ? pageById(p.parentId) : undefined) {
+      chain.unshift(p)
+      if (chain.length > 5) break
+    }
   const home = pageById('home')!
   const hub = pageById('services')!
-  if (chain[0]?.id !== 'services' && page.id !== 'services') chain.unshift(hub)
+  if (cataloguePageTypes.includes(page.pageType) && chain[0]?.id !== 'services') chain.unshift(hub)
   chain.unshift(home)
   return chain.flatMap((p) => {
     const v = available(p, lang)

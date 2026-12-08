@@ -14,6 +14,7 @@ import { trackAcquisition } from '@/lib/gtm'
 import { productIntent, productLabel } from '@/lib/home-content'
 import { regionBlockedMessage } from '@/lib/lead-geo'
 import { pageById } from '@/lib/localized-routes'
+import { catalogueCategory } from '@/content/registry/catalogue'
 
 const footerNavigation = {
   fr: {
@@ -42,7 +43,7 @@ const footerNavigation = {
   },
 } satisfies Record<Language, { headings: string[]; insurance: string[]; services: string[]; company: string[] }>
 
-const insuranceDestinations = ['/services', pageById('health')!.internal, pageById('supplementary-outpatient')!.internal, '/services#car', '/services#life', '/services#occupational-accident']
+const insuranceDestinations = ['/services', pageById('health')!.internal, pageById('supplementary-outpatient')!.internal, ...(['mobility', 'pension', 'business'] as const).map((id) => '/services#' + catalogueCategory(id).anchor)]
 const serviceDestinations = ['/calculator', '/advice/insurance-review', '/advice/cancellation-claims', '/advice/welcome-switzerland', '/advice/pension-assets-finder']
 const companyDestinations = ['/about', '/blog', '/contact', '/impressum', '/privacy']
 

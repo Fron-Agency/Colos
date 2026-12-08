@@ -3,11 +3,13 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from '@/components/localized-link'
-import { available, pageFor } from '@/lib/localized-routes'
+import { available, pageFor, type Page } from '@/lib/localized-routes'
+import { navigationSection } from '@/content/registry/catalogue'
 import { Menu, X, Phone } from 'lucide-react'
 import translations, { Language, Translation } from '@/lib/translations'
 
 interface NavbarProps {
+  current?: Page
   calculatorPage: boolean
   hasEnquiry: boolean
   choices: Language[]
@@ -24,7 +26,10 @@ const navLinks = (locale: Translation['navigation']) => [
   { label: locale.contact, href: '/contact' },
 ]
 
-export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnquiry } : NavbarProps) {
+export function Navbar({ current, lang, choices, onLanguageChange, calculatorPage, hasEnquiry } : NavbarProps) {
+  // Active section from the registry classification (not the URL).
+  const section = current && navigationSection(current)
+  const ariaCurrent = (href: string) => (current?.internal === href ? 'page' : section === href ? 'true' : undefined)
   const locale = translations[lang].navigation
   const action = calculatorPage ? '#calculator' : hasEnquiry ? '#enquiry-form' : '/contact'
   const actionLabel = calculatorPage ? locale.calculator : { fr: 'Demander conseil', de: 'Beratung anfragen', en: 'Request advice', it: 'Richiedere una consulenza' }[lang]
@@ -37,8 +42,13 @@ export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnq
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [])
 
   const headerClasses = scrolled
@@ -77,7 +87,8 @@ export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnq
             <li key={href} className="shrink-0">
               <Link
                 href={href}
-                className={`nav-link whitespace-nowrap text-xs tracking-[0.12rem] font-medium uppercase transition-colors ${linkClasses}`}
+                aria-current={ariaCurrent(href)}
+                className={`nav-link ${section === href ? 'active' : ''} whitespace-nowrap rounded-sm text-xs tracking-[0.12rem] font-medium uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${linkClasses}`}
               >
                 {label}
               </Link>
@@ -127,6 +138,7 @@ export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnq
             onClick={() => setOpen(!open)}
             aria-label={open ? locale.closeMenu : locale.openMenu}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -135,14 +147,15 @@ export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnq
 
       {/* Mobile drawer */}
       {open && (
-        <div className="xl:hidden absolute inset-x-0 top-full bg-white px-6 pt-4 pb-8 border-t border-slate-200 shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
+        <div id="mobile-navigation" className="xl:hidden absolute inset-x-0 top-full bg-white px-6 pt-4 pb-8 border-t border-slate-200 shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
           <ul className="flex flex-col mb-6" role="list">
             {navItems.map(({ label, href }) => (
               <li key={href}>
                 <Link
                   href={href}
+                  aria-current={ariaCurrent(href)}
                   onClick={() => setOpen(false)}
-                  className="flex py-3.5 text-sm border-b border-slate-200 text-slate-700 hover:text-slate-900 transition-colors"
+                  className={`flex py-3.5 text-sm border-b border-slate-200 hover:text-slate-900 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 ${section === href ? 'font-semibold text-[#3B0A66]' : 'text-slate-700'}`}
                 >
                   {label}
                 </Link>
@@ -153,7 +166,7 @@ export function Navbar({ lang, choices, onLanguageChange, calculatorPage, hasEnq
             href={action}
             data-lead-cta={calculatorPage ? 'calculator' : 'consultation'}
             onClick={() => setOpen(false)}
-            className="block w-full text-center py-3.5 rounded-full bg-white text-slate-900 text-sm font-semibold shadow-[0_10px_25px_rgba(255,255,255,0.2)]"
+            className="block w-full text-center py-3.5 rounded-full bg-[#3B0A66] text-white text-sm font-semibold shadow-[0_10px_25px_rgba(59,10,102,0.25)] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {actionLabel}
           </Link>

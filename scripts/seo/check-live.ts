@@ -14,6 +14,7 @@ import { bodies } from '../../content/landing'
 import { registry } from '../../content/registry'
 import { locales } from '../../content/registry/types'
 import { absoluteUrl, alternatesFor, toPages } from '../../lib/registry'
+import { architectureType, catalogueFamilies } from '../../content/registry/catalogue'
 import { arg } from './lib/load'
 import { root } from './lib/generate'
 
@@ -53,6 +54,9 @@ const pages = toPages(registry)
 const rows: Record<string, unknown>[] = []
 const linkSet = new Set<string>()
 const titles = new Map<string, string>()
+// Internal link graph: page URL path -> distinct internal paths it links to (self excluded).
+const outgoing = new Map<string, Set<string>>()
+const pathOf = (id: string, lang: (typeof locales)[number]) => pages.find((p) => p.id === id)?.variants[lang]
 
 async function checkPage(page: (typeof pages)[number], lang: (typeof locales)[number]) {
   const v = page.variants[lang]!
@@ -101,10 +105,50 @@ async function checkPage(page: (typeof pages)[number], lang: (typeof locales)[nu
     if (titles.has(key)) fail(`${v.path}: duplicate title with ${titles.get(key)}`)
     titles.set(key, v.path)
   } else if (!/noindex/.test(robots + xRobots)) fail(`${v.path}: non-indexable page without noindex`)
+  const links = new Set<string>()
   $('a[href^="/"]').each((_, el) => {
     const href = $(el).attr('href')!.split(/[?#]/)[0]
-    if (href && !href.startsWith('/_next') && !/\.(png|svg|ico|webp|jpe?g|css|js|json|txt|xml)$/.test(href)) linkSet.add(href)
+    if (href && !href.startsWith('/_next') && !/\.(png|svg|ico|webp|jpe?g|css|js|json|txt|xml)$/.test(href)) {
+      linkSet.add(href)
+      if (href !== v.path) links.add(href)
+    }
   })
+  outgoing.set(v.path, links)
+  row.architecture_type = architectureType(page)
+  row.outgoing_links = links.size
+
+  // Architecture: the catalogue links every family; the blog lists no commercial page as an entry.
+  if (page.id === 'services') {
+    const missing = catalogueFamilies.filter((f) => !links.has(pathOf(f.id, lang)?.path ?? '?')).map((f) => f.code)
+    row.catalogue_coverage = `${catalogueFamilies.length - missing.length}/${catalogueFamilies.length}`
+    if (missing.length) fail(`${v.path}: catalogue misses ${missing.join(', ')}`)
+  }
+  if (page.id === 'blog') {
+    const listed = new Set<string>()
+    $('#blog a[href^="/"]').each((_, el) => { listed.add($(el).attr('href')!.split(/[?#]/)[0]) })
+    for (const p of pages) {
+      const type = architectureType(p)
+      const path = p.variants[lang]?.path
+      if (path && listed.has(path) && type !== 'INFORMATIONAL_GUIDE' && type !== 'INSURANCE_CATALOGUE')
+        fail(`${v.path}: blog lists ${type} ${p.id}`)
+    }
+    if (/BlogPosting|"@type":"Article"/.test(res.body)) fail(`${v.path}: article schema on the blog index`)
+  }
+  // Commercial families carry Home > Catalogue > Page breadcrumbs (visible and BreadcrumbList).
+  if (catalogueFamilies.some((f) => f.id === page.id)) {
+    const expected = ['home', 'services', page.id].map((id) => absoluteUrl(pathOf(id, lang)!.path))
+    type Node = { '@type'?: string; '@graph'?: Node[]; itemListElement?: { item: string }[] }
+    const nodes = $('script[type="application/ld+json"]').toArray().flatMap((el): Node[] => {
+      const json = JSON.parse($(el).text()) as Node
+      return json['@graph'] ?? [json]
+    })
+    const crumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement?.map((i) => i.item) ?? []
+    row.breadcrumb = crumbs.length ? 'ok' : 'missing'
+    if (JSON.stringify(crumbs) !== JSON.stringify(expected)) {
+      row.breadcrumb = 'mismatch'
+      fail(`${v.path}: BreadcrumbList ${JSON.stringify(crumbs)} expected ${JSON.stringify(expected)}`)
+    }
+  }
 }
 
 async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>) {
@@ -159,6 +203,16 @@ await pool([...linkSet], 6, async (href) => {
   const r = await get(href)
   if (r.status !== 200) fail(`internal link ${href}: HTTP ${r.status}${r.headers.location ? ' -> ' + r.headers.location : ''}`)
 })
+
+// Discoverability: every published indexable URL needs at least one crawlable incoming link
+// from another published page (the sitemap is not a discovery path).
+const incoming = new Map<string, number>()
+for (const links of outgoing.values()) for (const href of links) incoming.set(href, (incoming.get(href) ?? 0) + 1)
+for (const r of rows) {
+  const path = rel(String(r.url))
+  r.incoming_links = incoming.get(path) ?? 0
+  if (expectedUrls.has(String(r.url)) && !r.incoming_links) fail(`${path}: orphan (no incoming internal link)`)
+}
 
 // Host canonicalisation (production only).
 if (live) {

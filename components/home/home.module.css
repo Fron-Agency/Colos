@@ -172,6 +172,8 @@
 .businessList { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .businessList li { border: 1px solid #ffffff2b; padding: 15px; border-radius: 5px; display: flex; align-items: center; gap: 9px; font-size: 14px; }
 .root .businessList svg { color: #efa8cf; width: 19px; height: 19px; }
+.businessList a { color: inherit; text-decoration: underline; text-decoration-color: #ffffff59; text-underline-offset: 4px; }
+.businessList a:hover, .businessList a:focus-visible { text-decoration-color: currentColor; }
 
 /* Services */
 .serviceLayout { display: grid; grid-template-columns: .87fr 1.13fr; gap: 70px; align-items: start; }

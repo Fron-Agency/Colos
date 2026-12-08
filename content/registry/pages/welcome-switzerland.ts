@@ -3,7 +3,7 @@ import type { PageDefinition, PageSeo } from '../types'
 export const page: PageDefinition = {
   id: 'welcome-switzerland',
   internal: '/advice/welcome-switzerland',
-  pageType: 'guide',
+  pageType: 'service',
   category: 'general_health_question',
   parentId: 'services',
   relatedIds: ['health-newcomers', 'services'],

@@ -16,7 +16,7 @@ export default function Blog() {
     >
         <BlogHero />
         <div className="py-24">
-          <BlogSection />
+          <BlogSection articles />
         </div>
         <Footer />
     </main>

@@ -3,7 +3,7 @@ import type { PageDefinition, PageSeo } from '../types'
 export const page: PageDefinition = {
   id: 'pension-assets-finder',
   internal: '/advice/pension-assets-finder',
-  pageType: 'guide',
+  pageType: 'service',
   category: 'general_health_question',
   parentId: 'services',
   relatedIds: ['vested-benefits', 'services'],

@@ -370,7 +370,7 @@ export const homeCopy: Record<Language, Copy> = {
       quote: 'Demander une offre',
       items: [
         { title: 'Assurance maladie (LAMal)', text: 'Votre santé n’a pas de prix. Comparez les primes : les prestations légales sont identiques, mais les primes, franchises et modèles diffèrent.', page: 'health', product: 'lamal' },
-        { title: 'Assurances complémentaires', text: 'Élargissez votre protection : lunettes, prévention, médicaments non pris en charge, transports, soins à l’étranger et autres prestations selon le contrat.', page: 'health', product: 'lca' },
+        { title: 'Assurances complémentaires', text: 'Élargissez votre protection : lunettes, prévention, médicaments non pris en charge, transports, soins à l’étranger et autres prestations selon le contrat.', page: 'supplementary-outpatient', product: 'lca' },
         { title: 'Assurance automobile', text: 'La RC protège contre les dommages causés aux tiers. La casco partielle couvre notamment le vol et certains dommages naturels ; la casco complète ajoute généralement les collisions causées à votre véhicule.', page: 'car', product: 'car' },
         { title: 'Assurance ménage', text: 'Protégez votre mobilier, vos vêtements et vos appareils contre le vol, les dégâts d’eau et les autres risques assurés.', page: 'household', product: 'household' },
         { title: 'Responsabilité civile privée', text: 'Couvre les dommages dont vous êtes légalement responsable envers autrui.', page: 'liability', product: 'liability' },
@@ -424,11 +424,11 @@ export const homeCopy: Record<Language, Copy> = {
       text: 'Plusieurs assureurs, un interlocuteur. Vous restez libre de choisir.',
       all: 'Tous nos services',
       items: [
-        { title: 'Bilan d’assurances', text: 'Analyse des primes, garanties, franchises, doublons et lacunes.', target: { product: 'review' } },
+        { title: 'Bilan d’assurances', text: 'Analyse des primes, garanties, franchises, doublons et lacunes.', target: { page: 'insurance-review' } },
         { title: 'Gestion et mandat', text: 'Suivi de vos contrats selon le mandat convenu.', target: { anchor: 'mandate' } },
-        { title: 'Résiliation et sinistres', text: 'Accompagnement dans vos démarches et échanges avec les assureurs.', target: { product: 'claims' } },
-        { title: 'Bienvenue en Suisse', text: 'Comprendre les assurances obligatoires lors de votre arrivée.', target: { page: 'health-newcomers' } },
-        { title: 'LPP Finder', text: 'Accompagnement dans la recherche de vos avoirs de libre passage.', target: { product: 'vestedBenefits' } },
+        { title: 'Résiliation et sinistres', text: 'Accompagnement dans vos démarches et échanges avec les assureurs.', target: { page: 'cancellation-claims' } },
+        { title: 'Bienvenue en Suisse', text: 'Comprendre les assurances obligatoires lors de votre arrivée.', target: { page: 'welcome-switzerland' } },
+        { title: 'LPP Finder', text: 'Accompagnement dans la recherche de vos avoirs de libre passage.', target: { page: 'pension-assets-finder' } },
       ],
     },
     mandate: {
@@ -487,7 +487,7 @@ export const homeCopy: Record<Language, Copy> = {
       quote: 'Offerte anfragen',
       items: [
         { title: 'Krankenversicherung (KVG)', text: 'Ihre Gesundheit ist unbezahlbar. Vergleichen Sie die Prämien: Die gesetzlichen Leistungen sind identisch, Prämien, Franchisen und Modelle unterscheiden sich jedoch.', page: 'health', product: 'lamal' },
-        { title: 'Zusatzversicherungen', text: 'Erweitern Sie Ihren Schutz: Brillen, Prävention, nicht übernommene Medikamente, Transporte, Behandlungen im Ausland und weitere Leistungen je nach Vertrag.', page: 'health', product: 'lca' },
+        { title: 'Zusatzversicherungen', text: 'Erweitern Sie Ihren Schutz: Brillen, Prävention, nicht übernommene Medikamente, Transporte, Behandlungen im Ausland und weitere Leistungen je nach Vertrag.', page: 'supplementary-outpatient', product: 'lca' },
         { title: 'Autoversicherung', text: 'Die Haftpflicht deckt Schäden, die Sie Dritten zufügen. Die Teilkasko deckt namentlich Diebstahl und gewisse Naturereignisse; die Vollkasko ergänzt in der Regel Kollisionsschäden an Ihrem eigenen Fahrzeug.', page: 'car', product: 'car' },
         { title: 'Hausratversicherung', text: 'Schützen Sie Ihre Möbel, Kleider und Geräte gegen Diebstahl, Wasserschäden und weitere versicherte Risiken.', page: 'household', product: 'household' },
         { title: 'Privathaftpflicht', text: 'Deckt Schäden, für die Sie gegenüber Dritten gesetzlich haften.', page: 'liability', product: 'liability' },
@@ -541,11 +541,11 @@ export const homeCopy: Record<Language, Copy> = {
       text: 'Mehrere Versicherer, eine Ansprechperson. Sie entscheiden frei.',
       all: 'Alle Leistungen',
       items: [
-        { title: 'Versicherungscheck', text: 'Analyse von Prämien, Deckungen, Franchisen, Doppelversicherungen und Lücken.', target: { product: 'review' } },
+        { title: 'Versicherungscheck', text: 'Analyse von Prämien, Deckungen, Franchisen, Doppelversicherungen und Lücken.', target: { page: 'insurance-review' } },
         { title: 'Verwaltung und Mandat', text: 'Betreuung Ihrer Verträge gemäss vereinbartem Mandat.', target: { anchor: 'mandate' } },
-        { title: 'Kündigungen und Schadenfälle', text: 'Begleitung bei Ihren Schritten und im Austausch mit den Versicherern.', target: { product: 'claims' } },
-        { title: 'Willkommen in der Schweiz', text: 'Die obligatorischen Versicherungen bei Ihrer Ankunft verstehen.', target: { page: 'health-newcomers' } },
-        { title: 'LPP Finder', text: 'Unterstützung bei der Suche nach Ihren Freizügigkeitsguthaben.', target: { product: 'vestedBenefits' } },
+        { title: 'Kündigungen und Schadenfälle', text: 'Begleitung bei Ihren Schritten und im Austausch mit den Versicherern.', target: { page: 'cancellation-claims' } },
+        { title: 'Willkommen in der Schweiz', text: 'Die obligatorischen Versicherungen bei Ihrer Ankunft verstehen.', target: { page: 'welcome-switzerland' } },
+        { title: 'LPP Finder', text: 'Unterstützung bei der Suche nach Ihren Freizügigkeitsguthaben.', target: { page: 'pension-assets-finder' } },
       ],
     },
     mandate: {
@@ -604,7 +604,7 @@ export const homeCopy: Record<Language, Copy> = {
       quote: 'Request a quote',
       items: [
         { title: 'Health insurance (KVG/LAMal)', text: 'Your health is priceless. Compare premiums: the statutory benefits are identical, but premiums, deductibles and models differ.', page: 'health', product: 'lamal' },
-        { title: 'Supplementary insurance', text: 'Extend your cover: glasses, prevention, medicines not covered, transport, treatment abroad and other benefits depending on the policy.', page: 'health', product: 'lca' },
+        { title: 'Supplementary insurance', text: 'Extend your cover: glasses, prevention, medicines not covered, transport, treatment abroad and other benefits depending on the policy.', page: 'supplementary-outpatient', product: 'lca' },
         { title: 'Car insurance', text: 'Liability cover pays for damage you cause to third parties. Partial comprehensive cover notably includes theft and certain natural hazards; fully comprehensive cover usually adds collision damage to your own vehicle.', page: 'car', product: 'car' },
         { title: 'Household contents insurance', text: 'Protect your furniture, clothes and devices against theft, water damage and other insured risks.', page: 'household', product: 'household' },
         { title: 'Personal liability insurance', text: 'Covers damage for which you are legally liable to others.', page: 'liability', product: 'liability' },
@@ -658,11 +658,11 @@ export const homeCopy: Record<Language, Copy> = {
       text: 'Several insurers, one point of contact. You stay free to choose.',
       all: 'All our services',
       items: [
-        { title: 'Insurance review', text: 'Analysis of premiums, cover, deductibles, duplicate cover and gaps.', target: { product: 'review' } },
+        { title: 'Insurance review', text: 'Analysis of premiums, cover, deductibles, duplicate cover and gaps.', target: { page: 'insurance-review' } },
         { title: 'Management and mandate', text: 'Follow-up of your policies under the agreed mandate.', target: { anchor: 'mandate' } },
-        { title: 'Cancellations and claims', text: 'Support with your formalities and exchanges with insurers.', target: { product: 'claims' } },
-        { title: 'Welcome to Switzerland', text: 'Understand the compulsory insurance when you arrive.', target: { page: 'health-newcomers' } },
-        { title: 'LPP Finder', text: 'Help tracing your vested benefits.', target: { product: 'vestedBenefits' } },
+        { title: 'Cancellations and claims', text: 'Support with your formalities and exchanges with insurers.', target: { page: 'cancellation-claims' } },
+        { title: 'Welcome to Switzerland', text: 'Understand the compulsory insurance when you arrive.', target: { page: 'welcome-switzerland' } },
+        { title: 'LPP Finder', text: 'Help tracing your vested benefits.', target: { page: 'pension-assets-finder' } },
       ],
     },
     mandate: {
@@ -721,7 +721,7 @@ export const homeCopy: Record<Language, Copy> = {
       quote: 'Richiedere un’offerta',
       items: [
         { title: 'Assicurazione malattia (LAMal)', text: 'La Sua salute non ha prezzo. Confronti i premi: le prestazioni legali sono identiche, ma premi, franchigie e modelli differiscono.', page: 'health', product: 'lamal' },
-        { title: 'Assicurazioni complementari', text: 'Ampli la Sua protezione: occhiali, prevenzione, medicamenti non rimborsati, trasporti, cure all’estero e altre prestazioni secondo il contratto.', page: 'health', product: 'lca' },
+        { title: 'Assicurazioni complementari', text: 'Ampli la Sua protezione: occhiali, prevenzione, medicamenti non rimborsati, trasporti, cure all’estero e altre prestazioni secondo il contratto.', page: 'supplementary-outpatient', product: 'lca' },
         { title: 'Assicurazione auto', text: 'La RC protegge dai danni causati a terzi. La casco parziale copre in particolare il furto e alcuni danni naturali; la casco totale aggiunge generalmente le collisioni che danneggiano il Suo veicolo.', page: 'car', product: 'car' },
         { title: 'Assicurazione economia domestica', text: 'Protegga mobili, vestiti e apparecchi da furto, danni causati dall’acqua e dagli altri rischi assicurati.', page: 'household', product: 'household' },
         { title: 'Responsabilità civile privata', text: 'Copre i danni di cui Lei è legalmente responsabile nei confronti di terzi.', page: 'liability', product: 'liability' },
@@ -775,11 +775,11 @@ export const homeCopy: Record<Language, Copy> = {
       text: 'Diversi assicuratori, un interlocutore. Lei resta libero di scegliere.',
       all: 'Tutti i nostri servizi',
       items: [
-        { title: 'Check-up assicurativo', text: 'Analisi di premi, garanzie, franchigie, doppioni e lacune.', target: { product: 'review' } },
+        { title: 'Check-up assicurativo', text: 'Analisi di premi, garanzie, franchigie, doppioni e lacune.', target: { page: 'insurance-review' } },
         { title: 'Gestione e mandato', text: 'Seguito dei Suoi contratti secondo il mandato convenuto.', target: { anchor: 'mandate' } },
-        { title: 'Disdette e sinistri', text: 'Accompagnamento nelle Sue pratiche e nei contatti con gli assicuratori.', target: { product: 'claims' } },
-        { title: 'Benvenuti in Svizzera', text: 'Capire le assicurazioni obbligatorie al Suo arrivo.', target: { page: 'health-newcomers' } },
-        { title: 'LPP Finder', text: 'Accompagnamento nella ricerca dei Suoi averi di libero passaggio.', target: { product: 'vestedBenefits' } },
+        { title: 'Disdette e sinistri', text: 'Accompagnamento nelle Sue pratiche e nei contatti con gli assicuratori.', target: { page: 'cancellation-claims' } },
+        { title: 'Benvenuti in Svizzera', text: 'Capire le assicurazioni obbligatorie al Suo arrivo.', target: { page: 'welcome-switzerland' } },
+        { title: 'LPP Finder', text: 'Accompagnamento nella ricerca dei Suoi averi di libero passaggio.', target: { page: 'pension-assets-finder' } },
       ],
     },
     mandate: {

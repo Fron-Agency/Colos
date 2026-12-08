@@ -18,6 +18,7 @@
     "seo:check": "jiti scripts/seo/check-live.ts",
     "seo:report": "jiti scripts/seo/report.ts",
     "seo:gsc": "jiti scripts/seo/gsc.ts",
+    "seo:architecture": "jiti scripts/seo/architecture.ts",
     "content:plan": "jiti scripts/seo/plan.ts"
   },
   "dependencies": {

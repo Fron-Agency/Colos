@@ -9,6 +9,8 @@ import { absoluteUrl, alternatesFor, sitemapEntries, toPages } from '../../lib/r
 import { loadContext } from './lib/load'
 import { planProposal, type Proposal } from './lib/plan'
 import { validate, type Context } from './lib/validate'
+import { architectureType, catalogueFamilies } from '../../content/registry/catalogue'
+import { breadcrumbTrail } from '../../lib/localized-routes'
 
 const base = loadContext()
 const clone = <T>(x: T): T => structuredClone(x)
@@ -243,6 +245,30 @@ test('H: drafts are excluded from the sitemap and hreflang', () => {
   const hq = pages.find((p) => p.id === 'health-quote')!
   assert.deepEqual(Object.keys(alternatesFor(hq)), ['de-CH'])
   assert(!sitemapEntries(pages).some((e) => e.url.endsWith('/offre-assurance-maladie')))
+})
+
+test('I: architecture — catalogue coverage, classification and breadcrumbs', () => {
+  const pages = toPages(base.defs)
+  // 35 families, each published and indexable in all four languages: 140 catalogue destinations.
+  const destinations = catalogueFamilies.flatMap((f) => {
+    const p = pages.find((x) => x.id === f.id)!
+    return locales.filter((l) => p.indexable && p.variants[l]?.published).map((l) => p.variants[l]!.path)
+  })
+  assert.equal(catalogueFamilies.length, 35)
+  assert.equal(new Set(destinations).size, 140)
+  // Every indexable published page has exactly one architecture type; commercial pages are never guides.
+  for (const p of pages.filter((x) => x.indexable)) assert(architectureType(p), `${p.id} is unclassified`)
+  const guides = pages.filter((p) => architectureType(p) === 'INFORMATIONAL_GUIDE').map((p) => p.id)
+  for (const id of ['calculator', 'health-quote', 'car-quote', 'travel-quote', ...catalogueFamilies.map((f) => f.id)])
+    assert(!guides.includes(id), `${id} must not be listed as a guide or blog entry`)
+  // Products: Home > Catalogue > Product. Company pages: Home > Page.
+  const trail = (id: string, lang: Locale) => breadcrumbTrail(pages.find((p) => p.id === id)!, lang).map((c) => c.id)
+  for (const lang of locales) {
+    assert.deepEqual(trail('supplementary-dental', lang), ['home', 'services', 'supplementary-dental'])
+    assert.deepEqual(trail('car', lang), ['home', 'services', 'car'])
+    assert.deepEqual(trail('about', lang), ['home', 'about'])
+    assert.deepEqual(trail('blog', lang), ['home', 'blog'])
+  }
 })
 
 test('fixtures were in memory only: registry unchanged', () => {

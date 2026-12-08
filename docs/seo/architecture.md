@@ -43,13 +43,36 @@ Everything below is derived from the registry, through `lib/registry.ts` (pure h
 | Canonical, hreflang (fr-CH/de-CH/en-CH + x-default = FR), robots, OG | `lib/request-language.ts` → `localizedMetadata()` |
 | Sitemap | `app/sitemap.ts` → `sitemapEntries()` |
 | Language switcher (exact equivalent page, unavailable languages not offered) | `components/app-shell.tsx` |
-| Breadcrumbs (home › hub › parent › page) | `breadcrumbTrail()` |
+| Breadcrumbs (products/services: home › catalogue › page; guides, quotes, calculator: home › catalogue › line › page; company/legal/blog: home › page) | `breadcrumbTrail()` |
 | Related links | `relatedIds` → `relatedLinks()` |
-| Insurance hub, grouped by line | `app/services/page.tsx` |
+| Insurance catalogue (35 families in 6 categories) | `content/registry/catalogue.ts` → `app/services/page.tsx` |
+| Page classification (ARCH-001 types) and header active section | `architectureType()`, `navigationSection()` in `content/registry/catalogue.ts` |
+| Blog index: published informational guides only + empty article state | `components/blog-section.tsx` |
 | Footer service links | `components/footer.tsx` → `pageType: 'service'` by `order` |
 | Long-form body | `lib/landing.ts` → `landingBody()` |
 
 Page IDs are stable and must never be renamed: lead analytics store them (`LeadConversion.pageId`). Some repo IDs differ from the names used in the brief: `health-newborn` (brief: health-baby), `health-franchise` (brief: health-deductible), `legal` (brief: legal-notice) and `services` (brief: insurance-hub).
+
+## Insurance catalogue and page classification
+
+`content/registry/catalogue.ts` is the single classification source. It lists the 35 canonical
+families (37 approved concepts: P05 complementary medicine is represented on the P02 card, P24
+assistance abroad on the P23 card) in six categories: health and family, mobility and property,
+pension and life, leisure and travel, business, brokerage services. Held requirements (P34, P35,
+S02, F01) are deliberately absent.
+
+- Every catalogue family is a `pageType: 'service'` page published in all four languages
+  (validator: `CATALOGUE_*` errors; a new service page outside the catalogue raises
+  `SERVICE_NOT_IN_CATALOGUE`). Add a new family here in the same change that publishes it.
+- The architecture type of a page (`HOMEPAGE`, `INSURANCE_PRODUCT`, `INFORMATIONAL_GUIDE`, ...)
+  comes from the catalogue membership and the registry page type, never from the URL: many
+  commercial URLs have no `/services/` prefix.
+- The blog index lists only `INFORMATIONAL_GUIDE` pages and shows an honest empty state until real
+  articles exist. Products, services, the calculator and quote pages are never blog entries.
+- `npm run seo:check` verifies catalogue coverage (35/35 per language), blog separation,
+  BreadcrumbList on families and that every indexable URL has an incoming internal link.
+  `npm run seo:architecture` writes the classification and GSC priority register to
+  `docs/seo/reports/architecture/` from the crawl reports.
 
 ## Publication model
 

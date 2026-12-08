@@ -16,6 +16,8 @@ const productIcons: IconName[] = ['health', 'shieldPlus', 'car', 'home', 'shield
 const PHONE = '+41 21 552 60 22'
 const PHONE_HREF = 'tel:+41215526022'
 const EMAIL = 'info@colos.ch'
+// Business list items, in the order of copy.business.items (same order in every language).
+const businessPages = ['occupational-accident', 'employer-pension', 'sickness-allowance', 'business-liability', 'business-property', 'cyber-insurance']
 
 type Sections = ReturnType<typeof homeSections>
 
@@ -227,10 +229,10 @@ export default function HomePage() {
                 </div>
               </div>
               <ul className={s.businessList}>
-                {copy.business.items.map((item) => (
+                {copy.business.items.map((item, i) => (
                   <li key={item}>
                     <Icon name="check" />
-                    {item}
+                    {go({ page: businessPages[i] }, undefined, item)}
                   </li>
                 ))}
               </ul>

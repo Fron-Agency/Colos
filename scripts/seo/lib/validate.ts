@@ -4,6 +4,7 @@ import { defaultIntent } from '../../../lib/health-intents'
 import type { LandingBody } from '../../../content/landing/types'
 import { locales, type Locale, type PageDefinition, type PageSeo } from '../../../content/registry/types'
 import { alternatesFor, sitemapEntries, toPages, absoluteUrl } from '../../../lib/registry'
+import { approvedFamilyCount, catalogueFamilies, catalogueFamily } from '../../../content/registry/catalogue'
 import { bodyText, fold, keywordSimilarity, keywordTokens, sharedQuestions, terms, tfidfCosine, wordCount } from './text'
 
 export type Level = 'error' | 'warning' | 'info'
@@ -105,6 +106,31 @@ export function validate(ctx: Context) {
       seen.add(p.id)
     }
   }
+
+  // ---- insurance catalogue (content/registry/catalogue.ts) ----
+  // Every family is a published, indexable page in all four languages, listed once; every service
+  // page belongs to the catalogue; guides never pose as catalogue families.
+  const codesSeen = new Set<string>()
+  const idsSeen = new Set<string>()
+  for (const f of catalogueFamilies) {
+    if (codesSeen.has(f.code) || idsSeen.has(f.id)) add('error', 'CATALOGUE_DUPLICATE', `${f.code} ${f.id} is listed twice`, f.id)
+    codesSeen.add(f.code)
+    idsSeen.add(f.id)
+    const d = byId.get(f.id)
+    if (!d) {
+      add('error', 'CATALOGUE_UNKNOWN_PAGE', `${f.code} references unknown page ${f.id}`)
+      continue
+    }
+    if (d.pageType !== 'service') add('error', 'CATALOGUE_PAGE_TYPE', `${f.code} must be a service page, not ${d.pageType}`, f.id)
+    for (const lang of locales)
+      if (!d.indexable || d.locales[lang]?.status !== 'published')
+        add('error', 'CATALOGUE_FAMILY_UNPUBLISHED', `${f.code} has no published indexable ${lang} destination`, f.id, lang)
+  }
+  if (catalogueFamilies.length !== approvedFamilyCount)
+    add('error', 'CATALOGUE_COVERAGE', `catalogue lists ${catalogueFamilies.length} families, ${approvedFamilyCount} approved`)
+  for (const d of defs)
+    if (d.pageType === 'service' && d.indexable && !catalogueFamily(d.id))
+      add('warning', 'SERVICE_NOT_IN_CATALOGUE', 'service page is not listed in content/registry/catalogue.ts', d.id)
 
   // ---- variants: content, translations, lock, metadata ----
   const titles = new Map<string, string>()
