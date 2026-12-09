@@ -6,6 +6,7 @@
 | `npm run seo:validate` | nothing | Static publication gate. Exits 1 on errors. `--verbose` shows notes. `--update-lock` records the published paths. |
 | `npm run seo:test` | nothing | Fixture tests A–H of the content workflow. All in memory. |
 | `npm run seo:check -- --base=<url>` | `next start` or production | Checks every registry-derived URL: HTTP status, canonical, hreflang, `lang`, title/description/H1, robots, sitemap, aliases, drafts, unknown URLs and internal links |
+| `npm run seo:schema` | nothing (`--vocab=<file>` optional) | Structured data of every published page: entity graph, breadcrumbs, FAQ, review rules, new-page fixture; with `--vocab` also the schema.org vocabulary. See `structured-data.md`. |
 | `npm run seo:report` | nothing (`live-check.json` optional) | Writes the CSV reports in `docs/seo/reports/` |
 | `npm run seo:gsc -- --file=export.csv` | a Search Console export | Lists queries where several pages share impressions |
 | `npm run content:plan -- ...` | nothing | Gives the new-page decision; `--write` scaffolds the files |

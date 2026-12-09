@@ -19,6 +19,7 @@
     "seo:report": "jiti scripts/seo/report.ts",
     "seo:gsc": "jiti scripts/seo/gsc.ts",
     "seo:architecture": "jiti scripts/seo/architecture.ts",
+    "seo:schema": "jiti scripts/seo/structured-data.ts",
     "content:plan": "jiti scripts/seo/plan.ts"
   },
   "dependencies": {

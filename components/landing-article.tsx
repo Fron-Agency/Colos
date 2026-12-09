@@ -4,9 +4,9 @@ import { Footer } from './footer'
 import { CopyButton } from './copy-button'
 import { Breadcrumbs, anchorIds, cx, s, trailFor, ui } from './interior/ui'
 import { Illustration, hasIllustration } from './interior/illustration'
+import { GoogleRating } from './google-rating'
+import { PageStructuredData } from './structured-data'
 import {
-  absoluteUrl,
-  origin,
   available,
   pageById,
   relatedLinks,
@@ -160,7 +160,6 @@ function eyebrowFor(page: Page, trail: { id: string; name: string }[], lang: Lan
 }
 
 export function LandingArticle({ page, lang, body }: { page: Page; lang: Language; body: LandingBody }) {
-  const v = available(page, lang)!
   const formId = body.form.id
   const quote = page.pageType === 'quote'
   const introText = body.intro.filter((block) => !('cta' in block))
@@ -187,29 +186,6 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
   const [faqId, closingId] = ids.slice(-2)
   const toc = headings.map((label, i) => ({ label, id: ids[i] }))
 
-  const graph = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        url: absoluteUrl(v.path),
-        name: body.h1,
-        description: v.description,
-        inLanguage: lang + '-CH',
-        ...(v.updated ? { dateModified: v.updated } : {}),
-        publisher: { '@id': origin + '/#organization' },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: trail.map((item, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: item.name,
-          item: absoluteUrl(item.path),
-        })),
-      },
-    ],
-  }
   const sidebar = (
     <aside className={s.side}>
       <details className={s.toc}>
@@ -236,10 +212,7 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
   )
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }}
-      />
+      <PageStructuredData page={page} lang={lang} />
       <main className={cx(s.scope, s.root)}>
         <div className={s.wrap}>
           <Breadcrumbs trail={trail} lang={lang} />
@@ -257,6 +230,7 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
                   {primaryAction.cta} <span className={s.arrow} aria-hidden="true">↗</span>
                 </a>
               </div>
+              {catalogueFamily(page.id) && <GoogleRating lang={lang} />}
             </div>
             {visual && (
               <div className={s.visual}>

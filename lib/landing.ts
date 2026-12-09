@@ -1,4 +1,4 @@
-import { bodies } from '@/content/landing'
+import { bodies } from '../content/landing'
 import { previewDrafts, type Language, type Page } from './localized-routes'
 
 // Long-form body for a page variant, as referenced in the registry (content/registry/pages).

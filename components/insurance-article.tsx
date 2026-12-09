@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { Footer } from './footer'
 import { Breadcrumbs, anchorIds, cx, s, trailFor, ui } from './interior/ui'
 import { Illustration, hasIllustration } from './interior/illustration'
+import { GoogleRating } from './google-rating'
+import { PageStructuredData } from './structured-data'
 import { catalogue, catalogueFamily } from '@/content/registry/catalogue'
 import {
-  absoluteUrl,
-  origin,
   available,
   relatedLinks,
   type Language,
@@ -80,28 +80,6 @@ export function InsuranceArticle({
   const t = labels[lang]
   const trail = trailFor(page, lang)
   const links = relatedLinks(page, lang)
-  const graph = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        url: absoluteUrl(v.path),
-        name: v.title,
-        description: v.description,
-        inLanguage: lang + '-CH',
-        publisher: { '@id': origin + '/#organization' },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: trail.map((item, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: item.name,
-          item: absoluteUrl(item.path),
-        })),
-      },
-    ],
-  }
   const title = v.title.replace(/\s*\|\s*COLOS.*$/, '')
   const family = catalogueFamily(page.id)
   const eyebrow = family && catalogue.find((category) => category.id === family.category)?.heading[lang]
@@ -110,12 +88,7 @@ export function InsuranceArticle({
   const [compareId, prepareId, faqId, relatedId] = anchorIds(sections)
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(graph).replace(/</g, '\\u003c'),
-        }}
-      />
+      <PageStructuredData page={page} lang={lang} />
       <main className={cx(s.scope, s.root)}>
         <div className={s.wrap}>
           <Breadcrumbs trail={trail} lang={lang} />
@@ -132,6 +105,7 @@ export function InsuranceArticle({
                   {cta} <span className={s.arrow} aria-hidden="true">↗</span>
                 </a>
               </div>
+              {family && <GoogleRating lang={lang} />}
             </div>
             {hasIllustration(page.id) && (
               <div className={s.visual}>

@@ -5,6 +5,7 @@ import { Breadcrumbs, cx, s, trailFor, ui } from '@/components/interior/ui'
 import { available, pageById, pageFor, pages, type Language } from '@/lib/localized-routes'
 import { catalogue, catalogueFamily } from '@/content/registry/catalogue'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
+import { PageStructuredData } from '@/components/structured-data'
 
 export function generateMetadata() {
   return localizedMetadata('/services')
@@ -88,6 +89,7 @@ export default async function Services() {
 
   return (
     <main className={cx(s.scope, s.root)}>
+      <PageStructuredData internal="/services" />
       <div className={s.wrap}>
         <Breadcrumbs trail={trailFor(hub, lang)} lang={lang} />
         <ServicesHero />
