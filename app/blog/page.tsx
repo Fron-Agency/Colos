@@ -1,24 +1,22 @@
 import { BlogEmptyState } from '@/components/blog-section'
 import { BlogHero } from '@/components/blog-hero'
 import { Footer } from '@/components/footer'
-import { localizedMetadata } from '@/lib/request-language'
+import { Breadcrumbs, cx, s, trailFor } from '@/components/interior/ui'
+import { pageFor } from '@/lib/localized-routes'
+import { localizedMetadata, requestLanguage } from '@/lib/request-language'
 
 export function generateMetadata() { return localizedMetadata('/blog') }
 
-export default function Blog() {
+export default async function Blog() {
+  const lang = await requestLanguage()
   return (
-    <main
-      className="min-h-screen"
-      style={{
-        background:
-          "linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)",
-      }}
-    >
+    <main className={cx(s.scope, s.root)}>
+      <div className={s.wrap}>
+        <Breadcrumbs trail={trailFor(pageFor('/blog')!, lang)} lang={lang} />
         <BlogHero />
-        <div className="py-24">
-          <BlogEmptyState />
-        </div>
-        <Footer />
+        <BlogEmptyState />
+      </div>
+      <Footer />
     </main>
   )
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { cx, s } from '@/components/interior/ui'
 import { requestLanguage } from '@/lib/request-language'
 
 // The 404 renders in the language of the requested path prefix (set by proxy.ts).
@@ -18,21 +19,18 @@ export const metadata: Metadata = {
 export default async function NotFound() {
   const [text, back, home] = copy[await requestLanguage()]
   return (
-    <main
-      className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
-      style={{
-        background:
-          'linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)',
-      }}
-    >
-      <h1 className="font-serif text-6xl font-bold text-white mb-4">404</h1>
-      <p className="text-white/80 text-xl mb-8">{text}</p>
-      <Link
-        href={home}
-        className="bg-white text-[#3D006E] font-semibold px-8 py-3 rounded-full hover:bg-purple-50 transition-colors"
-      >
-        {back}
-      </Link>
+    <main className={cx(s.scope, s.root)}>
+      <div className={s.wrap}>
+        <div className={cx(s.empty, s.notFound)}>
+          <div>
+            <span className={s.eyebrow}>404</span>
+            <h1 className={s.h2}>{text}</h1>
+            <Link href={home} className={s.btn}>
+              {back}
+            </Link>
+          </div>
+        </div>
+      </div>
     </main>
   )
 }

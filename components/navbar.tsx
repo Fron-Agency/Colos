@@ -15,6 +15,8 @@ interface NavbarProps {
   choices: Language[]
   lang: Language
   onLanguageChange: (lang: Language) => void
+  // Interior pages have a white background: the header starts in its light (scrolled) state.
+  solid?: boolean
 }
 
 const navLinks = (locale: Translation['navigation']) => [
@@ -26,7 +28,7 @@ const navLinks = (locale: Translation['navigation']) => [
   { label: locale.contact, href: '/contact' },
 ]
 
-export function Navbar({ current, lang, choices, onLanguageChange, calculatorPage, hasEnquiry } : NavbarProps) {
+export function Navbar({ current, lang, choices, onLanguageChange, calculatorPage, hasEnquiry, solid = false } : NavbarProps) {
   // Active section from the registry classification (not the URL).
   const section = current && navigationSection(current)
   const ariaCurrent = (href: string) => (current?.internal === href ? 'page' : section === href ? 'true' : undefined)
@@ -37,7 +39,8 @@ export function Navbar({ current, lang, choices, onLanguageChange, calculatorPag
     const page = pageFor(href)
     return page && available(page, lang)
   })
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolledPast, setScrolled] = useState(false)
+  const scrolled = solid || scrolledPast
   const [open, setOpen] = useState(false)
 
   useEffect(() => {

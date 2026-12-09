@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Footer } from './footer'
-import { trailFor } from './landing-article'
+import { Breadcrumbs, anchorIds, cx, s, trailFor, ui } from './interior/ui'
+import { Illustration, hasIllustration } from './interior/illustration'
+import { catalogue, catalogueFamily } from '@/content/registry/catalogue'
 import {
   absoluteUrl,
   origin,
@@ -100,6 +102,12 @@ export function InsuranceArticle({
       },
     ],
   }
+  const title = v.title.replace(/\s*\|\s*COLOS.*$/, '')
+  const family = catalogueFamily(page.id)
+  const eyebrow = family && catalogue.find((category) => category.id === family.category)?.heading[lang]
+  const cta = ['car', 'travel'].includes(page.id) ? t[9] : t[5]
+  const sections = [t[2], t[3], t[4], t[6]]
+  const [compareId, prepareId, faqId, relatedId] = anchorIds(sections)
   return (
     <>
       <script
@@ -108,85 +116,103 @@ export function InsuranceArticle({
           __html: JSON.stringify(graph).replace(/</g, '\\u003c'),
         }}
       />
-      <main className={['legal-protection', 'life', 'pets', 'travel'].includes(page.id) ? 'min-h-screen insurance-article-surface text-foreground [overflow-wrap:anywhere]' : 'min-h-screen insurance-article-surface text-foreground'}>
-        <div className="mx-auto max-w-5xl rounded-3xl border border-border bg-background px-6 py-10 sm:px-10">
-          <nav aria-label={t[7]}>
-            <ol className="flex flex-wrap gap-2 text-sm text-muted-foreground">
-              {trail.map((item, i) => (
-                <li key={item.path}>
-                  {i > 0 && <span aria-hidden="true">/ </span>}
-                  {i < trail.length - 1 ? (
-                    <Link href={item.path} className="underline">
-                      {item.name}
-                    </Link>
-                  ) : (
-                    <span aria-current="page">{item.name}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <header className="max-w-3xl py-12">
-            <h1 className="font-serif text-4xl leading-tight md:text-6xl">
-              {v.title.replace(/\s*\|\s*COLOS.*$/, '')}
-            </h1>
-            <p className="my-6 text-lg leading-relaxed">{v.description}</p>
-            <p className="mb-5 text-muted-foreground">
-              {{ fr: 'Un conseiller de COLOS SA peut examiner votre contrat et discuter des garanties à demander dans une offre.', de: 'COLOS SA bespricht mit Ihnen den bestehenden Vertrag und die Leistungen, die Sie in einer Offerte anfragen möchten.', en: 'A COLOS SA broker can review your existing policy with you and discuss the cover to request in a quote.', it: 'Un consulente di COLOS SA può esaminare con Lei il contratto attuale e discutere le garanzie da richiedere in un’offerta.' }[lang]}
-            </p>
-            <a
-              href="#enquiry-form"
-              data-lead-cta="consultation"
-              className="inline-block rounded-full brand-gradient px-6 py-3 font-semibold text-white hover:opacity-90"
-            >
-              {['car', 'travel'].includes(page.id) ? t[9] : t[5]}
-            </a>
-          </header>
-          <div className="grid gap-6 md:grid-cols-2">
-            {[
-              [t[2], content.compare],
-              [t[3], content.prepare],
-            ].map(([heading, body]) => (
-              <section
-                key={heading}
-                className="rounded-2xl bg-secondary p-6 md:p-8"
-              >
-                <h2 className="mb-4 font-serif text-2xl">{heading}</h2>
-                <p className="leading-relaxed">{body}</p>
-              </section>
-            ))}
-          </div>
-          <section className="py-10">
-            <h2 className="mb-4 font-serif text-3xl">{t[4]}</h2>
-            {content.faq.map(([q, a]) => (
-              <details key={q} className="border-b border-border py-4">
-                <summary className="cursor-pointer font-semibold">{q}</summary>
-                <p className="mt-3 max-w-3xl">{a}</p>
-              </details>
-            ))}
-            {page.id === 'switch-health' && (
-              <a
-                className="mt-5 inline-block underline"
-                href={
-                  lang === 'de'
-                    ? 'https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen'
-                    : lang === 'it'
-                      ? 'https://www.bag.admin.ch/it/premi-e-costi-risposte-a-domande-frequenti'
-                      : 'https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes'
-                }
-              >
-                {t[10]}
-              </a>
+      <main className={cx(s.scope, s.root)}>
+        <div className={s.wrap}>
+          <Breadcrumbs trail={trail} lang={lang} />
+          <header className={cx(s.hero, !hasIllustration(page.id) && s.heroSimple)}>
+            <div>
+              {eyebrow && <span className={s.eyebrow}>{eyebrow}</span>}
+              <h1 className={cx(s.h1, title.length > 60 && s.h1Long)}>{title}</h1>
+              <p className={s.lead}>{v.description}</p>
+              <p className={s.lead}>
+                {{ fr: 'Un conseiller de COLOS SA peut examiner votre contrat et discuter des garanties à demander dans une offre.', de: 'COLOS SA bespricht mit Ihnen den bestehenden Vertrag und die Leistungen, die Sie in einer Offerte anfragen möchten.', en: 'A COLOS SA broker can review your existing policy with you and discuss the cover to request in a quote.', it: 'Un consulente di COLOS SA può esaminare con Lei il contratto attuale e discutere le garanzie da richiedere in un’offerta.' }[lang]}
+              </p>
+              <div className={s.actions}>
+                <a href="#enquiry-form" data-lead-cta="consultation" className={s.btn}>
+                  {cta} <span className={s.arrow} aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            {hasIllustration(page.id) && (
+              <div className={s.visual}>
+                <Illustration id={page.id} />
+                <p className={s.visualNote}>
+                  {ui.phone[lang]} : <a href="tel:+41215526022">+41 21 552 60 22</a>
+                </p>
+              </div>
             )}
-          </section>
-          <section>
-            <h2 className="mb-4 font-serif text-2xl">{t[6]}</h2>
-            <ul className="flex flex-wrap gap-5">
+          </header>
+          <div className={s.bodyLayout}>
+            <article className={s.article}>
+              <ul className={s.cards} aria-label={title}>
+                {[
+                  [compareId, t[2], content.compare],
+                  [prepareId, t[3], content.prepare],
+                ].map(([id, heading, body], i) => (
+                  <li key={id} id={id}>
+                    <span className={s.iconBox} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <h2 className={s.h3}>{heading}</h2>
+                    <p className={s.cardText}>{body}</p>
+                  </li>
+                ))}
+              </ul>
+              <section id={faqId} className={cx(s.section, s.faq, s.sectionSpaced)} aria-labelledby={faqId + '-h'}>
+                <h2 id={faqId + '-h'} className={s.h2}>{t[4]}</h2>
+                {content.faq.map(([q, a]) => (
+                  <details key={q}>
+                    <summary>{q}</summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+                {page.id === 'switch-health' && (
+                  <p>
+                    <a
+                      href={
+                        lang === 'de'
+                          ? 'https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen'
+                          : lang === 'it'
+                            ? 'https://www.bag.admin.ch/it/premi-e-costi-risposte-a-domande-frequenti'
+                            : 'https://www.bag.admin.ch/fr/primes-et-couts-reponses-aux-questions-frequentes'
+                      }
+                    >
+                      {t[10]}
+                    </a>
+                  </p>
+                )}
+              </section>
+            </article>
+            <aside className={s.side}>
+              <details className={s.toc}>
+                <summary>{ui.onThisPage[lang]}</summary>
+                <nav aria-label={ui.onThisPage[lang]}>
+                  <ol>
+                    {[compareId, prepareId, faqId, relatedId].map((id, i) => (
+                      <li key={id}>
+                        <a href={'#' + id}>{sections[i]}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </details>
+              <div className={s.sideCta}>
+                <p>
+                  {ui.phone[lang]} : <a href="tel:+41215526022">+41 21 552 60 22</a>
+                </p>
+                <a href="#enquiry-form" data-lead-cta="consultation" className={cx(s.btn, s.btnBlock)}>
+                  {cta} <span className={s.arrow} aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+          <section id={relatedId} className={s.blockTight} aria-labelledby={relatedId + '-h'}>
+            <div className={s.blockHead}>
+              <h2 id={relatedId + '-h'} className={s.h2}>{t[6]}</h2>
+            </div>
+            <ul className={cx(s.related, s.relatedLinks)}>
               {links.map((link) => (
-                <li key={link.path}>
-                  <Link href={link.path} className="underline">
-                    {link.label}
-                  </Link>
+                <li key={link.path} className={s.card}>
+                  <Link href={link.path}>{link.label}</Link>
+                  <span className={s.cardLink} aria-hidden="true">→</span>
                 </li>
               ))}
             </ul>

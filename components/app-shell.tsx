@@ -56,7 +56,7 @@ export default function AppShell({ children, initialLanguage }: { children: Reac
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, choices }}>
-      <Navbar current={current?.page} calculatorPage={current?.page.id === 'calculator'} hasEnquiry={!!current && ['home', 'service', 'guide', 'quote', 'local', 'hub', 'contact'].includes(current.page.pageType)} choices={choices} lang={lang} onLanguageChange={setLang} />
+      <Navbar solid={current?.page.pageType !== 'home'} current={current?.page} calculatorPage={current?.page.id === 'calculator'} hasEnquiry={!!current && ['home', 'service', 'guide', 'quote', 'local', 'hub', 'contact'].includes(current.page.pageType)} choices={choices} lang={lang} onLanguageChange={setLang} />
       {children}
     </LanguageContext.Provider>
   )

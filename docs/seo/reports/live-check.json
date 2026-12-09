@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:3124",
-  "date": "2026-12-08T18:00:19.379Z",
+  "base": "http://localhost:3101",
+  "date": "2026-12-09T14:09:15.070Z",
   "failures": [],
   "pages": [
     {
@@ -70,11 +70,11 @@
       "http_status": 200,
       "canonical": "https://colos.ch/blog",
       "robots": "index, follow",
-      "title": "Guides sur les assurances en Suisse | COLOS SA",
+      "title": "Blog COLOS sur les assurances en Suisse",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "BLOG_INDEX",
-      "outgoing_links": 19,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
       "incoming_links": 52
     },
@@ -85,11 +85,11 @@
       "http_status": 200,
       "canonical": "https://colos.ch/de/blog",
       "robots": "index, follow",
-      "title": "Ratgeber zu Versicherungen in der Schweiz | COLOS SA",
+      "title": "COLOS-Blog zu Versicherungen in der Schweiz",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "BLOG_INDEX",
-      "outgoing_links": 19,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
       "incoming_links": 52
     },
@@ -100,11 +100,11 @@
       "http_status": 200,
       "canonical": "https://colos.ch/en/blog",
       "robots": "index, follow",
-      "title": "Insurance guides for Switzerland | COLOS SA",
+      "title": "COLOS blog on insurance in Switzerland",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "BLOG_INDEX",
-      "outgoing_links": 19,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
       "incoming_links": 51
     },
@@ -115,11 +115,11 @@
       "http_status": 200,
       "canonical": "https://colos.ch/it/blog",
       "robots": "index, follow",
-      "title": "Guide sulle assicurazioni in Svizzera | COLOS SA",
+      "title": "Blog COLOS sulle assicurazioni in Svizzera",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "BLOG_INDEX",
-      "outgoing_links": 19,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
       "incoming_links": 51
     },
@@ -453,7 +453,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "cancellation-claims",
@@ -469,7 +469,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "cancellation-claims",
@@ -485,7 +485,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "cancellation-claims",
@@ -501,7 +501,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "car",
@@ -517,7 +517,7 @@
       "outgoing_links": 19,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 9
+      "incoming_links": 8
     },
     {
       "page_id": "car",
@@ -565,7 +565,7 @@
       "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "car-quote",
@@ -840,7 +840,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "employer-pension",
@@ -856,7 +856,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "employer-pension",
@@ -872,7 +872,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "employer-pension",
@@ -888,7 +888,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "health",
@@ -904,7 +904,7 @@
       "outgoing_links": 24,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "health",
@@ -920,7 +920,7 @@
       "outgoing_links": 25,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "health",
@@ -936,7 +936,7 @@
       "outgoing_links": 24,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "health",
@@ -952,7 +952,7 @@
       "outgoing_links": 24,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "health-family",
@@ -967,7 +967,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 21,
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 6
     },
     {
       "page_id": "health-family",
@@ -982,7 +982,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 21,
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 6
     },
     {
       "page_id": "health-family",
@@ -997,7 +997,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 20,
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 6
     },
     {
       "page_id": "health-family",
@@ -1012,7 +1012,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 21,
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 6
     },
     {
       "page_id": "health-franchise",
@@ -1027,7 +1027,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 9
+      "incoming_links": 8
     },
     {
       "page_id": "health-franchise",
@@ -1042,7 +1042,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 9
+      "incoming_links": 8
     },
     {
       "page_id": "health-franchise",
@@ -1057,7 +1057,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 9
+      "incoming_links": 8
     },
     {
       "page_id": "health-franchise",
@@ -1072,7 +1072,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 9
+      "incoming_links": 8
     },
     {
       "page_id": "health-models",
@@ -1087,7 +1087,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 17,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-models",
@@ -1102,7 +1102,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 17,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-models",
@@ -1117,7 +1117,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 17,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-models",
@@ -1132,7 +1132,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 17,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-newborn",
@@ -1211,7 +1211,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 18,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-newcomers",
@@ -1226,7 +1226,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 18,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-newcomers",
@@ -1241,7 +1241,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 18,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-newcomers",
@@ -1256,7 +1256,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 18,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "health-quote",
@@ -1472,10 +1472,10 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "income-protection",
@@ -1488,10 +1488,10 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "income-protection",
@@ -1504,10 +1504,10 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "income-protection",
@@ -1520,10 +1520,10 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "insurance-review",
@@ -1539,7 +1539,7 @@
       "outgoing_links": 13,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "insurance-review",
@@ -1555,7 +1555,7 @@
       "outgoing_links": 13,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "insurance-review",
@@ -1571,7 +1571,7 @@
       "outgoing_links": 13,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "insurance-review",
@@ -1587,7 +1587,7 @@
       "outgoing_links": 13,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "lausanne",
@@ -1660,9 +1660,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 50
+      "incoming_links": 51
     },
     {
       "page_id": "legal",
@@ -1675,9 +1675,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 50
+      "incoming_links": 51
     },
     {
       "page_id": "legal",
@@ -1690,9 +1690,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 50
     },
     {
       "page_id": "legal",
@@ -1705,9 +1705,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 50
     },
     {
       "page_id": "legal-protection",
@@ -1720,7 +1720,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 17,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 7
@@ -1736,7 +1736,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 17,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 7
@@ -1752,7 +1752,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 17,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 7
@@ -1768,7 +1768,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 17,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 7
@@ -1784,10 +1784,10 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 19,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 9
     },
     {
       "page_id": "liability",
@@ -1803,7 +1803,7 @@
       "outgoing_links": 19,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 9
     },
     {
       "page_id": "liability",
@@ -1819,7 +1819,7 @@
       "outgoing_links": 19,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 9
     },
     {
       "page_id": "liability",
@@ -1832,10 +1832,10 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 19,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 9
     },
     {
       "page_id": "life",
@@ -1844,7 +1844,7 @@
       "http_status": 200,
       "canonical": "https://colos.ch/services/assurance-vie",
       "robots": "index, follow",
-      "title": "Comparer les assurances vie en Suisse | COLOS SA",
+      "title": "Assurance vie et décès en Suisse | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
@@ -1860,7 +1860,7 @@
       "http_status": 200,
       "canonical": "https://colos.ch/de/lebensversicherung",
       "robots": "index, follow",
-      "title": "Lebensversicherung vergleichen Schweiz | COLOS",
+      "title": "Lebensversicherung und Todesfallschutz | COLOS",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
@@ -1876,7 +1876,7 @@
       "http_status": 200,
       "canonical": "https://colos.ch/en/life-insurance",
       "robots": "index, follow",
-      "title": "Compare Swiss life insurance | COLOS SA",
+      "title": "Life and death benefit insurance in Switzerland | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
@@ -1892,7 +1892,7 @@
       "http_status": 200,
       "canonical": "https://colos.ch/it/assicurazione-vita",
       "robots": "index, follow",
-      "title": "Confrontare le assicurazioni vita in Svizzera | COLOS SA",
+      "title": "Assicurazione vita e decesso in Svizzera | COLOS SA",
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
@@ -1976,7 +1976,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -1992,7 +1992,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -2008,7 +2008,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -2024,7 +2024,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -2107,7 +2107,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "pension-assets-finder",
@@ -2123,7 +2123,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "pension-assets-finder",
@@ -2139,7 +2139,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "pension-assets-finder",
@@ -2155,7 +2155,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "personal-accident",
@@ -2171,7 +2171,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 2
+      "incoming_links": 3
     },
     {
       "page_id": "personal-accident",
@@ -2187,7 +2187,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 2
+      "incoming_links": 3
     },
     {
       "page_id": "personal-accident",
@@ -2203,7 +2203,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 2
+      "incoming_links": 3
     },
     {
       "page_id": "personal-accident",
@@ -2219,7 +2219,7 @@
       "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 2
+      "incoming_links": 3
     },
     {
       "page_id": "pets",
@@ -2360,7 +2360,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 3
@@ -2376,7 +2376,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 3
@@ -2392,7 +2392,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 3
@@ -2408,7 +2408,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 18,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 3
@@ -2424,9 +2424,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 50
+      "incoming_links": 51
     },
     {
       "page_id": "privacy",
@@ -2439,9 +2439,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 50
+      "incoming_links": 51
     },
     {
       "page_id": "privacy",
@@ -2454,9 +2454,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 50
     },
     {
       "page_id": "privacy",
@@ -2469,9 +2469,9 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "LEGAL_PAGE",
-      "outgoing_links": 6,
+      "outgoing_links": 13,
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 50
     },
     {
       "page_id": "rental-guarantee",
@@ -2484,7 +2484,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -2500,7 +2500,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -2516,7 +2516,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -2532,7 +2532,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 15,
+      "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 2
@@ -2551,7 +2551,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "retirement-planning",
@@ -2567,7 +2567,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "retirement-planning",
@@ -2583,7 +2583,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "retirement-planning",
@@ -2599,7 +2599,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 6
     },
     {
       "page_id": "services",
@@ -2679,7 +2679,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "sickness-allowance",
@@ -2695,7 +2695,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "sickness-allowance",
@@ -2711,7 +2711,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "sickness-allowance",
@@ -2727,7 +2727,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 5
     },
     {
       "page_id": "supplementary-dental",
@@ -2871,7 +2871,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "supplementary-outpatient",
@@ -2887,7 +2887,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "supplementary-outpatient",
@@ -2903,7 +2903,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "supplementary-outpatient",
@@ -2919,7 +2919,7 @@
       "outgoing_links": 16,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "switch-car",
@@ -2934,7 +2934,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 5
+      "incoming_links": 4
     },
     {
       "page_id": "switch-car",
@@ -2949,7 +2949,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 15,
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 3
     },
     {
       "page_id": "switch-car",
@@ -2964,7 +2964,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 15,
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 3
     },
     {
       "page_id": "switch-car",
@@ -2979,7 +2979,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 15,
       "sitemap_status": "listed",
-      "incoming_links": 4
+      "incoming_links": 3
     },
     {
       "page_id": "switch-health",
@@ -2994,7 +2994,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 9
+      "incoming_links": 8
     },
     {
       "page_id": "switch-health",
@@ -3009,7 +3009,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 10
+      "incoming_links": 9
     },
     {
       "page_id": "switch-health",
@@ -3024,7 +3024,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 8
+      "incoming_links": 7
     },
     {
       "page_id": "switch-health",
@@ -3039,7 +3039,7 @@
       "architecture_type": "INFORMATIONAL_GUIDE",
       "outgoing_links": 16,
       "sitemap_status": "listed",
-      "incoming_links": 9
+      "incoming_links": 8
     },
     {
       "page_id": "travel",
@@ -3055,7 +3055,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 8
     },
     {
       "page_id": "travel",
@@ -3071,7 +3071,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 8
     },
     {
       "page_id": "travel",
@@ -3087,7 +3087,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 8
     },
     {
       "page_id": "travel",
@@ -3103,7 +3103,7 @@
       "outgoing_links": 15,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 7
+      "incoming_links": 8
     },
     {
       "page_id": "travel-quote",
@@ -3176,7 +3176,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 4
@@ -3192,7 +3192,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 4
@@ -3208,7 +3208,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 4
@@ -3224,7 +3224,7 @@
       "h1": 1,
       "hreflang_status": "ok",
       "architecture_type": "INSURANCE_PRODUCT",
-      "outgoing_links": 16,
+      "outgoing_links": 17,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
       "incoming_links": 4
@@ -3243,7 +3243,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "welcome-switzerland",
@@ -3259,7 +3259,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 49
+      "incoming_links": 51
     },
     {
       "page_id": "welcome-switzerland",
@@ -3275,7 +3275,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     },
     {
       "page_id": "welcome-switzerland",
@@ -3291,7 +3291,7 @@
       "outgoing_links": 14,
       "breadcrumb": "ok",
       "sitemap_status": "listed",
-      "incoming_links": 48
+      "incoming_links": 50
     }
   ],
   "redirects": [

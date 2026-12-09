@@ -1,6 +1,7 @@
 import { BlogSection } from "@/components/blog-section"
 import { Footer } from "@/components/footer";
 import Link from "next/link"
+import { Breadcrumbs, cx, s, trailFor } from "@/components/interior/ui"
 import { available, localizedHref, pageFor } from '@/lib/localized-routes'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
 
@@ -123,59 +124,60 @@ export default async function About() {
   const details = intro[lang]
 
   return (
-    <main className="min-h-screen">
-      <div
-        className="px-6 pb-16 pt-36 text-center text-white"
-        style={{ background: 'linear-gradient(110deg, #3D006E, #6B1A8A)' }}
-      >
-        <h1 className="mx-auto max-w-4xl text-balance font-serif text-4xl font-medium md:text-5xl">
-          {text.heading}
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed">{text.subtitle}</p>
-        <p className="mx-auto mt-6 max-w-2xl text-xl font-semibold">{text.slogan}</p>
-      </div>
-
-      <div className="mx-auto max-w-3xl space-y-12 px-6 py-12 leading-relaxed [overflow-wrap:anywhere]">
-        <section className="space-y-4">
-          <h2 className="font-serif text-3xl">{text.presentation}</h2>
-          {text.paragraphs.slice(0, 3).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+    <main className={cx(s.scope, s.root)}>
+      <div className={s.wrap}>
+        <Breadcrumbs trail={trailFor(pageFor('/about')!, lang)} lang={lang} />
+        <header className={cx(s.hero, s.heroSimple)}>
+          <div>
+            <h1 className={s.h1}>{text.heading}</h1>
+            <p className={s.lead}>{text.subtitle}</p>
+            <p className={s.slogan}>{text.slogan}</p>
+          </div>
+        </header>
+        <div className={s.single}>
+          <div className={s.article}>
+            <section className={s.section} aria-labelledby="about-presentation">
+              <h2 id="about-presentation" className={s.h2}>{text.presentation}</h2>
+              <div className={s.prose}>
+                {text.paragraphs.slice(0, 3).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </section>
+            <section className={s.section} aria-labelledby="about-value">
+              <h2 id="about-value" className={s.h2}>{text.value}</h2>
+              <div className={s.prose}>
+                <p>{text.paragraphs[3]}</p>
+              </div>
+            </section>
+            <section className={s.panel} aria-labelledby="about-company">
+              <h2 id="about-company" className={s.h2}>{text.company}</h2>
+              <div className={s.prose}>
+                <p>{details.paragraphs[0]}</p>
+                <p>{text.paragraphs[4]}</p>
+                <p>
+                  <a href={details.register[1]}>{details.register[0]}</a>
+                </p>
+                <p>{details.paragraphs[1]}</p>
+              </div>
+              <div className={s.chips}><ul>
+                {details.links.map(([label, href]) => {
+                  const target = available(pageFor(href)!, lang)
+                  return target ? (
+                    <li key={href}>
+                      <Link href={target.path}>{label}</Link>
+                    </li>
+                  ) : null
+                })}
+              </ul></div>
+            </section>
+          </div>
+        </div>
+        <section className={s.statement} aria-labelledby="about-closing">
+          <h2 id="about-closing" className={s.h2}>{text.closing}</h2>
+          <p>{text.promise}</p>
+          <Link href={localizedHref('/contact', lang)} className={cx(s.btn, s.btnLight)}>
+            {text.cta} <span className={s.arrow} aria-hidden="true">↗</span>
+          </Link>
         </section>
-        <section className="space-y-4">
-          <h2 className="font-serif text-3xl">{text.value}</h2>
-          <p>{text.paragraphs[3]}</p>
-        </section>
-        <section className="space-y-4 rounded-xl bg-muted p-6">
-          <h2 className="font-serif text-3xl">{text.company}</h2>
-          <p>{details.paragraphs[0]}</p>
-          <p>{text.paragraphs[4]}</p>
-          <a href={details.register[1]} className="inline-block text-primary underline underline-offset-4">
-            {details.register[0]}
-          </a>
-          <p>{details.paragraphs[1]}</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-            {details.links.map(([label, href]) => {
-              const target = available(pageFor(href)!, lang)
-              return target ? (
-                <li key={href}>
-                  <Link href={target.path} className="text-primary underline underline-offset-4">{label}</Link>
-                </li>
-              ) : null
-            })}
-          </ul>
-        </section>
-      </div>
-
-      <section className="bg-[#3D006E] px-6 py-12 text-center text-white">
-        <h2 className="mx-auto max-w-3xl hyphens-auto text-balance font-serif text-3xl [overflow-wrap:anywhere]">{text.closing}</h2>
-        <p className="mt-4 text-lg">{text.promise}</p>
-        <Link
-          href={localizedHref('/contact', lang)}
-          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-[#3D006E] hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          {text.cta}
-        </Link>
-      </section>
-      <div className="py-24">
         <BlogSection />
       </div>
       <Footer />

@@ -1,6 +1,7 @@
 import { Footer } from '@/components/footer'
 import { ServicesHero } from '@/components/services-hero'
 import Link from 'next/link'
+import { Breadcrumbs, cx, s, trailFor, ui } from '@/components/interior/ui'
 import { available, pageById, pageFor, pages, type Language } from '@/lib/localized-routes'
 import { catalogue, catalogueFamily } from '@/content/registry/catalogue'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
@@ -82,77 +83,65 @@ export default async function Services() {
   }))
   const source = premiumSource[lang]
 
+  const visible = sections.filter(({ items }) => items.length > 0)
+  const hub = pageFor('/services')!
+
   return (
-    <main
-      className="min-h-screen"
-      style={{
-        background:
-          'linear-gradient(110deg, #3D006E 0%, #6B1A8A 35%, #A855C8 60%, #e8d5f0 80%, #f5eef8 100%)',
-      }}
-    >
-      <ServicesHero />
-      <div className="py-24">
-        {sections.filter(({ items }) => items.length > 0).map(({ id, anchor, heading, description, items }) => (
-          <section id={anchor} key={id} aria-labelledby={anchor + '-heading'} className="mx-auto mb-10 max-w-6xl scroll-mt-24 px-6">
-            <div className="rounded-xl bg-background p-6 text-foreground [overflow-wrap:anywhere]">
-              <h2 id={anchor + '-heading'} className="font-serif text-3xl">{heading[lang]}</h2>
-              <p className="mt-2 max-w-3xl leading-relaxed">{description[lang]}</p>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map(({ id, v, children, family, cta }) => (
-                  <li
-                    key={id}
-                    className="relative flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-foreground/40 [overflow-wrap:anywhere]"
-                  >
-                    <h3 className="font-serif text-2xl">
-                      <Link
-                        href={v.path}
-                        className="underline-offset-4 after:absolute after:inset-0 after:rounded-xl hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4"
-                      >
-                        {family?.name?.[lang] ?? v.label ?? v.title}
-                      </Link>
-                    </h3>
-                    {family?.name && v.label && <p className="mt-1 text-sm text-muted-foreground">{v.label}</p>}
-                    <p className="mt-3">{v.description}</p>
-                    {family?.includes && (
-                      <p className="mt-3 text-sm font-semibold">{family.includes.text[lang]}</p>
-                    )}
-                    {children.length > 0 && (
-                      <ul className="relative z-10 mt-4 space-y-2 border-t border-foreground/10 pt-4 text-sm">
-                        {children.map((child) => (
-                          <li key={child.path}>
-                            <Link href={child.path} className="underline underline-offset-4">
-                              {child.label ?? child.title}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <span aria-hidden="true" className="mt-auto pt-4 text-sm font-semibold text-primary">
-                      {cta} →
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <main className={cx(s.scope, s.root)}>
+      <div className={s.wrap}>
+        <Breadcrumbs trail={trailFor(hub, lang)} lang={lang} />
+        <ServicesHero />
+        <nav className={s.chips} aria-label={ui.categories[lang]}>
+          <ul>
+            {visible.map(({ id, anchor, heading }) => (
+              <li key={id}>
+                <a href={'#' + anchor}>{heading[lang]}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {visible.map(({ id, anchor, heading, description, items }, index) => (
+          <section id={anchor} key={id} aria-labelledby={anchor + '-heading'} className={s.group}>
+            <span className={s.eyebrow} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h2 id={anchor + '-heading'} className={s.h2}>{heading[lang]}</h2>
+            <p className={cx(s.lead, s.leadSmall)}>{description[lang]}</p>
+            <ul className={s.related}>
+              {items.map(({ id, v, children, family, cta }, i) => (
+                <li key={id} className={s.card}>
+                  <span className={s.iconBox} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className={s.cardTitle}>
+                    <Link href={v.path}>{family?.name?.[lang] ?? v.label ?? v.title}</Link>
+                  </h3>
+                  {family?.name && v.label && <p>{v.label}</p>}
+                  <p>{v.description}</p>
+                  {family?.includes && <p className={s.includes}>{family.includes.text[lang]}</p>}
+                  {children.length > 0 && (
+                    <ul className={s.children}>
+                      {children.map((child) => (
+                        <li key={child.path}>
+                          <Link href={child.path}>{child.label ?? child.title}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <span aria-hidden="true" className={s.cardLink}>
+                    {cta} →
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
         ))}
         {source && calculator && (
-          <section className="mx-auto max-w-6xl px-6">
-            <div className="rounded-xl bg-white p-8 text-foreground">
-              <h2 className="font-serif text-2xl">{source.heading}</h2>
-              <p className="mt-3 max-w-3xl">{source.body}</p>
-              <div className="mt-6 flex flex-wrap gap-4">
-                <Link
-                  href={calculator.path}
-                  data-lead-cta="calculator"
-                  className="brand-gradient px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
-                >
-                  {source.calculator}
+          <section className={s.blockTight}>
+            <div className={s.panel}>
+              <h2 className={s.h2}>{source.heading}</h2>
+              <p>{source.body}</p>
+              <div className={s.actions}>
+                <Link href={calculator.path} data-lead-cta="calculator" className={s.btn}>
+                  {source.calculator} <span className={s.arrow} aria-hidden="true">↗</span>
                 </Link>
-                <a
-                  href={source.href}
-                  className="border border-foreground/20 px-6 py-3 text-sm font-medium hover:border-foreground/50"
-                >
+                <a href={source.href} className={cx(s.btn, s.btnOutline)}>
                   {source.official}
                 </a>
               </div>

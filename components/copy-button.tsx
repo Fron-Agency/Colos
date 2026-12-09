@@ -9,7 +9,7 @@ const labels = {
   it: ['Copiare il modello', 'Modello copiato'],
 } as const
 
-export function CopyButton({ text, lang }: { text: string; lang: keyof typeof labels }) {
+export function CopyButton({ text, lang, className }: { text: string; lang: keyof typeof labels; className?: string }) {
   const [copied, setCopied] = useState(false)
   return (
     <button
@@ -23,7 +23,7 @@ export function CopyButton({ text, lang }: { text: string; lang: keyof typeof la
           /* Clipboard can be unavailable; the text stays selectable. */
         }
       }}
-      className="rounded-full border border-[#3D006E] px-4 py-2 text-sm font-semibold text-[#3D006E] hover:bg-[#3D006E] hover:text-white"
+      className={className ?? "rounded-full border border-[#3D006E] px-4 py-2 text-sm font-semibold text-[#3D006E] hover:bg-[#3D006E] hover:text-white"}
     >
       <span aria-live="polite">{labels[lang][copied ? 1 : 0]}</span>
     </button>

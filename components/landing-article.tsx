@@ -2,33 +2,21 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Footer } from './footer'
 import { CopyButton } from './copy-button'
+import { Breadcrumbs, anchorIds, cx, s, trailFor, ui } from './interior/ui'
+import { Illustration, hasIllustration } from './interior/illustration'
 import {
   absoluteUrl,
   origin,
   available,
-  breadcrumbTrail,
   pageById,
   relatedLinks,
   type Language,
   type Page,
 } from '@/lib/localized-routes'
+import { catalogue, catalogueFamily } from '@/content/registry/catalogue'
 import type { Block, LandingBody, Section } from '@/content/landing/types'
 
-const crumbs: Record<Language, [home: string, services: string, nav: string]> = {
-  fr: ['Accueil', 'Assurances', 'Fil d’Ariane'],
-  de: ['Startseite', 'Versicherungen', 'Brotkrumennavigation'],
-  en: ['Home', 'Insurance', 'Breadcrumbs'],
-  it: ['Home', 'Assicurazioni', 'Percorso di navigazione'],
-}
-
-// Breadcrumbs from the registry parent chain; home and hub keep their short localized names.
-export function trailFor(page: Page, lang: Language) {
-  const t = crumbs[lang]
-  return breadcrumbTrail(page, lang).map((item) => ({
-    ...item,
-    name: item.id === 'home' ? t[0] : item.id === 'services' ? t[1] : item.name,
-  }))
-}
+export { trailFor }
 
 // Resolves `page:<id>` targets through the registry so links always use the
 // published path in the current language (or render as text if unavailable).
@@ -50,11 +38,11 @@ function Inline({ text, lang }: { text: string; lang: Language }) {
         const href = resolve(link[2], lang)
         if (!href) return link[1]
         return href.startsWith('http') ? (
-          <a key={i} href={href} rel="noopener" className="underline underline-offset-4">
+          <a key={i} href={href} rel="noopener">
             {link[1]}
           </a>
         ) : (
-          <Link key={i} href={href} className="underline underline-offset-4">
+          <Link key={i} href={href}>
             {link[1]}
           </Link>
         )
@@ -63,23 +51,25 @@ function Inline({ text, lang }: { text: string; lang: Language }) {
   )
 }
 
-function Blocks({ blocks, lang, formId }: { blocks: Block[]; lang: Language; formId: string }) {
+// Editorial blocks keep their semantics: paragraphs, lists, tables and callouts. Only lists whose
+// every item opens with a bold term (distinct concepts) are laid out as cards.
+function Blocks({ blocks, lang, formId, label }: { blocks: Block[]; lang: Language; formId: string; label: string }) {
   return blocks.map((block, i): ReactNode => {
     if ('p' in block)
       return (
-        <p key={i} className="my-4 leading-relaxed">
+        <p key={i}>
           <Inline text={block.p} lang={lang} />
         </p>
       )
     if ('h3' in block)
       return (
-        <h3 key={i} className="mb-2 mt-8 font-serif text-xl md:text-2xl">
+        <h3 key={i} className={s.h3}>
           {block.h3}
         </h3>
       )
     if ('ul' in block)
       return (
-        <ul key={i} className="my-4 list-disc space-y-2 pl-6 leading-relaxed">
+        <ul key={i} className={block.ul.length > 1 && block.ul.every((item) => /^\*\*[^*]+\*\*/.test(item)) ? s.cards : undefined}>
           {block.ul.map((item) => (
             <li key={item}>
               <Inline text={item} lang={lang} />
@@ -89,37 +79,34 @@ function Blocks({ blocks, lang, formId }: { blocks: Block[]; lang: Language; for
       )
     if ('cta' in block)
       return (
-        <p key={i} className="my-6">
-          <a
-            href={'#' + formId}
-            data-lead-cta="consultation"
-            className="inline-block rounded-full brand-gradient px-6 py-3 font-semibold text-white hover:opacity-90"
-          >
-            {block.cta}
+        <p key={i}>
+          <a href={'#' + formId} data-lead-cta="consultation" className={s.btn}>
+            {block.cta} <span className={s.arrow} aria-hidden="true">↗</span>
           </a>
         </p>
       )
     if ('note' in block)
       return (
-        <p key={i} className="my-4 text-sm italic text-muted-foreground">
+        <p key={i} className={s.note}>
           <Inline text={block.note} lang={lang} />
         </p>
       )
     if ('callout' in block)
       return (
-        <p key={i} className="my-6 border-l-4 border-[#C4356A] bg-secondary p-4 font-semibold leading-relaxed">
+        <p key={i} className={s.callout}>
           <Inline text={block.callout} lang={lang} />
         </p>
       )
     if ('table' in block) {
       const [head, ...rows] = block.table
       return (
-        <div key={i} className="my-6 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm md:text-base">
+        // Focusable scroll region so keyboard users can scroll wide tables on small screens.
+        <div key={i} className={s.tableBox} role="region" tabIndex={0} aria-label={`${ui.scrollTable[lang]} : ${label}`}>
+          <table>
             <thead>
               <tr>
                 {head.map((cell) => (
-                  <th key={cell} scope="col" className="border-b border-border p-3 font-semibold">
+                  <th key={cell} scope="col">
                     {cell}
                   </th>
                 ))}
@@ -129,7 +116,7 @@ function Blocks({ blocks, lang, formId }: { blocks: Block[]; lang: Language; for
               {rows.map((row) => (
                 <tr key={row.join('|')}>
                   {row.map((cell, c) => (
-                    <td key={c} className="border-b border-border p-3 align-top">
+                    <td key={c}>
                       <Inline text={cell} lang={lang} />
                     </td>
                   ))}
@@ -142,34 +129,46 @@ function Blocks({ blocks, lang, formId }: { blocks: Block[]; lang: Language; for
     }
     const text = block.letter.join('\n')
     return (
-      <div key={i} className="my-6 rounded-xl bg-white p-5 text-[#1f1230] md:p-8">
-        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed md:text-base">{text}</pre>
-        <div className="mt-5">
-          <CopyButton text={text} lang={lang} />
-        </div>
+      <div key={i} className={s.letter}>
+        <pre>{text}</pre>
+        <CopyButton text={text} lang={lang} className={cx(s.btn, s.btnOutline)} />
       </div>
     )
   })
 }
 
-function ContentSection({ section, lang, formId }: { section: Section; lang: Language; formId: string }) {
+function ContentSection({ section, id, lang, formId }: { section: Section; id?: string; lang: Language; formId: string }) {
   return (
-    <section className="border-t border-border py-10">
-      <h2 className="font-serif text-3xl leading-tight md:text-4xl">{section.h2}</h2>
-      <Blocks blocks={section.blocks} lang={lang} formId={formId} />
+    <section id={id} className={s.section} aria-labelledby={id && id + '-h'}>
+      <h2 id={id && id + '-h'} className={s.h2}>
+        {section.h2}
+      </h2>
+      <div className={s.prose}>
+        <Blocks blocks={section.blocks} lang={lang} formId={formId} label={section.h2} />
+      </div>
     </section>
   )
 }
 
+// Eyebrow above the H1: the catalogue category of a product or service, otherwise the insurance
+// line the page belongs to (guides, quotes, local pages).
+function eyebrowFor(page: Page, trail: { id: string; name: string }[], lang: Language) {
+  const family = catalogueFamily(page.id)
+  if (family) return catalogue.find((category) => category.id === family.category)?.heading[lang]
+  const parent = trail[trail.length - 2]
+  return parent && parent.id !== 'home' && parent.id !== 'services' ? parent.name : undefined
+}
+
 export function LandingArticle({ page, lang, body }: { page: Page; lang: Language; body: LandingBody }) {
   const v = available(page, lang)!
-  const t = crumbs[lang]
   const formId = body.form.id
-  const wrapLongWords = ['building', 'car', 'pension-assets-finder', 'welcome-switzerland', 'cancellation-claims', 'insurance-review', 'income-protection', 'rental-guarantee', 'colos-junior', 'hospital-cash', 'cyber-insurance', 'business-legal', 'business-property', 'business-liability', 'employer-pension', 'health', 'health-newcomers', 'health-newborn', 'household', 'legal-protection', 'liability', 'life', 'motorcycle', 'motor-fleet', 'occupational-accident', 'personal-accident', 'pillar-3a', 'pillar-3b', 'retirement-planning', 'sickness-allowance', 'vested-benefits', 'supplementary-dental', 'supplementary-hospital', 'supplementary-outpatient', 'switch-health'].includes(page.id)
-  const introText = body.intro.filter(block => !('cta' in block))
-  const primaryAction = body.intro.find(block => 'cta' in block) ?? { cta: body.form.submit }
-  const intro = [...introText.slice(0, 1), primaryAction, ...introText.slice(1)]
+  const quote = page.pageType === 'quote'
+  const introText = body.intro.filter((block) => !('cta' in block))
+  const primaryAction = (body.intro.find((block) => 'cta' in block) ?? { cta: body.form.submit }) as { cta: string }
+  const [lead, ...standfirst] = introText
   const trail = trailFor(page, lang)
+  const eyebrow = eyebrowFor(page, trail, lang)
+  const visual = page.pageType !== 'guide' && hasIllustration(page.id)
   // Editorial "more" links from the body, completed with registry related pages.
   const moreLinks = body.more.links.flatMap(([label, target]) => {
     const href = resolve(target, lang)
@@ -177,6 +176,17 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
   })
   for (const link of relatedLinks(page, lang))
     if (!moreLinks.some((m) => m.href === link.path)) moreLinks.push({ label: link.label, href: link.path })
+
+  // Sections before the enquiry form, and after it (quote pages put the form right after the intro).
+  const before = quote ? [] : body.sections
+  const after = quote ? [...body.sections, ...(body.after ?? [])] : (body.after ?? [])
+  const headings = [...before, ...after, body.faq, body.closing].map((section) => section.h2)
+  const ids = anchorIds(headings)
+  const beforeIds = ids.slice(0, before.length)
+  const afterIds = ids.slice(before.length, before.length + after.length)
+  const [faqId, closingId] = ids.slice(-2)
+  const toc = headings.map((label, i) => ({ label, id: ids[i] }))
+
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -200,77 +210,130 @@ export function LandingArticle({ page, lang, body }: { page: Page; lang: Languag
       },
     ],
   }
+  const sidebar = (
+    <aside className={s.side}>
+      <details className={s.toc}>
+        <summary>{ui.onThisPage[lang]}</summary>
+        <nav aria-label={ui.onThisPage[lang]}>
+          <ol>
+            {toc.map((item) => (
+              <li key={item.id}>
+                <a href={'#' + item.id}>{item.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+      <div className={s.sideCta}>
+        <p>
+          {ui.phone[lang]} : <a href="tel:+41215526022">+41 21 552 60 22</a>
+        </p>
+        <a href={'#' + formId} data-lead-cta="consultation" className={cx(s.btn, s.btnBlock)}>
+          {primaryAction.cta} <span className={s.arrow} aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </aside>
+  )
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }}
       />
-      <main className={wrapLongWords ? 'insurance-article-surface text-foreground [overflow-wrap:anywhere]' : 'insurance-article-surface text-foreground'}>
-        <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-background px-4 py-8 sm:px-8">
-          <nav aria-label={t[2]}>
-            <ol className="flex flex-wrap gap-2 text-sm text-muted-foreground">
-              {trail.map((item, i) => (
-                <li key={item.path}>
-                  {i > 0 && <span aria-hidden="true">/ </span>}
-                  {i < trail.length - 1 ? (
-                    <Link href={item.path} className="underline">
-                      {item.name}
-                    </Link>
-                  ) : (
-                    <span aria-current="page">{item.name}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <header className="py-10">
-            <h1 className="font-serif text-4xl leading-tight md:text-5xl">{body.h1}</h1>
-            <div className="text-lg">
-              <Blocks blocks={intro} lang={lang} formId={formId} />
+      <main className={cx(s.scope, s.root)}>
+        <div className={s.wrap}>
+          <Breadcrumbs trail={trail} lang={lang} />
+          <header className={cx(s.hero, !visual && s.heroSimple)}>
+            <div>
+              {eyebrow && <span className={s.eyebrow}>{eyebrow}</span>}
+              <h1 className={cx(s.h1, body.h1.length > 60 && s.h1Long)}>{body.h1}</h1>
+              {lead && 'p' in lead && (
+                <p className={s.lead}>
+                  <Inline text={lead.p} lang={lang} />
+                </p>
+              )}
+              <div className={s.actions}>
+                <a href={'#' + formId} data-lead-cta="consultation" className={s.btn}>
+                  {primaryAction.cta} <span className={s.arrow} aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
+            {visual && (
+              <div className={s.visual}>
+                <Illustration id={page.id} />
+                <p className={s.visualNote}>
+                  {ui.phone[lang]} : <a href="tel:+41215526022">+41 21 552 60 22</a>
+                </p>
+              </div>
+            )}
           </header>
-          {page.pageType !== 'quote' && body.sections.map((section) => (
-            <ContentSection key={section.h2} section={section} lang={lang} formId={formId} />
-          ))}
-        </div>
-      </main>
-      <div className={wrapLongWords ? '[overflow-wrap:anywhere]' : undefined}>
-        <Footer key={page.id} part="contact" form={body.form} category={page.category} />
-      </div>
-      <div className={wrapLongWords ? 'insurance-article-surface text-foreground [overflow-wrap:anywhere]' : 'insurance-article-surface text-foreground'}>
-        <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-background px-4 pb-12 sm:px-8">
-          {(page.pageType === 'quote' ? [...body.sections, ...(body.after ?? [])] : body.after)?.map((section) => (
-            <ContentSection key={section.h2} section={section} lang={lang} formId={formId} />
-          ))}
-          <section className="py-10">
-            <h2 className="mb-4 font-serif text-3xl leading-tight md:text-4xl">{body.faq.h2}</h2>
-            {body.faq.items.map(([question, answer]) => (
-              <details key={question} className="border-b border-border py-4">
-                <summary className="cursor-pointer font-semibold">{question}</summary>
-                {answer.map((text) => (
-                  <p key={text} className="mt-3 leading-relaxed">
-                    <Inline text={text} lang={lang} />
-                  </p>
+          {quote ? (
+            standfirst.length > 0 && (
+              <div className={s.single}>
+                <div className={cx(s.article, s.prose)}>
+                  <Blocks blocks={standfirst} lang={lang} formId={formId} label={body.h1} />
+                </div>
+              </div>
+            )
+          ) : (
+            <div className={s.bodyLayout}>
+              <article className={s.article}>
+                {standfirst.length > 0 && (
+                  <div className={cx(s.prose, s.standfirst)}>
+                    <Blocks blocks={standfirst} lang={lang} formId={formId} label={body.h1} />
+                  </div>
+                )}
+                {before.map((section, i) => (
+                  <ContentSection key={section.h2} id={beforeIds[i]} section={section} lang={lang} formId={formId} />
                 ))}
-              </details>
-            ))}
-          </section>
-          <ContentSection section={body.closing} lang={lang} formId={formId} />
-          <section className="border-t border-border pt-10">
-            <h2 className="mb-4 font-serif text-2xl">{body.more.h2}</h2>
-            <ul className="flex flex-col gap-3">
+              </article>
+              {sidebar}
+            </div>
+          )}
+        </div>
+        <Footer key={page.id} part="contact" form={body.form} category={page.category} />
+        <div className={s.wrap}>
+          <div className={quote ? s.bodyLayout : s.single}>
+            <article className={s.article}>
+              {after.map((section, i) => (
+                <ContentSection key={section.h2} id={afterIds[i]} section={section} lang={lang} formId={formId} />
+              ))}
+              <section id={faqId} className={cx(s.section, s.faq)} aria-labelledby={faqId + '-h'}>
+                <h2 id={faqId + '-h'} className={s.h2}>
+                  {body.faq.h2}
+                </h2>
+                {body.faq.items.map(([question, answer]) => (
+                  <details key={question}>
+                    <summary>{question}</summary>
+                    {answer.map((text) => (
+                      <p key={text}>
+                        <Inline text={text} lang={lang} />
+                      </p>
+                    ))}
+                  </details>
+                ))}
+              </section>
+              <ContentSection id={closingId} section={body.closing} lang={lang} formId={formId} />
+            </article>
+            {quote && sidebar}
+          </div>
+          <section className={s.blockTight} aria-labelledby="more-h">
+            <div className={s.blockHead}>
+              <h2 id="more-h" className={s.h2}>
+                {body.more.h2}
+              </h2>
+            </div>
+            <ul className={cx(s.related, s.relatedLinks)}>
               {moreLinks.map(({ label, href }) => (
-                <li key={href}>
-                  <Link href={href} className="underline underline-offset-4">
-                    {label}
-                  </Link>
+                <li key={href} className={s.card}>
+                  <Link href={href}>{label}</Link>
+                  <span className={s.cardLink} aria-hidden="true">→</span>
                 </li>
               ))}
             </ul>
           </section>
         </div>
-      </div>
+      </main>
       <Footer part="links" category={page.category} />
     </>
   )

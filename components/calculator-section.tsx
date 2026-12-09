@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { cx, s } from "./interior/ui";
 import {
   ArrowLeft,
   ArrowRight,
@@ -158,10 +159,12 @@ function personFranchiseOptions(person: HouseholdPerson): number[] {
   return person.relation === "CHILD" ? CHILD_FRANCHISES : ADULT_FRANCHISES;
 }
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+// `htmlFor` associates the visible label with its control (screen readers, click to focus).
+function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
   return (
     <div>
       <label
+        htmlFor={htmlFor}
         style={{
           display: "block",
           fontSize: 12.5,
@@ -553,15 +556,15 @@ export default function CalculatorSection() {
         started.current = true;
         trackAcquisition('enquiry_start', 'calculator');
       }}
-      className="min-h-screen scroll-mt-20 bg-background px-4 pb-10 pt-28 text-foreground sm:px-8 sm:pb-14 lg:px-12"
+      className={cx(s.scope, s.root, "min-h-screen scroll-mt-20 pb-10 text-foreground sm:pb-14")}
     >
-      <div className="mx-auto w-full max-w-[1600px]">
-        <header className="border-b border-border pb-5">
-          <div className="flex items-center justify-between gap-4">
-              <h1 style={{ fontSize: 16, fontWeight: 650, color: "#1C1B2E" }}>
+      <div className={s.wrap}>
+        <header className={s.crumbSpacer}>
+          <div className={s.toolHero}>
+              <h1 className={s.h1}>
                 {text.title}
               </h1>
-              <span style={{ fontSize: 12, fontWeight: 500, color: "#6E6B80" }}>
+              <span className={s.stepCounter}>
                 {text.stepCounter
                   .replace("{step}", String(step + 1))
                   .replace("{total}", String(totalSteps))}
@@ -588,9 +591,10 @@ export default function CalculatorSection() {
                 </p>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <Field label={text.step0.postcodeLabel}>
+                  <Field label={text.step0.postcodeLabel} htmlFor={"calc-postcode"}>
                     <div className="relative">
                       <input
+                        id={"calc-postcode"}
                         value={postcode}
                         onChange={(event) => {
                           const value = event.target.value
@@ -655,13 +659,14 @@ export default function CalculatorSection() {
                     </div>
                   </Field>
 
-                  <Field label={text.step2.insurerLabel}>
+                  <Field label={text.step2.insurerLabel} htmlFor={"calc-insurer"}>
                     {insurersLoading ? (
                       <p className="text-sm text-muted-foreground">
                         {text.step2.loadingInsurers}
                       </p>
                     ) : (
                       <select
+                        id={"calc-insurer"}
                         value={insurer}
                         onChange={(event) => setInsurer(event.target.value)}
                         style={{
@@ -721,8 +726,9 @@ export default function CalculatorSection() {
                           </div>
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                            <Field label={household.relationLabel}>
+                            <Field label={household.relationLabel} htmlFor={`calc-${person.id}-relation`}>
                               <select
+                                id={`calc-${person.id}-relation`}
                                 value={person.relation}
                                 onChange={(event) =>
                                   updatePerson(person.id, {
@@ -738,8 +744,9 @@ export default function CalculatorSection() {
                                 ))}
                               </select>
                             </Field>
-                            <Field label={household.firstNameLabel}>
+                            <Field label={household.firstNameLabel} htmlFor={`calc-${person.id}-first-name`}>
                               <input
+                                id={`calc-${person.id}-first-name`}
                                 value={person.firstName}
                                 maxLength={60}
                                 onChange={(event) =>
@@ -751,8 +758,9 @@ export default function CalculatorSection() {
                                 style={inputStyle}
                               />
                             </Field>
-                            <Field label={text.step1.birthYearLabel}>
+                            <Field label={text.step1.birthYearLabel} htmlFor={`calc-${person.id}-birth-year`}>
                               <input
+                                id={`calc-${person.id}-birth-year`}
                                 value={person.birthYear}
                                 onChange={(event) =>
                                   updatePerson(person.id, {
@@ -766,8 +774,9 @@ export default function CalculatorSection() {
                                 style={inputStyle}
                               />
                             </Field>
-                            <Field label={household.franchiseLabel}>
+                            <Field label={household.franchiseLabel} htmlFor={`calc-${person.id}-franchise`}>
                               <select
+                                id={`calc-${person.id}-franchise`}
                                 value={person.franchise}
                                 onChange={(event) =>
                                   updatePerson(person.id, {
@@ -1216,16 +1225,18 @@ export default function CalculatorSection() {
 
                 <div className="mb-4">
                   <div className="mb-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    <Field label={text.step4.firstNameLabel}>
+                    <Field label={text.step4.firstNameLabel} htmlFor={"calc-first-name"}>
                       <input
+                        id={"calc-first-name"}
                         value={firstName}
                         onChange={(event) => setFirstName(event.target.value)}
                         placeholder={text.step4.firstNamePlaceholder}
                         style={inputStyle}
                       />
                     </Field>
-                    <Field label={text.step4.lastNameLabel}>
+                    <Field label={text.step4.lastNameLabel} htmlFor={"calc-last-name"}>
                       <input
+                        id={"calc-last-name"}
                         value={lastName}
                         onChange={(event) => setLastName(event.target.value)}
                         placeholder={text.step4.lastNamePlaceholder}
@@ -1234,8 +1245,9 @@ export default function CalculatorSection() {
                     </Field>
                   </div>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    <Field label={text.step4.phoneLabel}>
+                    <Field label={text.step4.phoneLabel} htmlFor={"calc-phone"}>
                       <input
+                        id={"calc-phone"}
                         value={phone}
                         onChange={(event) => setPhone(event.target.value)}
                         inputMode="tel"
@@ -1243,8 +1255,9 @@ export default function CalculatorSection() {
                         style={inputStyle}
                       />
                     </Field>
-                    <Field label={text.step4.emailLabel}>
+                    <Field label={text.step4.emailLabel} htmlFor={"calc-email"}>
                       <input
+                        id={"calc-email"}
                         value={email}
                         onChange={(event) => setEmail(event.target.value)}
                         inputMode="email"
