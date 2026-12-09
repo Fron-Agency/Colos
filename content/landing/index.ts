@@ -165,14 +165,14 @@ import bSwitchHealthDe from './switch-health/de'
 import bSwitchHealthEn from './switch-health/en'
 import bSwitchHealthFr from './switch-health/fr'
 import bSwitchHealthIt from './switch-health/it'
-import bTravelQuoteDe from './travel-quote/de'
-import bTravelQuoteEn from './travel-quote/en'
-import bTravelQuoteFr from './travel-quote/fr'
-import bTravelQuoteIt from './travel-quote/it'
 import bTravelDe from './travel/de'
 import bTravelEn from './travel/en'
 import bTravelFr from './travel/fr'
 import bTravelIt from './travel/it'
+import bTravelQuoteDe from './travel-quote/de'
+import bTravelQuoteEn from './travel-quote/en'
+import bTravelQuoteFr from './travel-quote/fr'
+import bTravelQuoteIt from './travel-quote/it'
 import bVestedBenefitsDe from './vested-benefits/de'
 import bVestedBenefitsEn from './vested-benefits/en'
 import bVestedBenefitsFr from './vested-benefits/fr'
@@ -347,14 +347,14 @@ export const bodies: Record<string, LandingBody> = {
   'switch-health/en': bSwitchHealthEn,
   'switch-health/fr': bSwitchHealthFr,
   'switch-health/it': bSwitchHealthIt,
-  'travel-quote/de': bTravelQuoteDe,
-  'travel-quote/en': bTravelQuoteEn,
-  'travel-quote/fr': bTravelQuoteFr,
-  'travel-quote/it': bTravelQuoteIt,
   'travel/de': bTravelDe,
   'travel/en': bTravelEn,
   'travel/fr': bTravelFr,
   'travel/it': bTravelIt,
+  'travel-quote/de': bTravelQuoteDe,
+  'travel-quote/en': bTravelQuoteEn,
+  'travel-quote/fr': bTravelQuoteFr,
+  'travel-quote/it': bTravelQuoteIt,
   'vested-benefits/de': bVestedBenefitsDe,
   'vested-benefits/en': bVestedBenefitsEn,
   'vested-benefits/fr': bVestedBenefitsFr,

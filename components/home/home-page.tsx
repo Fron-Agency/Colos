@@ -65,8 +65,7 @@ function Go({
   )
 }
 
-// `reviews`: the company's Google rating, rendered on the server (components/google-rating.tsx).
-export default function HomePage({ reviews }: { reviews?: ReactNode }) {
+export default function HomePage() {
   const { lang } = useLanguage()
   const copy = homeCopy[lang]
   const sections = homeSections(lang)
@@ -287,7 +286,6 @@ export default function HomePage({ reviews }: { reviews?: ReactNode }) {
                 <span className={s.eyebrow}>{copy.trust.eyebrow}</span>
                 <h2>{copy.trust.title}</h2>
                 <p>{copy.trust.text}</p>
-                {reviews}
               </div>
               <ul className={s.trustPoints}>
                 {copy.trust.points.map((point) => (

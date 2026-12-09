@@ -1,7 +1,6 @@
 import LocalizedPage from '@/components/localized-page'
-import { GoogleRating } from '@/components/google-rating'
-import { PageStructuredData } from '@/components/structured-data'
 import { localizedMetadata, requestLanguage } from '@/lib/request-language'
+import translations from '@/lib/translations'
 
 export function generateMetadata() {
   return localizedMetadata('/')
@@ -9,10 +8,27 @@ export function generateMetadata() {
 
 export default async function Home() {
   const lang = await requestLanguage()
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang + '-CH',
+    mainEntity: translations[lang].faqSection.items.map(
+      ({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      }),
+    ),
+  }
   return (
     <>
-      <PageStructuredData internal="/" lang={lang} />
-      <LocalizedPage reviews={<GoogleRating lang={lang} variant="home" />} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+        }}
+      />
+      <LocalizedPage />
     </>
   )
 }

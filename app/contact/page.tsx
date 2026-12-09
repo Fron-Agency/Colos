@@ -1,6 +1,5 @@
 import { Footer } from '@/components/footer'
 import { localizedMetadata } from '@/lib/request-language'
-import { PageStructuredData } from '@/components/structured-data'
 
 export function generateMetadata() { return localizedMetadata('/contact') }
 
@@ -8,7 +7,6 @@ export function generateMetadata() { return localizedMetadata('/contact') }
 export default function Contact() {
   return (
     <main>
-      <PageStructuredData internal="/contact" />
       <Footer contactPage />
     </main>
   )
