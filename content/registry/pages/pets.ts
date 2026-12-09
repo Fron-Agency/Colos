@@ -20,6 +20,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "source",
       translationReview: "legacy",
+      body: "pets/fr",
       aliases: [
         "/assurances/assurance-animaux"
       ],
@@ -32,6 +33,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy",
+      body: "pets/de",
       aliases: [
         "/de/versicherungen/tierversicherung"
       ],
@@ -44,6 +46,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "legacy",
+      body: "pets/en",
       aliases: [
         "/en/insurance/pet-insurance"
       ],
@@ -56,6 +59,7 @@ export const page: PageDefinition = {
       status: "published",
       origin: "translation",
       translationReview: "ai",
+      body: "pets/it",
       updated: "2026-12-03",
       label: "Assicurazione animali"
     }

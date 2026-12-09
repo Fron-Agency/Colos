@@ -121,6 +121,10 @@ import bPersonalAccidentDe from './personal-accident/de'
 import bPersonalAccidentEn from './personal-accident/en'
 import bPersonalAccidentFr from './personal-accident/fr'
 import bPersonalAccidentIt from './personal-accident/it'
+import bPetsDe from './pets/de'
+import bPetsEn from './pets/en'
+import bPetsFr from './pets/fr'
+import bPetsIt from './pets/it'
 import bPillar3aDe from './pillar-3a/de'
 import bPillar3aEn from './pillar-3a/en'
 import bPillar3aFr from './pillar-3a/fr'
@@ -161,6 +165,10 @@ import bSwitchHealthDe from './switch-health/de'
 import bSwitchHealthEn from './switch-health/en'
 import bSwitchHealthFr from './switch-health/fr'
 import bSwitchHealthIt from './switch-health/it'
+import bTravelDe from './travel/de'
+import bTravelEn from './travel/en'
+import bTravelFr from './travel/fr'
+import bTravelIt from './travel/it'
 import bTravelQuoteDe from './travel-quote/de'
 import bTravelQuoteEn from './travel-quote/en'
 import bTravelQuoteFr from './travel-quote/fr'
@@ -295,6 +303,10 @@ export const bodies: Record<string, LandingBody> = {
   'personal-accident/en': bPersonalAccidentEn,
   'personal-accident/fr': bPersonalAccidentFr,
   'personal-accident/it': bPersonalAccidentIt,
+  'pets/de': bPetsDe,
+  'pets/en': bPetsEn,
+  'pets/fr': bPetsFr,
+  'pets/it': bPetsIt,
   'pillar-3a/de': bPillar3aDe,
   'pillar-3a/en': bPillar3aEn,
   'pillar-3a/fr': bPillar3aFr,
@@ -335,6 +347,10 @@ export const bodies: Record<string, LandingBody> = {
   'switch-health/en': bSwitchHealthEn,
   'switch-health/fr': bSwitchHealthFr,
   'switch-health/it': bSwitchHealthIt,
+  'travel/de': bTravelDe,
+  'travel/en': bTravelEn,
+  'travel/fr': bTravelFr,
+  'travel/it': bTravelIt,
   'travel-quote/de': bTravelQuoteDe,
   'travel-quote/en': bTravelQuoteEn,
   'travel-quote/fr': bTravelQuoteFr,
