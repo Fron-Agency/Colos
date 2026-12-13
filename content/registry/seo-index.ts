@@ -3,6 +3,8 @@
 import type { PageSeo } from './types'
 import * as sAbout from './pages/about'
 import * as sBlog from './pages/blog'
+import * as sBlogB001 from './pages/blog-b001'
+import * as sBlogB002 from './pages/blog-b002'
 import * as sBuilding from './pages/building'
 import * as sBusinessLegal from './pages/business-legal'
 import * as sBusinessLiability from './pages/business-liability'
@@ -59,6 +61,8 @@ import * as sWelcomeSwitzerland from './pages/welcome-switzerland'
 const modules: object[] = [
   sAbout,
   sBlog,
+  sBlogB001,
+  sBlogB002,
   sBuilding,
   sBusinessLegal,
   sBusinessLiability,

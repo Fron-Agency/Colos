@@ -228,6 +228,7 @@ const byPageType: Record<PageType, ArchitectureType | undefined> = {
   company: 'COMPANY_PAGE',
   contact: 'CONTACT_PAGE',
   listing: 'BLOG_INDEX',
+  article: 'BLOG_ARTICLE',
   legal: 'LEGAL_PAGE',
   utility: 'UTILITY',
 }

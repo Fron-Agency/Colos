@@ -4,43 +4,44 @@ export const page: PageDefinition = {
   id: "blog",
   internal: "/blog",
   pageType: "listing",
+  relatedIds: ["blog-b001", "blog-b002"],
   indexable: true,
   locales: {
     fr: {
       path: "/blog",
       title: "Blog COLOS sur les assurances en Suisse",
-      description: "Le blog COLOS sur les assurances en Suisse est en préparation. Découvrez en attendant toutes nos assurances et demandez conseil.",
+      description: "Guides pratiques du blog COLOS sur les démarches et les assurances en Suisse, de la première voiture à la première embauche.",
       status: "published",
       origin: "source",
       translationReview: "legacy",
-      updated: "2026-12-08"
+      updated: "2026-12-13"
     },
     de: {
       path: "/de/blog",
       title: "COLOS-Blog zu Versicherungen in der Schweiz",
-      description: "Der COLOS-Blog zu Versicherungen in der Schweiz ist in Vorbereitung. Entdecken Sie bis dahin alle unsere Versicherungen und fragen Sie uns.",
+      description: "Praxisnahe Ratgeber von COLOS zu Abläufen und Versicherungen in der Schweiz, vom ersten Auto bis zur ersten Anstellung.",
       status: "published",
       origin: "translation",
       translationReview: "ai",
-      updated: "2026-12-08"
+      updated: "2026-12-13"
     },
     en: {
       path: "/en/blog",
       title: "COLOS blog on insurance in Switzerland",
-      description: "The COLOS blog on insurance in Switzerland is in preparation. In the meantime, explore all our insurance and ask us for advice.",
+      description: "Practical COLOS guides to paperwork and insurance in Switzerland, from buying your first car to hiring your first employee.",
       status: "published",
       origin: "translation",
       translationReview: "ai",
-      updated: "2026-12-08"
+      updated: "2026-12-13"
     },
     it: {
       path: "/it/blog",
       title: "Blog COLOS sulle assicurazioni in Svizzera",
-      description: "Il blog COLOS sulle assicurazioni in Svizzera è in preparazione. Nel frattempo scopra tutte le nostre assicurazioni e chieda una consulenza.",
+      description: "Guide pratiche COLOS sulle procedure e sulle assicurazioni in Svizzera, dall’acquisto della prima auto alla prima assunzione.",
       status: "published",
       origin: "translation",
       translationReview: "ai",
-      updated: "2026-12-08"
+      updated: "2026-12-13"
     }
   }
 }
@@ -51,11 +52,11 @@ export const seo: PageSeo = {
   searchIntent: "informational",
   intentGroup: "listing.blog",
   audience: "Readers looking for the COLOS blog",
-  userObjective: "Find COLOS blog articles (none published yet)",
-  uniqueValue: "Future index of COLOS blog articles",
-  primaryCta: "View all insurance",
-  customerJourney: "Until articles are published, continue to the insurance catalogue and its enquiry forms.",
-  conversionObjective: "Continue to the insurance catalogue",
+  userObjective: "Find COLOS editorial guides in the reader’s language",
+  uniqueValue: "Localized editorial index of Swiss practical guides",
+  primaryCta: "Read an article",
+  customerJourney: "Discover and read a COLOS guide in the selected language.",
+  conversionObjective: "Editorial reading",
   geographicScope: "CH",
   ownership: "preliminary",
   keywords: {

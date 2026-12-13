@@ -11,6 +11,18 @@
     "en": "/en/blog",
     "it": "/it/blog"
   },
+  "blog-b001": {
+    "fr": "/blog/assurer-immatriculer-voiture-achat",
+    "de": "/de/blog/auto-kaufen-versichern-einloesen",
+    "en": "/en/blog/insure-register-newly-bought-car",
+    "it": "/it/blog/assicurare-immatricolare-auto-acquistata"
+  },
+  "blog-b002": {
+    "fr": "/blog/premiere-embauche-demarches-assurances",
+    "de": "/de/blog/erste-anstellung-versicherungscheckliste",
+    "en": "/en/blog/first-employee-insurance-checklist",
+    "it": "/it/blog/prima-assunzione-lista-assicurazioni"
+  },
   "building": {
     "fr": "/services/assurance-batiment",
     "de": "/de/gebaeudeversicherung",

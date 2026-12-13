@@ -28,6 +28,7 @@ export type PageType =
   | 'local'
   | 'company'
   | 'contact'
+  | 'article'
   | 'listing'
   | 'legal'
   | 'utility'

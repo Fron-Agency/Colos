@@ -3,6 +3,8 @@
 import type { PageDefinition } from './types'
 import { page as pAbout } from './pages/about'
 import { page as pBlog } from './pages/blog'
+import { page as pBlogB001 } from './pages/blog-b001'
+import { page as pBlogB002 } from './pages/blog-b002'
 import { page as pBuilding } from './pages/building'
 import { page as pBusinessLegal } from './pages/business-legal'
 import { page as pBusinessLiability } from './pages/business-liability'
@@ -59,6 +61,8 @@ import { page as pWelcomeSwitzerland } from './pages/welcome-switzerland'
 export const registry: PageDefinition[] = [
   pAbout,
   pBlog,
+  pBlogB001,
+  pBlogB002,
   pBuilding,
   pBusinessLegal,
   pBusinessLiability,

@@ -1,0 +1,1886 @@
+{
+  "b001": {
+    "date": "2026-12-13",
+    "locales": {
+      "fr": {
+        "h1": "Acheter et immatriculer sa première voiture en Suisse",
+        "words": 2286,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Vous avez trouvé une voiture et convenu d’un prix. Reste une question très concrète : pourrez-vous repartir avec le véhicule le jour prévu ? Pour le savoir, distinguez la vente, la prise d’effet de l’assurance et l’immatriculation. Le vendeur remet la voiture et les pièces convenues. L’assureur établit l’attestation nécessaire. Le service cantonal traite le dossier et délivre le permis de circulation et les plaques selon la procédure applicable. Ces démarches avancent parfois en parallèle, mais chacune doit être confirmée avant le premier trajet sur la voie publique."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ce guide concerne principalement une voiture neuve ou d’occasion achetée en Suisse par une personne qui n’a pas encore de voiture immatriculée à son nom. Il explique comment organiser la remise des clés, y compris lorsque le garage se charge des formalités. Si vous remplacez un véhicule déjà immatriculé ou achetez à l’étranger, repérez dès le départ la procédure particulière qui vous concerne."
+          },
+          {
+            "type": "paragraph",
+            "text": "Vous avez déjà une voiture assurée et devez coordonner la fin de son contrat ? Le [guide sur le changement d’assurance voiture](/changer-assurance-auto) traite cette démarche séparément."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Avant de vous engager, vérifiez qui peut livrer quoi"
+          },
+          {
+            "type": "paragraph",
+            "text": "Demandez au vendeur le numéro d’identification du véhicule, souvent appelé numéro de châssis ou VIN. Faites-le figurer dans les échanges relatifs à la commande. La marque, le modèle et la couleur ne suffisent pas à distinguer deux voitures semblables. Pour une occasion, comparez si possible le numéro relevé sur la voiture et celui du permis de circulation. Pour une voiture neuve encore en commande, demandez à quel moment le garage pourra communiquer le numéro définitif et remettre la pièce technique nécessaire."
+          },
+          {
+            "type": "paragraph",
+            "text": "Identifiez ensuite la personne qui figurera comme détentrice sur le dossier cantonal. Dans un achat en famille ou un financement au nom d’une autre personne, demander au vendeur d’inscrire simplement le nom de la personne qui paie peut créer une discordance. Le détenteur déclaré, la personne qui signe la vente et la personne qui conduit le plus souvent peuvent faire l’objet de questions différentes. Décrivez la situation telle qu’elle est à l’assureur et au service cantonal et vérifiez les pièces requises avant d’envoyer le dossier. Le permis de conduire est encore un autre document : il concerne le conducteur."
+          },
+          {
+            "type": "paragraph",
+            "text": "Préparez un budget de mise en route distinct du prix annoncé. Demandez au vendeur si les démarches administratives, la préparation à la livraison ou un transport sont compris dans son offre. Consultez le barème cantonal pour les frais officiels et faites confirmer séparément la date et les modalités de paiement de la couverture. Prévoyez une solution de mobilité si la remise doit être repoussée. Rien n’oblige à faire coïncider le dernier jour d’une voiture de location avec une livraison qui dépend encore de pièces manquantes."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Neuf ou occasion : les documents et les risques pratiques diffèrent"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Point à clarifier",
+              "Voiture neuve",
+              "Voiture d’occasion"
+            ],
+            "rows": [
+              [
+                "Identification",
+                "Obtenez le VIN définitif dès qu’il est attribué et convenez du délai de remise des pièces.",
+                "Faites correspondre le VIN de la voiture et les informations figurant sur le permis."
+              ],
+              [
+                "Pièce pour le dossier",
+                "Demandez qui fournit le rapport d’expertise 13.20 A applicable à la voiture neuve.",
+                "Pour une voiture déjà immatriculée en Suisse, prévoyez le permis de circulation précédent dans la forme demandée, généralement l’original."
+              ],
+              [
+                "Remise des clés",
+                "Faites confirmer le matériel et les accessoires commandés et la personne qui dépose le dossier.",
+                "Demandez les résultats de contrôle disponibles, l’historique d’entretien et la liste des accessoires réellement remis."
+              ],
+              [
+                "Risque de retard",
+                "Le numéro de châssis, le document technique ou la date de livraison peuvent encore changer.",
+                "Un original manquant, une restriction de changement de détenteur ou un contrôle à clarifier peuvent bloquer la démarche."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Vaud et Zurich donnent des exemples de pièces pour une nouvelle immatriculation. Demandez la liste correspondant à votre cas et à votre canton avant d’envoyer des originaux. Lorsqu’un garage propose de s’occuper du dossier, convenez explicitement de ce qu’il transmettra et de ce que vous devrez fournir. Une simple mention « mise en circulation comprise » mérite d’être précisée : qui commande l’attestation, qui paie les frais et à quel moment le garage confirme-t-il que la voiture et ses documents seront prêts ?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Pour une occasion, prenez le temps d’examiner l’état avant de verser le solde. Un contrôle administratif, un contrôle technique et une inspection d’achat ne répondent pas à la même question. Demandez la date du dernier contrôle et vérifiez auprès du canton si votre dossier exige une étape supplémentaire. Examinez les défauts annoncés et les traces d’usure visibles, et faites inspecter la voiture si vous avez un doute. Demandez la liste écrite des réparations convenues avant la livraison, avec une manière simple de constater qu’elles ont été réalisées. Pour un véhicule électrique d’occasion, la présence du câble attendu et les informations disponibles sur l’état de la batterie sont des éléments concrets à vérifier avec le vendeur."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Constituer le dossier d’achat"
+          },
+          {
+            "type": "paragraph",
+            "text": "Gardez un écrit lisible comportant l’identité des parties, le véhicule identifié par son VIN, le prix, les versements déjà effectués, la date de remise envisagée et les éléments promis. Décrivez clairement les défauts signalés, les accessoires compris et les travaux à réaliser. Pour un vendeur professionnel, demandez un récapitulatif écrit des conditions de garantie annoncées. Pour une vente privée, assurez-vous de savoir ce que le vendeur s’engage à remettre. Ces éléments servent à éviter un malentendu lors de la livraison. Le contrat ou la facture ne tient pas lieu de permis de circulation."
+          },
+          {
+            "type": "paragraph",
+            "text": "Décidez aussi quand les pièces changent de mains. Si le vendeur garde le véhicule jusqu’au jour du paiement, demandez si l’original du permis pourra être remis ou transmis assez tôt pour l’immatriculation. À l’inverse, si le garage reçoit des documents personnels ou la pièce originale, convenez avec lui d’un canal adéquat et d’une confirmation de réception. Évitez de faire circuler une copie d’identité dans une conversation de groupe. L’office ou le garage doit pouvoir vous dire à qui adresser les pièces et quelles données il attend."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Demander l’attestation et confirmer les dates"
+          },
+          {
+            "type": "paragraph",
+            "text": "La responsabilité civile automobile est obligatoire avant la mise en circulation sur la voie publique selon l’art. 63 LCR. Pour la démarche cantonale, commandez auprès de l’assureur l’attestation destinée au service compétent. Zurich et le Tessin décrivent la transmission électronique par l’assureur. Ne supposez pas qu’un devis reçu par courriel ou qu’une capture d’écran remplace cette transmission. Si la date de livraison approche, faites vérifier par le bon interlocuteur que l’attestation a été transmise pour le bon véhicule et le bon dossier."
+          },
+          {
+            "type": "paragraph",
+            "text": "Notez séparément trois informations : la date à laquelle l’attestation est utilisable pour le dossier, la prise d’effet confirmée de votre couverture et la date envisagée pour le premier trajet. Ces informations peuvent changer si la livraison est déplacée. Demandez à l’assureur quoi faire si le VIN, le nom déclaré ou la date change. Lorsque l’office ne retrouve pas l’attestation, commencez par comparer ces éléments et le canton destinataire. Commander un deuxième document sans corriger l’erreur initiale peut retarder la résolution."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Exemple fictif.** Un garage annonce une remise mercredi, puis l’avance à mardi. Le vendeur a préparé les accessoires, mais la couverture a été organisée à partir de mercredi. Avant d’accepter de repartir mardi, demandez à l’assureur si la prise d’effet peut être adaptée et à la personne qui traite le dossier si le permis et les plaques seront disponibles. Si ces points ne sont pas confirmés, profitez du rendez-vous pour vérifier la voiture et reportez le trajet. Une date de remise de clés n’est pas une autorisation de circuler."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Immatriculer la voiture auprès du canton"
+          },
+          {
+            "type": "paragraph",
+            "text": "Partez du site du service des automobiles de votre canton. Repérez la démarche qui correspond à une première immatriculation avec de nouvelles plaques, puis vérifiez les modalités : dépôt au guichet, envoi des originaux ou intervention du garage selon le cas. Demandez la liste applicable à votre situation, notamment si vous venez de changer d’adresse, si le détenteur n’est pas la personne qui fait la démarche ou si la voiture présente une particularité technique. Vaud indique notamment des justificatifs différents selon la situation du demandeur. Un dossier préparé pour un proche ou pour un autre canton n’est pas un modèle fiable sans cette vérification."
+          },
+          {
+            "type": "paragraph",
+            "text": "Préparez une courte liste de suivi : document, personne qui l’a, date d’envoi et confirmation. Pour une nouvelle voiture, faites identifier le rapport d’expertise 13.20 A. Pour une occasion déjà immatriculée, demandez le permis précédent et vérifiez les indications figurant sur le document. Ajoutez la demande cantonale et les justificatifs requis, et faites transmettre l’attestation. Si les pièces partent par courrier, utilisez un moyen adapté aux originaux et ne fixez pas la remise des clés avant d’avoir vérifié le délai auprès du service concerné."
+          },
+          {
+            "type": "paragraph",
+            "text": "Le résultat attendu pour votre premier trajet est un permis de circulation valable, des plaques attribuées pour la situation et une responsabilité civile en vigueur. À la réception, contrôlez le VIN, l’identité du détenteur et le numéro des plaques. Si une donnée paraît incorrecte, demandez au service compétent comment la corriger avant d’utiliser la voiture. Les plaques que le vendeur laisse physiquement sur le véhicule ne constituent pas une solution de déplacement : demandez qui s’occupe de les retirer ou de les traiter et quelles plaques doivent être utilisées pour votre dossier."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Les exceptions à traiter avant la remise"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Mention 178.** Si le permis comporte une interdiction de changement de détenteur, demandez au vendeur qui doit faire lever l’inscription et vérifiez la marche à suivre auprès du service cantonal avant de payer ou de convenir d’un départ. Le canton de Zurich publie une démarche distincte pour vérifier ou supprimer le code 178.",
+              "**Importation.** Une voiture achetée à l’étranger suit aussi une démarche douanière. L’Office fédéral de la douane et de la sécurité des frontières décrit la preuve de dédouanement pour l’admission cantonale. Vérifiez ces deux étapes avant de vous engager sur une date de remise ou sur un trajet de retour. Ce guide ne fournit pas de procédure d’importation complète.",
+              "**Contrôle, modification ou dossier incomplet.** Un véhicule ancien, modifié ou dont le permis manque mérite une vérification spécifique auprès du canton. Les exigences précises dépendent du cas. Si le vendeur propose de repartir avec des plaques provisoires ou un autre arrangement, demandez une confirmation à l’autorité et à l’assureur avant de l’utiliser. À défaut, faites organiser un transport adapté ou laissez la voiture sur place."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Organiser la collecte et la prise en main"
+          },
+          {
+            "type": "paragraph",
+            "text": "Au rendez-vous, faites d’abord les contrôles qui ne nécessitent pas de rouler : véhicule conforme à la commande, VIN, équipement livré, dommages visibles et travaux convenus. Vérifiez les clés, la documentation, les roues supplémentaires promises et, le cas échéant, les câbles de recharge. Faites noter par écrit les éléments manquants et leur délai de remise. Si vous n’êtes pas la personne qui conduira au retour, assurez-vous que le conducteur est autorisé à conduire et que vous disposez des confirmations pour ce trajet."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Exemple fictif.** Vous achetez une occasion à un particulier un samedi. La voiture est prête, mais le vendeur n’a qu’une copie du permis de circulation et veut reprendre ses plaques. Vous pouvez examiner le véhicule, consigner son état et convenir par écrit d’une nouvelle remise. Demandez au vendeur de régler la question de l’original avec le service cantonal. Si la voiture doit quitter les lieux le même jour, convenez d’un transport adapté qui ne vous impose pas de la conduire sans les pièces et confirmations nécessaires. La solution dépend du problème réel : disponibilité du document, traitement cantonal ou transport."
+          },
+          {
+            "type": "paragraph",
+            "text": "Après la remise, classez l’écrit de vente, les confirmations et le procès-verbal éventuel. Gardez le permis de circulation de façon à pouvoir le présenter lors des trajets et rangez les documents personnels inutiles à la conduite en lieu sûr. Si un équipement manque, envoyez rapidement au vendeur le relevé signé ou la confirmation convenue. Conservez une trace des corrections demandées à l’office ou à l’assureur jusqu’à leur résolution."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Votre calendrier, du premier accord au départ"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Moment",
+              "Action utile",
+              "Signal pour passer à l’étape suivante"
+            ],
+            "rows": [
+              [
+                "Avant de signer",
+                "Identifier le véhicule, vérifier les pièces et fixer la personne qui s’occupe du dossier.",
+                "VIN, prix, conditions de remise et documents attendus sont compris par les deux parties."
+              ],
+              [
+                "Après l’accord",
+                "Demander l’attestation, relever les dates, compléter la liste cantonale et convenir du canal d’envoi.",
+                "Attestation demandée pour le bon dossier et pièces originales disponibles."
+              ],
+              [
+                "Avant la collecte",
+                "Vérifier l’avancement auprès du garage ou du service, puis rapprocher les confirmations.",
+                "Permis et plaques prêts, couverture confirmée pour le trajet."
+              ],
+              [
+                "Au rendez-vous",
+                "Examiner le véhicule et les accessoires, relever les écarts et vérifier les preuves de départ.",
+                "Vous pouvez partir en règle ou vous avez convenu d’un autre mode de remise."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Ce calendrier présente un ordre de travail, pas un délai garanti. Si la voiture vous est indispensable le lundi, fixez un point de décision suffisamment tôt pour prévoir une alternative. Le bon moment pour appeler le garage est celui où une pièce ou une date n’a pas de responsable clairement identifié, pas lorsque vous êtes déjà devant la voiture."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Checklist finale avant le premier trajet"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Le véhicule présent correspond au VIN indiqué dans la vente et le dossier cantonal.",
+              "Le vendeur a remis les clés, les accessoires et les pièces convenus, ou les écarts ont été consignés.",
+              "La personne détentrice et l’adresse sont correctes dans les documents.",
+              "Le service cantonal a traité la situation particulière, s’il y en avait une.",
+              "Le permis de circulation est valable et les plaques attribuées au dossier sont disponibles et montées.",
+              "La responsabilité civile est en vigueur au moment du départ. Les dates ont été revérifiées si la livraison a changé.",
+              "La personne qui conduit peut le faire et dispose du permis de circulation à présenter.",
+              "Si un élément essentiel reste en suspens, la voiture reste sur place ou fait l’objet d’un transport adapté."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Sources officielles"
+          },
+          {
+            "type": "list",
+            "items": [
+              "[Fedlex, LCR, art. 10 et 63](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/fr)",
+              "[État de Vaud, nouvelle immatriculation](https://www.vd.ch/mobilite/automobile-et-navigation/vehicules/obtenir-une-nouvelle-immatriculation) et [demande de nouvelles plaques](https://www.vd.ch/prestation/demander-une-nouvelle-plaque-dimmatriculation)",
+              "[Canton de Zurich, véhicule avec nouvelles plaques](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/fahrzeug-neue-nummer-einloesen.html) et [code 178](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/code-178-halterwechsel-verboten.html)",
+              "[Canton du Tessin, immatriculation d’un véhicule neuf](https://www4.ti.ch/di/sc/veicoli/immatricolazioni/immatricolazione-di-un-veicolo-nuovo)",
+              "[OFDF, importation définitive et preuve de dédouanement](https://www.bazg.admin.ch/fr/importation-vehicule-suisse-declaration-taxes)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Consultation : 13 décembre 2026."
+          }
+        ]
+      },
+      "de": {
+        "h1": "Das erste Auto in der Schweiz kaufen und einlösen",
+        "words": 2087,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Beim ersten Autokauf lohnt es sich, vom Abholtermin rückwärts zu planen. Wer das Auto am Samstag übernehmen will, sollte vorher wissen, wo der Fahrzeugausweis oder der Prüfungsbericht liegt, wer den Versicherungsnachweis anfordert und wann die Kontrollschilder verfügbar sind. Der Kaufvertrag hält fest, was Sie kaufen und wann es übergeben wird. Die Haftpflichtversicherung und die Zulassung beim zuständigen Strassenverkehrsamt sind eigene Schritte. Erst wenn die Voraussetzungen für die Fahrt auf öffentlichen Strassen erfüllt sind, fahren Sie mit dem Auto nach Hause."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dieser Leitfaden richtet sich an Privatpersonen, die in der Schweiz einen Neuwagen oder eine Occasion kaufen und erstmals ein Auto auf sich einlösen. Wer ein bereits eigenes Fahrzeug ersetzt, bestehende Kontrollschilder weiterverwenden möchte oder ein Auto aus dem Ausland mitbringt, sollte von Anfang an die passende Sonderabwicklung wählen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Wenn bereits eine Police für ein anderes Auto besteht und Sie deren Ende klären müssen, finden Sie die Schritte im [Ratgeber zum Wechsel der Autoversicherung](/de/autoversicherung-wechseln)."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Vor der Zusage die Zuständigkeiten klären"
+          },
+          {
+            "type": "paragraph",
+            "text": "Fragen Sie nach der Fahrgestellnummer, auch VIN genannt. Damit lässt sich das Fahrzeug eindeutig dem Kauf, dem Versicherungsnachweis und der Zulassung zuordnen. Bei einer Occasion vergleichen Sie die Nummer am Fahrzeug mit der Angabe im bisherigen Fahrzeugausweis. Ist ein Neuwagen erst bestellt, vereinbaren Sie mit der Garage, ab wann die definitive Nummer und der Prüfungsbericht verfügbar sind. Stimmen Sie den Abholtermin vorläufig ab, solange eine dieser Angaben noch fehlt."
+          },
+          {
+            "type": "paragraph",
+            "text": "Klären Sie früh, wer als Halterin oder Halter eingetragen werden soll. Bei einem gemeinsam finanzierten Kauf kann es vorkommen, dass eine Person die Rechnung bezahlt, eine zweite das Fahrzeug halten soll und beide fahren. Legen Sie dem Versicherer und dem Strassenverkehrsamt die tatsächliche Konstellation dar. Fragen Sie, welche Angaben und Nachweise für den vorgesehenen Halter erforderlich sind. Der Führerausweis weist die Fahrberechtigung einer Person aus. Der Fahrzeugausweis gehört zur Zulassung des Autos. Verwechseln Sie die beiden Dokumente weder in der Anfrage an das Amt noch beim Abholen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Rechnen Sie ausser dem Fahrzeugpreis mit den Kosten für die Inbetriebnahme. Fragen Sie die Garage, ob sie die Anmeldung, die Bereitstellung und eine allfällige Lieferung mit ihrer Offerte abdeckt. Amtliche Gebühren entnehmen Sie dem Tarif des betreffenden Kantons. Den Versicherungsbeginn und die Zahlung besprechen Sie separat mit der Versicherung. Planen Sie eine Ausweichmöglichkeit, wenn Sie das Auto unmittelbar für den Arbeitsweg brauchen. Eine Abholung am letzten Tag eines Mietwagens ist nur sinnvoll, wenn die wesentlichen Unterlagen und Termine wirklich feststehen."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Neuwagen und Occasion verlangen eine andere Vorbereitung"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Frage",
+              "Neuwagen",
+              "Occasion"
+            ],
+            "rows": [
+              [
+                "Ist das konkrete Fahrzeug schon bekannt?",
+                "Definitive VIN und Verfügbarkeit beim Händler bestätigen lassen.",
+                "VIN am Auto und im bisherigen Fahrzeugausweis vergleichen."
+              ],
+              [
+                "Wer hat die technische Unterlage?",
+                "Klären, wer den Prüfungsbericht 13.20 A bereitstellt.",
+                "Bei einem bereits in der Schweiz eingelösten Auto den bisherigen Fahrzeugausweis in der verlangten Form organisieren, in der Regel im Original."
+              ],
+              [
+                "Welche Zusagen gehören zur Lieferung?",
+                "Bestelltes Zubehör, Schlüssel und allfällige Arbeiten mit der Auftragsbestätigung abgleichen.",
+                "Wartungsbelege, Prüfdatum, bekannte Mängel und mitverkaufte Ausrüstung vorab abfragen."
+              ],
+              [
+                "Was könnte die Übergabe verzögern?",
+                "Ausstehende definitive Fahrzeugdaten oder Änderung des Liefertermins.",
+                "Fehlender Originalausweis, Halterwechselverbot oder noch offene Fahrzeugprüfung."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Zürich nennt bei einer Neueinlösung den Fahrzeugausweis im Original beziehungsweise bei einem fabrikneuen Fahrzeug den originalen Prüfungsbericht 13.20 A. Tessin veröffentlicht getrennte Anleitungen für Neuwagen und Occasionen. Diese Beispiele helfen bei der Planung. Entscheidend ist die aktuelle Checkliste des zuständigen Amts für Ihren Fall. Prüfen Sie die Unterlagen, bevor Sie Originale verschicken oder eine zweite Person mit der Anmeldung beauftragen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Bei einer Occasion lohnt es sich, den Zustand getrennt von der Zulassung zu beurteilen. Ein vorhandener Fahrzeugausweis beantwortet nicht, ob der Zustand zu Ihren Erwartungen passt. Lassen Sie sichtbare Schäden und zugesagte Arbeiten schriftlich festhalten. Fragen Sie nach der letzten technischen Prüfung und danach, ob beim Kanton für das konkrete Fahrzeug noch eine Prüfung ansteht. Bei Unsicherheit können Sie vor Abschluss eine unabhängige Besichtigung vereinbaren. Prüfen Sie bei einem gebrauchten Elektroauto auch, welche Informationen zum Zustand der Batterie vorliegen und welche Ladekabel mitgegeben werden. Was nicht zugesagt oder begutachtet wurde, sollten Sie bei der Preisentscheidung entsprechend einordnen."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Was in die Kaufunterlagen gehört"
+          },
+          {
+            "type": "paragraph",
+            "text": "Erstellen Sie zusammen mit der Verkaufspartei eine klare Übersicht. Halten Sie Namen, VIN, vereinbarten Preis, bereits geleistete Zahlungen, Übergabetermin und Lieferumfang fest. Notieren Sie bekannte Mängel, ausstehende Arbeiten und die Belege, die Sie erhalten sollen. Wenn eine Garage eine Garantie anbietet, lassen Sie sich ihre Bedingungen geben. Bei einem Privatverkauf klären Sie, ob etwa zusätzliche Räder, ein zweiter Schlüssel oder dokumentierte Reparaturen tatsächlich zum vereinbarten Kauf gehören. Verwenden Sie diese Liste am Abholtag als Abgleich, statt aus dem Gedächtnis über Einzelheiten zu diskutieren."
+          },
+          {
+            "type": "paragraph",
+            "text": "Planen Sie auch den Austausch der Dokumente. Wenn ein Verkäufer Auto und Fahrzeugausweis bis zur vollständigen Bezahlung zurückbehält, fragen Sie, wie das Original rechtzeitig zur Zulassung gelangen soll. Wenn die Garage das Amt für Sie kontaktiert, lassen Sie sich den erforderlichen Umfang nennen: etwa welche Identitätsangaben sie braucht, welchen Kanal sie dafür nutzt und wer Ihnen die Eingabe bestätigt. Ein Kaufbeleg kann für die Übergabe wichtig sein. Er ersetzt den Fahrzeugausweis nicht. Auch eine Liste abgegebener Unterlagen sagt noch nichts über den Abschluss der Zulassung aus."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Den Versicherungsnachweis mit dem Abholtermin abstimmen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Für ein Motorfahrzeug im öffentlichen Strassenverkehr ist die Haftpflichtversicherung nach Art. 63 SVG obligatorisch. Beantragen Sie bei der Versicherung den Nachweis für die zuständige Zulassungsbehörde. Zürich und Tessin beschreiben die elektronische Übermittlung durch die Versicherung. Ein gespeicherter Vorschlag für eine Police oder eine Kopie einer Offerte ist kein Ersatz dafür. Falls die Garage das Einlösen organisiert, fragen Sie, ob sie nur die amtlichen Unterlagen einreicht oder ob sie Ihnen auch sagt, wann der Nachweis benötigt wird."
+          },
+          {
+            "type": "paragraph",
+            "text": "Behandeln Sie drei Daten getrennt: wann der Nachweis für das Amt verwendbar ist, ab wann der Versicherer Schutz bestätigt und wann das Auto tatsächlich fahren soll. Wird die Lieferung verschoben, prüfen Sie die drei Daten nochmals. Meldet das Strassenverkehrsamt, dass es keinen Nachweis findet, vergleichen Sie zuerst Kanton, Halterangaben und VIN. Eine Korrektur beim ursprünglichen Absender kann die Unstimmigkeit gezielter lösen als ein weiterer Antrag mit denselben Angaben. Fragen Sie bei einer Änderung des Fahrzeugs, ob der Nachweis angepasst oder neu ausgestellt werden muss."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Beispiel:** Die Garage bietet an, Ihnen das Auto einen Tag früher zu übergeben. Ihre Versicherung hat den Beginn für den ursprünglich vereinbarten Termin bestätigt. Klären Sie zuerst, ob sie den Termin anpassen kann und ob der Fahrzeugausweis und die Schilder rechtzeitig vorliegen. Wenn nicht, können Sie das Auto besichtigen und das Zubehör kontrollieren, ohne es bereits mitzunehmen. Das ist auch dann sinnvoll, wenn die Garage am neuen Termin Zeit hätte und die Zahlung schon erfolgt ist."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Das Auto beim kantonalen Amt einlösen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Suchen Sie beim Strassenverkehrsamt nach der Leistung für die Neueinlösung mit neuen Kontrollschildern. Bestimmen Sie anhand der aktuellen Anleitung, ob Sie die Unterlagen persönlich, per Post oder über die Garage einreichen können. Zürich nennt für die betreffende Neueinlösung den Postweg und die Abgabe vor Ort. Waadt führt je nach persönlichen Umständen unterschiedliche Nachweise auf. Übertragen Sie die Liste eines anderen Kantons nicht ungeprüft auf Ihren Fall. Bei einem kürzlichen Umzug, einem anderen Halter oder Veränderungen am Fahrzeug klären Sie die Unterlagen vor dem Einreichen konkret ab."
+          },
+          {
+            "type": "paragraph",
+            "text": "Führen Sie eine kurze Dossierliste: Was ist vorhanden, bei wem liegt es und wann geht es ans Amt? Trennen Sie das Formular, die Identitätsnachweise, den Fahrzeugausweis beziehungsweise Prüfungsbericht und den elektronischen Versicherungsnachweis. Das hilft besonders, wenn mehrere Beteiligte verschiedene Teile liefern. Fragen Sie auch, wie Fahrzeugausweis und Schilder zu Ihnen oder zur Garage gelangen. Wenn Originale per Post unterwegs sind, planen Sie einen Termin mit Spielraum und erkundigen Sie sich, bevor Sie selbst ein zweites Dossier einreichen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Für die erste Fahrt brauchen Sie einen gültigen Fahrzeugausweis, die zugeteilten Kontrollschilder und gültigen Haftpflichtschutz. Kontrollieren Sie nach Erhalt Halterangaben, VIN und Schildernummer. Wenn etwas nicht zusammenpasst, lassen Sie es vor der Fahrt beim Amt klären. Die Schilder einer Verkaufspartei sind kein Ersatz für die Zulassung in Ihrer Situation. Sprechen Sie vor der Übergabe ab, wer sich um die bisherigen Schilder kümmert und welche Schilder für Ihr Auto verwendet werden dürfen."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Wann eine zusätzliche Abklärung nötig ist"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Code 178 im Fahrzeugausweis:** Die Angabe weist auf ein Halterwechselverbot hin. Fragen Sie, wer die Löschung veranlassen kann, und prüfen Sie die amtliche Vorgehensweise, bevor Sie Zahlung oder Abholung festlegen. Zürich veröffentlicht eine eigene Anleitung zur Prüfung und Löschung.",
+              "**Kauf im Ausland:** Die definitive Einfuhr umfasst Zollformalitäten. Das Bundesamt für Zoll und Grenzsicherheit beschreibt den Nachweis der Verzollung für die anschliessende kantonale Zulassung. Klären Sie Anreise, Grenzübertritt und Dokumente separat. Eine Einlösung nach einer gewöhnlichen Inlandtransaktion deckt diesen Fall nicht ab.",
+              "**Ausweis fehlt, Fahrzeug ist umgebaut oder Prüfung offen:** Fragen Sie das Amt nach dem nächsten Schritt für das konkrete Auto. Auch wenn Ihnen jemand provisorische Schilder oder eine Übergangslösung anbietet, verlassen Sie sich erst darauf, wenn die zuständige Behörde und die Versicherung den Fall geklärt haben. Andernfalls verschieben Sie die Fahrt oder wählen einen geeigneten Transport."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Die Übergabe vor Ort durchführen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Vergleichen Sie vor der Fahrt die VIN und den Lieferumfang mit Ihren Vereinbarungen. Prüfen Sie Schlüssel, Räder, Unterlagen und Zubehör sowie den sichtbaren Zustand und die vereinbarten Arbeiten. Fotografieren oder protokollieren Sie erkennbare Abweichungen mit Einverständnis der Beteiligten und vereinbaren Sie, bis wann fehlende Dinge nachgereicht werden. Die Person, die nach Hause fährt, muss fahrberechtigt sein. Klären Sie vorab, wer diese Person ist und wo die Dokumente für die Fahrt liegen."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Beispiel:** Eine Privatperson übergibt Ihnen am Samstag eine Occasion. Beim Termin liegt nur eine Kopie des alten Fahrzeugausweises vor, und der Verkäufer braucht seine Schilder wieder. Sie können das Auto ansehen und die Übergabe der übrigen Unterlagen protokollieren. Für die Fahrt warten Sie auf die Klärung mit dem Amt. Wenn das Auto sofort vom Platz weg muss, besprechen Sie einen geeigneten Transport. Lösen Sie zuerst das konkret fehlende Element. Ein schnellerer Zahlungstermin bringt weder den Originalausweis noch die Schilder hervor."
+          },
+          {
+            "type": "paragraph",
+            "text": "Nach der Abholung ordnen Sie Kaufbeleg, Übergabeprotokoll und Bestätigungen so, dass Sie die Vereinbarungen wiederfinden. Halten Sie den Fahrzeugausweis für Fahrten bereit. Nicht benötigte persönliche Unterlagen bewahren Sie separat auf. Wenn die Garage noch einen Schlüssel oder zugesagte Rechnungen liefern soll, bestätigen Sie den offenen Punkt zeitnah schriftlich. Dadurch lässt sich die vereinbarte Nachlieferung von einer neuen Forderung unterscheiden."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Ein realistischer Ablaufplan"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Zeitpunkt",
+              "Was erledigen?",
+              "Woran erkennen Sie, dass es weitergeht?"
+            ],
+            "rows": [
+              [
+                "Vor dem Kauf",
+                "VIN, Preis, Lieferumfang, Dokumente und Aufgaben festhalten.",
+                "Kaufgegenstand und Zuständigkeiten sind eindeutig."
+              ],
+              [
+                "Nach Vertragsabschluss",
+                "Nachweis anfordern, Daten abstimmen und kantonales Dossier zusammenstellen.",
+                "Die richtigen Angaben sind übermittelt und die erforderlichen Originale vorhanden."
+              ],
+              [
+                "Vor der Abholung",
+                "Resultat beim Amt oder bei der Garage klären, Versicherungsbeginn bestätigen lassen.",
+                "Fahrzeugausweis, Schilder und Schutz sind für die geplante Fahrt bestätigt."
+              ],
+              [
+                "Am Übergabetag",
+                "Fahrzeug und Zubehör kontrollieren, Abweichungen festhalten und Abfahrt entscheiden.",
+                "Sie können rechtmässig wegfahren oder der alternative Transport steht fest."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Die Tabelle gibt eine Reihenfolge und keine feste Bearbeitungsfrist vor. Wenn Sie das Auto unmittelbar brauchen, setzen Sie einen persönlichen Stichtag für die Entscheidung, ob Sie die Übergabe verschieben oder anders organisieren. Rufen Sie bei offenen Zuständigkeiten früh an. Dann können Sie fehlende Unterlagen noch beschaffen, bevor Termin und Mobilität davon abhängen."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Wenn die Garage das Einlösen übernimmt"
+          },
+          {
+            "type": "paragraph",
+            "text": "Vereinbaren Sie beim Auftrag, welche Bestätigung Sie vor der Anreise erwarten. Eine nützliche Nachricht enthält die konkrete Fahrgestellnummer, den geplanten Übergabetag und die Information, ob Ausweis und Kontrollschilder in der Garage bereitliegen. Falls die Schilder direkt an Sie gehen, nehmen Sie diese erst nach Rücksprache zum Termin mit und lassen Sie sich sagen, wer sie montiert. Halten Sie die Bestätigung Ihrer Versicherung getrennt fest, damit ein korrigierter Versicherungsbeginn nicht in einer E-Mail zur Fahrzeuglieferung untergeht."
+          },
+          {
+            "type": "paragraph",
+            "text": "Fragen Sie auch, was geschieht, falls die Zulassung zurückgewiesen wird. Ein fehlendes Original kann die Garage möglicherweise beim Verkäufer anfordern. Ein falscher Name im Nachweis muss dagegen mit der Versicherung geklärt werden. Wenn das Amt eine technische Prüfung verlangt, braucht die Garage möglicherweise einen weiteren Termin. Legen Sie für jede offene Frage eine zuständige Stelle und einen nächsten Rückmeldetermin fest. So können Sie entscheiden, ob Sie den Besuch trotzdem für eine Fahrzeugkontrolle nutzen, die Abholung verschieben oder eine Lieferung vereinbaren. Einen Ersatzwagen oder Transport sollten Sie ausdrücklich besprechen, damit Kosten und Zeitpunkt nicht erst am Übergabetag geklärt werden müssen."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Checkliste vor der ersten Fahrt"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Die VIN am Auto stimmt mit der Kaufvereinbarung und dem Zulassungsdossier überein.",
+              "Schlüssel, Zubehör und zugesagte Unterlagen sind vorhanden oder als offene Punkte dokumentiert.",
+              "Halterangaben und Adresse sind korrekt. Ein Sonderfall wurde mit dem Amt geklärt.",
+              "Der Fahrzeugausweis ist gültig und die zugeteilten Kontrollschilder sind montiert.",
+              "Der Versicherer hat den Haftpflichtschutz für den tatsächlichen Fahrtbeginn bestätigt.",
+              "Die fahrende Person ist fahrberechtigt und hat den Fahrzeugausweis zur Hand.",
+              "Bei fehlender Voraussetzung bleibt das Auto stehen oder wird geeignet transportiert."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Amtliche Quellen"
+          },
+          {
+            "type": "list",
+            "items": [
+              "[Fedlex, Strassenverkehrsgesetz, Art. 10 und 63](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de)",
+              "[Kanton Zürich, Neueinlösung](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/fahrzeug-neue-nummer-einloesen.html) und [Code 178](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/code-178-halterwechsel-verboten.html)",
+              "[Kanton Waadt, Neueinlösung](https://www.vd.ch/mobilite/automobile-et-navigation/vehicules/obtenir-une-nouvelle-immatriculation)",
+              "[Kanton Tessin, Neuwagen](https://www4.ti.ch/di/sc/veicoli/immatricolazioni/immatricolazione-di-un-veicolo-nuovo) und [Occasionen](https://www4.ti.ch/index.php?id=110948)",
+              "[Bundesamt für Zoll und Grenzsicherheit, definitive Einfuhr](https://www.bazg.admin.ch/fr/importation-vehicule-suisse-declaration-taxes)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Abgerufen am 13. Dezember 2026."
+          }
+        ]
+      },
+      "it": {
+        "h1": "Comprare e immatricolare la prima auto in Svizzera",
+        "words": 2092,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Il prezzo è concordato, il venditore ha proposto una data e voi avete già immaginato il viaggio di ritorno. Prima di fissare il ritiro, assicuratevi che vendita, copertura assicurativa e immatricolazione procedano insieme. Il venditore consegna l’auto e i documenti convenuti. L’assicuratore si occupa dell’attestato richiesto per la responsabilità civile. La Sezione della circolazione, o l’ufficio competente nel vostro cantone, tratta la pratica per la licenza di circolazione e le targhe. Aver ritirato le chiavi non basta per partire su una strada pubblica."
+          },
+          {
+            "type": "paragraph",
+            "text": "Questa guida è pensata per chi compra in Svizzera un’auto nuova o d’occasione e deve immatricolare per la prima volta una vettura a proprio nome. Serve anche se il garage vi propone di svolgere le formalità. Se state sostituendo un’auto già immatricolata a vostro nome, volete riutilizzare targhe esistenti o acquistate all’estero, verificate in anticipo quale procedura specifica vi riguarda."
+          },
+          {
+            "type": "paragraph",
+            "text": "Se avete già un’auto assicurata e dovete coordinare la fine del contratto in corso, consultate la [guida al cambio dell’assicurazione auto](/it/cambiare-assicurazione-auto)."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Prima dell’acquisto chiarite dati, compiti e costi"
+          },
+          {
+            "type": "paragraph",
+            "text": "Iniziate dal numero di telaio, chiamato anche VIN. Usatelo per riconoscere la singola vettura nel contratto, nelle comunicazioni con l’assicuratore e nella pratica di immatricolazione. Due auto dello stesso modello e colore possono trovarsi nello stesso piazzale. Se scegliete un’occasione, confrontate il numero riportato sulla vettura con quello del documento di circolazione. Per un’auto nuova ordinata e non ancora disponibile, chiedete al garage quando potrà comunicarvi il numero definitivo e consegnare il rapporto di perizia."
+          },
+          {
+            "type": "paragraph",
+            "text": "Decidete chi figurerà come detentore. In una famiglia, chi paga l’auto può essere una persona diversa da chi ne sarà il detentore o da chi la guida regolarmente. Spiegate la vostra situazione a chi prepara l’attestato e all’ufficio cantonale. Verificate quali dati e documenti vi chiederanno e usate le stesse informazioni nelle varie pratiche. La licenza di condurre abilita una persona alla guida. La licenza di circolazione riguarda il veicolo. Tenere distinti i due documenti evita equivoci quando qualcuno chiede «la licenza» al telefono."
+          },
+          {
+            "type": "paragraph",
+            "text": "Chiedete un preventivo complessivo per la messa in strada, distinto dal prezzo della vettura. Fatevi spiegare se il garage include la preparazione del veicolo, la gestione della pratica o un’eventuale consegna. Per i costi amministrativi consultate le tariffe dell’ufficio cantonale competente. Concordate separatamente con l’assicuratore la decorrenza e le modalità di pagamento. Se contate sull’auto per recarvi al lavoro o accompagnare un familiare, non rinunciate a un’alternativa finché mancano un documento essenziale o una conferma sulla data."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Nuova o d’occasione: cambiano i documenti da preparare"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Punto da controllare",
+              "Auto nuova",
+              "Auto d’occasione"
+            ],
+            "rows": [
+              [
+                "Identificazione",
+                "Chiedete quando sarà disponibile il numero di telaio definitivo.",
+                "Confrontate il VIN sulla vettura con quello del documento precedente."
+              ],
+              [
+                "Documento del veicolo",
+                "Chiarite con il venditore chi mette a disposizione il rapporto di perizia 13.20 A.",
+                "Per una vettura già immatricolata in Svizzera organizzate la consegna della licenza di circolazione precedente nella forma richiesta, di regola l’originale."
+              ],
+              [
+                "Dotazione e lavori",
+                "Verificate accessori, chiavi e interventi compresi nell’ordine.",
+                "Controllate difetti dichiarati, manutenzione, ultimo collaudo e dotazione effettivamente ceduta."
+              ],
+              [
+                "Possibile ritardo",
+                "La data di arrivo o la disponibilità del documento tecnico può cambiare.",
+                "Possono mancare l’originale, la rimozione di un vincolo o una verifica tecnica."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "La Sezione della circolazione del Canton Ticino pubblica istruzioni distinte per auto nuove e d’occasione. In Ticino, per un’auto d’occasione, la procedura chiede al compratore di ottenere la licenza di circolazione annullata dal precedente detentore o dal garagista. Zurigo indica, per la messa in circolazione con targhe nuove, la licenza originale o il rapporto di perizia originale per un veicolo nuovo di fabbrica. Sono riferimenti utili per prepararsi. La lista definitiva resta quella dell’autorità competente per il vostro caso. Prima di spedire originali, chiedete a chi vanno indirizzati e come vi saranno restituiti o sostituiti."
+          },
+          {
+            "type": "paragraph",
+            "text": "Se comprate un’usata, valutate separatamente lo stato della vettura e la documentazione per immatricolarla. Un documento in ordine non vi dice se gli pneumatici, la batteria o gli accessori siano nelle condizioni che vi aspettate. Chiedete la data dell’ultimo collaudo e verificate con l’ufficio se serve un passaggio ulteriore. Se non sapete valutare un difetto o una riparazione, considerate un controllo indipendente prima di impegnarvi. Per un’auto elettrica d’occasione, chiedete quali informazioni sono disponibili sulla batteria e quali cavi vi saranno consegnati. Per qualsiasi tipo di auto confrontate la dotazione reale con quanto riportato nell’annuncio."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Che cosa mettere per iscritto con il venditore"
+          },
+          {
+            "type": "paragraph",
+            "text": "Raccogliete in un accordo leggibile i dati delle parti, il VIN, il prezzo, gli acconti, il momento del saldo, la data indicativa di consegna e quello che è compreso. Fate indicare difetti già dichiarati, lavori da eseguire prima del ritiro e accessori promessi. Se un venditore professionale propone una garanzia, chiedete di vedere le condizioni scritte. Se comprate da un privato, precisate se riceverete ad esempio due chiavi, un secondo treno di ruote o le fatture di manutenzione. Tenete l’accordo disponibile al ritiro per controllare che la consegna corrisponda a quanto avete stabilito."
+          },
+          {
+            "type": "paragraph",
+            "text": "Accordatevi anche sulla circolazione dei documenti. Il venditore potrebbe voler tenere la licenza originale fino al saldo. In quel caso chiedetegli quando potrà consegnarla e chi dovrà inoltrarla all’ufficio. Se è il garage a fare da tramite, verificate quali documenti accetta, attraverso quale canale e come conferma di averli ricevuti. Usate solo il canale indicato per eventuali copie di documenti personali. Il contratto e la fattura documentano l’acquisto. Per la guida serve il titolo di circolazione pertinente alla vostra pratica."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Chiedere l’attestato assicurativo e allineare le date"
+          },
+          {
+            "type": "paragraph",
+            "text": "L’art. 63 della Legge federale sulla circolazione stradale richiede la responsabilità civile prima che un veicolo a motore sia messo in circolazione sulla strada pubblica. Chiedete all’assicuratore l’attestato necessario per l’ufficio competente. In Ticino e a Zurigo le istruzioni descrivono il formato elettronico, trasmesso dall’assicuratore. Una proposta di contratto o la stampa di un preventivo non sostituisce l’attestato. Se il garage si occupa dell’immatricolazione, chiedete entro quando occorre che l’ufficio abbia ricevuto il documento e chi verifica che sia associato al veicolo corretto."
+          },
+          {
+            "type": "paragraph",
+            "text": "Tenete separate tre informazioni: quando l’attestato è utilizzabile nella pratica amministrativa, da quando l’assicuratore conferma la copertura e quando prevedete di guidare. Se il ritiro slitta o viene anticipato, non presumete che si aggiornino automaticamente tutte e tre. Chiedete cosa cambia anche se viene sostituito il veicolo previsto dall’ordine. Se l’ufficio non trova l’attestato, confrontate numero di telaio, dati del detentore e cantone destinatario con quelli comunicati all’assicuratore. Correggete il dato mancante prima di ripetere l’invio."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Esempio ipotetico.** Il garage vi propone il ritiro di martedì, un giorno prima di quanto previsto. Avete già versato il saldo, ma l’assicuratore vi aveva confermato la copertura a partire da mercoledì. Controllate se la decorrenza può essere anticipata e se licenza e targhe saranno disponibili martedì. Se una di queste condizioni resta in sospeso, usate l’appuntamento per controllare l’auto e rimandate il viaggio. Il fatto che il venditore possa consegnare la chiave non modifica da solo la data concordata con l’assicuratore."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Presentare la pratica al servizio cantonale"
+          },
+          {
+            "type": "paragraph",
+            "text": "Sul sito ufficiale del vostro cantone cercate la procedura per immatricolare un’auto con targhe nuove. Verificate per prima cosa se siete nella categoria giusta: prima immatricolazione a vostro nome, sostituzione di un’altra vettura o situazione particolare. Poi controllate i canali indicati per la pratica, che possono comprendere lo sportello, l’invio postale o un intervento del garage secondo il caso. Vaud e Zurigo illustrano procedure cantonali proprie. Evitate di usare il modulo di un altro cantone o quello che un conoscente ha usato per una sostituzione."
+          },
+          {
+            "type": "paragraph",
+            "text": "Preparate un prospetto semplice con quattro colonne: documento, chi lo possiede, dove inviarlo e conferma ricevuta. Per una vettura nuova, fate identificare il rapporto di perizia 13.20 A. Per un’occasione già immatricolata, controllate la licenza precedente e le eventuali annotazioni. Aggiungete la domanda e i giustificativi richiesti dalla vostra autorità. Se l’indirizzo è appena cambiato o se qualcuno agisce per vostro conto, chiedete prima se occorre una prova o un’autorizzazione particolare. Indicate nel prospetto anche la posizione dell’attestato elettronico, benché il documento venga trasmesso da un altro soggetto."
+          },
+          {
+            "type": "paragraph",
+            "text": "Prima del viaggio di ritorno dovete poter contare su una licenza di circolazione valida, sulle targhe attribuite e sulla responsabilità civile in vigore. All’arrivo dei documenti confrontate VIN, dati del detentore e targa. Chiedete all’ufficio di chiarire o correggere le incoerenze prima di utilizzare la vettura. Se le vecchie targhe si trovano ancora fisicamente sull’auto al momento del ritiro, non considerate la loro presenza una conferma che potete usarle. Definite prima chi se ne occupa e quali targhe servono per il vostro dossier."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Tre eccezioni da risolvere prima del ritiro"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Codice 178.** Se nella licenza c’è un divieto di cambiamento del detentore, chiedete a chi vende chi può far togliere l’iscrizione e come verificarne la cancellazione con l’ufficio. Zurigo pubblica una procedura specifica. Evitate di promettere un pagamento finale o un ritiro immediato se il vincolo non è ancora chiarito.",
+              "**Acquisto all’estero.** All’immatricolazione si aggiungono le formalità doganali. L’Ufficio federale della dogana e della sicurezza dei confini spiega quale prova dello sdoganamento serve per la successiva ammissione alla circolazione. Verificate documenti, passaggio di frontiera e trasporto prima di organizzare il rientro.",
+              "**Numero, documenti o controllo tecnico da verificare.** Se la licenza manca, la vettura è stata modificata o il collaudo è in sospeso, chiedete all’ufficio una risposta per quel veicolo. Se viene proposta una soluzione provvisoria, verificate con l’autorità e l’assicuratore se è utilizzabile nel vostro caso. Se non avete conferma, rimandate la guida o organizzate un trasporto idoneo."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Il giorno della consegna"
+          },
+          {
+            "type": "paragraph",
+            "text": "Seguite lo stesso ordine usato per preparare l’acquisto. Identificate l’auto, confrontate la dotazione con l’accordo e verificate i lavori promessi. Controllate chiavi, documenti, ruote aggiuntive e cavi di ricarica se pertinenti. Se qualcosa è diverso, mettete la differenza per iscritto e annotate quando e come verrà risolta. Distinguete un accessorio da ricevere più avanti da una mancanza essenziale per circolare. Prima di partire, assicuratevi che la persona al volante abbia diritto di guidare e possa presentare la licenza di circolazione durante il tragitto."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Esempio ipotetico.** Avete concordato un ritiro di sabato da un privato. Il venditore dispone soltanto di una copia della licenza precedente e deve riprendersi le sue targhe. Potete fare un controllo insieme e annotare lo stato dell’auto, senza guidarla a casa. Chiedete al venditore di chiarire con l’ufficio come ottenere il documento richiesto. Se l’auto non può rimanere sul posto, accordatevi per un trasporto idoneo. Qualsiasi nuova data va coordinata con la pratica cantonale e la copertura, soprattutto se nel frattempo cambiano le condizioni di consegna."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dopo il ritiro archiviate l’accordo, le conferme e il verbale con gli eventuali punti aperti. Tenete la licenza di circolazione disponibile per i viaggi, senza lasciare inutilmente nell’auto i documenti personali usati per l’immatricolazione. Se aspettate la seconda chiave o le ricevute di un lavoro, riprendete per iscritto il punto concordato con il venditore. Una conferma concisa evita di confondere un impegno già assunto con una nuova richiesta."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Un calendario pratico da adattare al vostro cantone"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Momento",
+              "Che cosa fare",
+              "Quando passare oltre"
+            ],
+            "rows": [
+              [
+                "Prima di firmare",
+                "Identificare auto, prezzo, dotazione e responsabile della pratica.",
+                "Il venditore e l’acquirente concordano su cosa va consegnato."
+              ],
+              [
+                "Dopo l’accordo",
+                "Chiedere l’attestato, coordinare le date e procurarsi gli originali.",
+                "I dati coincidono e ogni documento ha un responsabile."
+              ],
+              [
+                "Prima del ritiro",
+                "Ottenere conferma di licenza, targhe e decorrenza della copertura.",
+                "Le conferme valgono per l’effettivo giorno della partenza."
+              ],
+              [
+                "Alla consegna",
+                "Controllare il veicolo e registrare eventuali difformità.",
+                "Potete partire in regola o avete predisposto un’alternativa."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Se il garage svolge le formalità, chiedete un aggiornamento che distingua pratica depositata e pratica conclusa. Se perdereste un giorno di lavoro per ritirare la vettura, stabilite entro quando serve la conferma per decidere se partire. Una pratica in attesa di un originale, un errore nell’attestato o un controllo tecnico aggiuntivo richiedono interventi diversi. Chiedete a chi spetta il prossimo passo e quando può darvi notizie aggiornate. La tabella è un ordine di lavoro, non una promessa sui tempi dell’autorità o del venditore."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Lista di controllo prima del primo viaggio"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Il VIN sull’auto corrisponde all’accordo di vendita e ai documenti di immatricolazione.",
+              "Chiavi, accessori e documenti previsti sono presenti oppure gli elementi mancanti sono stati annotati.",
+              "I dati e l’indirizzo del detentore sono corretti. Gli eventuali casi particolari sono stati chiariti.",
+              "La licenza di circolazione è valida e le targhe attribuite sono disponibili e montate.",
+              "L’assicuratore ha confermato la copertura RC all’ora e alla data previste per la partenza.",
+              "Chi guiderà può farlo e ha la licenza di circolazione a disposizione per il viaggio.",
+              "Se un requisito essenziale manca, la vettura non parte su strada oppure viene trasportata con una modalità idonea."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Fonti ufficiali"
+          },
+          {
+            "type": "list",
+            "items": [
+              "[Fedlex, Legge federale sulla circolazione stradale, artt. 10 e 63](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/it)",
+              "[Canton Ticino, veicolo nuovo](https://www4.ti.ch/di/sc/veicoli/immatricolazioni/immatricolazione-di-un-veicolo-nuovo) e [veicolo d’occasione](https://www4.ti.ch/index.php?id=110948)",
+              "[Cantone di Zurigo, immatricolazione con targhe nuove](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/fahrzeug-neue-nummer-einloesen.html) e [codice 178](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/code-178-halterwechsel-verboten.html)",
+              "[Canton Vaud, nuova immatricolazione](https://www.vd.ch/mobilite/automobile-et-navigation/vehicules/obtenir-une-nouvelle-immatriculation)",
+              "[UDSC, importazione definitiva e prova dello sdoganamento](https://www.bazg.admin.ch/fr/importation-vehicule-suisse-declaration-taxes)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Consultazione: 13 dicembre 2026."
+          }
+        ]
+      },
+      "en": {
+        "h1": "Buying and registering your first car in Switzerland",
+        "words": 2469,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A seller can have your car ready before you are ready to drive it away. Agreeing a price, arranging motor liability insurance and registering the vehicle are separate steps. Before you set off to collect the car, check that the right people have completed each one. The seller provides the car and the purchase documents. The insurer provides the insurance certificate for the licensing authority. The cantonal office processes the registration and issues the vehicle registration document and number plates as applicable to your case."
+          },
+          {
+            "type": "paragraph",
+            "text": "This guide is for a private buyer purchasing a new or used car in Switzerland and registering a car in their own name for the first time. It also applies when a dealer offers to handle the paperwork on your behalf. If you are replacing a car you already own, expect to reuse existing plates or plan to import a car, ask for the procedure that fits that situation. Set a provisional collection date until you know what the documents and insurance will allow."
+          },
+          {
+            "type": "paragraph",
+            "text": "If you already insure another car and need to coordinate the end of that policy, see the [guide to switching car insurance](/en/switch-car-insurance)."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Decide who is responsible before you agree a collection date"
+          },
+          {
+            "type": "paragraph",
+            "text": "Start with the vehicle identification number, or VIN. It identifies the particular car that you are buying, even if several vehicles of the same specification are for sale. For a used car, compare the VIN shown on the vehicle with the number on the existing registration document. If a factory-new car has been ordered but has not arrived, ask when the dealer can give you the definitive VIN and when the technical paperwork will be available. Record that date separately from the expected arrival of the car."
+          },
+          {
+            "type": "paragraph",
+            "text": "Decide who should be recorded as the vehicle keeper. For example, in a shared household, the person making the payment may not be the person who will be named as keeper. Explain the arrangement to the insurer and the cantonal office and check which names and proofs they want for the case. The vehicle registration document concerns the car. A driving licence concerns the person entitled to drive it. When someone asks for a copy of a licence, confirm which document they mean before sending anything."
+          },
+          {
+            "type": "paragraph",
+            "text": "Budget for getting the car on the road as well as buying it. Ask what the seller’s price includes: preparation, submitting the papers, delivery, or only the vehicle and listed accessories. Get the relevant cantonal fees from the authority and discuss insurance dates and payment separately with the insurer. If you need the car from a particular weekday for work or family commitments, keep a backup plan until the keeper details, vehicle documents and collection arrangements are clear."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "New and used cars bring different paperwork"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Question",
+              "Factory-new car",
+              "Used car"
+            ],
+            "rows": [
+              [
+                "Which car is being sold?",
+                "Confirm the final VIN and when the dealer can release the vehicle details.",
+                "Check that the VIN on the vehicle matches the previous registration document."
+              ],
+              [
+                "What document does the office need?",
+                "Confirm who supplies the 13.20 A inspection report for the vehicle.",
+                "For a vehicle previously registered in Switzerland, arrange for the previous registration document in the form required, usually the original."
+              ],
+              [
+                "What is included at handover?",
+                "Match the specification, included accessories and any work promised in the order.",
+                "Agree which keys, wheels, maintenance records and accessories are being handed over, and record known defects."
+              ],
+              [
+                "What could delay collection?",
+                "Delivery could move or the definitive technical paperwork may not yet be available.",
+                "The original registration document may be missing, or a keeper restriction or inspection requirement may need attention."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Zurich specifies the original vehicle registration document, or the original 13.20 A inspection report for a factory-new vehicle, in its procedure for registration with new plates. Ticino publishes separate instructions for new and used vehicles. Use these as examples of how to prepare, then check the current requirements of your own cantonal office. Ask before sending an original whether the office wants it directly, whether the dealer will handle it and how you will receive your new documents."
+          },
+          {
+            "type": "paragraph",
+            "text": "A used car’s condition is a separate decision from whether it can be registered. Ask for the date of its latest inspection and check with the canton whether the vehicle needs a further step. Ask the seller which faults are known and whether any repairs are due before collection. If you cannot assess the condition confidently, arrange an independent inspection before you commit. For a used electric car, ask what battery-condition information exists and which charging cables are included. For any car, check that accessories advertised with the vehicle are included in the agreed deal."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Create a purchase record and a document handover plan"
+          },
+          {
+            "type": "paragraph",
+            "text": "Keep a written record that identifies the parties and the VIN, records the price, notes any amount already paid and describes what will be handed over. Include the proposed collection date, any known defects, work the seller agreed to carry out and which equipment comes with the car. Ask a dealer to provide the written terms of any warranty it offers. In a private sale, agree whether you will get spare wheels, a second key or the repair receipts you have seen. Bring the record on collection day so that you can resolve any difference without relying on memory."
+          },
+          {
+            "type": "paragraph",
+            "text": "Arrange the paperwork handover separately from the physical handover. If the seller intends to keep the original registration document until payment, agree when the document can be passed on and who will get it to the office. If the dealer will submit documents for you, ask which documents it actually needs, how to send them and whether you will receive an acknowledgement. Share personal documents through the appropriate channel. A purchase agreement or invoice is useful evidence of what you agreed with the seller, but it does not serve as the vehicle registration document."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Request proof of insurance and reconcile the dates"
+          },
+          {
+            "type": "paragraph",
+            "text": "Under Article 63 of the Swiss Road Traffic Act, a motor vehicle must have the required liability insurance before being put into use on public roads. Ask the insurer to supply the insurance certificate for the office responsible for the registration. Zurich and Ticino describe electronic transmission by the insurer. Having an email quotation or a screenshot of a proposed contract does not establish that the office has received the certificate. Confirm who is dealing with that step, especially if the dealer is coordinating the rest of the application."
+          },
+          {
+            "type": "paragraph",
+            "text": "Keep three dates or timings separate: when the certificate can be used for the application, when the insurer confirms that cover starts, and when the car will first be driven. If collection is brought forward or postponed, check whether the insurer or the office needs an update. If the office cannot find the certificate, check the VIN, keeper details and destination canton against the application. Ask the insurer to correct any error rather than requesting another document with the same details."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Example:** A dealer offers to hand over the car on Tuesday instead of Wednesday because it arrived early. You have paid, but your insurer previously confirmed cover from Wednesday. Before accepting an earlier drive home, ask whether the start date can be changed and confirm that the registration document and plates will be ready. If either point is unresolved, use Tuesday to inspect the vehicle or paperwork and arrange to drive it away later. An earlier key handover is possible without making an earlier road journey."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Submit the application to the cantonal licensing office"
+          },
+          {
+            "type": "paragraph",
+            "text": "Find the page for registration with new plates on the website of the cantonal office responsible for your case. Check whether your situation is a first registration in your name, a replacement or an exception. Read the instructions about submitting documents and who can act for you. Zurich, for example, explains how to submit documents by post or in person for its new-plate procedure. Vaud lists supporting documents according to the applicant’s circumstances. Treat these as local instructions. Do not assume that a friend’s application in a different canton used the same form or needed the same proof."
+          },
+          {
+            "type": "paragraph",
+            "text": "Track each required item by name, who has it, how it will be supplied and whether it has been received. For a new car, identify the applicable 13.20 A report. For a used car already registered in Switzerland, identify the previous vehicle registration document and check for entries that may affect transfer. Add the cantonal form and the identification or other proofs requested in your situation. If you have recently moved, changed the intended keeper or asked someone else to submit the papers, tell the office before sending the application. Check how you will receive the new registration document and plates and who will have them on the collection date."
+          },
+          {
+            "type": "paragraph",
+            "text": "Before the first drive, you need the valid vehicle registration document, the assigned number plates and valid motor liability insurance. Compare the keeper details, VIN and plate number when the papers are issued. Ask the office how to correct anything that appears inconsistent before using the car. Do not rely on plates left physically on the car by the seller. Agree beforehand what the seller will do with the existing plates and who will bring and fit the plates assigned to your registration."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Cases to flag before paying or travelling"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Entry 178:** A restriction on change of keeper needs attention before you can proceed as planned. Ask the seller who can arrange for the restriction to be removed and check the canton’s procedure. Zurich publishes separate instructions for checking or removing code 178. Resolve the issue before you promise a collection or final payment date that depends on registration.",
+              "**Purchase abroad:** A definitive import involves a customs procedure as well as cantonal registration. The Federal Office for Customs and Border Security explains the proof of customs clearance used for admission to Swiss road traffic. Ask about the customs and licensing steps before arranging the trip home. A domestic registration checklist is not a substitute for those instructions.",
+              "**A missing document, a modified vehicle or an inspection question:** Ask the licensing office what applies to the specific car. If someone suggests temporary plates or another interim arrangement, check that the relevant authority and insurer agree it is valid for that situation. If the paperwork or cover cannot be confirmed, leave the vehicle where it is or arrange suitable transport."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Check what you are collecting before you drive away"
+          },
+          {
+            "type": "paragraph",
+            "text": "Begin with checks you can carry out while the car is parked. Match the VIN and specification to the purchase agreement. Look at its visible condition and check whether promised repairs have been done. Check the keys, paperwork, wheels and charging equipment where relevant. Record outstanding items and agree how the seller will remedy them. An outstanding spare key and an outstanding registration document are different kinds of problem. The first can be recorded with a delivery date. The second may change whether you can drive the car home at all."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Example:** You agree to collect a used car from a private seller on Saturday. The seller can only find a copy of the previous registration document and intends to keep the existing plates. Check the car and agree a written record of its condition, then have the seller clarify the original document with the cantonal office. If the car must leave the site that day, arrange suitable transport. If it can remain where it is, agree a later handover once the document, plates and cover are confirmed. A successful inspection and an agreed price do not solve the missing-document problem."
+          },
+          {
+            "type": "paragraph",
+            "text": "If someone else will drive, confirm in advance that they are entitled to drive and have what they need to present the vehicle registration document on the journey. After collection, file the purchase agreement, written confirmations and any handover note. Keep the vehicle registration document available for trips. Store unrelated identity and purchase papers separately. If the seller still owes you an item, refer back to the handover note when following up so both parties can see what was agreed and what has changed."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Plan the timetable around decisions, not promises"
+          },
+          {
+            "type": "table",
+            "header": [
+              "When",
+              "What to do",
+              "What lets you move on"
+            ],
+            "rows": [
+              [
+                "Before agreeing to buy",
+                "Identify the car and the keeper, inspect the records and assign responsibility for registration.",
+                "You understand what is being sold and who has the necessary documents."
+              ],
+              [
+                "Once the purchase is agreed",
+                "Request insurance proof, reconcile the dates and prepare the cantonal application.",
+                "The data matches and the required originals and supporting proofs are available."
+              ],
+              [
+                "Before travelling to collect",
+                "Check progress with the dealer or office and confirm insurance for the real collection date.",
+                "The registration document, plates and liability cover are confirmed for the trip."
+              ],
+              [
+                "At handover",
+                "Check the car and accessories, document differences and decide whether to depart.",
+                "You can drive away lawfully, or an alternative handover or transport plan is in place."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "This is a sequence of checks, not a guaranteed processing time. If the dealer is handling the application, ask whether it has merely been submitted or has been completed. An unanswered email may be a prompt to ask who holds the next document, not to travel to the dealership and hope it is there. Set a personal deadline for making alternate arrangements. This is especially useful if you have taken time off work, are paying for a temporary vehicle or need a second person to help with collection."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Agree a fallback when one step slips"
+          },
+          {
+            "type": "paragraph",
+            "text": "Ask each party to explain what the remaining dependency is. If the dealer has the car but not the technical report, a new insurance email is unlikely to solve the problem. If the authority has the originals but received the certificate under different keeper details, ask the insurer to coordinate a correction. If the papers are ready but the plates are being sent to another address, identify who can retrieve them and when. Set a new handover only after the responsible person confirms the next step. If the seller proposes delivery instead, ask who will organise it, what it costs and where the car can lawfully remain until it is ready for you to drive."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Final checklist before the first trip"
+          },
+          {
+            "type": "list",
+            "items": [
+              "The VIN on the car matches the sale record and the cantonal documents.",
+              "The seller has delivered the agreed keys, records and accessories, or you have written down what remains outstanding.",
+              "Keeper details and address are correct, and the authority has clarified any special case.",
+              "The vehicle registration document is valid, and the assigned plates are available and fitted.",
+              "The insurer confirms liability cover for the actual departure, including a changed collection date.",
+              "The driver is entitled to drive and can present the vehicle registration document during the trip.",
+              "If an essential requirement is missing, the car stays where it is or moves by suitable transport."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Official sources"
+          },
+          {
+            "type": "list",
+            "items": [
+              "[Fedlex, Swiss Road Traffic Act, Articles 10 and 63](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/fr)",
+              "[Canton Zurich, registration with new plates](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/fahrzeug-neue-nummer-einloesen.html) and [entry 178](https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/code-178-halterwechsel-verboten.html)",
+              "[Canton Vaud, new registration](https://www.vd.ch/mobilite/automobile-et-navigation/vehicules/obtenir-une-nouvelle-immatriculation)",
+              "[Canton Ticino, factory-new vehicles](https://www4.ti.ch/di/sc/veicoli/immatricolazioni/immatricolazione-di-un-veicolo-nuovo) and [used vehicles](https://www4.ti.ch/index.php?id=110948)",
+              "[Federal Office for Customs and Border Security, permanent vehicle import](https://www.bazg.admin.ch/fr/importation-vehicule-suisse-declaration-taxes)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Accessed 13 December 2026."
+          }
+        ]
+      }
+    }
+  },
+  "b002": {
+    "date": "2026-12-13",
+    "locales": {
+      "fr": {
+        "h1": "Première embauche en Suisse : la checklist des assurances employeur",
+        "words": 2374,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Vous avez choisi votre première collaboratrice ou votre premier collaborateur. Avant le premier jour, il faut transformer la promesse d’embauche en un dossier utilisable par la caisse de compensation, l’assureur-accidents, l’institution de prévoyance si nécessaire et la personne chargée de la paie. L’enjeu est concret : éviter un début de travail sans couverture préparée, une retenue injustifiée ou un arrêt maladie pour lequel personne ne sait qui doit verser quoi."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ce guide suit l’ordre des démarches, de la préparation du contrat au premier bulletin de salaire. Il vise le cas courant d’un employeur suisse qui engage directement une personne salariée travaillant en Suisse. Un détachement, une activité exercée dans plusieurs pays ou un statut contesté mérite une vérification spécifique avant d’appliquer cette checklist. Le secteur d’activité et la convention collective peuvent aussi changer certaines obligations."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Avant de recruter, rassemblez les faits qui changent les démarches"
+          },
+          {
+            "type": "paragraph",
+            "text": "Inscrivez sur une fiche la date de début, la durée prévue du contrat, le salaire et ses composantes, le lieu de travail, les tâches et les heures hebdomadaires convenues. Pour un horaire irrégulier, notez aussi à quoi ressemble une semaine ordinaire et comment les heures effectives seront relevées. Un taux d’activité écrit en pourcentage ne donne pas toujours assez d’informations à l’assureur-accidents. Il faut pouvoir expliquer combien d’heures la personne travaille pour votre entreprise et comment ces heures évoluent."
+          },
+          {
+            "type": "paragraph",
+            "text": "Clarifiez qui emploie réellement la personne. Si vous hésitez entre engagement direct, travail via une agence ou mandat indépendant, ne validez pas le système de paie sur la seule base du titre du contrat. Adressez le cas à la caisse de compensation compétente ou au partenaire concerné pour déterminer qui doit annoncer, assurer et rémunérer la personne. Pour un engagement direct ordinaire, cherchez quelle caisse de compensation gère le dossier de l’entreprise, ou contactez celle qui doit l’ouvrir. Demandez les éléments nécessaires pour l’affiliation, l’annonce du personnel et le décompte. Si l’entreprise a déjà un numéro auprès d’une caisse à un autre titre, vérifiez qu’elle est bien enregistrée pour payer des salaires."
+          },
+          {
+            "type": "paragraph",
+            "text": "Vérifiez si une convention collective de travail, un contrat-type ou une règle particulière à l’activité s’applique. Relevez les dispositions qui concernent la maladie, le financement des primes ou les conditions plus favorables. Conservez la référence et la version consultée. Un modèle de contrat repris d’une autre entreprise ne suffit pas à déterminer le régime applicable. Si une clause vous paraît incertaine, faites-la vérifier avant de la promettre au futur salarié."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Sujet",
+              "Action à préparer",
+              "Confirmation à conserver"
+            ],
+            "rows": [
+              [
+                "Cotisations sociales",
+                "Contacter la caisse de compensation et organiser les données pour la paie.",
+                "Référence employeur, canal d’annonce et calendrier."
+              ],
+              [
+                "Accidents",
+                "Déterminer l’assureur compétent, le début de la couverture et le régime des heures.",
+                "Police ou confirmation et instructions de déclaration."
+              ],
+              [
+                "Prévoyance professionnelle",
+                "Examiner les critères LPP et affilier l’entreprise si elle emploie une personne soumise.",
+                "Confirmation de l’institution, date d’entrée et paramètres de cotisation."
+              ],
+              [
+                "Maladie",
+                "Identifier les obligations salariales et vérifier si une assurance d’indemnités journalières s’applique.",
+                "Règle applicable, conditions de la police éventuelle et contacts utiles."
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Rendez l’assurance-accidents opérationnelle avant la prise de poste"
+          },
+          {
+            "type": "paragraph",
+            "text": "Les salariés sont obligatoirement assurés contre les accidents professionnels et les maladies professionnelles selon la LAA. Identifiez l’assureur compétent selon l’activité de l’entreprise. Certaines entreprises relèvent de la Suva pour l’assurance obligatoire. Faites confirmer le régime au lieu de supposer que tous les employeurs ont le même choix. L’art. 3 LAA fixe le début de la couverture au jour où commence le rapport de travail ou naît le droit au salaire, au plus tard au moment où le salarié prend le chemin du travail. N’attendez donc ni la fin de la période d’essai ni le premier versement du salaire pour organiser la couverture."
+          },
+          {
+            "type": "paragraph",
+            "text": "Les accidents non professionnels sont aussi couverts lorsque la personne travaille au moins huit heures par semaine pour le même employeur. En dessous de ce seuil, les accidents sur le trajet emprunté pour se rendre au travail ou en revenir sont traités comme accidents professionnels. Pour un horaire irrégulier ou plusieurs emplois, transmettez les faits à l’assureur. N’additionnez pas simplement les heures de plusieurs entreprises pour classer votre propre emploi. Si la personne ne bénéficie pas d’une couverture non professionnelle par un autre emploi, invitez-la à vérifier la prise en charge du risque accident avec son assureur-maladie. Une personne entièrement couverte par la LAA pour les accidents peut demander à son assureur-maladie de suspendre la couverture accident correspondante. Elle ne doit pas la supprimer sur la foi d’une estimation d’horaire."
+          },
+          {
+            "type": "paragraph",
+            "text": "La prime des accidents professionnels est à la charge de l’employeur. Celle des accidents non professionnels est en principe à la charge du salarié, sous réserve d’un arrangement plus favorable. L’employeur règle les primes à l’assureur. Demandez quelle retenue doit apparaître, le cas échéant, et vérifiez que la part des accidents professionnels n’est pas déduite du salaire. Expliquez à la personne qui contacter et quelles informations transmettre si un accident survient. L’employeur doit annoncer sans retard à l’assureur un accident porté à sa connaissance qui nécessite un traitement médical ou entraîne une incapacité de travail. Préparez l’accès au formulaire et prévoyez un remplaçant si vous êtes absent."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Exemple fictif.** Une boulangerie recrute une personne pour deux matinées de trois heures. Il s’agit de six heures dans cette entreprise. Le gérant organise la couverture professionnelle, vérifie avec l’assureur le classement du trajet et demande au salarié de contrôler sa couverture de loisirs. Un mois plus tard, une troisième matinée devient régulière. Le gérant transmet le nouvel horaire et demande à partir de quand appliquer le traitement confirmé. Il ne modifie pas la retenue rétroactivement sur la seule foi du planning."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Vérifiez l’assujettissement LPP et organisez l’affiliation"
+          },
+          {
+            "type": "paragraph",
+            "text": "Un employeur qui occupe une personne soumise à la prévoyance professionnelle obligatoire doit être affilié à une institution de prévoyance enregistrée. Vérifiez avant l’entrée l’âge, l’assujettissement à l’AVS, le salaire annuel déterminant auprès de votre entreprise et la durée du contrat. Le seuil d’entrée LPP est de CHF 22 680 en 2026 et de CHF 23 040 en 2027, selon les chiffres repères de l’OFAS. La règle légale vise un salaire annuel supérieur au seuil applicable. Faites confirmer les situations à la limite et les composantes du salaire par l’institution de prévoyance. Le salaire versé du début du contrat au 31 décembre ne remplace pas automatiquement le salaire annuel déterminant."
+          },
+          {
+            "type": "paragraph",
+            "text": "Sous réserve des autres critères, l’assurance obligatoire commence avec le rapport de travail, au plus tôt le 1er janvier qui suit le 17e anniversaire pour les risques décès et invalidité. L’épargne vieillesse obligatoire commence le 1er janvier qui suit le 24e anniversaire. Un contrat à durée déterminée de trois mois au plus est en principe exclu du régime obligatoire, mais les prolongations et les engagements successifs peuvent modifier la situation conformément à l’OPP 2. Faites vérifier ces cas avant de renouveler le contrat. Les conditions d’un plan de prévoyance peuvent aussi dépasser les exigences minimales de la LPP. Une exclusion de l’assurance obligatoire ne permet donc pas, à elle seule, de conclure qu’aucune affiliation n’est prévue."
+          },
+          {
+            "type": "paragraph",
+            "text": "Demandez à l’institution de prévoyance une confirmation de l’entrée, du salaire pris en compte et du montant des cotisations avant de finaliser la fiche de paie. Dans le régime LPP, la somme des contributions de l’employeur doit être au moins égale à la somme des contributions des salariés. La répartition applicable à une personne et les montants de paie découlent du règlement et des données reçues. Demandez à l’employé de traiter avec les institutions concernées la suite d’un éventuel avoir du deuxième pilier venant d’un précédent emploi. Séparez cette démarche individuelle de l’affiliation de l’entreprise."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Exemple fictif.** Une entreprise engage en novembre une personne pour une durée indéterminée. Son salaire annuel déterminant doit être examiné pour l’année concernée, même si elle ne touche que deux salaires mensuels avant le 31 décembre. Pour la paie de janvier, l’employeur demande à l’institution de confirmer le traitement avec le seuil de la nouvelle année et le règlement du plan. Il ne décide pas de suspendre une affiliation ou une retenue au seul vu d’un chiffre trouvé dans un tableau."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Distinguez maintien du salaire et assurance maladie perte de gain"
+          },
+          {
+            "type": "paragraph",
+            "text": "Le maintien du salaire en cas de maladie est d’abord une obligation de l’employeur sous les conditions de l’art. 324a CO. Lorsque l’empêchement est sans faute et inhérent à la personne du travailleur, la règle s’applique si les rapports de travail ont duré plus de trois mois ou ont été conclus pour plus de trois mois. Dans le régime légal ordinaire, l’employeur verse le salaire au moins trois semaines pendant la première année de service, puis pendant une durée plus longue fixée équitablement. Un contrat, une convention collective ou un contrat-type peut prévoir une protection plus favorable. Les échelles utilisées pour les années suivantes ne se résument pas à un nombre de jours valable partout."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dans le régime légal ordinaire, lorsque les conditions sont remplies, le salaire dû est intégral dès le premier jour de maladie, sans jour de carence. Il n’y a pas d’obligation fédérale générale de souscrire une assurance d’indemnités journalières en cas de maladie pour tous les employeurs. Une convention collective ou un engagement contractuel peut toutefois l’imposer. Une solution dérogatoire au maintien légal doit respecter les conditions d’équivalence prévues par l’art. 324a, al. 4, CO. Ne traitez pas une police comme une dispense automatique de payer le salaire. Si une assurance existe, vérifiez qui est assuré, le délai d’attente, le salaire et le taux couverts, la durée des prestations et les règles de financement. Déterminez qui paie pendant le délai d’attente d’après les textes et le contrat applicables."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pour le premier jour, indiquez à la personne à qui signaler une absence, comment remettre le justificatif éventuellement demandé et qui transmet la déclaration à l’assureur. Une information sur la durée de l’incapacité est utile à la paie. Un diagnostic n’a pas à circuler dans un tableau partagé. Conservez les justificatifs dans un dossier auquel seules les personnes chargées du suivi ont accès. Distinguez la date de début de l’absence, l’obligation salariale et la date de début d’une prestation confirmée par l’assureur."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Exemple fictif.** Le premier salarié, engagé pour une durée indéterminée, tombe malade avant sa première paie. L’entreprise a une police avec délai d’attente. La personne chargée de la paie vérifie d’abord le contrat, la convention applicable et le maintien du salaire pendant l’attente. Elle déclare le cas selon les instructions et ne déduit pas du salaire une indemnité annoncée verbalement mais pas encore confirmée."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Préparez la première paie à partir des confirmations"
+          },
+          {
+            "type": "paragraph",
+            "text": "Créez un dossier avec le contrat, les données d’identification nécessaires, les heures, le salaire brut et les paramètres transmis par les organismes. Vérifiez les retenues AVS, AI, APG et AC selon la situation, la part accidents non professionnels si elle s’applique, la cotisation de prévoyance si elle est due et les éventuelles autres retenues justifiées. Les bases de calcul ne coïncident pas nécessairement. Une ligne copiée d’un ancien modèle peut inclure un élément dans la mauvaise base ou appliquer une cotisation à un salarié qui n’y est pas soumis. Séparez les montants retenus au salarié et les charges que l’employeur doit financer."
+          },
+          {
+            "type": "paragraph",
+            "text": "Préparez un bulletin provisoire avec la personne chargée de la paie ou votre fiduciaire. Comparez le brut avec le contrat, les heures avec le relevé et chaque retenue avec la confirmation pertinente. Une prime mensuelle facturée par un assureur n’est pas en soi la somme à déduire au salarié. Expliquez les lignes essentielles le jour de la remise du bulletin et indiquez comment signaler une erreur. Si un dossier est encore incertain, faites préciser le traitement et la manière de corriger la paie par l’organisme compétent plutôt que d’improviser un taux."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Moment",
+              "Action employeur",
+              "Point de contrôle"
+            ],
+            "rows": [
+              [
+                "Préparation du poste",
+                "Identifier activité, salaire, temps de travail, secteur et responsables.",
+                "Les données permettant de classer le dossier sont recueillies."
+              ],
+              [
+                "Avant l’entrée",
+                "Organiser la caisse de compensation, l’assurance-accidents, la LPP si elle s’applique et le régime maladie.",
+                "Des confirmations ou des demandes adressées aux bons interlocuteurs existent."
+              ],
+              [
+                "Premier jour",
+                "Expliquer les contacts, les consignes d’annonce des absences et la couverture accident applicable.",
+                "Le salarié sait ce qu’il doit signaler et à qui."
+              ],
+              [
+                "Avant le premier paiement",
+                "Contrôler le bulletin, les bases et les retenues.",
+                "Les différences avec le contrat ou les confirmations sont résolues ou suivies."
+              ],
+              [
+                "Après la paie",
+                "Classer les justificatifs et noter les prochains décomptes et changements.",
+                "Un responsable et un rappel sont définis pour chaque échéance."
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Fixez un calendrier de suivi et évitez les erreurs courantes"
+          },
+          {
+            "type": "paragraph",
+            "text": "Demandez à chaque organisme son calendrier de déclarations, de facturation et de paiement. Pour le décompte salarial annuel ordinaire AVS/AI/APG, le mémento officiel 2.01 indique le 30 janvier de l’année suivante pour remettre la déclaration à la caisse. Ce délai ne remplace ni les démarches d’affiliation au début de l’emploi, ni les acomptes, ni les délais d’annonce d’un accident ou d’un sinistre maladie. Dans le calendrier, distinguez la date d’envoi, celle de réception souhaitée, la personne responsable et la preuve à conserver. Pour une procédure spéciale, suivez les instructions de la caisse compétente."
+          },
+          {
+            "type": "paragraph",
+            "text": "Prévoyez une revérification quand les heures augmentent durablement, que le salaire évolue, qu’un contrat est prolongé ou que le personnel change de lieu de travail. Ces changements peuvent intéresser plusieurs organismes à la fois. L’erreur classique est de corriger le bulletin tout en laissant l’assureur ou la caisse de pension avec les anciennes données. À l’inverse, une police modifiée ne corrige pas automatiquement la configuration de paie. Demandez une confirmation de la date d’effet, puis mettez à jour les éléments concernés ensemble."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Checklist avant la première paie"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Le poste, la date de début, le salaire, l’horaire et la durée du contrat sont documentés.",
+              "La caisse de compensation a été contactée. Les canaux d’annonce et les échéances sont connus.",
+              "L’assureur-accidents compétent et le régime des accidents non professionnels ont été confirmés.",
+              "Les conditions LPP et le seuil de l’année de paie ont été vérifiés. L’entrée et les cotisations sont documentées si elles s’appliquent.",
+              "L’obligation de maintien du salaire et l’éventuelle couverture d’indemnités journalières sont distinguées.",
+              "Le salarié connaît les contacts en cas de maladie ou d’accident et les changements qu’il doit signaler.",
+              "Chaque retenue est justifiée, le brut est rapproché du contrat et les prochaines échéances sont inscrites au calendrier."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Sources officielles"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Fedlex: [LAA](https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/fr) · [LPP](https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/fr) · [OPP 2](https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/fr) · [Code des obligations](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr)",
+              "[OFAS, PME et entreprises](https://www.bsv.admin.ch/fr/pme-entreprises) et [situations concrètes](https://www.bsv.admin.ch/fr/cas-concrets)",
+              "[Suva, distinction entre accidents professionnels et non professionnels](https://www.suva.ch/fr-ch/accident/prestations-de-la-suva/valutazione-aip-ainp)",
+              "[Fedlex, ordonnance sur l’assurance-accidents](https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/fr)",
+              "[OFAS, critères LPP](https://faq.bsv.admin.ch/fr/prevoyance-professionnelle/qui-est-assure-la-prevoyance-professionnelle) et [chiffres repères 2026–2027](https://www.bsv.admin.ch/dam/fr/sd-web/GZplHByBJoFc/Internet_Masszahlenarticles_26_27_f.pdf)",
+              "[SECO, empêchement de travailler et salaire](https://www.seco.admin.ch/fr/faq-empechement-de-travailler)",
+              "[Centre d’information AVS/AI, mémento 2.01](https://www.ahv-iv.ch/p/2.01.f)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Sources consultées le 13 décembre 2026."
+          }
+        ]
+      },
+      "de": {
+        "h1": "Erste Anstellung in der Schweiz: Versicherungscheckliste bis zur ersten Lohnzahlung",
+        "words": 2109,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Die erste angestellte Person bringt neue Aufgaben mit sich. Noch vor dem ersten Arbeitstag müssen Sie wissen, wer die Sozialversicherungen abrechnet, welche Unfallversicherung zuständig ist und ob ein Anschluss an eine Pensionskasse nötig ist. Ausserdem sollten Sie festlegen, wie der Betrieb bei Krankheit den Lohn behandelt. Diese Aufgaben werden von verschiedenen Stellen bearbeitet. Eine einheitliche Liste mit Daten, Zuständigkeiten und Bestätigungen hilft Ihnen, die erste Lohnabrechnung richtig vorzubereiten."
+          },
+          {
+            "type": "paragraph",
+            "text": "Der Ablauf richtet sich an Schweizer Arbeitgeber, die eine Person direkt für eine Tätigkeit in der Schweiz anstellen. Bei einer Entsendung, einer Tätigkeit in mehreren Ländern oder einem unklaren Erwerbsstatus müssen Sie zuerst die zuständigen Stellen einbeziehen. Auch für eine Branche mit Gesamtarbeitsvertrag können zusätzliche Vorgaben gelten. Klären Sie solche Punkte, bevor Sie dem Personal eine konkrete Deckung oder Lohnzahlung zusagen."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Beim Stellenprofil beginnen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Erfassen Sie Arbeitsbeginn, Einsatzort, Tätigkeit, Vertragsdauer, Lohnbestandteile und geplante Wochenstunden. Bei einem Stundenlohn oder unregelmässigen Einsätzen halten Sie zusätzlich fest, wie Sie Einsätze planen und Arbeitsstunden erfassen. Ein Beschäftigungsgrad in Prozent genügt nicht, um die Unfallversicherung zu beurteilen. Wer mit zwei Einsätzen pro Woche startet und später regelmässig einen dritten übernimmt, muss anhand der tatsächlichen Arbeitszeit beurteilt werden. Vereinbaren Sie, wer eine solche Änderung meldet und wann die Lohnbuchhaltung davon erfährt."
+          },
+          {
+            "type": "paragraph",
+            "text": "Klären Sie, wer im konkreten Fall Arbeitgeber ist. Wenn Sie bloss den Arbeitsort stellen, Personal über einen Verleihbetrieb beziehen oder jemand eine Rechnung als Selbstständiger stellt, kann die Aufgabenverteilung anders aussehen als bei einer direkten Anstellung. Verlassen Sie sich bei einem unklaren Status nicht allein auf die Bezeichnung des Vertrags. Fragen Sie bei der Ausgleichskasse oder beim zuständigen Partner nach, wer die Person meldet und abrechnet. Bei einer gewöhnlichen direkten Anstellung klären Sie mit der Ausgleichskasse, ob bereits ein Arbeitgeberdossier besteht oder ob es zuerst eröffnet werden muss."
+          },
+          {
+            "type": "paragraph",
+            "text": "Lesen Sie die für Ihren Betrieb geltenden Bestimmungen zu Krankheit und Lohn. Ein Gesamtarbeitsvertrag, ein Normalarbeitsvertrag oder der individuelle Vertrag kann für die Beurteilung relevant sein. Notieren Sie, welche Fassung Sie geprüft haben. Wenn eine Versicherung verlangt wird, klären Sie auch, wer den Anschluss veranlasst und ab wann er gilt. Eine Zusage im Einstellungsgespräch sollte erst erfolgen, wenn Sie die für den Betrieb tatsächliche Regelung kennen."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Bereich",
+              "Vor dem Stellenantritt vorbereiten",
+              "Was Sie im Dossier festhalten"
+            ],
+            "rows": [
+              [
+                "AHV, IV, EO und ALV",
+                "Zuständige Ausgleichskasse und Meldeweg klären.",
+                "Arbeitgeberreferenz, Abrechnungsfristen und Zuständigkeit."
+              ],
+              [
+                "Unfall",
+                "Tätigkeiten und Stunden angeben, Versicherer und Deckungsbeginn abklären.",
+                "Versicherungsbestätigung und Anleitung zur Meldung."
+              ],
+              [
+                "Berufliche Vorsorge",
+                "Unterstellung prüfen und bei Bedarf einer registrierten Vorsorgeeinrichtung anschliessen.",
+                "Bestätigter Eintritt, massgebender Lohn und Beiträge."
+              ],
+              [
+                "Krankheit",
+                "Lohnfortzahlung und allfällige Taggeldversicherung separat prüfen.",
+                "Rechts- und Vertragsgrundlage sowie Ablauf bei einer Meldung."
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Unfallversicherung vor dem ersten Arbeitsweg organisieren"
+          },
+          {
+            "type": "paragraph",
+            "text": "Arbeitnehmende sind nach UVG obligatorisch gegen Berufsunfälle und Berufskrankheiten versichert. Klären Sie, welcher Versicherer aufgrund Ihrer Tätigkeit zuständig ist. Für bestimmte Betriebe ist die Suva zuständig. Andere Betriebe müssen die obligatorische Deckung mit einem dafür zuständigen Versicherer organisieren. Nach Art. 3 UVG beginnt die Deckung am Tag, an dem das Arbeitsverhältnis oder der Anspruch auf Lohn beginnt, spätestens auf dem Weg zur Arbeit. Die Versicherung gehört deshalb in die Vorbereitung des Stellenantritts und darf nicht bis zur ersten Lohnabrechnung aufgeschoben werden."
+          },
+          {
+            "type": "paragraph",
+            "text": "Wer mindestens acht Stunden pro Woche beim selben Arbeitgeber arbeitet, ist über diesen auch gegen Nichtberufsunfälle versichert. Unter dieser Grenze gelten Unfälle auf dem Arbeitsweg im gesetzlichen Sinn als Berufsunfälle. Lassen Sie bei wechselnden Stunden oder mehreren Arbeitgebern den konkreten Fall vom Versicherer prüfen. Die Stunden aus verschiedenen Arbeitsverhältnissen sind keine einfache Summe für die Einstufung Ihres Betriebs. Besteht keine andere Deckung für Nichtberufsunfälle, soll die Person mit ihrer Krankenkasse klären, wie der Unfallschutz sichergestellt wird. Wer nach UVG vollständig gegen Unfälle versichert ist, kann bei der Krankenkasse die Sistierung des Unfallschutzes beantragen. Lassen Sie den Schutz klären, bevor jemand eine bestehende Deckung ändert."
+          },
+          {
+            "type": "paragraph",
+            "text": "Die Prämie für Berufsunfälle und Berufskrankheiten trägt der Arbeitgeber. Die Prämie für Nichtberufsunfälle trägt grundsätzlich die angestellte Person, sofern keine günstigere Regelung gilt. Der Arbeitgeber bezahlt die Prämien an den Versicherer. Prüfen Sie deshalb, welche Zeile auf der Lohnabrechnung überhaupt als Abzug erscheinen darf. Sorgen Sie dafür, dass die angestellte Person weiss, bei wem sie einen Unfall meldet. Der Arbeitgeber muss den Versicherer ohne Verzug informieren, wenn er von einem Unfall erfährt, der eine medizinische Behandlung erfordert oder eine Arbeitsunfähigkeit verursacht. Halten Sie die Zugangsdaten für die Meldung geschützt bereit und bestimmen Sie eine Stellvertretung."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Beispiel:** Ein kleines Café stellt eine Mitarbeiterin für zwei Einsätze von je drei Stunden ein. Die sechs Stunden pro Woche in diesem Betrieb erreichen die Grenze für die Nichtberufsunfallversicherung nicht. Das Café organisiert die Berufsdeckung und klärt den Arbeitsweg und den Schutz für Freizeitunfälle mit den zuständigen Stellen. Später wird eine dritte Schicht fest vereinbart. Das Café meldet die Änderung dem Versicherer und übernimmt dessen bestätigtes Datum in die Lohnabrechnung."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Berufliche Vorsorge: Unterstellung und Eintritt getrennt prüfen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Beschäftigen Sie eine Person, die der obligatorischen beruflichen Vorsorge untersteht, muss Ihr Betrieb an eine registrierte Vorsorgeeinrichtung angeschlossen sein. Prüfen Sie AHV-Unterstellung, Alter, Vertragsdauer und den massgebenden Jahreslohn bei Ihrem Unternehmen. Gemäss BSV beträgt die BVG-Eintrittsschwelle 2026 CHF 22’680 und 2027 CHF 23’040. Der gesetzliche Tatbestand stellt auf einen Jahreslohn über der geltenden Eintrittsschwelle ab. Bei einem Grenzfall oder einem unregelmässigen Lohn lassen Sie die Berechnung von der Einrichtung bestätigen. Die Summe der bis Jahresende ausbezahlten Monatslöhne ist nicht automatisch der massgebende Jahreslohn."
+          },
+          {
+            "type": "paragraph",
+            "text": "Wenn die übrigen Voraussetzungen erfüllt sind, setzt der obligatorische Schutz mit dem Arbeitsverhältnis ein, für Tod und Invalidität frühestens am 1. Januar nach dem 17. Geburtstag. Das obligatorische Alterssparen beginnt am 1. Januar nach dem 24. Geburtstag. Ein auf höchstens drei Monate befristeter Vertrag ist im Grundsatz von der obligatorischen Versicherung ausgenommen. Verlängerungen und aufeinanderfolgende Einsätze können nach BVV 2 eine Unterstellung auslösen. Lassen Sie dies vor der Vertragsverlängerung prüfen. Die Pensionskasse kann nach ihrem Reglement auch über das gesetzliche Minimum hinaus versichern. Prüfen Sie deshalb das Reglement, wenn das BVG-Minimum allein die Frage nicht beantwortet."
+          },
+          {
+            "type": "paragraph",
+            "text": "Die Vorsorgeeinrichtung soll Eintritt, gemeldeten Lohn und Beitragswerte bestätigen, damit Sie die erste Abrechnung richtig erfassen können. Beim BVG muss die Gesamtsumme der Arbeitgeberbeiträge mindestens der Gesamtsumme der Beiträge aller Arbeitnehmenden entsprechen. Für die konkrete Lohnzeile verwenden Sie die Angaben der Einrichtung und das anwendbare Reglement. Früheres Vorsorgeguthaben behandelt die neu angestellte Person mit den beteiligten Einrichtungen. Der Transfer eines solchen Guthabens und der Anschluss des neuen Arbeitgebers sind separate Vorgänge."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Beispiel:** Eine Mitarbeiterin tritt im November unbefristet ein. Die Firma prüft die Unterstellung anhand des massgebenden Jahreslohns und nicht anhand von zwei Auszahlungen bis Dezember. Vor der ersten Januarabrechnung fragt sie die Pensionskasse, wie die neue Jahresschwelle und das Reglement für den Fall anzuwenden sind. Sie übernimmt weder automatisch die Zahlen des Vorjahres noch beendet sie den Anschluss aufgrund einer eigenen Überschlagsrechnung."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Bei Krankheit zuerst die Lohnpflicht bestimmen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Art. 324a OR regelt unter bestimmten Voraussetzungen die Lohnfortzahlung bei Krankheit. Die Verhinderung muss unverschuldet und in der Person des Arbeitnehmers begründet sein. Das Arbeitsverhältnis muss länger als drei Monate gedauert haben oder für mehr als drei Monate eingegangen worden sein. Im gesetzlichen Grundfall bezahlt der Arbeitgeber im ersten Dienstjahr mindestens drei Wochen Lohn. Anschliessend gilt eine angemessen längere Dauer. Sind die Voraussetzungen des gesetzlichen Grundmodells erfüllt, ist ab dem ersten Krankheitstag der volle geschuldete Lohn zu bezahlen, ohne Karenztag. Ein Arbeitsvertrag, ein Gesamtarbeitsvertrag oder ein Normalarbeitsvertrag kann günstigere Ansprüche vorsehen. Die im Arbeitsrecht verwendeten Skalen für spätere Dienstjahre dürfen nicht ohne Prüfung auf jeden Kanton und jeden Vertrag übertragen werden."
+          },
+          {
+            "type": "paragraph",
+            "text": "Eine Krankentaggeldversicherung ist nicht generell für alle Arbeitgeber gesetzlich vorgeschrieben. Ein einschlägiger Gesamtarbeitsvertrag oder eine vertragliche Pflicht kann einen Abschluss aber verlangen. Eine vom gesetzlichen Grundmodell abweichende Regelung muss die Voraussetzungen zur Gleichwertigkeit nach Art. 324a Abs. 4 OR erfüllen. Eine Versicherungspolice allein beantwortet daher weder die Frage nach der Lohnzahlung noch jene nach einem allfälligen Abzug. Prüfen Sie die versicherten Personen, die Wartefrist, den versicherten Lohn, den Leistungssatz, die Leistungsdauer und die Prämienregelung. Entscheidend für den ersten Krankheitsfall ist auch, wie der Lohn während einer vereinbarten Wartefrist behandelt wird."
+          },
+          {
+            "type": "paragraph",
+            "text": "Geben Sie der angestellten Person einen einfachen Meldeweg: An wen geht eine Abwesenheitsmeldung, wie wird ein verlangtes Zeugnis eingereicht und wer meldet den Fall anschliessend? Für die Lohnabrechnung braucht es Daten zur Abwesenheit und zu einer bestätigten Leistung. Gesundheitsangaben sollten nur an die mit der Bearbeitung betrauten Stellen gehen. Legen Sie Zeugnisse nicht in einem von allen Mitarbeitenden zugänglichen Ordner ab. Unterscheiden Sie den Beginn der Arbeitsunfähigkeit, die Verpflichtung zur Lohnzahlung und den bestätigten Versicherungsleistungsbeginn."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Beispiel:** Ein unbefristet angestellter Mitarbeiter wird vor dem ersten Zahltag krank. Der Betrieb besitzt eine Taggeldpolice mit Wartefrist. Die Lohnverantwortliche prüft zuerst die Lohnpflicht nach Vertrag und anwendbaren Regeln. Dann reicht sie die Meldung nach den Policenbedingungen ein. Sie korrigiert die Auszahlung nicht aufgrund eines telefonisch geschätzten Taggeldes, sondern klärt, was tatsächlich bezahlt und wie es abgerechnet wird."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Die erste Lohnabrechnung vorbereiten und kontrollieren"
+          },
+          {
+            "type": "paragraph",
+            "text": "Legen Sie Arbeitsvertrag, die für die Anmeldung nötigen Angaben, den Stundenrapport und die Bestätigungen der beteiligten Stellen zusammen. Prüfen Sie persönliche Daten, Bruttolohn und die einzelnen Abzüge. Die Beiträge für AHV, IV, EO und ALV, die Prämie für Nichtberufsunfälle und ein allfälliger Vorsorgebeitrag beruhen nicht zwingend auf derselben Berechnungsgrundlage. Die Arbeitgeberkosten gehören nicht einfach in die Spalte der Arbeitnehmerabzüge. Prüfen Sie die Zuordnung sowie die Sätze anhand der Unterlagen und der tatsächlichen Unterstellung."
+          },
+          {
+            "type": "paragraph",
+            "text": "Erstellen Sie einen Probelohnlauf, auch wenn eine Treuhandstelle abrechnet. Gleichen Sie ihn mit dem Arbeitsvertrag, den rapportierten Stunden und den Bestätigungen ab. Fragen Sie zu unklaren Abzügen konkret nach Betrag, Grundlage und Beginn. Wenn Ihnen eine Versicherungsrechnung vorliegt, unterscheiden Sie den Gesamtbetrag des Versicherers von dem Teil, der vom Lohn abgezogen werden darf. Sagen Sie der angestellten Person, an wen sie sich bei einer Differenz wenden kann. Eine Korrektur soll sowohl im Lohnsystem als auch in der Meldung an den betroffenen Träger nachvollziehbar bleiben."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Zeitpunkt",
+              "Aufgabe im Betrieb",
+              "Kontrollpunkt"
+            ],
+            "rows": [
+              [
+                "Vor der Zusage",
+                "Stelle, Daten, Vertragsdauer und Branchenregeln prüfen.",
+                "Die für die Unterstellung relevanten Angaben sind erfasst."
+              ],
+              [
+                "Vor dem Eintritt",
+                "Ausgleichskasse, Unfallversicherung, erforderliche BVG-Unterstellung und Krankheitsregelung klären.",
+                "Kontakte, Bestätigungen und offene Punkte haben eine zuständige Person."
+              ],
+              [
+                "Am ersten Tag",
+                "Ablauf für Unfall, Krankheit und Änderungen erklären.",
+                "Die angestellte Person kennt die Kontaktstelle."
+              ],
+              [
+                "Vor dem ersten Zahltag",
+                "Bruttolohn, Stunden, Lohnbasis und Abzüge vergleichen.",
+                "Jeder Abzug ist begründet oder zur Abklärung markiert."
+              ],
+              [
+                "Nach der Auszahlung",
+                "Belege sichern und nächste Meldungen terminieren.",
+                "Fristen und Änderungen werden aktiv verfolgt."
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Wer liefert welche Angaben für die Abrechnung?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Die angestellte Person liefert die für die Anmeldung erforderlichen Angaben und kontrolliert Arbeitszeit und Lohnabrechnung. Der Arbeitgeber sammelt und prüft diese Daten, organisiert die Versicherungen und gibt die richtigen Informationen an die abrechnende Stelle weiter. Eine Treuhandstelle kann den Lohnlauf technisch durchführen. Sie kann aber nicht aus einer Lohnliste erkennen, ob ein neuer Arbeitsort festgelegt, eine Einsatzdauer geändert oder eine Versicherung tatsächlich bestätigt wurde. Vereinbaren Sie deshalb, wer solche Änderungen abnimmt und wer die Rückmeldung der zuständigen Stelle kontrolliert."
+          },
+          {
+            "type": "paragraph",
+            "text": "Führen Sie für jede Abweichung eine kurze Notiz: Welche Zahl stimmt nicht, aus welcher Bestätigung stammt der richtige Wert und welche Abrechnung oder Meldung ist betroffen? Wenn beispielsweise Wochenstunden falsch erfasst wurden, korrigieren Sie nicht bloss den Nettoauszahlungsbetrag. Prüfen Sie zuerst die Einstufung durch den Unfallversicherer und danach die betroffene Lohnperiode und allfällige abrechnungsrelevante Meldungen. Dasselbe Vorgehen hilft, wenn die Vorsorgeeinrichtung einen anderen Eintritt oder einen anderen versicherten Lohn bestätigt als ursprünglich erwartet. Legen Sie fest, bis wann die Korrektur kontrolliert wird. Die angestellte Person soll nachvollziehen können, welche Abrechnung gültig ist."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Fristen und spätere Änderungen im Blick behalten"
+          },
+          {
+            "type": "paragraph",
+            "text": "Lassen Sie sich von jeder Stelle ihren Melde- und Zahlungskalender nennen. Für die ordentliche jährliche AHV/IV/EO-Lohndeklaration nennt das Merkblatt 2.01 den 30. Januar des Folgejahrs. Dieser Termin ersetzt weder den Anschluss zu Beginn des Arbeitsverhältnisses noch die Vorauszahlungen oder die sofortige Bearbeitung eines meldepflichtigen Unfalls. Sonderverfahren klären Sie mit der Ausgleichskasse. Schreiben Sie in Ihren Kalender, was bis zu welchem Datum bei wem eingegangen sein soll und welche Belege den Versand oder Eingang dokumentieren."
+          },
+          {
+            "type": "paragraph",
+            "text": "Vereinbaren Sie im Betrieb, dass Änderungen nicht nur im Arbeitsvertrag, sondern auch bei der Lohnstelle ankommen. Prüfen Sie bei höheren Stunden, einem anderen Lohn, einer Vertragsverlängerung oder einem Wechsel des Arbeitsorts, ob sich Angaben für Versicherer oder Vorsorgeeinrichtung ändern. Eine Lohnzeile kann erst sauber angepasst werden, wenn der Geltungsbeginn geklärt ist. Kontrollieren Sie die Rückmeldung nach der nächsten Abrechnung. So fallen Änderungen auf, die zwar beantragt, aber noch nicht verarbeitet wurden."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Checkliste vor der ersten Lohnzahlung"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Eintritt, Einsatzort, Arbeitszeit, Vertragsdauer und Bruttolohn sind schriftlich festgehalten.",
+              "Die Ausgleichskasse ist bekannt. Anmeldung, Zuständigkeit und Termine sind geklärt.",
+              "Unfallversicherer, Beginn und Zuordnung der Nichtberufsunfalldeckung sind bestätigt.",
+              "Die BVG-Unterstellung ist geprüft. Bei einer Unterstellung liegen Eintritt und Beitrag vor.",
+              "Die Lohnfortzahlung bei Krankheit und allfällige Taggeldleistungen sind getrennt beurteilt.",
+              "Die angestellte Person kennt die Meldewege und weiss, welche Änderungen sie anzeigen soll.",
+              "Die Abzüge sind belegt und die nächsten Melde- und Zahlungsfristen sind terminiert."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Amtliche Quellen"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Fedlex: [UVG](https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de) · [BVG](https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de) · [BVV 2](https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de) · [Obligationenrecht](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de)",
+              "[BSV, Arbeitgeber und KMU](https://www.bsv.admin.ch/fr/pme-entreprises) und [Fallbeispiele zur Sozialversicherung](https://www.bsv.admin.ch/fr/cas-concrets)",
+              "[Suva, Berufs- und Nichtberufsunfälle](https://www.suva.ch/fr-ch/accident/prestations-de-la-suva/valutazione-aip-ainp)",
+              "[Fedlex, Unfallversicherungsverordnung](https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/de)",
+              "[BSV, BVG-Unterstellung](https://faq.bsv.admin.ch/fr/prevoyance-professionnelle/qui-est-assure-la-prevoyance-professionnelle) und [Kennzahlen 2026 und 2027](https://www.bsv.admin.ch/dam/fr/sd-web/GZplHByBJoFc/Internet_Masszahlenarticles_26_27_f.pdf)",
+              "[SECO, Arbeitsverhinderung und Lohnfortzahlung](https://www.seco.admin.ch/de/faq-verhinderung-des-arbeitnehmers-an-der-arbeitsleistung)",
+              "[Informationsstelle AHV/IV, Merkblatt 2.01](https://www.ahv-iv.ch/p/2.01.d)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Abgerufen am 13. Dezember 2026."
+          }
+        ]
+      },
+      "it": {
+        "h1": "Prima assunzione in Svizzera: la lista di controllo per il datore di lavoro",
+        "words": 2295,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Quando assumete la prima persona, dovete fare in modo che il contratto, le assicurazioni e il conteggio del salario descrivano lo stesso rapporto di lavoro. Per riuscirci, partite dalle informazioni che avete già raccolto per l’assunzione e attribuite ogni verifica alla persona o all’ente competente. La cassa di compensazione, l’assicuratore infortuni e l’eventuale istituto di previdenza non svolgono la stessa funzione. Anche chi elabora lo stipendio ha bisogno delle loro conferme, oltre che del contratto e del registro delle ore."
+          },
+          {
+            "type": "paragraph",
+            "text": "La guida segue il percorso dalla definizione del posto alla prima paga. Si riferisce al caso ordinario di un datore di lavoro svizzero che assume direttamente una persona salariata per lavorare in Svizzera. Un distacco, un impiego svolto in più Paesi o uno statuto professionale ancora incerto richiedono un esame specifico. Verificate anche le regole di settore prima di promettere una prestazione o impostare una trattenuta."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Raccogliere i dati prima di definire il contratto"
+          },
+          {
+            "type": "paragraph",
+            "text": "Preparate una scheda con data di inizio, durata del rapporto, luogo e mansioni, salario, componenti variabili e ore settimanali previste. Per un impiego a ore, indicate come vengono pianificati i turni e chi registra le ore effettivamente svolte. La percentuale di occupazione, da sola, può essere insufficiente per classificare la copertura contro gli infortuni. Se il programma è già destinato a cambiare dopo alcune settimane, segnalatelo alla persona che si occupa della pratica, senza aspettare la prima correzione del conteggio."
+          },
+          {
+            "type": "paragraph",
+            "text": "Chiarite chi è il datore di lavoro nel caso concreto. Un’assunzione diretta, una prestazione tramite agenzia e un mandato a una persona indipendente sono situazioni diverse. In caso di dubbio non usate soltanto il titolo del contratto per decidere chi deve versare i contributi. Chiedete una verifica alla cassa di compensazione o all’ente competente. Se assumete direttamente, accertatevi che la cassa abbia aperto il dossier come datore di lavoro. Anche un’azienda già conosciuta dalla cassa per un altro motivo deve verificare come annunciare il personale e conteggiare i salari."
+          },
+          {
+            "type": "paragraph",
+            "text": "Verificate se si applica un contratto collettivo o un contratto normale di lavoro. Cercate le disposizioni sulla malattia, sulle assicurazioni richieste e sulla ripartizione delle spese. Salvate il riferimento alla versione consultata. Se il contratto individuale prevede una protezione più favorevole, annotate quale prestazione è stata promessa e chi deve organizzarla. Un modulo usato da un’altra impresa può essere utile per orientarsi, ma non stabilisce le regole del vostro rapporto di lavoro."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Area",
+              "Che cosa preparare prima dell’entrata",
+              "Che cosa conservare"
+            ],
+            "rows": [
+              [
+                "Contributi sociali",
+                "Identificare la cassa di compensazione e la procedura di annuncio.",
+                "Riferimento del datore di lavoro, canale e scadenze."
+              ],
+              [
+                "Infortuni",
+                "Descrivere attività e orario, chiarire assicuratore e decorrenza.",
+                "Conferma della copertura e istruzioni di notifica."
+              ],
+              [
+                "Previdenza professionale",
+                "Verificare i criteri LPP e organizzare l’affiliazione se necessaria.",
+                "Conferma dell’istituto, salario e contributi applicabili."
+              ],
+              [
+                "Malattia",
+                "Distinguere il diritto al salario dall’eventuale assicurazione d’indennità giornaliera.",
+                "Regola applicabile, eventuale polizza e procedura da seguire."
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Organizzare la copertura infortuni prima del primo giorno"
+          },
+          {
+            "type": "paragraph",
+            "text": "Le persone salariate sono assicurate obbligatoriamente contro gli infortuni professionali e le malattie professionali secondo la LAINF. L’impresa deve individuare l’assicuratore competente in funzione della propria attività. Per alcune imprese l’assicurazione obbligatoria compete alla Suva. Non presupponete quindi di poter usare lo stesso assicuratore di un’azienda che esercita un’attività diversa. L’art. 3 LAINF fa iniziare la copertura il giorno d’inizio del rapporto di lavoro o quando nasce il diritto al salario, al più tardi quando la persona si avvia al lavoro. Preparate la copertura prima della presa di servizio, senza aspettare la fine del periodo di prova o il primo stipendio."
+          },
+          {
+            "type": "paragraph",
+            "text": "A partire da almeno otto ore alla settimana presso lo stesso datore di lavoro, la persona è assicurata tramite quest’ultimo anche contro gli infortuni non professionali. Sotto tale soglia, gli infortuni sul tragitto di andata o ritorno dal lavoro sono considerati professionali. Per orari che cambiano o più impieghi, fate verificare l’inquadramento dall’assicuratore. Sommare le ore di aziende diverse non basta per determinare il regime del vostro impiego. Chi non ha una copertura per gli infortuni non professionali tramite un altro impiego dovrebbe chiarire il rischio con la propria cassa malati. Chi è integralmente coperto per gli infortuni secondo la LAINF può chiedere alla cassa malati di sospendere la relativa copertura. Prima di modificarla, fate confermare che la nuova situazione lo consenta."
+          },
+          {
+            "type": "paragraph",
+            "text": "Il premio per gli infortuni professionali è a carico del datore di lavoro. Quello per gli infortuni non professionali è in linea di principio a carico della persona salariata, salvo una soluzione più favorevole. Il datore di lavoro paga i premi all’assicuratore e, quando previsto, trattiene la quota pertinente dallo stipendio. Verificate che il conteggio non addebiti al dipendente il premio professionale. Dite alla persona a chi comunicare un infortunio. Il datore di lavoro deve informare senza ritardo l’assicuratore quando viene a conoscenza di un infortunio che richiede cure mediche o provoca incapacità lavorativa. Organizzate un sostituto per l’invio della notifica se il responsabile è assente."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Esempio ipotetico.** Un laboratorio assume un’addetta per due mattine da tre ore. Le sei ore settimanali presso quel datore non raggiungono la soglia per gli infortuni non professionali. Il laboratorio organizza la copertura professionale, chiarisce come viene trattato il tragitto e invita l’addetta a verificare la copertura nel tempo libero. Quando viene aggiunto stabilmente un terzo turno, l’impresa comunica il cambiamento all’assicuratore e chiede quale data deve utilizzare per aggiornare il conteggio."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Verificare l’obbligo di previdenza professionale"
+          },
+          {
+            "type": "paragraph",
+            "text": "Chi impiega una persona soggetta alla previdenza professionale obbligatoria deve essere affiliato a un istituto di previdenza registrato. Verificate l’assoggettamento all’AVS, l’età, la durata del contratto e il salario annuo determinante presso la vostra azienda. Secondo l’UFAS, la soglia d’entrata è di CHF 22’680 nel 2026 e di CHF 23’040 nel 2027. La disposizione legale fa riferimento a un salario annuo superiore alla soglia applicabile. Se il salario è vicino alla soglia o contiene più componenti variabili, chiedete all’istituto come calcolarlo. Un ingresso a novembre non autorizza a usare soltanto le due mensilità effettivamente versate entro dicembre per decidere l’assoggettamento."
+          },
+          {
+            "type": "paragraph",
+            "text": "Se sono soddisfatti gli altri criteri, la copertura obbligatoria inizia con il rapporto di lavoro, al più presto il 1° gennaio successivo al compimento dei 17 anni per morte e invalidità. Il risparmio obbligatorio per la vecchiaia inizia il 1° gennaio successivo al compimento dei 24 anni. Un contratto a tempo determinato di durata non superiore a tre mesi è in linea di principio escluso dall’assicurazione obbligatoria. Proroghe e ingaggi successivi possono però modificare l’assoggettamento secondo l’OPP 2. Controllate il caso prima di rinnovare. Consultate anche il regolamento dell’istituto, che può prevedere prestazioni oltre il minimo legale."
+          },
+          {
+            "type": "paragraph",
+            "text": "Chiedete all’istituto di confermare data di entrata, salario preso in considerazione e contributi da riportare in busta paga. In base alla LPP il totale dei contributi del datore di lavoro deve essere almeno pari alla somma dei contributi di tutte le persone assicurate alle sue dipendenze. Per la riga individuale utilizzate il regolamento e gli importi comunicati. Se la persona dispone già di un avere del secondo pilastro, invitatela a coordinarsi con gli istituti interessati. Il trasferimento di un avere individuale e l’affiliazione dell’impresa sono passaggi distinti."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Esempio ipotetico.** Assumete una persona a tempo indeterminato in novembre. L’istituto vi aiuta a determinare il salario annuo di riferimento prima del primo conteggio. In gennaio chiedete che cosa cambia con la soglia prevista per il nuovo anno e il vostro regolamento. Non interrompete un’affiliazione o una trattenuta soltanto perché avete rifatto il calcolo con un altro importo di soglia."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Malattia: verificare il salario prima di calcolare l’indennità"
+          },
+          {
+            "type": "paragraph",
+            "text": "Il mantenimento del salario in caso di malattia deriva innanzitutto dall’art. 324a CO, alle condizioni stabilite dalla norma. Per un impedimento senza colpa legato alla persona del lavoratore, il rapporto deve essere durato più di tre mesi oppure essere stato concluso per più di tre mesi. Nel regime legale ordinario il datore di lavoro paga il salario per almeno tre settimane nel primo anno di servizio e per un periodo adeguatamente più lungo in seguito. Se le condizioni del regime legale ordinario sono soddisfatte, il salario dovuto è intero dal primo giorno di malattia, senza giorni di carenza. Il contratto di lavoro, il contratto collettivo o quello normale possono accordare condizioni migliori. Per gli anni successivi verificate la disciplina applicabile: non c’è un unico numero di giorni da usare in tutte le situazioni."
+          },
+          {
+            "type": "paragraph",
+            "text": "La legge federale non prevede un obbligo generale per tutti i datori di lavoro di stipulare un’assicurazione d’indennità giornaliera per malattia. Un contratto collettivo o un impegno contrattuale può però richiederla. Una regolamentazione che deroga al mantenimento legale deve rispettare il requisito di equivalenza dell’art. 324a cpv. 4 CO. La presenza di una polizza non basta dunque per interrompere il salario. Leggete chi è incluso, il termine d’attesa, il salario coperto, la percentuale, la durata e il finanziamento. Verificate come viene pagata la persona durante l’attesa secondo contratto e regole applicabili."
+          },
+          {
+            "type": "paragraph",
+            "text": "Fin dal primo giorno spiegate a chi segnalare un’assenza e attraverso quale canale consegnare un eventuale certificato richiesto. Stabilite chi verifica il diritto al salario e chi inoltra la notifica all’assicuratore. Per calcolare la paga può servire conoscere il periodo d’incapacità, ma non è opportuno condividere la diagnosi in una tabella accessibile a tutto il personale. Conservate i giustificativi in un fascicolo riservato a chi li deve trattare. Distinguete il giorno d’inizio dell’assenza, il periodo di salario dovuto e la data dalla quale l’assicuratore conferma una prestazione."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Esempio ipotetico.** La prima collaboratrice, assunta a tempo indeterminato, si ammala prima della prima paga. La polizza dell’impresa prevede un termine d’attesa. Il responsabile verifica il contratto e la disciplina applicabile al mantenimento del salario, poi notifica l’assenza secondo la procedura. Non inserisce in busta paga un’indennità ipotetica né presume che sia l’assicuratore a pagare durante l’attesa."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Collegare assicurazioni e conteggio del salario"
+          },
+          {
+            "type": "paragraph",
+            "text": "Preparate un fascicolo con contratto, dati richiesti per le iscrizioni, rapporto delle ore, componenti del lordo e conferme ricevute. Impostate i contributi AVS, AI, IPG e AD secondo la situazione. Verificate eventuale trattenuta per infortuni non professionali e contributo di previdenza. I diversi rami non utilizzano necessariamente la stessa base. Una trattenuta presente nella busta paga di un altro dipendente o in un modello non è prova che vada applicata nel vostro caso. Distinguete le quote dipendente da quelle sostenute dal datore di lavoro."
+          },
+          {
+            "type": "paragraph",
+            "text": "Chiedete una simulazione della prima paga anche quando il calcolo è affidato a una fiduciaria. Confrontate il lordo con il contratto e le ore con il rapporto di lavoro. Per ogni trattenuta individuate l’ente che ha comunicato la base, l’importo e il momento da cui applicarla. Una fattura dell’assicuratore può comprendere parti a carico di soggetti diversi. Non sottraete l’intera fattura dallo stipendio. Concordate con l’addetto alla paga come gestire un eventuale chiarimento e come correggere il conteggio, in modo che il dipendente possa riconoscere il documento valido."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Chi è responsabile delle informazioni"
+          },
+          {
+            "type": "paragraph",
+            "text": "La persona assunta fornisce i dati necessari all’iscrizione, segnala assenze e variazioni che la riguardano e può verificare le ore e le trattenute. Il datore di lavoro resta responsabile di organizzare il dossier e trasmettere le informazioni pertinenti alla cassa, all’assicuratore o all’istituto. Una fiduciaria che riceve soltanto il salario mensile non può dedurre che il luogo di lavoro è cambiato, che un turno aggiuntivo è diventato regolare o che la copertura è stata confermata. Fate quindi in modo che ogni variazione abbia una persona che la verifica e un destinatario."
+          },
+          {
+            "type": "paragraph",
+            "text": "Se una conferma arriva con un dato diverso da quello utilizzato nella simulazione, annotate il valore vecchio, il nuovo, la fonte della correzione e il periodo interessato. Se, per esempio, l’assicuratore corregge l’inquadramento delle ore, verificate anche quali buste paga e notifiche sono da rivedere. Non aggiustate soltanto il netto con un importo non spiegato. Date al dipendente un contatto per eventuali domande e chiudete la verifica dopo aver controllato il risultato dell’aggiornamento."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Dal colloquio al primo stipendio: date e controlli"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Momento",
+              "Passo del datore di lavoro",
+              "Prova o risultato"
+            ],
+            "rows": [
+              [
+                "Prima di offrire il posto",
+                "Definire mansioni, ore, salario, durata e regole di settore.",
+                "Scheda con le informazioni rilevanti."
+              ],
+              [
+                "Prima dell’entrata",
+                "Contattare la cassa, organizzare gli infortuni e chiarire LPP e malattia.",
+                "Conferme disponibili e punti aperti attribuiti."
+              ],
+              [
+                "Primo giorno",
+                "Comunicare i contatti e i canali per assenze o infortuni.",
+                "La persona sa a chi rivolgersi."
+              ],
+              [
+                "Prima del pagamento",
+                "Confrontare contratto, ore, lordo e trattenute.",
+                "Simulazione controllata con i giustificativi."
+              ],
+              [
+                "Dopo la paga",
+                "Registrare conferme, controlli e prossime scadenze.",
+                "Calendario aggiornato e responsabili indicati."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Per il conteggio annuale ordinario AVS/AI/IPG, il promemoria ufficiale 2.01 indica il 30 gennaio dell’anno successivo per la consegna della dichiarazione salariale alla cassa. Chiedete all’ente di confermarvi separatamente scadenze degli acconti, comunicazioni durante l’anno e modalità in caso di procedura particolare. La dichiarazione annuale non sostituisce l’iscrizione all’inizio del rapporto né la notifica senza ritardo di un infortunio da comunicare. Registrate la data di invio e conservate una prova di ricezione quando disponibile."
+          },
+          {
+            "type": "paragraph",
+            "text": "Riaprite il dossier se cambiano regolarmente le ore, il luogo di lavoro, il salario o la durata del contratto. L’errore più comune da evitare è aggiornare un solo sistema. La cassa o l’assicuratore possono avere ancora il vecchio dato anche se il nuovo appare in busta paga. Al contrario, un aggiornamento approvato dall’istituto non si trasferisce da solo nella configurazione dello stipendio. Coordinate la data effettiva e fate un controllo alla prima paga successiva."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Lista finale del datore di lavoro"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Data di inizio, luogo, mansioni, ore, durata e salario sono registrati.",
+              "La cassa di compensazione è identificata. Procedura d’annuncio e scadenze sono note.",
+              "L’assicuratore infortuni ha chiarito decorrenza e classificazione delle ore.",
+              "Sono stati verificati assoggettamento LPP, soglia dell’anno e contributi applicabili.",
+              "Il mantenimento del salario e l’eventuale indennità giornaliera sono stati esaminati separatamente.",
+              "La persona conosce i contatti e i canali per assenze, infortuni e cambiamenti.",
+              "La prima paga è stata confrontata con i documenti e il calendario successivo è pronto."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Fonti ufficiali"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Fedlex: [LAINF](https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/it) · [LPP](https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/it) · [OPP 2](https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/it) · [Codice delle obbligazioni](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it)",
+              "[UFAS, PMI e imprese](https://www.bsv.admin.ch/fr/pme-entreprises) e [casi concreti](https://www.bsv.admin.ch/fr/cas-concrets)",
+              "[Suva, infortuni professionali e non professionali](https://www.suva.ch/fr-ch/accident/prestations-de-la-suva/valutazione-aip-ainp)",
+              "[Fedlex, ordinanza sull’assicurazione contro gli infortuni](https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/it)",
+              "[UFAS, requisiti LPP](https://faq.bsv.admin.ch/fr/prevoyance-professionnelle/qui-est-assure-la-prevoyance-professionnelle) e [cifre di riferimento 2026–2027](https://www.bsv.admin.ch/dam/it/sd-web/GZplHByBJoFc/Internet_Masszahlenarticles_26_27_i.pdf)",
+              "[SECO, impedimento al lavoro e mantenimento del salario](https://www.seco.admin.ch/it/faq-impdedimento-al-lavoro)",
+              "[Centro d’informazione AVS/AI, promemoria 2.01](https://www.ahv-iv.ch/p/2.01.i)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Fonti consultate il 13 dicembre 2026."
+          }
+        ]
+      },
+      "en": {
+        "h1": "Hiring your first employee in Switzerland: an insurance checklist for employers",
+        "words": 2546,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When your first employee is due to start, a contract and a monthly salary figure are only the beginning. You need to know which offices and insurers are involved, what information each needs and which confirmations go into the first payroll. Set up the accident cover before work starts, determine whether occupational pension enrolment is required and decide how the business will handle pay during sickness under the applicable rules. A payroll provider can help you calculate the deductions, but it still needs the facts and confirmations that only the employer can obtain."
+          },
+          {
+            "type": "paragraph",
+            "text": "This guide follows a direct hire by a Swiss employer for work in Switzerland. It takes you from preparing the role to checking the first payslip. If the employee will work in more than one country, is being posted abroad or may not be classed as an employee, check the applicable system before using this timetable. Also check whether the business is subject to a collective employment agreement or other industry-specific rules."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Prepare a factual brief before you make the offer"
+          },
+          {
+            "type": "paragraph",
+            "text": "Start with the proposed start date, length of contract, normal work location, actual duties, salary components and expected hours per week. For hourly work, note how shifts are assigned, who records the hours and whether the pattern is likely to change soon after the start date. An employment percentage may suit the contract but does not always give the accident insurer the hours it needs. If you know there will be two short shifts at first and an extra shift after training, record both arrangements and ask what needs to be reported when they change."
+          },
+          {
+            "type": "paragraph",
+            "text": "Identify who will be the employer. Do not assume that employing someone directly, taking on an agency worker and asking a freelancer to invoice you give the business the same obligations. If the status is uncertain, ask the compensation office or another competent body to confirm how the arrangement is to be treated. For an ordinary direct hire, contact the relevant compensation office to open or update the employer record. If the business is known to the office in another capacity, ask whether it is already set up to report and pay contributions on staff wages."
+          },
+          {
+            "type": "paragraph",
+            "text": "Check the contract and applicable industry rules for sickness pay and insurance before finalising the offer. A collective employment agreement, standard employment contract or individual commitment can affect what you must provide. Keep a note of the provision you relied on and who checked it. You want an answer that payroll can act on, such as who pays during a waiting period or whether a particular policy is required. A promise made in a recruitment conversation can be difficult to administer if it was based on a different company's arrangement."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Workstream",
+              "Before the start date",
+              "What to retain"
+            ],
+            "rows": [
+              [
+                "Social contributions",
+                "Check the compensation office, employer registration and payroll information.",
+                "Employer reference, reporting method and payment timetable."
+              ],
+              [
+                "Accident",
+                "Confirm the competent insurer, start of cover, duties and weekly hours.",
+                "Confirmation of cover and the accident reporting contact."
+              ],
+              [
+                "Occupational pension",
+                "Check BVG/LPP eligibility and arrange employer affiliation where required.",
+                "Pension institution confirmation, entry date and applicable contributions."
+              ],
+              [
+                "Sickness",
+                "Check salary continuation and whether daily allowance cover is in place or required.",
+                "Applicable rules, policy details where relevant and absence procedures."
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Have accident cover ready before work begins"
+          },
+          {
+            "type": "paragraph",
+            "text": "Employees are compulsorily insured against occupational accidents and occupational diseases under Swiss accident insurance law, known as UVG in German, LAA in French and LAINF in Italian. Find out which insurer is responsible for the business. Suva is the compulsory insurer for certain activities. Confirm how your business is classified before you assume that the choice of insurer is open. Article 3 provides that cover starts when the employment relationship or entitlement to pay begins, at the latest when the employee sets out for work. Do not wait for the first payslip, the end of probation or the completion of induction to arrange the cover."
+          },
+          {
+            "type": "paragraph",
+            "text": "The employee is also insured against non-occupational accidents through the employer if they work at least eight hours a week for that same employer. Below that threshold, accidents on the journey to or from work are treated as occupational accidents. With irregular hours or more than one job, give the insurer the facts and ask how to classify the case. Adding hours at different employers is not a reliable way to decide your own payroll setting. If the worker does not have non-occupational cover via another job, ask them to check accident cover with their health insurer. Someone fully covered under the statutory accident scheme can ask the health insurer to suspend its accident cover. They should check that they are covered before making that change."
+          },
+          {
+            "type": "paragraph",
+            "text": "The employer bears the premium for occupational accidents and diseases. The employee generally bears the non-occupational accident premium unless a more favourable arrangement applies. The employer pays the insurer and may make the applicable employee deduction. Check that the occupational premium has not been passed to the employee and that a non-occupational deduction is supported by the actual classification. Tell the employee who to notify if an accident happens. The employer must inform the insurer without delay when it learns of an accident requiring medical treatment or causing incapacity for work. Set up access to the reporting process and decide who will act if the usual contact is absent."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Example:** A bakery hires someone for two three-hour morning shifts. Six hours with this employer is below the non-occupational threshold. The bakery sets up occupational cover, confirms how the commute is treated and asks the worker to check cover for leisure accidents. A month later it adds a regular third shift. The manager reports the new pattern to the insurer and updates payroll from the applicable date confirmed for that case."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Check pension eligibility and employer affiliation"
+          },
+          {
+            "type": "paragraph",
+            "text": "If you employ a person who is subject to compulsory occupational pension provision, the business must be affiliated with a registered pension institution. Check whether the employee is subject to old-age and survivors' insurance, their age, the duration of the employment and the relevant annual salary from your business. Federal Social Insurance Office figures put the BVG/LPP entry threshold at CHF 22,680 in 2026 and CHF 23,040 in 2027. The statutory test refers to annual pay above the applicable threshold. Ask the institution to confirm borderline cases and how to treat variable pay or a start late in the year. The amount actually paid between the start date and the end of December is not automatically the relevant annual salary."
+          },
+          {
+            "type": "paragraph",
+            "text": "If the other conditions are met, compulsory cover begins with the employment relationship, no earlier than 1 January following the employee's 17th birthday for death and disability. Compulsory retirement saving starts on 1 January following their 24th birthday. A fixed-term contract of no more than three months is generally excluded from compulsory coverage, subject to rules for extensions and successive engagements. Check those cases with the institution before renewing a contract. The rules of a pension plan may also provide benefits beyond the statutory minimum. Falling outside a compulsory provision does not establish what a particular plan will do."
+          },
+          {
+            "type": "paragraph",
+            "text": "Obtain the institution's confirmation of the entry date, salary and contributions for payroll. Under the BVG/LPP rules, the employer's total contribution must be at least as high as the combined employee contributions. Use the pension institution's schedule and plan rules for the individual payslip, rather than dividing an estimated cost down the middle. If the employee has pension assets from a previous job, point them to the institutions responsible for the transfer. Transferring an individual's pension assets is different from setting up the first employer affiliation."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Example:** Someone starts an indefinite contract in November. You send the remuneration details and hire date to the pension institution to establish the relevant annual salary, rather than comparing two months of pay with the entry threshold. Before the January payroll, ask what treatment applies in the new year, given the change in the statutory threshold and the specific plan rules. Do not drop the deduction or assume enrolment has ended on the strength of a spreadsheet comparison alone."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Separate sickness pay from sickness daily allowance insurance"
+          },
+          {
+            "type": "paragraph",
+            "text": "Article 324a of the Swiss Code of Obligations sets out the employer's duty to continue paying salary if an employee is prevented from working for personal reasons, such as illness, through no fault of their own. The employment relationship must have lasted more than three months or have been agreed for more than three months. Under the ordinary statutory arrangement, the employer pays salary for at least three weeks in the first year of service and for an appropriately longer period thereafter. Where the statutory conditions are met, full salary is due from the first day of illness under that ordinary arrangement, with no waiting day. Employment terms, a collective agreement or a standard employment contract may provide more favourable protection. Do not assume a single national number of days for subsequent service years."
+          },
+          {
+            "type": "paragraph",
+            "text": "Federal law does not impose a general requirement for every employer to take out sickness daily allowance insurance. An applicable collective agreement or contractual commitment can require it. An alternative to the ordinary statutory arrangement must meet the equivalence requirements under Article 324a paragraph 4. Having a policy does not by itself remove the employer's salary obligations. If a policy applies, check who is insured, the waiting period, protected salary, benefit percentage and duration, and who bears the premiums. Verify what happens to salary during the waiting period under the applicable terms before setting up payroll."
+          },
+          {
+            "type": "paragraph",
+            "text": "Show the employee how to report an absence and submit any certificate that is required. Decide who checks the salary rules and who notifies the insurer. Record the dates payroll needs and hold medical documents in a restricted location. A diagnosis does not belong in a spreadsheet shared with everyone who approves timesheets. Keep the beginning of the absence, the employer's salary obligation and any confirmed insurer payment as separate entries. This makes it easier to tell whether a later change belongs in payroll or in the insurance claim record."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Example:** The first employee is on an indefinite contract and becomes ill shortly before payday. The business has a sickness daily allowance policy with a waiting period. The person doing payroll checks the agreement and the salary obligation during the waiting period, then arranges the necessary claim notification. They do not assume the insurer pays from day one or put an estimated benefit into the payslip before it is confirmed."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Reconcile social insurance with the first payslip"
+          },
+          {
+            "type": "paragraph",
+            "text": "Put the contract, the identification details needed for enrolment, the time record and the confirmations from each office or insurer in the payroll file. Check which old-age and survivors', disability, loss-of-earnings and unemployment insurance contributions apply. Review any deduction for non-occupational accident insurance and the pension amount confirmed for the employee. Different systems can use different earnings bases. A deduction taken from another person's payslip or copied from a generic template can be wrong even when the gross salary matches. Keep the employee deduction separate from the cost that the business itself must pay."
+          },
+          {
+            "type": "paragraph",
+            "text": "Run a draft payslip with whoever is responsible, including your fiduciary if payroll is outsourced. Compare the gross amount with the contract, the hours with the time record and each deduction with the information supplied by the relevant organisation. If you receive an insurer invoice, check whether it contains both the employer's cost and an amount that may be deducted from the employee. Record open questions and assign a person to resolve them. Tell the employee what the main lines represent and how to raise an error with the payroll contact."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Agree who owns changes and corrections"
+          },
+          {
+            "type": "paragraph",
+            "text": "Ask the employee to supply the necessary information for registration, check the payslip and notify relevant changes or absences. The employer must collect the information, organise the cover, keep the records and ensure the right organisations receive the updates. A payroll firm can process a change once it knows about it. It cannot infer from a salary figure that the person has taken a new shift pattern, switched work sites or been enrolled from a different date. Agree who checks these changes and who sends confirmation back to payroll."
+          },
+          {
+            "type": "paragraph",
+            "text": "If a confirmation differs from the figure on a draft payslip, write down what changed, where the correct figure came from and which pay period is affected. For example, if the insurer reclassifies the weekly hours, verify the effective date before adjusting the contribution. Check whether a previous report also needs correcting. Once the correction has been made, tell the employee which payslip is current and keep a record of the adjustment. Apply the same approach to a changed pension entry or an updated fixed-term contract."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Timeline from recruitment to first payday"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Stage",
+              "Employer action",
+              "Ready when"
+            ],
+            "rows": [
+              [
+                "Define the role",
+                "Record duties, site, weekly hours, salary and duration. Check the rules that apply to the sector.",
+                "You have the facts needed for the insurance checks."
+              ],
+              [
+                "Before the start",
+                "Confirm the compensation office process, arrange accident cover, check pension eligibility and establish the sickness rules.",
+                "You have confirmations or know who must resolve each open point."
+              ],
+              [
+                "First day",
+                "Explain accident and sickness reporting, contacts and how to report changes.",
+                "The employee knows where to get help and what to report."
+              ],
+              [
+                "Before payday",
+                "Reconcile the salary, hours, deductions and charging dates with the source records.",
+                "The draft payslip is supported by the documents."
+              ],
+              [
+                "After payment",
+                "Save the final records and schedule the next declarations, payment dates and reviews.",
+                "Each task has an owner and an explicit follow-up date."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Request a calendar for declarations, payments and advances from the bodies involved. For ordinary annual AHV/IV/EO salary reporting, the official leaflet 2.01 specifies 30 January in the year following the contribution year for submitting the salary declaration to the compensation office. That annual step does not replace the work needed before the employee starts, other payments or prompt claim notification. If you use a special reporting procedure, confirm the calendar directly with your compensation office. Keep proof of submission or acknowledgement with the corresponding information."
+          },
+          {
+            "type": "paragraph",
+            "text": "Reopen the file if the employee's hours, salary, work location or contract term changes. A typical mistake is to correct one system without updating the other participants. Payroll might show a new weekly pattern that the accident insurer has never received, or the pension institution might confirm an entry that was never reflected in the payroll software. Ask who needs the update and what effective date applies, then check the next payslip and notifications for consistency."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Final checklist for the employer"
+          },
+          {
+            "type": "list",
+            "items": [
+              "The start date, duties, work site, hours, contract term and pay are recorded.",
+              "The compensation office and its reporting and payment methods are known.",
+              "The competent accident insurer has confirmed the classification and the start of cover.",
+              "Pension eligibility and the threshold for the relevant year are checked. Entry and contributions are confirmed where required.",
+              "Sickness salary continuation and any insurance payments have been assessed separately.",
+              "The worker understands how to report an accident, sickness or relevant changes.",
+              "The first payslip reconciles with the employment and insurance records. The next payments and declarations have owners and dates."
+            ]
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Official sources"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Fedlex: [Accident Insurance Act](https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/fr) · [Occupational Pensions Act](https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/fr) · [Occupational Pensions Ordinance](https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/fr) · [Code of Obligations](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr)",
+              "[Federal Social Insurance Office, SMEs and employers](https://www.bsv.admin.ch/en/small-and-medium-sized-enterprises) and [social insurance case examples](https://www.bsv.admin.ch/fr/cas-concrets)",
+              "[Suva, occupational and non-occupational accident classification](https://www.suva.ch/fr-ch/accident/prestations-de-la-suva/valutazione-aip-ainp)",
+              "[Fedlex, Accident Insurance Ordinance](https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/fr)",
+              "[FSIO, compulsory pension criteria](https://faq.bsv.admin.ch/fr/prevoyance-professionnelle/qui-est-assure-la-prevoyance-professionnelle) and [2026–2027 figures](https://www.bsv.admin.ch/dam/fr/sd-web/GZplHByBJoFc/Internet_Masszahlenarticles_26_27_f.pdf)",
+              "[State Secretariat for Economic Affairs, inability to work and salary continuation](https://www.seco.admin.ch/fr/faq-empechement-de-travailler)",
+              "[OASI/DI Information Centre, leaflet 2.01](https://www.ahv-iv.ch/p/2.01.e)"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Sources accessed on 13 December 2026."
+          }
+        ]
+      }
+    }
+  }
+}

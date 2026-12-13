@@ -2,10 +2,10 @@
 
 import Link from 'next/link'
 import { existingTranslation } from '@/lib/translations'
-import { available, localizedHref, pageById, pages, type Language } from '@/lib/localized-routes'
+import { available, pageById, pages, type Language } from '@/lib/localized-routes'
 import { architectureType } from '@/content/registry/catalogue'
 import { useLanguage } from './app-shell'
-import { cx, s } from './interior/ui'
+import { s } from './interior/ui'
 
 // Published informational guides in this language, from the registry classification. Insurance
 // products, brokerage services, the calculator and quote pages are never listed here: they live
@@ -23,7 +23,6 @@ function guides(lang: Language) {
     })
 }
 
-// Guides list (About page). The blog landing page does not use it: see BlogEmptyState.
 export function BlogSection() {
   const { lang } = useLanguage()
   const t = existingTranslation(lang).blog
@@ -53,25 +52,6 @@ export function BlogSection() {
           </li>
         ))}
       </ul>
-    </section>
-  )
-}
-
-// Blog landing page until the blog phase starts: no article, guide or commercial page is listed
-// as blog content. Guides stay reachable from the insurance pages and contextual links.
-export function BlogEmptyState() {
-  const { lang } = useLanguage()
-  const t = existingTranslation(lang).blog
-  return (
-    <section className={s.empty} id="blog" aria-labelledby="blog-heading">
-      <div>
-        <span className={s.iconBox} aria-hidden="true">✎</span>
-        <h2 id="blog-heading" className={s.h2}>{t.articlesHeading}</h2>
-        <p>{t.articlesEmpty}</p>
-        <Link href={localizedHref('/services', lang)} className={cx(s.btn, s.btnOutline)}>
-          {t.articlesCta} <span className={s.arrow} aria-hidden="true">→</span>
-        </Link>
-      </div>
     </section>
   )
 }

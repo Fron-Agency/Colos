@@ -117,8 +117,7 @@ async function checkPage(page: (typeof pages)[number], lang: (typeof locales)[nu
   row.architecture_type = architectureType(page)
   row.outgoing_links = links.size
 
-  // Architecture: the catalogue links every family; the blog lists no existing page as content
-  // (empty state with a catalogue link only, until the blog phase starts).
+  // The catalogue lists commercial families and the blog lists only published editorial articles.
   if (page.id === 'services') {
     const missing = catalogueFamilies.filter((f) => !links.has(pathOf(f.id, lang)?.path ?? '?')).map((f) => f.code)
     row.catalogue_coverage = `${catalogueFamilies.length - missing.length}/${catalogueFamilies.length}`
@@ -130,9 +129,13 @@ async function checkPage(page: (typeof pages)[number], lang: (typeof locales)[nu
     for (const p of pages) {
       const type = architectureType(p)
       const path = p.variants[lang]?.path
-      if (path && listed.has(path) && type !== 'INSURANCE_CATALOGUE')
+      if (path && listed.has(path) && type !== 'BLOG_ARTICLE')
         fail(`${v.path}: blog lists ${type} ${p.id}`)
     }
+    const articles = pages.filter(p => architectureType(p) === 'BLOG_ARTICLE' && p.variants[lang]?.published)
+    if (listed.size !== articles.length || articles.some(p => !listed.has(p.variants[lang]!.path)))
+      fail(v.path + ': blog index does not list exactly the published articles for this locale')
+    if ($('main form, main [data-lead-cta]').length) fail(v.path + ': commercial module on blog index')
     if (/BlogPosting|"@type":"Article"/.test(res.body)) fail(`${v.path}: article schema on the blog index`)
   }
   // Commercial families carry Home > Catalogue > Page breadcrumbs (visible and BreadcrumbList).
