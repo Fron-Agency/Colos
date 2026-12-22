@@ -99,6 +99,7 @@ try {
     await delay(250)
   }
   assert.equal((await post('/api/contact', { email: 'invalid' })).status, 400)
+  assert.equal((await post('/api/contact', { email: 'test@example.invalid', attribution: attrib('/contact', 'car') })).status, 400, 'phone is required')
   assert.equal((await post('/api/quote', {})).status, 400)
   assert.equal(
     (
@@ -181,6 +182,7 @@ try {
     contact: {
       name: 'Fixture',
       surname: 'Test',
+      email: 'test@example.invalid',
       phone: '0000000000',
       yearOfBirth: '1980',
       householdSize: '1',
@@ -196,6 +198,7 @@ try {
   ]) {
     rejectNext = true
     assert.equal((await post(path, body)).status, 500)
+    assert.equal(messages.has('confirmation/' + body.attribution.lead_id), false)
     const query = 'SELECT * FROM "LeadConversion" WHERE "leadId"=$1'
     assert.equal(
       (await pool.query(query, [body.attribution.lead_id])).rowCount,
@@ -213,6 +216,9 @@ try {
     assert.equal(rows.rows[0].qualifiedAt, null)
     assert.equal(rows.rows[0].source, 'google_business_profile')
     assert.equal(rows.rows[0].locale, 'de-CH')
+    const confirmation = messages.get('confirmation/' + body.attribution.lead_id)
+    assert.deepEqual([confirmation.to].flat(), ['test@example.invalid'])
+    assert(confirmation.subject.startsWith('Wir haben Ihre Anfrage erhalten'))
     const email = messages.get(path.slice(5) + '/' + body.attribution.lead_id)
     for (const field of [
       'lead_id',
@@ -340,7 +346,8 @@ try {
     await page.locator('#contact-insurance').selectOption('car')
     await page.locator('#contact-name').fill('Browser Fixture')
     await page.locator('#contact-email').fill('browser@example.invalid')
-    // Email and name are sufficient for a consultation.
+    // Name, email and phone are required for a consultation.
+    await page.locator('#contact-phone').fill('0000000000')
     await page.locator('form button[type=submit]').click()
     await page.locator('footer [role=status]').waitFor()
     const funnel = await page.evaluate(() => (window.dataLayer ?? []).filter(item => ['enquiry_start', 'generate_lead'].includes(item.event)))

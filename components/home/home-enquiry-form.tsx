@@ -77,7 +77,7 @@ export function HomeEnquiryForm({
       onInvalid={(event) => {
         const field = event.target as HTMLInputElement
         const [required, email, postcode] = copy.validation
-        field.setCustomValidity(field.validity.typeMismatch ? email : field.validity.patternMismatch ? postcode : required)
+        field.setCustomValidity(field.validity.typeMismatch ? email : field.name === 'postcode' && field.validity.patternMismatch ? postcode : required)
       }}
       onInput={(event) => {
         const field = event.target
@@ -105,8 +105,8 @@ export function HomeEnquiryForm({
           <input name="email" type="email" autoComplete="email" maxLength={200} required value={fields.email} onChange={set('email')} />
         </label>
         <label>
-          {copy.phone} <small>({copy.optional})</small>
-          <input name="phone" type="tel" autoComplete="tel" maxLength={32} value={fields.phone} onChange={set('phone')} />
+          {copy.phone}
+          <input name="phone" type="tel" autoComplete="tel" maxLength={32} pattern=".*[0-9].*" required value={fields.phone} onChange={set('phone')} />
         </label>
         <label>
           {copy.postcode} <small>({copy.optional})</small>

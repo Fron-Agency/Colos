@@ -1,4 +1,5 @@
 import { leadDetails, escapeHtml, attributionHtml, recordLead } from "../../../lib/lead-receipt";
+import { sendLeadConfirmation } from "../../../lib/lead-confirmation";
 import { validateOrigin } from "../../../lib/api-sec";
 import { defaultIntent } from "../../../lib/health-intents";
 import { prisma } from "../../../lib/prisma";
@@ -359,6 +360,7 @@ export async function POST(request: Request) {
     }
 
     await recordLead(details);
+    await sendLeadConfirmation(resend, contact.email, details);
     return NextResponse.json({
       success: true,
       lead_id: details.lead_id,

@@ -698,7 +698,7 @@ const translations: Record<Language, Translation> = {
         {
           heading: '2. Données collectées',
           body: [
-            'Nous collectons les données suivantes lorsque vous remplissez notre formulaire de contact ou de newsletter : prénom et nom, adresse e-mail, numéro de téléphone (facultatif).',
+            'Nous collectons les données suivantes lorsque vous remplissez notre formulaire de contact ou de newsletter : prénom et nom, adresse e-mail, numéro de téléphone.',
             "Pour attribuer une demande, nous conservons la page d’entrée, la page du formulaire, sa langue et les paramètres de campagne. Un identifiant de demande permet de compter les envois confirmés.",
           ],
         },
@@ -1219,7 +1219,7 @@ const translations: Record<Language, Translation> = {
         {
           heading: '2. Data We Collect',
           body: [
-            'We collect the following data when you fill in our contact or newsletter form: first and last name, email address, phone number (optional).',
+            'We collect the following data when you fill in our contact or newsletter form: first and last name, email address, phone number.',
             'To attribute an enquiry, we record its landing page, form page, language and campaign parameters. A request identifier lets us count confirmed submissions.',
           ],
         },
@@ -1740,7 +1740,7 @@ const translations: Record<Language, Translation> = {
         {
           heading: '2. Erhobene Daten',
           body: [
-            'Wir erheben folgende Daten, wenn Sie unser Kontakt- oder Newsletter-Formular ausfüllen: Vor- und Nachname, E-Mail-Adresse, Telefonnummer (optional).',
+            'Wir erheben folgende Daten, wenn Sie unser Kontakt- oder Newsletter-Formular ausfüllen: Vor- und Nachname, E-Mail-Adresse, Telefonnummer.',
             'Zur Zuordnung einer Anfrage erfassen wir Einstiegsseite, Formularseite, Sprache und Kampagnenparameter. Mit einer Anfragekennung zählen wir bestätigte Übermittlungen.',
           ],
         },
@@ -2261,7 +2261,7 @@ const translations: Record<Language, Translation> = {
         {
           heading: '2. Dati raccolti',
           body: [
-            'Raccogliamo i seguenti dati quando compila il nostro modulo di contatto o di iscrizione alla newsletter: nome e cognome, indirizzo e-mail, numero di telefono (facoltativo).',
+            'Raccogliamo i seguenti dati quando compila il nostro modulo di contatto o di iscrizione alla newsletter: nome e cognome, indirizzo e-mail, numero di telefono.',
             'Per attribuire una richiesta conserviamo la pagina d’ingresso, la pagina del modulo, la sua lingua e i parametri della campagna. Un identificativo della richiesta permette di contare gli invii confermati.',
           ],
         },

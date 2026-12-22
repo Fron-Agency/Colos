@@ -1,4 +1,5 @@
 import { leadDetails, escapeHtml, attributionHtml, recordLead } from '@/lib/lead-receipt'
+import { sendLeadConfirmation } from '@/lib/lead-confirmation'
 import { validateOrigin } from '@/lib/api-sec'
 import { isSupportedCategory } from '@/lib/health-intents'
 import { NextRequest, NextResponse } from 'next/server'
@@ -21,6 +22,9 @@ export async function POST(req: NextRequest) {
     if (!email || typeof email !== 'string' || !email.includes('@')) {
       return NextResponse.json({ error: 'Valid email is required' }, { status: 400 })
     }
+    if (typeof phone !== 'string' || !/[0-9]/.test(phone)) {
+      return NextResponse.json({ error: 'Phone number is required' }, { status: 400 })
+    }
 
     const details = leadDetails(body.attribution, 'contact')
     // Accept only the enquiry types offered by the public forms.
@@ -36,7 +40,7 @@ export async function POST(req: NextRequest) {
         <p><strong>Category:</strong> ${escapeHtml(details.insurance_category)}</p>
         <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        ${phone ? `<p><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ''}
+        <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
         ${referralSource ? `<p><strong>Referral Source:</strong> ${escapeHtml(referralSource)}</p>` : ''}
         ${message ? `<p><strong>Message:</strong></p><p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>` : ''}
         ${attributionHtml(details)}
@@ -49,6 +53,7 @@ export async function POST(req: NextRequest) {
     }
 
     await recordLead(details)
+    await sendLeadConfirmation(resend, email, details)
     return NextResponse.json({ success: true, lead_id: details.lead_id })
   } catch (err) {
     console.error('[/api/contact] Unexpected error:', err)

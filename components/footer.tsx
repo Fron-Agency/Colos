@@ -329,7 +329,7 @@ export function Footer({
           </div>
           <div className={s.field}>
             <label htmlFor="contact-phone" className={s.fieldLabel}>
-              {locale.phoneFieldLabel.replace(/\s*\*$/, '')} <span className={s.optional}>({extra.optional})</span>
+              {locale.phoneFieldLabel}
             </label>
             <input
               id="contact-phone"
@@ -337,6 +337,8 @@ export function Footer({
               type="tel"
               autoComplete="tel"
               maxLength={32}
+              pattern=".*[0-9].*"
+              required
               value={form.phone}
               onChange={(e) => setForm({...form, phone: e.target.value})}
               placeholder={locale.phoneFieldPlaceholder}
