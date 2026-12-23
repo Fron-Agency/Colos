@@ -218,7 +218,7 @@ try {
     assert.equal(rows.rows[0].locale, 'de-CH')
     const confirmation = messages.get('confirmation/' + body.attribution.lead_id)
     assert.deepEqual([confirmation.to].flat(), ['test@example.invalid'])
-    assert(confirmation.subject.startsWith('Wir haben Ihre Anfrage erhalten'))
+    assert(confirmation.subject.startsWith('Ihre Anfrage zur Versicherungsberatung'))
     const email = messages.get(path.slice(5) + '/' + body.attribution.lead_id)
     for (const field of [
       'lead_id',
